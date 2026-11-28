@@ -1,7 +1,7 @@
 # Coding-Agent Handoff — Brand & Platform Evolution
 
 **Version:** 1.0 · **Date:** 29 November 2026  
-**Status:** Planning / docs-only. No production rebrand has been approved.  
+**Status:** Planning / docs-only. `janmejai.in` has been purchased through Spaceship; no production rebrand, DNS change or website cutover has been approved.  
 **Owner:** Janmejai Singh Minhas
 
 > This file is the implementation brief for coding agents. It does not authorise a production deploy, domain change, rebrand, public copy replacement, checkout change, analytics credential change or publishing-engine rewrite.
@@ -40,7 +40,7 @@ Do not:
 - change the live site name, wordmark, logo, page titles, canonical URLs or social metadata;
 - remove wAIbi-sabi text or assets from production;
 - rename repositories, folders, Notion databases, sheet tabs, Apps Script projects, Cloudflare resources or GitHub workflows;
-- buy, register, transfer or configure a domain;
+- buy/register additional domains, transfer the purchased domain, change nameservers or edit DNS without an approved change plan and explicit owner approval;
 - change DNS, GitHub Pages custom domain, SSL, sitemap host, Search Console / Bing properties or analytics IDs;
 - create new public service/pricing claims or guarantee outcomes;
 - publish case studies containing confidential employer/client material;
@@ -56,6 +56,7 @@ No production code changes in this planning phase. Work from an isolated branch 
 
 - Astro 5 static site in site/, GitHub Pages deployment from main.
 - Existing public root: https://janmejai2002.github.io/.
+- Owner confirmed purchase of `janmejai.in` through Spaceship on 29 Nov 2026. Checkout screenshot showed US$5.03 for a one-year registration and US$5.97 renewal; the owner confirmed the purchase. Treat those as checkout figures, not a substitute for account verification. The coding agent must verify lifecycle status, exact expiry, auto-renew, privacy/contact status and nameservers from the Spaceship account before planning changes. No DNS or site hosting change has been made.
 - Existing navigation in site/src/layouts/Base.astro: Blog, BSchool, INFERENCE and About; RSS; footer links to blog, AI claims tracker and calculator.
 - Main profile page: site/src/pages/about.astro.
 - Portfolio page/data: site/src/pages/_projects.astro and site/src/data/projects.ts.
@@ -94,6 +95,41 @@ Acceptance criteria:
 - Umami still records pageviews exactly once;
 - old host remains accessible/redirecting as supported;
 - no change to publishing state machines or editorial data.
+
+
+### P1 — Spaceship MCP integration and domain audit (read first; no DNS writes)
+
+The owner has purchased `janmejai.in` through Spaceship. Add a secure Spaceship integration to the coding-agent environment so domain state and DNS can be inspected reproducibly.
+
+Official documentation:
+- MCP endpoint: `https://mcp.spaceship.com/mcp`
+- Official tools reference: https://www.spaceship.com/knowledgebase/spaceship-mcp/
+- OAuth connection; access is granted through Spaceship's consent screen. Use the official client OAuth flow. Never put a Spaceship password, OAuth token, refresh token or API credential in Git, Notion, prompts, logs or committed MCP configuration.
+- Spaceship's supported-apps page (updated 23 Nov 2026) lists Codex and ChatGPT among tested clients. The coding agent must still verify compatibility with the owner's actual IDE/agent environment (including Google Antigravity/AGY if that is the selected runtime) rather than assuming support.
+
+Initial scope — READ ONLY:
+1. Connect with read access only where the client supports separate read/write permissions.
+2. Read `domains_list` for `janmejai.in`; record lifecycle status, registration/expiry timestamps, auto-renew, privacy-protection state, nameservers, verification status and assigned contact IDs.
+3. Read current DNS records with `dns_records_get`; export a dated baseline before proposing any edits.
+4. Reconcile the returned data with the Spaceship dashboard/receipt. Report discrepancies; do not guess.
+5. Produce a proposed DNS plan for GitHub Pages, including apex and `www`, HTTPS/certificate verification, canonical host, redirects, RSS/sitemap/robots and rollback. This plan is design-only at this stage.
+
+High-risk actions requiring a separate, explicit owner approval for each change:
+- `dns_records_save`, `dns_records_delete`, `domain_set_nameservers`, `domain_set_contacts`, and any other write-capable operation.
+- `domain_register` is a money-spending, irreversible operation. Do not invoke it for `janmejai.in` or any other domain as part of this task.
+- Do not purchase hosting, email, website-builder, marketplace or other add-ons through the integration.
+- Do not change registrar contacts or transfer ownership to a future company until that entity exists and the owner approves the exact change.
+
+Before any future DNS write, show the owner the exact record-level diff (current value → proposed value, type, host, TTL, purpose and rollback value) and wait for explicit approval. Never interpret “integrate Spaceship MCP” as authorisation to modify DNS.
+
+Acceptance criteria:
+- OAuth is handled by the client credential store and no secret appears in repository files, logs or screenshots.
+- A read-only audit of `janmejai.in` is captured with timestamp and source.
+- A proposed GitHub Pages DNS/cutover/rollback plan is documented but not applied.
+- No DNS records, nameservers, contacts, renewals, subscriptions, billing or domain ownership are changed.
+- The MCP connection can be disabled/revoked cleanly.
+
+Spacemail MCP (`https://mcp.spacemail.com/mcp`) is out of scope until the owner chooses and activates a mailbox. Do not connect it or start a mailbox trial as part of this domain task.
 
 ### P1 — information architecture proposal
 Propose (do not implement yet) a top-level IA such as:
@@ -216,12 +252,13 @@ A migration is only ready for release when:
 
 ## 10. Immediate coding-agent queue
 
-No production implementation is ready yet. Prepare only these documents/prototypes after approval:
-1. Domain migration technical checklist and redirect inventory.
-2. New navigation / homepage wireframe.
-3. Services page wireframe and copy skeleton for the five offer families.
-4. Newsletter page / archive wireframe.
-5. Product detail-page template for MCP / skill listings.
-6. Test plan for SEO, RSS, sitemap, schema, redirects and analytics deduplication.
+No production implementation is authorised yet. Start with the following non-destructive tasks after the owner approves the relevant scope:
+1. Connect the official Spaceship MCP in the selected coding-agent environment using OAuth and read-only access; audit `janmejai.in` and document its current registrar/DNS state. Do not write DNS or contact changes.
+2. Produce the GitHub Pages custom-domain migration design, DNS record plan, redirect inventory and rollback plan.
+3. New navigation / homepage wireframe.
+4. Services page wireframe and copy skeleton for the five offer families.
+5. Newsletter page / archive wireframe.
+6. Product detail-page template for MCP / skill listings.
+7. Test plan for SEO, RSS, sitemap, schema, redirects and analytics deduplication.
 
 Do not start these tasks until the owner approves the brand direction and scope.
