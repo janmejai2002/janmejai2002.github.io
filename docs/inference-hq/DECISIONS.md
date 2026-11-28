@@ -25,3 +25,15 @@ This file records explicit decisions. Proposals and unresolved questions belong 
 ## Decision protocol
 
 Record each accepted decision with an ID, date, owner/approver, rationale, consequences and affected systems. A decision that changes a confirmed item requires an explicit superseding entry; do not silently edit history.
+
+
+## Decision implementation boundary
+
+The 2026-11-29 approvals are business direction and planning authority only. They do not authorise:
+- changing public repository visibility;
+- deleting, relicensing or rewriting public manuscript history;
+- publishing a replacement copyright/licence notice;
+- transferring ownership or assigning rights;
+- initiating checkout, collecting payment or delivering paid files.
+
+Those actions require the relevant co-author signatures, counsel review where appropriate, and a separate explicit implementation go-ahead.
