@@ -46,7 +46,7 @@ Do not:
 - publish case studies containing confidential employer/client material;
 - change checkout links, payment provider settings, prices, licence text or fulfilment;
 - change INFERENCE commercial status until co-author rights and source licence are reconciled;
-- create or modify HubSpot CRM records until the owner explicitly approves onboarding and the correct portal identity;
+- create or modify HubSpot CRM records unless the owner approves the exact records and fields;
 - add a new email platform, pixel, analytics script or consent cookie without an approved integration design;
 - weaken any existing editorial, build, human-approval or reconciliation gate.
 
@@ -266,9 +266,13 @@ A migration is only ready for release when:
 
 ## 10. HubSpot setup context
 
-The HubSpot portal has been connected and its onboarding goal set to `manageSalesPipeline`. The verified account snapshot, read-only data findings, recommended CRM object model, proposed deal pipeline, custom Service line property, currency/timezone recommendations, implementation sequence and approval gates are maintained in `docs/brand-strategy/HUBSPOT-CRM-OPERATING-PLAN.md`. Read that document before making any HubSpot changes. Its proposals are not authorisation: CRM writes, pipeline/property changes, account defaults, imports, associations, emails, invitations and automation activation still require explicit owner approval.
+The HubSpot portal is connected and its onboarding goal is `manageSalesPipeline`. Two explicitly approved configuration changes have been completed:
+- The default Deal pipeline (`default`) is now **Applied AI Services**, with the eight approved stages and probabilities.
+- The Deal dropdown **Service line** exists with the seven approved options; internal name `service_line`.
 
-## 10. Immediate coding-agent queue
+The write tools confirmed both settings were saved. No CRM records were created, updated, deleted or associated. The two sample contacts and the sample company were preserved. Do not recreate or overwrite the saved pipeline/property. Read `docs/brand-strategy/HUBSPOT-CRM-OPERATING-PLAN.md` before further HubSpot work. Currency, timezone, inbox, meetings, contacts/imports, invitations, communications and automations remain separate decisions / approval gates.
+
+## 11. Immediate coding-agent queue
 
 No production implementation is authorised yet. Start with the following non-destructive tasks after the owner approves the relevant scope:
 1. Connect the official Spaceship MCP in the selected coding-agent environment using OAuth and read-only access; audit `janmejai.in` and document its current registrar/DNS state. Do not write DNS or contact changes.
