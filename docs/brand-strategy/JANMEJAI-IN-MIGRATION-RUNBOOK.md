@@ -44,6 +44,44 @@ Before touching records:
 5. Preserve the purchase receipt and registrar contact verification status.
 6. Do not start free trials for hosting, website builders, or mailboxes as a prerequisite. GitHub Pages is already the hosting platform.
 
+## 3A. Spaceship MCP — read-only registrar / DNS audit
+
+Spaceship publishes a remote MCP endpoint at `https://mcp.spaceship.com/mcp`. Its current tool reference describes distinct **Read** and **Read and write** consent choices. For this project, connect with **Read only** permission first. The read-only tools include `domains_list`, `dns_records_get` and contact reads; DNS writes, nameserver changes, contact changes and domain purchases are separate write-capable operations.
+
+Current provider reference (updated 23 November 2026): https://www.spaceship.com/knowledgebase/spaceship-mcp/
+
+### Antigravity compatibility
+
+Google Antigravity documents remote MCP over Streamable HTTP and supports automatic OAuth for servers that support dynamic client registration (DCR). Its configuration uses `serverUrl`; the documented OAuth UI then prompts the user to authenticate. If DCR is not supported by the target server, a manual OAuth client configuration may be required. Do not create or invent client credentials. Google docs: https://antigravity.google/docs/ide-mcp
+
+Spaceship's 23 November 2026 supported-apps page explicitly lists ChatGPT, Codex, Cursor and others, but does not name Google Antigravity. Therefore Antigravity + Spaceship is **plausible but not vendor-confirmed**. Test the connection with least privilege and treat OAuth/DCR failure as a compatibility blocker, not a reason to disable security or share credentials.
+
+Antigravity configuration proposal (local user config only; do not commit it to this repository):
+
+```json
+{
+  "mcpServers": {
+    "spaceship": {
+      "serverUrl": "https://mcp.spaceship.com/mcp"
+    }
+  }
+}
+```
+
+After adding it in Antigravity's MCP settings, authenticate using the built-in OAuth flow if offered. In Spaceship's consent screen choose **Read** only. Verify that only the read tools needed for the audit are available. The coding agent must not request or enable Write access for this first audit.
+
+OpenAI's current custom MCP documentation says creating custom MCP server connections in ChatGPT is available on Business and Enterprise/Edu on web; it does not provide a setup path for a ChatGPT Go user using the Android app. Do not tell the owner to configure this connection in the current ChatGPT mobile/Go surface. Reference: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+
+### Read-only audit sequence
+
+1. Use `domains_list` with `domain: "janmejai.in"` and record lifecycle status, registration/expiry dates, auto-renew, privacy level, nameservers, verification status and assigned contact IDs.
+2. Use `dns_records_get` for `janmejai.in`, paging until the returned total is covered. Save a dated baseline of all records, including MX, TXT, SPF, DKIM, DMARC, CAA, A/AAAA and CNAME records.
+3. Do not use contact reads to disclose or copy personal contact data into the repository. Record only whether contacts are assigned and whether registration verification is complete unless the owner requests more.
+4. Compare the result to the owner-confirmed purchase details and dashboard. Report any mismatch; do not silently change it.
+5. Produce the proposed DNS diff and rollback snapshot. No DNS writes or nameserver changes occur in this phase.
+
+**Stop condition:** if the client cannot enforce Read-only access, do not connect the account through that client. Use the Spaceship dashboard for manual inspection or choose a verified MCP client with read-only access. Never store OAuth tokens, refresh tokens, registrant details or full contact data in Git, Notion or prompts.
+
 ## 4. Phase B — verify ownership at GitHub first
 
 GitHub recommends verifying a custom domain before attaching it to a repository to reduce takeover risk.
