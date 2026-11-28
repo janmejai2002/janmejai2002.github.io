@@ -135,7 +135,7 @@ Avoid presenting unvalidated revenue / ROI estimates as forecasts. Show assumpti
 - Hands-on lab / workbook.
 - Post-session rubric and implementation checklist.
 
-INFERENCE is co-authored. Its source licence says “Free to share with attribution. Not for sale,” while current site product data displays paid offers. Any paid INFERENCE pack, offline bundle or cohort licence is blocked until rights holders sign a written agreement and counsel reviews it. Do not include INFERENCE extracts as a paid deliverable in a new proposal until cleared.
+INFERENCE is co-authored. Its `book.yml` metadata says “Free to share with attribution. Not for sale,” there is no root `LICENSE` file in the inspected repo listing, and `seo.license_url` is blank. The site displays priced offers, but the current code routes those CTAs to `mailto:` inquiries and comments that live payment links should be added at launch. Treat it as a priced inquiry catalogue, not a proven self-serve purchase flow. Any paid INFERENCE pack, offline bundle or cohort licence is blocked until rights holders sign a written agreement and counsel reviews it. Do not include INFERENCE extracts as a paid deliverable in a new proposal until cleared.
 
 ## 4. Existing public advisory packages — record, don't silently revise
 
@@ -149,7 +149,7 @@ The current site source `site/src/data/products.ts` includes these packages and 
 
 Before reusing these prices in a proposal, validate delivery capacity, scope assumptions, tax / invoicing treatment, buyer region, travel, support, third-party costs and actual conversion feedback. Existing copy includes claims and a deliverable referring to INFERENCE material; those should be reviewed before new commercial reuse.
 
-The product data also describes additional packages / retainers; do not infer that all routes, payment rails or fulfilment are currently live simply because a price or CTA appears in source code.
+The product data also describes additional packages / retainers. INFERENCE's current CTA URLs are email inquiries, not live Razorpay or global merchant-of-record payment URLs. Do not infer that all routes, payment rails, reader entitlements, file delivery, invoicing or fulfilment are currently live simply because a price or CTA appears in source code.
 
 ## 5. Qualification checklist
 
