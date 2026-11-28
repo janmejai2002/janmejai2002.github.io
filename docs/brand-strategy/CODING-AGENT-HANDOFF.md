@@ -131,6 +131,20 @@ Acceptance criteria:
 
 Spacemail MCP (`https://mcp.spacemail.com/mcp`) is out of scope until the owner chooses and activates a mailbox. Do not connect it or start a mailbox trial as part of this domain task.
 
+### P0 — janmejai.in GitHub Pages migration (design complete; no implementation authorised)
+
+The owner has purchased `janmejai.in` through Spaceship. A detailed runbook now exists at `docs/brand-strategy/JANMEJAI-IN-MIGRATION-RUNBOOK.md`. Read it before touching the domain or site host. It records the current Astro 5 + GitHub Actions architecture, hardcoded old-host references, GitHub Pages verification sequence, required DNS record plan, source updates, analytics/search continuity, acceptance tests and rollback.
+
+Key implementation observations:
+- The repo deploys via a custom GitHub Actions workflow; GitHub says the branch-publishing CNAME file is not used for custom Actions workflows. Configure the repository's Pages custom-domain setting instead; do not rely on a committed CNAME file.
+- Verify the domain through GitHub profile Pages settings using the exact TXT record GitHub generates before configuring DNS.
+- Target canonical host is `https://janmejai.in`; configure apex A records and a `www` CNAME only after the verification and repository-setting steps.
+- Source updates include `site/astro.config.mjs`, `site/src/pages/llms.txt.ts`, `site/public/robots.txt` and hardcoded IndexNow URL origins in `.github/workflows/deploy.yml`. SEO/OG/JSON-LD and RSS mostly derive from Astro.site/context.site.
+- Keep current page routes, article content, editorial state machine, existing analytics IDs, and `wAIbi-sabi` visible identity unchanged during a domain-only migration.
+- Preserve old Search Console/Bing/OpenSEO properties and analytics history while adding new-domain measurement.
+
+No DNS, repository Pages setting, production source, search property or analytics change has been made. Each write/cutover action needs separate explicit owner approval.
+
 ### P1 — information architecture proposal
 Propose (do not implement yet) a top-level IA such as:
 - Journal (articles and archives)
