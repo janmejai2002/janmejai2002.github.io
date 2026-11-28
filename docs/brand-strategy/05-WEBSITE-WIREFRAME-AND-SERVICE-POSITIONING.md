@@ -120,7 +120,7 @@ The current /advisory/ page already has substantial content for red-teaming, det
 
 ### F. INFERENCE — standalone co-authored education product
 
-Keep the existing identity and author attribution visible. The product's public-commercial future is blocked until the current source licence and website commercial terms are reconciled in writing with all relevant rights holders. The free-reading experience can be reviewed separately, but do not change access tiers, paid routes or licensing in this pass.
+Keep the existing identity and author attribution visible. The product's public-commercial future is blocked until the source metadata, missing formal licence file, author/contributor rights, third-party assets and website commercial terms are reconciled in writing with all relevant rights holders. The current site uses email inquiry links rather than live payment URLs; do not represent it as a self-serve checkout. The free-reading experience can be reviewed separately, but do not change access tiers, paid routes or licensing in this pass.
 
 ## 4. Service positioning: recommended first offers
 
