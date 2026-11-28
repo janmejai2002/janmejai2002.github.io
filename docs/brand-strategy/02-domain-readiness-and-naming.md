@@ -1,18 +1,13 @@
 # Domain Readiness & Naming Register
 
 **Date:** 29 November 2026  
-**Status:** Investigation register — no domain has been cleared or approved for purchase.
+**Status:** Decision updated 29 November 2026 — `janmejai.in` purchased through Spaceship. Technical configuration and legal clearance remain outstanding.
 
 ## 1. Recommendation
 
 The long-term master domain should represent the founder, not a single service, product or editorial format.
 
-Preferred order to investigate:
-1. janmejai.com
-2. janmejaiminhas.com
-3. janmejai.in
-4. janmejaiminhas.in
-5. janmejai.ai (optional defensive registration, not recommended as the only address)
+**Selected primary domain: `janmejai.in` — purchased through Spaceship on 29 November 2026.** The owner reported that `janmejai.com` did not appear available during their check, but this was not independently verified through registry data. No additional defensive domain is recommended at this stage.
 
 **Important:** this register does not confirm any of these domains is available. RDAP / registrar availability could not be verified reliably in this research pass. Availability, premium status, renewal price and transfer restrictions must be checked live at the chosen registrar immediately before purchase.
 
@@ -22,7 +17,7 @@ Preferred order to investigate:
 |---|---|---|---|---|
 | janmejai.com | Excellent | Short, memorable, flexible across writing, products, research and services | Availability and premium pricing unknown; use by another party must be checked | Preferred if cleared |
 | janmejaiminhas.com | Excellent | Highly distinctive and directly tied to full professional identity | Longer to type / say | Strong fallback |
-| janmejai.in | Good | Short and India-relevant | Less neutral for a global audience; .in does not prevent global use | Check |
+| janmejai.in | Good | Short and India-relevant | Less neutral for a global audience; .in does not prevent global use | Purchased through Spaceship; confirm active/registered status and expiry in account |
 | janmejaiminhas.in | Good | Distinctive India-focused fallback | Longer and country-specific | Check |
 | janmejai.ai | Good | Relevant to current field | Locks identity to AI, can carry premium renewal pricing, not inherently better for SEO | Optional only |
 
@@ -45,17 +40,17 @@ Recommended working title for the newsletter/publication. The phrase is descript
 
 These are creative candidates only, not cleared names.
 
-## 4. Purchase gate — must pass every item
+## 4. Post-purchase verification and remaining clearance
 
-Do not recommend purchase until all checks pass:
+The domain has been purchased; do not repeat the purchase. Complete these checks before connecting it to the production site:
 
 ### A. Domain registry / registrar
-- Check exact candidate at two registrars and official registry/RDAP.
-- Confirm result is Available / Standard Registration, not Premium, Broker, Backorder or aftermarket listing.
-- Record initial price, renewal price, transfer fee, privacy add-on and multi-year cost.
-- Check DNSSEC, 2FA, account recovery and registrar lock.
-- Confirm the buyer/account owner and email are controlled by the founder.
-- Re-check immediately before checkout; availability can change.
+- Verify `janmejai.in` appears as registered in the Spaceship account and record the exact registration and expiry dates.
+- Record auto-renew status, renewal price, payment method status, DNSSEC availability, transfer lock, account 2FA and recovery method.
+- Review the assigned registrant/admin/technical/billing contacts and NIXI verification requirements; use accurate details only.
+- Confirm the registrar's actual WHOIS/RDAP disclosure and privacy-protection status for `.in`; do not assume a privacy toggle masks all fields.
+- Preserve the purchase invoice and account recovery information securely.
+- Do not change nameservers or DNS until the migration plan is reviewed and explicitly approved.
 
 ### B. Trademark and company-name searches
 - Search exact, phonetic and confusingly similar marks in India through IP India.
@@ -92,21 +87,21 @@ Do not recommend purchase until all checks pass:
 
 | Decision | Current answer | Owner approval |
 |---|---|---|
-| Master brand | Personal brand: Janmejai Singh Minhas | Pending |
-| Primary domain candidate | janmejai.com | Pending live availability and clearance |
-| Fallback domain | janmejaiminhas.com | Pending live availability and clearance |
+| Master brand | Personal brand: Janmejai Singh Minhas | Strategic direction recommended; public rollout pending |
+| Primary domain | `janmejai.in` — purchased via Spaceship on 29 Nov 2026; checkout showed US$5.03 for one year and US$5.97 renewal | Purchase confirmed by owner; account status and invoice to be verified |
+| Domain configuration | No DNS, nameserver, GitHub Pages or production canonical change yet | Separate explicit approval required |
+| Future company ownership | Domain may be moved to the future legal entity after incorporation, subject to registrar/registry process and accurate company details | Pending incorporation and owner approval |
 | Publication working title | Applied Intelligence Briefing | Pending |
 | INFERENCE | Preserve as product; resolve co-author/licence issue | Pending |
 | wAIbi-sabi | Gradual retirement from umbrella identity | Pending |
-| Domain purchase | Do not buy yet | Not authorised |
 
 ## 7. Final instruction
 
-The assistant / coding agent should explicitly say **“ready to buy”** only after it can provide:
-1. live availability evidence for the exact domain;
-2. registration and renewal prices;
-3. an initial trademark/company/web collision review;
-4. the chosen domain's fit with the approved brand architecture;
-5. a migration plan with rollback and analytics continuity.
+The domain purchase is complete by owner confirmation. Do not recommend another purchase or infer that production deployment is authorised. Before migration, provide:
+1. verified account status, expiry, auto-renew, contacts and DNS state;
+2. an initial trademark/company/web collision review (not legal clearance);
+3. the chosen domain's fit with the approved brand architecture;
+4. a migration plan with rollback, redirects, analytics continuity and tested HTTPS;
+5. an explicit, separate approval request for every production DNS or site cutover action.
 
-Even then, legal clearance is a professional review, not a guarantee. The domain is purchased only by the owner.
+Legal clearance is a professional review, not a guarantee. The owner controls registrar and company ownership decisions.
