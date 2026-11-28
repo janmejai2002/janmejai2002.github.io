@@ -104,11 +104,13 @@ The owner has purchased `janmejai.in` through Spaceship. Add a secure Spaceship 
 Official documentation:
 - MCP endpoint: `https://mcp.spaceship.com/mcp`
 - Official tools reference: https://www.spaceship.com/knowledgebase/spaceship-mcp/
-- OAuth connection; access is granted through Spaceship's consent screen. Use the official client OAuth flow. Never put a Spaceship password, OAuth token, refresh token or API credential in Git, Notion, prompts, logs or committed MCP configuration.
-- Spaceship's supported-apps page (updated 23 Nov 2026) lists Codex and ChatGPT among tested clients. The coding agent must still verify compatibility with the owner's actual IDE/agent environment (including Google Antigravity/AGY if that is the selected runtime) rather than assuming support.
+- OAuth connection; access is granted through Spaceship's consent screen. The provider documents separate Read and Read and write permission choices. For this audit, choose **Read only**. Never put a Spaceship password, OAuth token, refresh token or API credential in Git, Notion, prompts, logs or committed MCP configuration.
+- Spaceship's supported-apps page, updated 23 Nov 2026, lists ChatGPT, Codex, Cursor and other tested clients; Google Antigravity is not listed. Google Antigravity documents remote MCP over Streamable HTTP and OAuth/DCR, so the integration is plausible but must be tested, not assumed. Official sources: https://www.spaceship.com/knowledgebase/ai-apps-supported-by-spaceship-and-spacemail-mcp/ and https://antigravity.google/docs/ide-mcp.
+- Antigravity's proposed local configuration is `mcpServers.spaceship.serverUrl = "https://mcp.spaceship.com/mcp"`; authenticate in Antigravity's MCP settings only if the server's OAuth flow is presented. Do not generate, invent or commit OAuth client credentials. Choose Spaceship's Read-only consent scope.
+- Custom MCP connections in ChatGPT are currently documented for Business and Enterprise/Edu on web, not this owner's ChatGPT Go / Android surface. Use Antigravity as the first candidate client or use the Spaceship dashboard manually; do not promise that the current ChatGPT mobile app can host the connector.
 
 Initial scope — READ ONLY:
-1. Connect with read access only where the client supports separate read/write permissions.
+1. Connect with Spaceship's **Read** permission only. If the selected client cannot limit scope to Read, do not connect it for this audit.
 2. Read `domains_list` for `janmejai.in`; record lifecycle status, registration/expiry timestamps, auto-renew, privacy-protection state, nameservers, verification status and assigned contact IDs.
 3. Read current DNS records with `dns_records_get`; export a dated baseline before proposing any edits.
 4. Reconcile the returned data with the Spaceship dashboard/receipt. Report discrepancies; do not guess.
