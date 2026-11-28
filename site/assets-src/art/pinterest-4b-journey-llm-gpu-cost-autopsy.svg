@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Pinterest 4B Journey LLM consolidation and GPU cost pressure</title>
+  <desc>Five staggered boxes on the left converge into a moss-filled 4B square and an L40S GPU grid on the right, above a rising cost bar and a broken dashed bracket.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="80" y="80" width="1440" height="740" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="130" y="160" width="150" height="56" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="160" y="245" width="150" height="56" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="130" y="330" width="150" height="56" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="160" y="415" width="150" height="56" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="130" y="500" width="150" height="56" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="280" y1="188" x2="540" y2="355" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="310" y1="273" x2="540" y2="355" stroke="{{ink}}" stroke-width="1.5"/>
+  <line x1="280" y1="358" x2="540" y2="355" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="310" y1="443" x2="540" y2="355" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="280" y1="528" x2="540" y2="355" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="540" y="275" width="160" height="160" fill="{{moss}}" fill-opacity="0.24" stroke="{{moss}}" stroke-width="3"/>
+  <circle cx="620" cy="355" r="32" fill="none" stroke="{{moss}}" stroke-width="2.5"/>
+  <line x1="700" y1="355" x2="860" y2="355" stroke="{{moss}}" stroke-width="3.5"/>
+  <rect x="860" y="190" width="110" height="95" fill="{{moss}}" fill-opacity="0.18" stroke="{{moss}}" stroke-width="2"/>
+  <rect x="995" y="190" width="110" height="95" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="1130" y="190" width="110" height="95" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="860" y="310" width="110" height="95" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="995" y="310" width="110" height="95" fill="{{moss}}" fill-opacity="0.18" stroke="{{moss}}" stroke-width="2"/>
+  <rect x="1130" y="310" width="110" height="95" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="860" y="430" width="110" height="95" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="995" y="430" width="110" height="95" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="1130" y="430" width="110" height="95" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <path d="M1280,220 L1390,220 L1390,390" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8,6"/>
+  <path d="M1420,440 L1420,525 L1310,525" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="130" y1="670" x2="1470" y2="670" stroke="{{ink}}" stroke-width="2" stroke-dasharray="10,6"/>
+  <rect x="130" y="690" width="640" height="45" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="790" y="635" width="680" height="100" fill="{{moss}}" fill-opacity="0.2" stroke="{{moss}}" stroke-width="2.5"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
