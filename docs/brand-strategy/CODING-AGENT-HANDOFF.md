@@ -250,6 +250,10 @@ A migration is only ready for release when:
 **Owner**
 - decides brand/domain, gives credentials through secret managers, approves legal/IP and pricing, validates personal claims and client permissions, and authorises merges/deployments.
 
+## 10. HubSpot setup context
+
+The HubSpot portal has been connected and its onboarding goal set to `manageSalesPipeline`. The verified account snapshot, read-only data findings, recommended CRM object model, proposed deal pipeline, custom Service line property, currency/timezone recommendations, implementation sequence and approval gates are maintained in `docs/brand-strategy/HUBSPOT-CRM-OPERATING-PLAN.md`. Read that document before making any HubSpot changes. Its proposals are not authorisation: CRM writes, pipeline/property changes, account defaults, imports, associations, emails, invitations and automation activation still require explicit owner approval.
+
 ## 10. Immediate coding-agent queue
 
 No production implementation is authorised yet. Start with the following non-destructive tasks after the owner approves the relevant scope:
