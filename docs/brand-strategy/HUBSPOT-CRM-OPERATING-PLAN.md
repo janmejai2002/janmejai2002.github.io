@@ -1,11 +1,11 @@
 # HubSpot CRM Operating Plan
 
-**Status:** Discovery complete; configuration proposals awaiting owner approval.  
-**Last inspected:** 29 November 2026.  
+**Status:** Initial CRM configuration completed; commercial operations setup remains in progress.  
+**Last inspected / updated:** 29 November 2026.  
 **Portal:** WaibiSabi (Hub ID 248177645).  
 **Goal recorded in HubSpot onboarding:** Manage Sales Pipeline.
 
-> This is an operating design, not authorisation to create/update CRM records, change account defaults, connect inboxes, import contacts, send communications, invite users, or change pipelines/properties.
+> The two approved Deal configuration changes are complete. This document does not authorise changes to account defaults, CRM records, associations, imports, inboxes, meetings, messages, user invitations or automations.
 
 ## 1. Verified current state
 
@@ -20,11 +20,13 @@ The HubSpot connection is authenticated and usable for CRM read/write operations
 | Account currency | USD |
 | Account timezone | US/Eastern |
 | Additional currencies | None configured |
-| Deal pipeline | One default pipeline, “Sales Pipeline” |
-| CRM records | 2 sample contacts, 1 sample company (“HubSpot”), 0 deals |
-| Onboarding | Goal saved: manageSalesPipeline |
+| Deal pipeline | Default pipeline renamed/reconfigured to Applied AI Services |
+| Deal property | Service line dropdown created |
+| CRM records | 2 sample contacts, 1 sample company (“HubSpot”), 0 deals at the time of configuration |
+| Onboarding goal | manageSalesPipeline (saved; goal status COMPLETE) |
+| Overall onboarding | HubSpot still reports initial onboarding incomplete |
 
-The two contacts and one company are clearly identified as HubSpot sample records. Preserve them; do not treat them as real prospects and do not delete them as part of onboarding.
+The two contacts and one company are HubSpot sample records. Preserve them; do not treat them as real prospects or delete them as part of onboarding.
 
 No standalone LEAD object was returned by the accessible object-type discovery. Use Contacts with standard Lifecycle Stage and Lead Status, and Deals for qualified commercial opportunities. Do not assume a standalone lead object exists.
 
@@ -73,11 +75,11 @@ One Deal per genuine commercial opportunity, associated to its Company and relev
 
 Suggested deal naming convention: `Organisation — Service line — Outcome`. For an individual, use `Contact name — Service line — Outcome`.
 
-## 4. Proposed single sales pipeline
+## 4. Applied AI Services pipeline — saved
 
-Use one pipeline first. Do not create separate pipelines for each service line; the sales motion is broadly the same, while a Deal property records what is being sold.
+<badge>Not needed</badge>
 
-**Proposed pipeline label:** Applied AI Services.
+The existing default Deal pipeline (ID `default`) was renamed and reconfigured as **Applied AI Services** after explicit owner approval. HubSpot confirmed the write succeeded.
 
 | Order | Stage | Probability | Exit criterion |
 |---:|---|---:|---|
@@ -92,77 +94,93 @@ Use one pipeline first. Do not create separate pipelines for each service line; 
 
 Probability values are provisional forecasting priors, not historical conversion rates. Recalibrate after sufficient real opportunities have moved through the pipeline.
 
-### Pipeline implementation gate
+**Settings:** https://app-na2.hubspot.com/pipelines-settings/248177645/object/0-3/default
 
-The portal currently exposes one default deal pipeline. HubSpot's current documentation says free tools support zero custom pipelines, while Starter and above support custom pipelines. Creating/editing pipelines requires Edit property settings permission. If custom pipelines are unavailable, editing the existing default pipeline would affect all users of that pipeline. Do not edit the default pipeline until the owner explicitly approves that exact change.
+Do not repeat the pipeline setup task or create a second pipeline unless a future, explicit business need and subscription capability justify it. The HubSpot onboarding checklist may take time to reflect that the task was completed.
 
-Reference: https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines
+## 5. Service line Deal property — saved
 
-## 5. Proposed custom property
+The Deal dropdown property **Service line** was created after explicit owner approval.
 
-Create only one custom Deal property initially:
+| Option order | Dropdown value |
+|---:|---|
+| 1 | MCP & Integration |
+| 2 | Agentic Workflow |
+| 3 | AI Evaluation / Red Team |
+| 4 | Strategy / Advisory |
+| 5 | Workshop / Education |
+| 6 | Product / Licensing |
+| 7 | Other |
 
-| Object | Label | Type | Options |
-|---|---|---|---|
-| Deal | Service line | Dropdown select | MCP & Integration; Agentic Workflow; AI Evaluation / Red Team; Strategy / Advisory; Workshop / Education; Product / Licensing; Other |
+- Internal property name: `service_line`
+- Property type: enumeration / dropdown select
+- Group: Deal information
+- Object: Deal (`0-3`)
 
-Rationale: makes revenue and pipeline reports segmentable by offer without requiring multiple pipelines.
+**Settings:** https://app-na2.hubspot.com/property-settings/248177645/properties?type=0-3&action=edit&property=service_line
 
-Do not add custom Contact or Company properties until actual qualification workflow shows a need. Use existing standard Lifecycle Stage, Lead Status, Buying Role, Industry, ICP Tier and Target Account first.
+Do not recreate the property or alter its options without a separate reason and approval.
 
 ## 6. Account defaults to resolve before creating opportunities
 
 ### Currency
-Current company currency is USD and no additional currencies are configured. The owner operates from India, so recommend changing the home/company currency to INR **before creating deals**, provided India is intended to be the primary reporting and pricing base. HubSpot's September 2026 guidance says the company currency can be edited in all accounts; the default is used for new deals and deal totals. In free tools, existing deal Amount values do not automatically convert when the company currency is changed. There are currently zero deals, so this is the cleanest time to decide.
+Current company currency is USD and no additional currencies are configured. The owner operates from India, so recommend considering INR as the home/company currency before creating the first deal, provided India is intended to be the primary reporting and pricing base.
 
-Multiple currencies require Starter, Professional or Enterprise. The portal's exact subscription tier was not established by this inspection; “STANDARD” is the connector's account type, not a verified subscription tier.
+The company currency is a reporting/account default, not a substitute for recording a buyer's actual transaction currency. Multiple-currency support and automatic conversion depend on the HubSpot subscription. The exact subscription tier was not established by this inspection; “STANDARD” is the connector's account type, not a verified subscription tier.
 
-References:
-- https://knowledge.hubspot.com/account-management/add-and-edit-your-account-currencies
-- https://knowledge.hubspot.com/account-management/add-and-edit-your-account-currencies?tab=tab-crm
+**Not changed.** Decide deliberately before creating the first deal. Reference: https://knowledge.hubspot.com/account-management/add-and-edit-your-account-currencies
 
 ### Timezone
-Current HubSpot account timezone is US/Eastern. The owner's working timezone is Asia/Kolkata. Recommend changing HubSpot's account timezone to Asia/Kolkata before configuring meetings, follow-up tasks, reporting windows and automation schedules. Do not change without approval.
+Current HubSpot account timezone is US/Eastern. The owner's working timezone is Asia/Kolkata. Recommend changing HubSpot's account timezone to Asia/Kolkata before configuring meetings, follow-up tasks, reporting windows and automation schedules.
+
+**Not changed.** This remains an owner decision. Reference: https://knowledge.hubspot.com/ account-management / set-your-account-time-zone (open the HubSpot account timezone settings/help centre to verify the current path before making a change).
 
 ### Portal name / brand
-The portal is named WaibiSabi. Do not rename it to Janmejai or a future company brand until the owner makes a legal/brand decision. The future company does not yet exist in confirmed records.
+The portal is named WaibiSabi. Do not rename it to Janmejai or a future company brand until the legal/brand decision is complete.
 
-## 7. Safe onboarding sequence
+## 7. Remaining onboarding sequence
 
-1. Confirm company currency and timezone (proposed: INR and Asia/Kolkata).
-2. Decide pipeline strategy: create a custom pipeline if subscription permits; otherwise explicitly approve editing the default pipeline.
-3. Create the one Deal property “Service line”.
-4. Connect the chosen professional inbox only after the domain mailbox is activated and verified; no inbox connection now.
-5. Configure the meetings link only after availability, time zone and booking rules are confirmed.
-6. Import verified business contacts only after a deduplication and consent/source review.
-7. Create deals only for actual opportunities, with linked Company/Contact where applicable.
-8. Build a small reporting dashboard after real data exists. Do not report conversion rates or forecast performance before a meaningful sample exists.
+1. Decide the home currency and account timezone before first opportunity entry.
+2. Define only the minimal Contact properties needed for qualification; prefer existing standard properties first.
+3. Connect the chosen professional inbox only after the mailbox is active, verified and deliberately selected.
+4. Configure the meetings link after availability, duration, booking rules and timezone are confirmed.
+5. Prepare a small set of factual sales email templates. Do not start sequences or automated sends.
+6. Import verified business contacts only after deduplication, provenance and consent/source review.
+7. Invite additional users only when the owner identifies collaborators, roles and available seats.
+8. Create Deals only for actual opportunities, with linked Company/Contact where applicable.
+9. Build a small reporting dashboard after real data exists. Do not report conversion rates or forecast performance before a meaningful sample exists.
+10. Defer Prospecting Agent until ICP, offer, suppression rules, lawful basis, opt-out process and outbound messaging are approved.
 
-Defer:
-- Prospecting Agent / automated outreach until ICP, offer, suppression rules and messaging are approved.
-- Bulk imports, marketing email subscriptions, sequences and contact enrichment until consent/legal basis and data quality are clear.
-- Team invites until the user identifies collaborators and roles.
-- Tickets / support pipelines until a customer-support process exists.
-- CRM automations until at least one full manual sales cycle has been tested.
+The sales extension appears twice in HubSpot's onboarding checklist; treat it as one install task, not two separate pieces of work.
 
 ## 8. Governance and approval gates
 
 - Reading records and inspecting schemas are read-only.
-- Pipeline changes, property creation, account defaults, CRM record create/update/delete, associations, imports, email connections, invites, messages and automation activation require explicit owner approval.
+- Account defaults, CRM record create/update/delete, associations, imports, email connections, invites, messages and automation activation require explicit owner approval.
 - Before CRM record writes, show object type, record ID (if updating), property, current value and proposed value; wait for approval.
 - Do not overwrite user-entered data with inferred values.
 - Never create test/sample prospects or deals in the live portal.
-- Keep sample HubSpot records intact unless the owner explicitly requests cleanup.
+- Keep sample HubSpot records intact.
 - Keep contact data business-relevant and minimise personal information.
 - Do not enable Prospecting Agent or other automated outbound systems until audience/ICP, lawful basis, opt-out/suppression and message approval are defined.
+- Do not change the successfully saved pipeline or Service line property merely to satisfy a stale onboarding checklist.
 
-## 9. Next owner decisions
+## 9. Completion ledger
 
-The recommended defaults are:
-- Company currency: INR (approve / choose another).
-- HubSpot account timezone: Asia/Kolkata (approve).
-- Pipeline: Applied AI Services with the stages above.
-- If HubSpot cannot create a custom pipeline: edit the one existing default Sales Pipeline using the same stages (requires explicit approval).
-- Create the one Deal dropdown property “Service line” above (requires explicit approval).
+| Item | State |
+|---|---|
+| HubSpot connection and portal inspection | Complete |
+| Manage Sales Pipeline goal | Complete |
+| Applied AI Services default pipeline | **Saved after owner approval** |
+| Service line Deal dropdown | **Saved after owner approval** |
+| CRM record changes | None; no records created/updated/deleted |
+| Currency | Pending owner decision |
+| Timezone | Pending owner decision |
+| Contact property design | Pending |
+| Inbox / sales extension | Pending mailbox and owner choice |
+| Meetings link | Pending availability and scheduling rules |
+| Email templates | Pending factual offer copy |
+| Contact import / invites | Pending data and collaborator approval |
+| Reporting dashboard | Deferred until real Deal data exists |
+| Prospecting Agent / automations | Deferred pending ICP and outreach governance |
 
-No pipeline, property, currency, timezone, record or inbox changes have been made in this discovery pass.
