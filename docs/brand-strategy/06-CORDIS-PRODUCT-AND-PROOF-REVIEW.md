@@ -133,7 +133,48 @@ Cursor's 25 June 2026 research post states that 63% of successful Opus 4.8 Max r
 
 **Action:** the statistic can be used with the proper qualification, model, benchmark, date, and explanation of the stricter harness.
 
-## 6. Security / release readiness review
+## 5. Competitive landscape and differentiation
+
+A public-source scan identified a particularly close conceptual competitor: **CodeDecay** by SubmuxHQ (https://github.com/SubmuxHQ/CodeDecay). This means Cordis should not position itself broadly as “AI PR red-teaming” or simply “find what your coding agent missed”; those phrases are already used by a nearby product.
+
+### Closest adjacent products
+
+| Product / category | What its public documentation says it does | Relationship to Cordis |
+|---|---|---|
+| **CodeDecay** | Local-first CLI and GitHub Action; PR impact / blast-radius analysis, weak-test audit, maintainability decay, configured probes, agent task bundles, MCP, memory and product-flow checks | Direct conceptual competitor. README says JS/TS parser-backed analyzer is most mature; Python has more limited path/diff/coverage/test-audit signals pending dedicated adapters. Its published benchmark is vendor-reported and not independently reproduced here. |
+| **GitHub Copilot code review + Code Quality** | Agentic PR code review; CodeQL-powered rules-based analysis; PR test coverage metrics; suggested fixes and optional merge gating | Platform-native alternative / incumbent bundle; review may be easier to procure where teams already pay for GitHub Copilot. GitHub itself says Copilot review can miss issues and human review remains necessary. |
+| **CodeRabbit / Qodo / Greptile** | AI PR review, codebase context, team review standards, suggestions and workflow automation | Compete for the general “automated PR reviewer” budget. Cordis should not try to win by claiming to be another natural-language reviewer. |
+| **mutmut / Stryker / PIT and other mutation-testing tools** | Mutation testing for supported languages and ecosystems | Adjacent technical components. Cordis needs to show why its diff-scoped adversarial workflow, test-integrity checks and forensic reporting add value beyond configuring a mature mutation tester. |
+
+CodeDecay's README claims 23/23 planted issues caught and a 2.22% false-positive rate on clean decoys, with no model calls or telemetry by default. Treat these as **the competitor's own benchmark statements**, not audited facts. Its own README describes the package as pre-1.0 and says Python parser coverage is limited relative to JavaScript / TypeScript. Recheck the competitor's release and language support before using this matrix for any external comparison.
+
+GitHub primary documentation: https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review
+
+### Cordis should own a narrower technical wedge
+
+Differentiate around **test-integrity and invariant-preservation evidence**, not broad AI-generated PR risk scoring:
+
+1. **Mutation-first evidence:** demonstrate exactly which selected logic changes the test suite fails to detect.
+2. **Test-tamper forensics:** explain why a test change is weak (for example, weakened assertions or target-function mocking) with exact file/line evidence.
+3. **Python-first depth:** publish supported parser, mutator, fuzzer and runtime combinations with clear test coverage and limitations.
+4. **Diff-scoped execution:** explain precisely which changed functions were selected, which mutants were attempted and how their results are classified.
+5. **Reproducible local evidence:** immutable corpus manifest, deterministic command, JSON artefacts and no mandatory model-provider dependency.
+6. **Human review by design:** Cordis surfaces selected counterexamples and suspicious patterns; a reviewer decides whether they indicate a defect.
+
+Potential positioning:
+> “Cordis stress-tests whether your tests can detect selected regressions in AI-generated code changes.”
+
+This is narrower and more defensible than “Cordis proves the PR is correct” or “catches all AI coding-agent failures”.
+
+### Strategic implications
+
+- Do not chase broad repository impact graphs, persistent agent sessions, product-flow crawling, MCP orchestration or LLM review merely because a competitor lists them. Build only after customer evidence shows that those are necessary.
+- Make Cordis easier to reproduce and integrate with mature tools rather than rebuilding a general static-analysis ecosystem.
+- Benchmark head-to-head only with permission and a shared test corpus. Report all false positives and false negatives, include each product's supported language coverage, and disclose configuration/version choices.
+- A defensible niche would be Python-centric agent code assurance and high-signal test integrity, with TypeScript support only where the repo's adapter tests justify it.
+- A service-led entry can use Cordis alongside independent manual evaluation, without trying to sell an unproven hosted product.
+
+## 7. Security / release readiness review
 
 The source suggests several issues that should be reviewed before promoting Cordis as a trusted CI gate. These are static-review findings, not reproduced exploits.
 
@@ -197,7 +238,7 @@ The repository README calls the research artefact an “arXiv Technical Benchmar
 
 The README refers to Python, TypeScript, Go and Rust, as well as stream lifecycle, database sandboxing and multi-gate operations. Publish a table of feature maturity by language, test coverage and known limitations. “Polyglot support” must not imply equivalent feature parity or a production-grade parser for every language unless tests substantiate it.
 
-## 7. Required evidence pack before a flagship public case study
+## 8. Required evidence pack before a flagship public case study
 
 Each benchmark run should generate a reproducible release artefact containing:
 - Cordis package version, repository commit and configuration hash.
@@ -214,7 +255,7 @@ Each benchmark run should generate a reproducible release artefact containing:
 
 The benchmark corpus should be pinned to immutable commit SHAs. Never publish an aggregate that silently mixes current default branches with old, unpinned commits.
 
-## 8. Recommended product roadmap
+## 9. Recommended product roadmap
 
 ### Stage 1 — Trust and reproducibility (first)
 - Remove command-string `eval` from composite Action after tests.
@@ -244,7 +285,7 @@ The benchmark corpus should be pinned to immutable commit SHAs. Never publish an
 - Sell outcomes as a documented review of selected repos / workflows, baseline and recommended controls—not as a warranty that all AI-authored defects will be caught.
 - Treat hosted dashboard, multi-repo admin, policy management, enterprise identity and audit-log SaaS features as future discovery, not current functionality.
 
-## 9. Cross-platform role in the personal brand
+## 10. Cross-platform role in the personal brand
 
 Cordis should become the lead entry in the **Builds** section because it makes the positioning tangible: the owner researches a reliability problem, builds a deterministic tool, tests it against code and explains the results.
 
