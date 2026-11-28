@@ -257,18 +257,15 @@ Use these as evidence only within the limits of the underlying permissions and r
 - Prefer case studies with context, role, constraints, method, outcome and limitations.
 - Obtain client permission before naming clients, publishing screenshots or describing private engagements.
 
-## 10. Domain and naming recommendation (provisional)
+## 10. Domain and naming decision (updated 29 November 2026)
 
 Use a founder-name domain as the long-term primary address. The personal brand should remain useful if the business later grows into a studio, media operation, education business or product company.
 
-**Domain ranking to investigate:**
-1. janmejai.com — first choice if genuinely available and reasonably priced; short and memorable.
-2. janmejaiminhas.com — strong fallback; more distinctive and maps directly to the full professional identity.
-3. janmejai.in — useful India-market fallback or defensive registration.
-4. janmejaiminhas.in — additional India-market fallback.
-5. janmejai.ai — optional defensive identity only; not recommended as the only address.
+**Selected primary domain: `janmejai.in`.** The owner confirmed purchase through Spaceship on 29 November 2026. The checkout showed US$5.03 for a one-year registration and a US$5.97 renewal price. Verify active registration, exact expiry, auto-renew, contacts and DNS state directly in the Spaceship account; these checkout figures do not establish live account status.
 
-Availability has **not** been confirmed. Live registrar / registry status, premium pricing, renewal price, redemption status and legal checks must be rechecked immediately before purchase. Do not ask the owner to buy any domain from this document alone.
+The owner reported that `janmejai.com` did not appear available during their check, but no independent RDAP/registry verification was completed. No additional defensive domain is recommended now.
+
+The domain purchase does **not** mean trademark clearance is complete, a company has been incorporated, the domain has been transferred to a future company, DNS has been configured, or the production website has migrated. All those are separate decisions and approvals.
 
 Do not use “Inference Consulting” as the legal/master name. Do not make a generic keyword domain the brand strategy. A domain extension by itself is not an SEO strategy.
 
@@ -280,7 +277,7 @@ Do not use “Inference Consulting” as the legal/master name. Do not make a ge
 - Reconcile public credibility metrics and confidential-work boundaries.
 - Audit live newsletter/Umami property, subscriber storage and consent; ensure one source of truth.
 - Validate shortlist against domains, trademarks, company names and social handles.
-- Choose a domain only after all checks and owner approval.
+- Domain purchased: `janmejai.in`. Complete the remaining trademark/company-name and registrant-contact review before commercial rollout; plan technical migration separately and obtain explicit DNS/cutover approval.
 
 **Exit criteria:** approved positioning; no unresolved identity collision for chosen name; primary domain checked live; IP issue documented; no production migration started.
 
@@ -324,7 +321,7 @@ Avoid vanity metrics in isolation. Track four linked scorecards:
 No target numbers should be invented before baseline data and founder capacity are known.
 
 ## 13. Unresolved decisions
-- Final personal domain and publication name.
+- Future company/registrant ownership structure and transfer procedure, plus final publication name.
 - Whether the future services business operates as an individual practice or a separately incorporated entity.
 - Which 1–2 offers get first selling priority.
 - Newsletter platform and consent workflow.
