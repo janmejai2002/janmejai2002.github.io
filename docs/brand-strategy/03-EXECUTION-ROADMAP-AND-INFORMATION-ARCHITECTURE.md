@@ -15,6 +15,8 @@ Build one connected platform with the personal identity **Janmejai Singh Minhas*
 3. **Services:** scoped integration, workflow implementation, AI evaluation/red-teaming, strategy/research and workshops.
 4. **Reputation and evidence:** published research, documented experiments, verified professional experience and permitted public work.
 
+A candidate flagship build is **Cordis** (https://github.com/janmejai2002/cordis), an adversarial verifier for AI-generated code changes. It should anchor the Builds story only after its benchmark claims, publication version and CI security posture have been reviewed. See `06-CORDIS-PRODUCT-AND-PROOF-REVIEW.md`.
+
 Working positioning:
 > I research, evaluate and build applied AI systems—and explain how they create practical value for people and organisations.
 
@@ -104,6 +106,7 @@ The strategic service families are:
 - AI Evaluation & Red-Team Assessment.
 - AI Strategy / Research Sprint.
 - Applied AI Workshops.
+- Cordis-assisted AI Change Assurance Review (conditional on CI security and evidence readiness; use existing CRM Service line taxonomy).
 
 Recommended initial commercial focus: **MCP/integration and agent/workflow implementation, supported by evaluation and red-team capability as a differentiator.** The current /advisory/ page is already focused on red-teaming and deterministic evaluations, so the next step is to reconcile the offer catalogue and navigation—not to create a second overlapping services page.
 
