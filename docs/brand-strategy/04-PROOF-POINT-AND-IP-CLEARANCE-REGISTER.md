@@ -90,6 +90,12 @@ Until that evidence is reconciled, the safest public bio language is a non-quant
 | “Zero hallucination” / “zero-hallucination” | About / advisory / product copy | Avoid absolute guarantees. Specify the evaluation scope and measured failure rate, or use a narrower description such as source-linked retrieval / deterministic citation checks only when substantiated. |
 | Large user, document or savings counts | Product / service pages | Keep a claim ledger with source, timeframe, methodology, permission and accountable owner. |
 
+### B-School news / interview archive volume
+
+A programmatic read of the current `main` branch `site/src/data/news.json` on 29 November 2026 returned **708 entries**; the latest item date in that file was 28 November 2026. The product data's 708-story dossier reference therefore matches the current archive row count, although “verified” or “vetted” describes quality and needs its own review protocol.
+
+The project portfolio data still displays **603+** case studies in its interview-news archive card. This is a stale count relative to the current 708-entry JSON source. Do not silently update public copy during this planning pass; add the mismatch to the next approved content-maintenance PR. When updating it, label the metric as an archive entry count and attach an as-of date rather than implying all 708 stories are independently vetted.
+
 ## 4. Claim ledger format
 
 For every quantitative or affiliation claim that will be used in the About page, Projects, products, services, LinkedIn or newsletter, record:
