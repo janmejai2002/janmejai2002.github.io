@@ -62,3 +62,23 @@ Not yet performed:
 ## Audit conclusion
 
 The product and acquisition surface are materially more developed than the commerce and rights-control layers. The first blockers are rights/licence alignment and migration planning, followed by legal/provider readiness. Do not activate payment or run paid acquisition until the release gates in `ROADMAP.md` are met.
+
+
+## HQ-01 verification update
+
+### Reproducible build/test attempt
+- The CI build contract is documented in `site/package.json`: `npm run build` runs the test-crew script, Node regression tests, Astro production build, post-build assertions, design checks and generated-harness consistency checks.
+- GitHub Actions deployment uses Node 22, `npm ci`, then `npm run build` from `site/`; deploy runs only after build succeeds.
+- A local clone/build was attempted from the audit environment but failed before checkout because outbound DNS/network access to `github.com` was unavailable. Therefore no local tests or build have been executed in this pass.
+- The inspected baseline commit's combined status endpoint returned no status entries and the commit workflow-run lookup returned no runs. This is not evidence of a passing CI build; CI status remains unverified.
+
+### Additional source-level observations
+- Astro canonical site origin is `https://janmejai2002.github.io`; the site is configured as a GitHub Pages user site (root path, no project base path).
+- Sitemap generation is configured through `@astrojs/sitemap`; the sitemap excludes `/status/` and adds last-modified metadata for blog/news routes.
+- `SEO.astro` conditionally loads Umami Cloud and Microsoft Clarity in production when their IDs are configured. Actual runtime IDs, consent posture, dashboard receipt and event firing remain to be verified.
+- `SEO.astro` emits canonical, Open Graph, Twitter card and JSON-LD metadata.
+- `site/package.json` defines a compact direct dependency set and a lockfile; CI pins Node 22 but the local runtime has not been tested.
+- The deployment workflow also has non-blocking IndexNow and Notion close-loop jobs after deployment.
+
+### Current HQ-01 disposition
+**Partially complete — source review only.** The build/test gate is understood, but execution and live-site verification remain blocked by the unavailable network in this environment. Do not mark HQ-01 complete until a reproducible CI run or local run is inspected and the public routes are checked.
