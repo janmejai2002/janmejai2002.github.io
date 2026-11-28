@@ -77,7 +77,7 @@ Suggested deal naming convention: `Organisation — Service line — Outcome`. F
 
 ## 4. Applied AI Services pipeline — saved
 
-<badge>Not needed</badge>
+**Implementation status: completed after explicit owner approval.**
 
 The existing default Deal pipeline (ID `default`) was renamed and reconfigured as **Applied AI Services** after explicit owner approval. HubSpot confirmed the write succeeded.
 
@@ -133,7 +133,7 @@ The company currency is a reporting/account default, not a substitute for record
 ### Timezone
 Current HubSpot account timezone is US/Eastern. The owner's working timezone is Asia/Kolkata. Recommend changing HubSpot's account timezone to Asia/Kolkata before configuring meetings, follow-up tasks, reporting windows and automation schedules.
 
-**Not changed.** This remains an owner decision. Reference: https://knowledge.hubspot.com/ account-management / set-your-account-time-zone (open the HubSpot account timezone settings/help centre to verify the current path before making a change).
+**Not changed.** This remains an owner decision. Reference: https://knowledge.hubspot.com/account-management/set-your-account-time-zone (verify the current in-product settings path before making a change).
 
 ### Portal name / brand
 The portal is named WaibiSabi. Do not rename it to Janmejai or a future company brand until the legal/brand decision is complete.
