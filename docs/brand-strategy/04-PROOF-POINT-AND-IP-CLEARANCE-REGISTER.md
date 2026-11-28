@@ -10,6 +10,10 @@
 
 ### Repository evidence
 
+The public repository root was inspected. It contains no root `LICENSE` file in the current directory listing. The `book.yml` field contains the plain-language text “Free to share with attribution. Not for sale.” and `seo.license_url` is blank. That is a recorded licence statement in project metadata, but the review did not find a separate linked legal licence instrument or a signed co-author agreement in the files inspected. Do not assume the metadata field, by itself, resolves ownership or commercial permissions.
+
+The repository's `STATUS.md` identifies both Janmejai Singh Minhas and Chaitanya Sharma as co-creators and co-authors and records Chaitanya's write access to the repository. This establishes the public authorship / collaboration record, not the complete rights chain or contribution-by-contribution ownership.
+
 The public repository `janmejai2002/inference-compendium` contains `book.yml` with these declarations:
 - Title: INFERENCE.
 - Edition: 2027 · Edition 1.0 (Release Candidate).
@@ -17,7 +21,7 @@ The public repository `janmejai2002/inference-compendium` contains `book.yml` wi
 - Publisher: “Compiled by Janmejai Singh Minhas and Chaitanya Sharma”.
 - Licence: **“Free to share with attribution. Not for sale.”**
 
-The website product data currently contains commercial product descriptions and purchase/inquiry CTAs:
+The website product data currently contains commercial product descriptions, prices and purchase/inquiry CTAs:
 - Individual domain track: ₹499 / $19.
 - Full edition: ₹1,999 / $49.
 - Placement Accelerator: ₹3,499 / $79.
@@ -25,11 +29,26 @@ The website product data currently contains commercial product descriptions and 
 
 The website's INFERENCE data identifies both Janmejai Singh Minhas and Chaitanya Sharma as co-authors. The repository's `STATUS.md` records both as co-creators and notes Chaitanya's write access to the repository.
 
+### Payment and fulfilment reality
+
+The current website code does not yet contain live payment-processing URLs for the INFERENCE SKUs:
+- `site/src/data/inference.ts` comments that the Razorpay / global merchant-of-record URLs should be replaced with live links at launch.
+- The current INR and USD CTA targets are `mailto:` inquiry links for the Individual Domain Track, Full Edition and Placement Accelerator.
+- Campus tiers also route to email inquiries.
+- The site describes private Web Reader access, watermarked A4 PDFs, update entitlements, flashcards, audio briefings and seat licensing, but the code review did not inspect a fulfilment / entitlement / receipt system proving those are provisioned automatically.
+
+Therefore the current public page is a **priced inquiry catalogue**, not a verified self-serve checkout or payment/fulfilment system. Do not describe the SKUs as already transactable, promise automated delivery or create a paid HubSpot deal from a CTA click. This does not resolve the licence conflict; it simply identifies the current operational state from code.
+
 ### Why this is a release gate
 
 The source licence text and the website's commercial positioning are inconsistent. This register does not determine who owns each right, whether other source materials carry third-party terms, or what the co-author intended. Do not infer that the site's checkout copy overrides the repository licence or that a co-author's GitHub access by itself grants commercial rights.
 
-India's Copyright Act, 1957, Section 30 describes a copyright owner's ability to grant rights by licence in writing. IP India's FAQ also refers to a written licence. These sources support documenting the agreement; a lawyer should review the actual ownership chain and terms before sale or licensing decisions.
+India's Copyright Act, 1957 includes a definition of “work of joint authorship” in Section 2(z), a first-ownership rule in Section 17 subject to statutory exceptions, and a written-licence provision in Section 30. These provisions make the actual authorship, contribution, employment / commissioning facts and the written permission chain important questions; they do not allow this desk review to decide the parties' legal rights. A copyright lawyer should assess the facts and draft / review the agreement before sale or licensing decisions.
+
+Official references:
+- [Copyright Act, 1957 — joint authorship definition (IP India)](https://copyright.gov.in/Copyright_Act_1957/chapter_i.html)
+- [Copyright Act, 1957 — Section 17 (first owner, IP India)](https://ipindia.gov.in/acts/copyright-act-1957/section-14-6)
+- [Copyright Act, 1957 — Section 30 (licence in writing, IP India)](https://ipindia.gov.in/acts/copyright-act-1957/section-30-4)
 
 Official references:
 - [Copyright Act, 1957 — Section 30 (IP India)](https://ipindia.gov.in/acts/copyright-act-1957/section-30-4)
