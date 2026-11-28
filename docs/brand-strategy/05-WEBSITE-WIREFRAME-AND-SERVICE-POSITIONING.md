@@ -81,6 +81,8 @@ Every claim record should identify source, date, scope, measurement method, samp
 
 ### D. Builds — systems, tools and products
 
+Present each project as a reusable technical artefact. **Cordis** is a candidate flagship case study after security and proof review; it should demonstrate the end-to-end “research → build → adversarial test → publish evidence” loop. Do not publish its current headline benchmark numbers until the evidence register is cleared.
+
 Present each project as a reusable technical artefact:
 - Problem and intended user.
 - What it does and what it does not do.
@@ -100,6 +102,7 @@ Recommended family structure:
 3. **AI Evaluation & Red-Team Assessment** — threat model, adversarial test plan, failure ledger, prioritised fixes and retest.
 4. **AI Strategy / Research Sprint** — build/buy/partner decision, use-case economics, architecture options and roadmap.
 5. **Applied AI Workshops** — tailored practical sessions, exercises and follow-up playbook.
+6. **AI Change Assurance Review (Cordis-assisted)** — a bounded review of an AI coding-agent / CI workflow, using Cordis as one additional test-integrity and mutation-testing signal plus human review. Activate only after the command-construction and PR token-isolation issues recorded in the Cordis review are resolved.
 
 Each service detail page follows:
 - Who it is for.
@@ -113,7 +116,7 @@ Each service detail page follows:
 - Indicative timeline (only once delivery capacity has been validated).
 - Enquiry / scoping path.
 
-The current /advisory/ page already has substantial content for red-teaming, deterministic evaluation, engagement packages and an NDA/editorial firewall. Improve the architecture by reusing and clarifying it rather than duplicating its packages on a second page. Do not change existing prices, package details or claims as part of this wireframe.
+The current /advisory/ page already has substantial content for red-teaming, deterministic evaluation, engagement packages and an NDA/editorial firewall. Keep AI product red-teaming (LLM/RAG/tool workflows) distinct from AI code-change assurance (test integrity and CI behavior). Improve the architecture by reusing and clarifying it rather than duplicating its packages on a second page. Do not change existing prices, package details or claims as part of this wireframe.
 
 ### F. INFERENCE — standalone co-authored education product
 
