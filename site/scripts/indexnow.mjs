@@ -2,7 +2,7 @@
  * Submits changed URLs to IndexNow (consumed by Bing, Yandex, Seznam, Naver —
  * and Bing's index is what ChatGPT and Copilot retrieval read from).
  *
- *   node scripts/indexnow.mjs https://janmejai2002.github.io/blog/foo/ [...]
+ *   node scripts/indexnow.mjs https://janmejai.in/blog/foo/ [...]
  *
  * Chosen because it fits the standing rule that unattended automation may only
  * use credentials that cannot expire: the "key" is a static text file served
@@ -18,7 +18,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HOST = 'janmejai2002.github.io';
+const HOST = 'janmejai.in';
 const pub = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 
 // The key file is the one 32-hex-named .txt in public/. Reading it from disk
