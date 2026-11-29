@@ -1,0 +1,79 @@
+---
+interface Props {
+  productId: string;
+  label?: string;
+  apiBase?: string;
+}
+const { productId, label = 'Pay securely', apiBase = '' } = Astro.props;
+if (!/^[a-zA-Z0-9_-]{1,80}$/.test(productId)) throw new Error('Invalid Razorpay productId');
+---
+
+<button class="razorpay-checkout" type="button" data-product-id={productId} data-api-base={apiBase}>
+  <slot>{label}</slot>
+</button>
+<p class="razorpay-checkout__status" role="status" aria-live="polite" hidden></p>
+
+<script is:inline src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.razorpay-checkout:not([data-bound])');
+  buttons.forEach((button) => {
+    button.dataset.bound = 'true';
+    const status = button.nextElementSibling as HTMLElement | null;
+    const apiBase = button.dataset.apiBase ?? '';
+    const endpoint = (path: string) => apiBase.replace(/\\/$/, '') + '/api/' + path;
+    const show = (message: string) => {
+      if (status) { status.textContent = message; status.hidden = false; }
+    };
+
+    button.addEventListener('click', async () => {
+      if (typeof window.Razorpay !== 'function') { show('Payment checkout could not load. Please try again.'); return; }
+      button.disabled = true;
+      if (status) status.hidden = true;
+      try {
+        const orderResponse = await fetch(endpoint('create-order'), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product_id: button.dataset.productId }),
+        });
+        const order = await orderResponse.json();
+        if (!orderResponse.ok) throw new Error(order.error || 'Could not start payment');
+
+        const checkout = new window.Razorpay({
+          key: order.key_id,
+          order_id: order.order_id,
+          amount: order.amount,
+          currency: order.currency,
+          name: order.name,
+          description: order.description,
+          handler: async (result: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) => {
+            try {
+              const verification = await fetch(endpoint('verify-payment'), {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(result),
+              });
+              const verified = await verification.json();
+              if (!verification.ok || verified.verified !== true) throw new Error(verified.error || 'Payment could not be verified');
+              show('Payment verified. Reference: ' + verified.payment_id);
+              button.dispatchEvent(new CustomEvent('razorpay:verified', { bubbles: true, detail: verified }));
+            } catch (error) { show(error instanceof Error ? error.message : 'Payment verification failed'); }
+            finally { button.disabled = false; }
+          },
+          modal: { ondismiss: () => { show('Payment cancelled. No confirmation received.'); button.disabled = false; } },
+        });
+        checkout.on('payment.failed', (event: { error?: { description?: string } }) => {
+          show(event.error?.description || 'Payment failed. Please try again.');
+          button.disabled = false;
+        });
+        checkout.open();
+      } catch (error) {
+        show(error instanceof Error ? error.message : 'Unable to start payment');
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .razorpay-checkout { cursor: pointer; }
+  .razorpay-checkout:disabled { cursor: wait; opacity: .65; }
+  .razorpay-checkout__status { margin-block: .75rem; font-size: .9rem; }
+</style>
