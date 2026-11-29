@@ -1,0 +1,21 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Verifiable Proxies and the Recursive Spark Bottleneck</title>
+  <desc>Minimal geometric diagram of three concentric R&amp;D proxy orbits tightening around a solid ink compute core, intersected by a vermilion hanko bottleneck bar.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <circle cx="800" cy="450" r="320" fill="none" stroke="{{border}}" stroke-width="3" stroke-dasharray="14 10"/>
+  <circle cx="800" cy="450" r="225" fill="none" stroke="{{ink}}" stroke-width="3.5"/>
+  <circle cx="800" cy="450" r="130" fill="none" stroke="{{ink}}" stroke-width="4"/>
+  <circle cx="800" cy="450" r="52" fill="{{ink}}"/>
+  <line x1="340" y1="450" x2="1260" y2="450" stroke="{{ink}}" stroke-width="2.5"/>
+  <rect x="760" y="102" width="80" height="56" fill="{{hanko}}"/>
+  <rect x="1092" y="422" width="56" height="56" fill="{{hanko}}"/>
+  <rect x="452" y="422" width="56" height="56" fill="{{ink}}"/>
+  <circle cx="800" cy="450" r="14" fill="{{hanko}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
