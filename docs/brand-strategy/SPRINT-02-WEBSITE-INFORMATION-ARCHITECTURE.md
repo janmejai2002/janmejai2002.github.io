@@ -18,7 +18,7 @@
 
 **Home · Writing · Projects · INFERENCE · About**
 
-A restrained Contact action may sit at the far end of desktop navigation and in the mobile menu. B-school news can remain a visible subcategory under Writing rather than competing with core navigation, unless user research demonstrates it deserves a top-level item.
+Contact is a quiet secondary action in the footer/About page, not a competing primary navigation item at launch. Under Writing, use topic pathways including **Applied Intelligence** and **Management & Careers**. The latter is the B-school/news vertical; it is not a separate master brand.
 
 ## 3. Proposed route map
 
@@ -26,7 +26,9 @@ A restrained Contact action may sit at the far end of desktop navigation and in 
 |---|---|---|---|
 | / | Personal-brand home and ecosystem overview | Existing homepage; preserve | Explore a relevant work stream |
 | /about/ | Biography, focus, experience and contact context | Existing route; preserve | Contact / view profile |
-| /writing/ | Editorial index across AI, management and learning | Potential future alias for /blog/; do not remove old route | Read / subscribe |
+| /writing/ | Editorial index across AI, management and learning | New editorial landing concept; preserve /blog/* and add only after route inventory | Read / subscribe |
+| /writing/applied-intelligence/ | Applied AI analysis, explainers, research notes and build learnings | Editorial taxonomy; not a new brand domain | Explore applied AI |
+| /writing/management-careers/ | B-school, management and career intelligence | Existing /news/ content must remain reachable | Browse coverage |
 | /writing/bschool/ | B-school news and interview preparation archive | Existing /news/ content must remain reachable | Browse coverage |
 | /projects/ | Curated project and product portfolio | Existing project data/pages to be audited | Open a project |
 | /tools/ | Utilities and interactive resources | Preserve existing /tools/* routes | Use a tool |
@@ -111,12 +113,15 @@ The existing Notion/Sheets publishing pipeline remains authoritative for its cur
 - Verify redirects and route parity before changing navigation.
 - Do not add duplicate analytics tags or replace existing analytics IDs as part of IA work.
 
-## 8. Open decisions
+## 8. Strategic decisions and implementation gates
 
-- Is Writing the umbrella label, or should the publication have its own name?
-- Does B-school news remain a separate top-level destination?
-- Should /projects/ include commercial products or only builds, with INFERENCE separate?
-- Is /research/ ready at launch or should it remain a future route?
-- Should /contact/ be a page or a prominent section on /about/?
+- Editorial umbrella: **Applied Intelligence**, endorsed by Janmejai; no separate publication brand at launch.
+- Newsletter: **The Applied Intelligence Briefing**, one weekly free edition after cadence and email platform are validated.
+- Navigation: **Writing**.
+- B-school coverage: **Management & Careers** vertical within Writing; preserve /news/* routes.
+- Keep INFERENCE separate from the general projects portfolio.
+- Keep /research/ as a future route until it has enough distinct, evidence-backed material.
+- Contact remains a secondary pathway, initially on About/footer; create /contact/ only if a dedicated workflow becomes useful.
+- The /writing/ taxonomy is a future IA target, not a reason to move content during the domain-only migration.
 
 **Acceptance for Sprint 02:** owner review of the hierarchy, route compatibility principles and primary navigation. No routes or production code changed.
