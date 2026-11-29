@@ -23,7 +23,9 @@ Both lines are strategic recommendations, not approved public copy.
 |---|---|---|---|
 | Master identity | **Janmejai Singh Minhas** | Reputation, authorship, relationships, portfolio and primary contact | Approved strategic direction |
 | Domain / hub | **janmejai.in** | Canonical home for the ecosystem | Domain owned; migration not yet complete |
-| Editorial | **Writing / Applied Intelligence Briefing** | Essays, explainers, research notes and curated B-school/AI coverage | “Applied Intelligence Briefing” remains a working title |
+| Editorial platform | **Applied Intelligence** (endorsed by Janmejai Singh Minhas) | Editorial umbrella for essays, explainers, research notes and curated AI/management coverage | Descriptive editorial identity; not a separate company or standalone publication brand |
+| Newsletter | **The Applied Intelligence Briefing** | Weekly email edition distilling the strongest analysis, research and build learnings | Recurring newsletter product; validate cadence before launch |
+| Editorial navigation | **Writing** | Simple, visitor-friendly archive entry point | Use as the website navigation label, not as a separate brand |
 | Flagship learning product | **INFERENCE** | Applied AI compendium and learning products | Preserve as distinct product; no commercialisation until rights blockers are resolved |
 | Projects & products | **Projects / Systems & Tools** | Open-source work, agents, MCPs, software, experiments and product builds | “Systems & Tools” is a descriptor, not a new legal brand |
 | Services | **Applied AI Systems & Evaluation** | Scoped implementation, integration, evaluation and advisory | Publish only where evidence and capacity support claims |
@@ -59,15 +61,18 @@ Both lines are strategic recommendations, not approved public copy.
 - Avoid inflated titles, unsupported metrics and generic agency language.
 - Use first-person voice for the founder; use product voice only on product-specific pages.
 
-## 5. Naming decisions still open
+## 5. Binding strategic decisions (Sprint 02)
 
-- Whether the publication should be called Applied Intelligence Briefing, simply Writing, or another name.
-- Whether B-school news remains a dedicated section or becomes a vertical within Writing.
-- Whether services are presented prominently at launch or remain a quiet contact pathway.
-- The final one-line public positioning and homepage headline.
-- Whether wAIbi-sabi is retired, endorsed, or retained as an archive label.
+1. **No standalone publication brand at launch.** Use “Applied Intelligence” as the editorial platform descriptor, endorsed by Janmejai Singh Minhas. This avoids creating a second reputation system before audience demand exists.
+2. **Newsletter name:** “The Applied Intelligence Briefing”. It is a recurring email product, not a separate masthead or company. Begin with one weekly free edition; prove a sustainable cadence before adding tiers or multiple newsletters.
+3. **Navigation label:** “Writing”. It is immediately understandable and keeps the site founder-led.
+4. **B-school content:** retain a distinct “Management & Careers” vertical within Writing. Preserve all existing /news/ URLs and archive routes.
+5. **Homepage emphasis:** lead with building and evaluating applied AI systems, supported by research and business translation. “Builder” is the human narrative; “applied AI systems” is the concrete category visitors can understand.
+6. **Services:** secondary and proof-led. Use a quiet contact pathway until there are at least two strong, permissioned public case studies and a clearly scoped offer.
+7. **Visual identity:** evolve the existing Kintsugi system into a more founder-led editorial technology identity; preserve recognisable motifs, typography foundations and accessible theme behaviour. Do not create a jarring new homepage system while legacy interiors remain unchanged.
+8. **wAIbi-sabi:** retain as a legacy editorial/archive identity during migration; do not abruptly erase its identity, content or URLs.
 
-Do not resolve these by silently changing the live site.
+These are strategic architecture decisions, not authorisation to change production copy, routes, DNS, design assets or public brand presentation. Trademark, domain/handle and name clearance remain separate checks.
 
 ## 6. INFERENCE rights and claims gate
 
@@ -85,11 +90,12 @@ Measure usefulness rather than raw page count: qualified enquiries, newsletter o
 ## 8. Approval checklist
 
 - [ ] Confirm positioning and promise as public-facing copy or revise.
-- [ ] Choose publication naming approach.
-- [ ] Confirm primary audience for the homepage.
-- [ ] Confirm whether services are prominent or secondary.
-- [ ] Confirm treatment of wAIbi-sabi archive and existing URLs.
+- [x] Publication architecture selected: Applied Intelligence editorial platform; The Applied Intelligence Briefing newsletter; Writing navigation.
+- [x] B-school content positioned as Management & Careers within Writing, with legacy routes preserved.
+- [x] Homepage emphasis selected: applied AI systems building and evaluation, explained through research and business value.
+- [x] Services kept secondary and evidence-led.
+- [x] Visual direction selected: evolve Kintsugi, do not abruptly replace it.
+- [ ] Validate final public copy and clear names/handles before launch.
 - [ ] Confirm INFERENCE rights review owner and evidence path.
-- [ ] Approve visual direction in a separate design review.
 
 **No production changes are included in this sprint.**

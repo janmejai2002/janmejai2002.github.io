@@ -17,9 +17,11 @@ A first-time visitor should understand within a few seconds:
 ## 2. Audience priorities
 
 Primary homepage audience recommendation:
-1. founders and operators looking for applied AI implementation or evaluation;
-2. technical and business peers evaluating the quality of the work;
-3. readers and learners looking for useful writing and educational resources.
+1. founders and operators looking for applied AI systems, integration and evaluation;
+2. technical and business peers assessing the quality of the work and its commercial relevance;
+3. readers and learners looking for useful writing, research interpretation and educational resources.
+
+The homepage leads with the builder identity and the concrete category “applied AI systems”. Research is the method and credibility layer; business value is the translation layer.
 
 Education/institution audiences remain important through the dedicated INFERENCE pathway. The homepage should not attempt to explain every audience segment in the hero.
 
@@ -57,9 +59,11 @@ A small latest-writing module with dates and topics. Avoid an infinite feed or a
 
 ### D. Ecosystem pathways
 Three simple destinations:
-- Writing — analysis, explainers and management/AI coverage.
+- Writing — Applied Intelligence analysis plus a Management & Careers vertical.
 - Projects — systems, tools and experiments.
 - INFERENCE — applied AI learning product.
+
+Use the newsletter name “The Applied Intelligence Briefing” only at its subscription point; do not introduce a second masthead into the global navigation.
 
 ### E. About / contact
 Short personal context, selected credentials and a clear contact pathway. Full biography belongs on About.
@@ -69,7 +73,7 @@ Consistent navigation, social links, RSS and relevant policies. Do not expose un
 
 ## 5. Visual direction
 
-**Recommended direction:** editorial technology studio—quiet confidence, strong typography, disciplined spacing, tactile details and restrained colour.
+**Recommended direction:** founder-led editorial technology studio—quiet confidence, strong typography, disciplined spacing, tactile details and restrained colour. Evolve the existing Kintsugi identity rather than replacing it abruptly; retain the recognisable motifs, type foundations, theme behaviour and performance discipline while reducing any elements that make the whole site feel like a separate anonymous publication.
 
 Avoid:
 - generic SaaS gradients and glowing AI orbs;
@@ -83,11 +87,7 @@ Avoid:
 
 The current production site uses the wAIbi-sabi Kintsugi design system, Inter/Newsreader typography, theme tokens, light/dark modes and detailed motion/performance rules. The design system says new patterns should follow existing pages unless a new brand design is approved.
 
-Therefore this brief proposes a direction, not a mandate to discard the current design. A later design review must explicitly decide whether to:
-1. evolve the existing Kintsugi system into a founder-led identity while preserving useful motifs; or
-2. approve a new visual system with a migration plan for existing editorial pages.
-
-Do not mix an unapproved new homepage aesthetic with old interior pages accidentally.
+Therefore this brief proposes a direction, not a mandate to discard the current design. The strategic direction is selected: evolve the existing Kintsugi system into a founder-led identity while preserving useful motifs. The actual visual system, homepage composition and copy still require design review and implementation approval. Do not mix an unapproved new homepage aesthetic with old interior pages accidentally.
 
 ## 6. Interaction and accessibility
 
@@ -124,9 +124,10 @@ Only then should a coding agent implement on a feature branch and open a review 
 ## 9. Review questions
 
 - Does the proposed editorial technology-studio direction feel right?
-- Should the hero lead with applied AI systems, research, or a broader builder identity?
-- Should the current Kintsugi visual identity evolve or be replaced?
-- Which three projects are strongest and have public evidence?
-- Should services appear on the homepage now, or remain secondary until more case-study proof exists?
+- Which three projects have the strongest public evidence and should be featured?
+- Which public proof points can be used without confidentiality or affiliation risk?
+- What final hero copy expresses applied AI systems building without sounding like a generic agency?
+- What specific Kintsugi motifs should be retained or simplified in the founder-led evolution?
+- Services remain secondary until at least two strong, permissioned public case studies support a focused offer.
 
 **This sprint is documentation-only. Production changes require a separate approval.**
