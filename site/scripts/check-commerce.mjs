@@ -27,6 +27,8 @@ assert.match(faqText, /indicative INR and USD reference prices/i,
   'product FAQ must describe displayed currency prices as indicative');
 assert.doesNotMatch(faqText, /buyers check out in INR|pay in USD through Merchant-of-Record/i,
   'product FAQ must not claim payment rails are live');
+assert.doesNotMatch(JSON.stringify(PRODUCTS), /GST-compliant invoice|GST-compliant institutional invoice/i,
+  'catalogue must not promise GST-compliant invoicing without a confirmed supplier and tax process');
 assert.match(faqText, /No bundled INFERENCE cohort licence/i,
   'product FAQ must not promise an INFERENCE bundle before rights clearance');
 
