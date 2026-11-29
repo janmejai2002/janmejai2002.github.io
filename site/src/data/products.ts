@@ -23,12 +23,12 @@ export interface BuyerSegment {
   accent: AccentKey;
 }
 
-export interface ProductCheckoutLinks {
-  /** Domestic INR checkout link (replace mailto placeholder with live Razorpay Payment Page URL). */
-  razorpayUrl: string;
-  /** Global USD Merchant-of-Record link (replace mailto placeholder with live Dodo / Lemon Squeezy / Stripe URL). */
-  globalMorUrl: string;
-  /** Direct scoping, bulk invoice, or custom licensing inquiry link. */
+export interface ProductInquiryLinks {
+  /** INR product-enquiry destination. Currently a prefilled email, not a payment link. */
+  inrInquiryUrl: string;
+  /** USD product-enquiry destination. Currently a prefilled email, not a payment link. */
+  usdInquiryUrl: string;
+  /** Direct scoping, bulk invoice, or custom licensing enquiry link. */
   inquiryHref: string;
   /** Canonical on-site product or landing route. */
   primaryHref: string;
@@ -69,7 +69,7 @@ export interface ProductItem {
   primaryRouteLabel: string;
   secondaryCtaLabel?: string;
   highlighted?: boolean;
-  checkout: ProductCheckoutLinks;
+  inquiry: ProductInquiryLinks;
 }
 
 export interface EcosystemNode {
@@ -133,52 +133,53 @@ const mailto = (subject: string, body: string) =>
   `mailto:${PRODUCT_CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 /**
- * Centralized payment & inquiry URLs.
- * Swap `razorpay` and `globalMor` entries for live payment links without touching page templates.
+ * Centralized product-enquiry destinations.
+ * These currently open prefilled emails. Do not turn them into payment links until
+ * provider eligibility, rights, fulfilment, refund terms and owner approval are in place.
  */
-export const CHECKOUT_URLS = {
-  razorpay: {
+export const INQUIRY_URLS = {
+  inr: {
     'inference-compendium': mailto(
-      'INFERENCE 2027 — Full Edition or Domain Module (INR)',
-      'Hi Janmejai and Chaitanya,\n\nI would like to purchase INFERENCE 2027 (Full 36-Unit Edition INR 1,999 / Domain Track INR 499 / Accelerator INR 3,499).\nPreferred tier: '
+      'INFERENCE 2027 — access and availability enquiry (INR)',
+      'Hi Janmejai and Chaitanya,\n\nI would like information about the free INFERENCE reading options and current edition status. Please confirm whether any additional access or distribution option is authorised and available.'
     ),
     'bschool-interview-dossier': mailto(
-      'B-School AI & Business Interview Dossier — Individual Pack (INR 799)',
-      'Hi Janmejai,\n\nI would like to purchase the B-School AI & Business Interview Dossier (708-Story Vault + NotebookLM Audio/Slide Pack, INR 799).\nTarget campus / interview domain: '
+      'B-School AI & Business Interview Dossier — availability enquiry (INR)',
+      'Hi Janmejai,\n\nI would like to enquire about the B-School AI & Business Interview Dossier. Please confirm current availability, contents, delivery method, final price and payment options.\nTarget campus / interview domain: '
     ),
     'enterprise-claims-pack': mailto(
-      'Enterprise AI Claims & Autopsy Intelligence Pack — Annual Pass (INR 9,999/yr)',
-      'Hi Janmejai,\n\nI would like to order the Enterprise AI Claims & Autopsy Intelligence Pack (Individual Analyst Pass INR 9,999/yr or Team 5-Seat INR 34,999/yr).\nOrganization & role: '
+      'Enterprise AI Claims & Autopsy Intelligence Pack — scope enquiry (INR)',
+      'Hi Janmejai,\n\nI would like to enquire about the Enterprise AI Deployment Claims & Autopsy Pack. Please confirm the current scope, update cadence, availability, final pricing and delivery method.\nOrganization & role: '
     ),
     'red-team-eval-sprints': mailto(
       'Advisory Sprint Inquiry — AI Red-Teaming & Deterministic Eval Harness (INR)',
       'Hi Janmejai,\n\nWe would like to scope an AI Red-Team Audit or Deterministic Eval Harness Sprint.\nOrganization:\nSystem / model surface:\nTarget timeline: '
     ),
     'campus-corporate-workshops': mailto(
-      'Campus Cohort License / Corporate AI Workshop Inquiry (INR)',
-      'Hi Janmejai,\n\nWe would like to request an invoice or date options for Campus Bulk Licensing / Corporate AI Literacy Workshop.\nInstitution or Company:\nEstimated seats / participants:\nPreferred dates: '
+      'Campus / Corporate AI Workshop scope enquiry (INR)',
+      'Hi Janmejai,\n\nI would like to enquire about a campus or corporate AI workshop. Please confirm available formats, deliverables, any required licences, final scope and indicative pricing.\nInstitution or Company:\nEstimated seats / participants:\nPreferred dates: '
     ),
   },
-  globalMor: {
+  usd: {
     'inference-compendium': mailto(
-      'INFERENCE 2027 — Full Edition or Domain Module (USD)',
-      'Hi Janmejai and Chaitanya,\n\nI would like to purchase INFERENCE 2027 (Full 36-Unit Edition $49 / Domain Track $19 / Accelerator $79).\nPreferred tier: '
+      'INFERENCE 2027 — access and availability enquiry (USD)',
+      'Hi Janmejai and Chaitanya,\n\nI would like information about the free INFERENCE reading options and current edition status. Please confirm whether any additional access or distribution option is authorised and available.'
     ),
     'bschool-interview-dossier': mailto(
-      'B-School AI & Business Interview Dossier — Individual Pack ($19 USD)',
-      'Hi Janmejai,\n\nI would like to purchase the B-School AI & Business Interview Dossier (708-Story Vault + NotebookLM Audio/Slide Pack, $19 USD).\nTarget role / domain: '
+      'B-School AI & Business Interview Dossier — availability enquiry (USD)',
+      'Hi Janmejai,\n\nI would like to enquire about the B-School AI & Business Interview Dossier. Please confirm current availability, contents, delivery method, final price and payment options.\nTarget role / domain: '
     ),
     'enterprise-claims-pack': mailto(
-      'Enterprise AI Claims & Autopsy Intelligence Pack — Annual Pass ($129/yr USD)',
-      'Hi Janmejai,\n\nI would like to order the Enterprise AI Claims & Autopsy Intelligence Pack (Individual Analyst Pass $129/yr or Team 5-Seat $399/yr).\nOrganization & role: '
+      'Enterprise AI Claims & Autopsy Intelligence Pack — scope enquiry (USD)',
+      'Hi Janmejai,\n\nI would like to enquire about the Enterprise AI Deployment Claims & Autopsy Pack. Please confirm the current scope, update cadence, availability, final pricing and delivery method.\nOrganization & role: '
     ),
     'red-team-eval-sprints': mailto(
       'Advisory Sprint Inquiry — AI Red-Teaming & Deterministic Eval Harness (USD)',
       'Hi Janmejai,\n\nWe would like to scope an AI Red-Team Audit or Deterministic Eval Harness Sprint.\nOrganization:\nSystem / model surface:\nTarget timeline: '
     ),
     'campus-corporate-workshops': mailto(
-      'Campus Cohort License / Corporate AI Workshop Inquiry (USD)',
-      'Hi Janmejai,\n\nWe would like to request a quote or date options for Campus Bulk Licensing / Corporate AI Literacy Workshop.\nInstitution or Company:\nEstimated seats / participants:\nPreferred dates: '
+      'Campus / Corporate AI Workshop scope enquiry (USD)',
+      'Hi Janmejai,\n\nI would like to enquire about a campus or corporate AI workshop. Please confirm available formats, deliverables, any required licences, final scope and indicative pricing.\nInstitution or Company:\nEstimated seats / participants:\nPreferred dates: '
     ),
   },
 } as const;
@@ -267,14 +268,14 @@ export const PRODUCTS: ProductItem[] = [
     ],
     trustFirewall:
       'Zero vendor placements. Five full units and the 116-term glossary stay permanently open to read.',
-    ctaLabelInr: 'Buy INFERENCE (₹ INR)',
-    ctaLabelUsd: 'Buy INFERENCE ($ USD)',
+    ctaLabelInr: 'Ask about INFERENCE (₹ INR)',
+    ctaLabelUsd: 'Ask about INFERENCE ($ USD)',
     primaryRouteLabel: 'Explore /inference/ syllabus',
     secondaryCtaLabel: 'Read 5 free units',
     highlighted: true,
-    checkout: {
-      razorpayUrl: CHECKOUT_URLS.razorpay['inference-compendium'],
-      globalMorUrl: CHECKOUT_URLS.globalMor['inference-compendium'],
+    inquiry: {
+      inrInquiryUrl: INQUIRY_URLS.inr['inference-compendium'],
+      usdInquiryUrl: INQUIRY_URLS.usd['inference-compendium'],
       inquiryHref: '/inference/#pricing',
       primaryHref: '/inference/',
       secondaryHref: '/inference/read/',
@@ -307,13 +308,13 @@ export const PRODUCTS: ProductItem[] = [
     ],
     trustFirewall:
       'The daily /news/ archive on the web stays 100% free; buyers pay for structured offline indexing, slide decks, and audio synthesis.',
-    ctaLabelInr: 'Get Dossier (₹799)',
-    ctaLabelUsd: 'Get Dossier ($19)',
+    ctaLabelInr: 'Enquire about dossier (₹799 indicative)',
+    ctaLabelUsd: 'Enquire about dossier ($19 indicative)',
     primaryRouteLabel: 'Browse free /news/ vault',
     secondaryCtaLabel: 'Campus cohort packs',
-    checkout: {
-      razorpayUrl: CHECKOUT_URLS.razorpay['bschool-interview-dossier'],
-      globalMorUrl: CHECKOUT_URLS.globalMor['bschool-interview-dossier'],
+    inquiry: {
+      inrInquiryUrl: INQUIRY_URLS.inr['bschool-interview-dossier'],
+      usdInquiryUrl: INQUIRY_URLS.usd['bschool-interview-dossier'],
       inquiryHref: mailto(
         'B-School AI & Business Interview Dossier — Cohort Inquiry',
         'Hi Janmejai,\n\nWe are interested in the B-School Interview Dossier for our club or placement cohort.\nInstitution:\nCohort size: '
@@ -365,13 +366,13 @@ export const PRODUCTS: ProductItem[] = [
     ],
     trustFirewall:
       'Verdict grades are locked to primary evidence criteria; no vendor can pay to amend, suppress, or preview a tracker entry.',
-    ctaLabelInr: 'Order Analyst Pass (₹9,999/yr)',
-    ctaLabelUsd: 'Order Analyst Pass ($129/yr)',
+    ctaLabelInr: 'Enquire about research pack (₹9,999/yr indicative)',
+    ctaLabelUsd: 'Enquire about research pack ($129/yr indicative)',
     primaryRouteLabel: 'Inspect public /tracker/',
     secondaryCtaLabel: 'Read /blog/ autopsies',
-    checkout: {
-      razorpayUrl: CHECKOUT_URLS.razorpay['enterprise-claims-pack'],
-      globalMorUrl: CHECKOUT_URLS.globalMor['enterprise-claims-pack'],
+    inquiry: {
+      inrInquiryUrl: INQUIRY_URLS.inr['enterprise-claims-pack'],
+      usdInquiryUrl: INQUIRY_URLS.usd['enterprise-claims-pack'],
       inquiryHref: mailto(
         'Enterprise AI Claims Pack — 5-Seat Team License Inquiry',
         'Hi Janmejai,\n\nWe would like to license the 5-Seat Team Enterprise AI Claims & Autopsy Intelligence Pack.\nCompany:\nTeam function: '
@@ -407,14 +408,14 @@ export const PRODUCTS: ProductItem[] = [
     ],
     trustFirewall:
       'Strict NDA firewall: client systems never appear in wAIbi-sabi articles, and consulting clients are excluded from unlabelled /tracker/ mentions.',
-    ctaLabelInr: 'Book Advisory Scope (₹ INR)',
-    ctaLabelUsd: 'Book Advisory Scope ($ USD)',
+    ctaLabelInr: 'Discuss advisory scope (₹ INR)',
+    ctaLabelUsd: 'Discuss advisory scope ($ USD)',
     primaryRouteLabel: 'Open /advisory/ briefing',
     secondaryCtaLabel: 'Review /about/ credentials',
     highlighted: true,
-    checkout: {
-      razorpayUrl: CHECKOUT_URLS.razorpay['red-team-eval-sprints'],
-      globalMorUrl: CHECKOUT_URLS.globalMor['red-team-eval-sprints'],
+    inquiry: {
+      inrInquiryUrl: INQUIRY_URLS.inr['red-team-eval-sprints'],
+      usdInquiryUrl: INQUIRY_URLS.usd['red-team-eval-sprints'],
       inquiryHref: '/advisory/#scoping',
       primaryHref: '/advisory/',
       secondaryHref: '/about/',
@@ -447,13 +448,13 @@ export const PRODUCTS: ProductItem[] = [
     ],
     trustFirewall:
       'Corporate workshops teach exclusively from public primary-sourced autopsies; internal company workflows discussed in Q&A remain confidential.',
-    ctaLabelInr: 'Request Cohort / Workshop (₹ INR)',
-    ctaLabelUsd: 'Request Cohort / Workshop ($ USD)',
+    ctaLabelInr: 'Discuss a cohort / workshop (₹ INR)',
+    ctaLabelUsd: 'Discuss a cohort / workshop ($ USD)',
     primaryRouteLabel: 'Campus licensing (/inference/campus/)',
     secondaryCtaLabel: 'Corporate workshops (/advisory/)',
-    checkout: {
-      razorpayUrl: CHECKOUT_URLS.razorpay['campus-corporate-workshops'],
-      globalMorUrl: CHECKOUT_URLS.globalMor['campus-corporate-workshops'],
+    inquiry: {
+      inrInquiryUrl: INQUIRY_URLS.inr['campus-corporate-workshops'],
+      usdInquiryUrl: INQUIRY_URLS.usd['campus-corporate-workshops'],
       inquiryHref: '/inference/campus/',
       primaryHref: '/inference/campus/',
       secondaryHref: '/advisory/#packages',
@@ -562,7 +563,7 @@ export const ADVISORY_PACKAGES: AdvisoryPackage[] = [
       'Reproducible exploit transcript ledger graded by severity and blast radius',
       'Concrete guardrail patch specifications + one post-remediation verification sweep',
     ],
-    ctaLabel: 'Scope 2-Week Red-Team Audit',
+    ctaLabel: 'Enquire about 2-Week Red-Team Audit',
     inquirySubjectInr: 'Advisory Inquiry — 2-Week Red-Team Audit (INR 2.5L+)',
     inquirySubjectUsd: 'Advisory Inquiry — 2-Week Red-Team Audit ($4,000+)',
   },
@@ -589,7 +590,7 @@ export const ADVISORY_PACKAGES: AdvisoryPackage[] = [
       'Prompt-caching and model-cascade cost audit eliminating wasteful retry loops',
     ],
     highlighted: true,
-    ctaLabel: 'Scope Deterministic Eval Sprint',
+    ctaLabel: 'Enquire about Deterministic Eval Sprint',
     inquirySubjectInr: 'Advisory Inquiry — Deterministic Eval Sprint (INR 3.5L–6L)',
     inquirySubjectUsd: 'Advisory Inquiry — Deterministic Eval Sprint ($6,000–$10,000)',
   },
@@ -615,7 +616,7 @@ export const ADVISORY_PACKAGES: AdvisoryPackage[] = [
       'Executive decision rubric for build-vs-buy, vendor claim verification, and HITL gates',
       'Digital INFERENCE executive extracts for all attendees (full cohort bundle on full-day tier)',
     ],
-    ctaLabel: 'Book Executive Workshop',
+    ctaLabel: 'Enquire about Executive Workshop',
     inquirySubjectInr: 'Workshop Inquiry — Executive Half-Day AI Briefing (INR 1.5L)',
     inquirySubjectUsd: 'Workshop Inquiry — Executive Half-Day AI Briefing ($2,000)',
   },
@@ -656,19 +657,19 @@ export const ADVISORY_HARNESS_PILLARS: AdvisoryHarnessPillar[] = [
 
 export const PRODUCTS_FAQS: FaqEntry[] = [
   {
-    question: 'Why are some wAIbi-sabi resources free while others are paid?',
+    question: 'What is free to read, and how do product enquiries work?',
     answer:
-      'All 132+ applied-AI articles, the daily 708-story /news/ archive, the /tracker/ claims ledger, the Prompt Caching Calculator, 5 INFERENCE units, and the 116-term glossary remain free on the web. Paid products package structured offline editions, domain casebooks, audio/slide vaults, institutional seat licenses, and direct engineering advisory.',
+      'The public applied-AI articles, /news/ interview archive, /tracker/ claims ledger, Prompt Caching Calculator, five free INFERENCE units, and 116-term glossary remain free to read. This catalogue shows indicative descriptions and prices where available; its product buttons open email enquiries, not online checkout. Availability, rights, final scope, delivery, payment method and applicable taxes are confirmed individually before accepting any order.',
   },
   {
-    question: 'How do India (INR) and Global (USD) checkouts work?',
+    question: 'How do INR and USD product enquiries work?',
     answer:
-      'Domestic Indian buyers check out in INR (supporting UPI, cards, and GST-compliant institutional invoices via Razorpay or direct invoice). International buyers pay in USD through Merchant-of-Record rails that handle VAT and sales-tax compliance automatically.',
+      'The currency selector shows indicative INR and USD reference prices. Product buttons open a prefilled email enquiry; this site does not currently process online payments. For any confirmed product or service, the payment method, currency, invoice and applicable taxes are agreed before delivery or work begins. Do not assume UPI, card, international card or Merchant-of-Record processing is enabled.',
   },
   {
     question: 'Can a B-school PlaceCom or corporate team bundle multiple products?',
     answer:
-      'Yes. Campus 50-seat and 200-seat packs combine INFERENCE with the B-School AI & Business Interview Dossier under one consolidated invoice, and full-day corporate workshops include INFERENCE cohort licenses for participating leaders.',
+      'You can enquire about a campus or corporate workshop by sharing the institution, audience, seat count, timing and requirements. No bundled INFERENCE cohort licence or INFERENCE-plus-dossier package is currently offered through this catalogue. Any future INFERENCE distribution requires rights clearance and a written agreement among the relevant rights holders; other workshop scopes are confirmed individually.',
   },
 ];
 
@@ -690,7 +691,7 @@ export const ADVISORY_FAQS: FaqEntry[] = [
   },
 ];
 
-export function getProductCheckoutUrl(productId: string, currency: Currency): string {
+export function getProductInquiryUrl(productId: string, currency: Currency): string {
   const item = PRODUCTS.find((p) => p.id === productId);
   if (!item) return '/products/';
   return currency === 'INR' ? item.checkout.razorpayUrl : item.checkout.globalMorUrl;
