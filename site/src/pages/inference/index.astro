@@ -117,17 +117,17 @@ const productSchema = {
   category: 'Educational Book / Digital Compendium',
   brand: { '@type': 'Brand', name: 'wAIbi-sabi' },
   author: [
-    { '@type': 'Person', name: 'Janmejai Singh Minhas', url: 'https://janmejai2002.github.io/about/' },
+    { '@type': 'Person', name: 'Janmejai Singh Minhas', url: new URL('/about/', Astro.site).href },
     { '@type': 'Person', name: 'Chaitanya Sharma' },
   ],
   offers: INFERENCE_SKUS.filter((s) => s.id !== 'campus-bulk').flatMap((s) => [
     {
       '@type': 'Offer', name: `${s.name} (INR)`, price: String(s.priceInr), priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock', url: 'https://janmejai2002.github.io/inference/#pricing',
+      availability: 'https://schema.org/InStock', url: new URL('/inference/#pricing', Astro.site).href,
     },
     {
       '@type': 'Offer', name: `${s.name} (USD)`, price: String(s.priceUsd), priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock', url: 'https://janmejai2002.github.io/inference/#pricing',
+      availability: 'https://schema.org/InStock', url: new URL('/inference/#pricing', Astro.site).href,
     },
   ]),
 };

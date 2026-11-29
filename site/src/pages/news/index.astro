@@ -100,17 +100,21 @@ const faqEntities = allNews.slice(0, 15).map((i) => ({
   },
 }));
 
+const newsUrl = new URL('/news/', Astro.site).href;
+const websiteUrl = new URL('/#website', Astro.site).href;
+const newsFaqUrl = new URL('/news/#faq', Astro.site).href;
+
 const pageSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'CollectionPage',
-      '@id': 'https://janmejai2002.github.io/news/',
-      url: 'https://janmejai2002.github.io/news/',
+      '@id': newsUrl,
+      url: newsUrl,
       name: 'BSchool Placement News & Interview Angles — wAIbi-sabi',
       description:
         'Daily business news curated for Indian B-school interviews (IIM, XLRI, FMS, SPJIMR). Every briefing pairs verified commercial developments across Finance, Consulting, Ops, Marketing, and Product with the exact counter-question interview panels ask.',
-      isPartOf: { '@id': 'https://janmejai2002.github.io/#website' },
+      isPartOf: { '@id': websiteUrl },
       about: [
         'MBA interview preparation India',
         'Business news for MBA placements',
@@ -121,7 +125,7 @@ const pageSchema = {
     },
     {
       '@type': 'FAQPage',
-      '@id': 'https://janmejai2002.github.io/news/#faq',
+      '@id': newsFaqUrl,
       mainEntity: faqEntities,
     },
   ],

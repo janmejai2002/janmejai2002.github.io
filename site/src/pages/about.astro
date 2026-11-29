@@ -99,7 +99,7 @@ const papers = [
     mainEntity: {
       '@type': 'Person',
       name: 'Janmejai Singh Minhas',
-      url: 'https://janmejai2002.github.io/about/',
+      url: new URL('/about/', Astro.site).href,
       affiliation: { '@type': 'EducationalOrganization', name: 'XLRI' },
       alumniOf: { '@type': 'EducationalOrganization', name: 'UIET Panjab University, Chandigarh' },
       sameAs: [
