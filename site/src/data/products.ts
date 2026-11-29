@@ -444,7 +444,7 @@ export const PRODUCTS: ProductItem[] = [
       'Campus 50-seat (₹45,000 / $1,250) and 200-seat (₹1,40,000 / $3,900) PlaceCom packs',
       'Half-day executive briefing (₹1.25L–₹2L / $1.5k–$2.5k) for up to 30 leaders',
       'Full-day custom enterprise workshop + INFERENCE cohort seats (₹2.5L–₹4L / $3k–$5k)',
-      'Single GST-compliant invoice, coordinator seat ledger, and live case Q&A session',
+      'Consolidated billing proposal; invoice and applicable tax treatment confirmed before acceptance',
     ],
     trustFirewall:
       'Corporate workshops teach exclusively from public primary-sourced autopsies; internal company workflows discussed in Q&A remain confidential.',
