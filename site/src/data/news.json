@@ -1,5 +1,45 @@
 [
   {
+    "headline": "India Black Friday Orders Rise 27% as Quick Commerce Jumps 125%",
+    "date": "2026-11-29",
+    "category": "Marketing",
+    "summary": "Unicommerce data for Black Friday 2026 shows Indian e-commerce order-item volumes rose 27% year over year past 63 lakh items and GMV climbed 16%, though average order value fell from Rs 645 to Rs 591. Quick commerce surged 125% in volume to reach an 11% share (up from 6%), while Tier 2 and Tier 3 cities generated nearly 65% of all transactions.",
+    "angle": "An IIM marketing panel will ask why quick commerce jumped 125% during a traditional discount event while overall AOV dropped from Rs 645 to Rs 591. Expect follow-ups on how FMCG and beauty brands (up 54% and 55%) protect unit margins on smaller impulse baskets.",
+    "source": "https://www.medianews4u.com/black-friday-orders-rise-27-in-india-driven-by-d2c-and-quick-commerce-unicommerce/"
+  },
+  {
+    "headline": "RBI Tightens Gold Loan Scrutiny as 30% Price Drop Tests Rs 23T Book",
+    "date": "2026-11-29",
+    "category": "Finance",
+    "summary": "The RBI stepped up monitoring of India's Rs 23 trillion ($247 billion) gold loan market after bullion prices fell roughly 30% from their January peak, squeezing collateral cushions under its 85% maximum LTV cap for loans up to Rs 2.5 lakh. IIFL Finance's gold NPAs rose from 0.6% to 0.9% in the September quarter while Bajaj Finance's stressed gold loans climbed from 1.87% to 2.02%, even though the segment represents only 2.5% of bank credit.",
+    "angle": "An IIM finance panel will ask you to calculate how a 25% drop in gold collateral pushes a 75% LTV loan to 100% LTV and forces margin calls or auctions. Expect follow-ups on why restricting bullet repayments exposes borrower cash-flow weakness despite gold's liquid collateral status.",
+    "source": "https://www.livemint.com/money/personal-finance/gold-loan-stress-rises-as-prices-fall-rbi-steps-up-monitoring-of-banks-and-nbfcs-amid-collateral-risks-11795865178399.html"
+  },
+  {
+    "headline": "Sber Open-Sources 1M-Context GigaChat 4 and 37B Laptop Agent Model",
+    "date": "2026-11-29",
+    "category": "Product Management",
+    "summary": "Sber open-sourced GigaChat 4 under an MIT license with a 1-million-token context window built on linear attention, delivering 40% faster speeds and a 15-point jump on agentic benchmarks. Its compact 37B Mixture-of-Experts model runs on a single laptop and scored 81.1 across 14 reasoning tests, beating the 11-times-larger GigaChat 3.5's 77.2.",
+    "angle": "A PM panel will ask how linear-attention 1M-context architectures and 37B Mixture-of-Experts models change build-versus-buy economics for SaaS teams running multi-hour background agents. You should discuss when local on-device execution beats cloud API calls on latency, data privacy, and unit cost.",
+    "source": "https://www.aninews.in/news/business/sber-unveils-next-generation-of-gigachat-4-models-capable-of-operating-autonomously-and-solving-complex-tasks20261128103951/"
+  },
+  {
+    "headline": "SEBI Cuts Bond Minimums 90% and Simplifies Rules for 2x Economy",
+    "date": "2026-11-29",
+    "category": "Consulting",
+    "summary": "SEBI Chairman Tuhin Kanta Pandey detailed reforms to prepare India's markets for a doubled economy, including cutting minimum corporate bond face values from Rs 1 lakh to Rs 10,000 and lowering large-value AIF thresholds from Rs 70 crore to Rs 25 crore. Its SWAGAT-FI single-window system has already registered 740 foreign portfolio investors holding 17% of custody assets alongside an ongoing LODR compliance review.",
+    "angle": "A consulting or policy-advisory panel will ask how corporate treasurers and asset managers adjust capital-raising strategies when bond minimums drop 90% and AIF tickets fall to Rs 25 crore. Expect follow-ups on how SEBI's risk-based supervision and single-penalty LODR rules cut compliance costs for listed mid-caps.",
+    "source": "https://cfo.economictimes.indiatimes.com/news/economy/sebi-working-to-deepen-capital-markets-simplify-regulations-to-support-2x-economy-chairman-pandey/136215608"
+  },
+  {
+    "headline": "Swiggy Instamart Cuts 340 Roles in GenAI Operations Restructuring",
+    "date": "2026-11-29",
+    "category": "Operations",
+    "summary": "Swiggy's quick-commerce arm Instamart is cutting around 340 employees in an organisational restructuring aimed at embedding generative AI across its operations, Entrackr's November 23-28 report shows. In the same week, logistics firm Shadowfax agreed to acquire WeFast India assets and Borzo IP for $2.5 million (Rs 23.3 crore) to expand intra-city delivery.",
+    "angle": "An IIM or XLRI operations panel will ask which quick-commerce functions—cataloguing, demand forecasting, or dark-store support—GenAI can automate cleanly and where cutting 340 staff risks service-level slippage. Expect follow-ups on why Shadowfax is buying WeFast's intra-city B2B network instead of building it organically.",
+    "source": "https://entrackr.com/report/weekly-funding-report-weekly-funding-report/funding-and-acquisitions-in-indian-startups-this-week-nov-23-nov-28-12848137"
+  },
+  {
     "headline": "EY Opens 70,000 Sq Ft Birmingham Hub for 1,000+ Staff, 60 Partners",
     "date": "2026-11-28",
     "category": "Consulting",
