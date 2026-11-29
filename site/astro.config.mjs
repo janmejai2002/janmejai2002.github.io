@@ -41,12 +41,11 @@ const NEWS_LATEST = JSON.parse(readFileSync(newsFile, 'utf8'))
   .sort()
   .pop();
 
-// GitHub Pages user site → served at the root of janmejai2002.github.io.
-// If you move this to a PROJECT repo instead (e.g. github.com/janmejai2002/wabi-sabi),
-// add `base: '/wabi-sabi/'` below and keep `site` as the github.io origin.
-// For a custom domain later: set `site` to it and drop a CNAME file in site/public/.
+// GitHub Pages custom domain. The CNAME file is copied from site/public/ into
+// the Pages artifact root; the domain itself must also be set in repository
+// Settings → Pages before the DNS cutover is completed.
 export default defineConfig({
-  site: 'https://janmejai2002.github.io',
+  site: 'https://janmejai.in',
   // Static hosting has no server redirects, so Astro emits a page with an
   // instant refresh and a canonical pointing at the destination.
   redirects: {
