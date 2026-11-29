@@ -694,7 +694,7 @@ export const ADVISORY_FAQS: FaqEntry[] = [
 export function getProductInquiryUrl(productId: string, currency: Currency): string {
   const item = PRODUCTS.find((p) => p.id === productId);
   if (!item) return '/products/';
-  return currency === 'INR' ? item.checkout.razorpayUrl : item.checkout.globalMorUrl;
+  return currency === 'INR' ? item.inquiry.inrInquiryUrl : item.inquiry.usdInquiryUrl;
 }
 
 export function getAdvisoryPackageHref(
