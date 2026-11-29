@@ -36,25 +36,9 @@ const itemListSchema = {
         '@type': p.schemaType,
         name: p.name,
         description: p.tagline,
-        url: new URL(p.checkout.primaryHref, siteOrigin).href,
-        offers: [
-          {
-            '@type': 'Offer',
-            name: `${p.name} (INR)`,
-            price: String(p.priceInr),
-            priceCurrency: 'INR',
-            availability: 'https://schema.org/InStock',
-            url: new URL(p.checkout.primaryHref, siteOrigin).href,
-          },
-          {
-            '@type': 'Offer',
-            name: `${p.name} (USD)`,
-            price: String(p.priceUsd),
-            priceCurrency: 'USD',
-            availability: 'https://schema.org/InStock',
-            url: new URL(p.checkout.primaryHref, siteOrigin).href,
-          },
-        ],
+        url: new URL(p.inquiry.primaryHref, siteOrigin).href,
+        // Enquiry-only catalogue: do not emit schema.org Offer / InStock until
+        // a real, approved payment and fulfilment flow exists.
       },
     })),
   },
@@ -95,9 +79,9 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
       </h1>
 
       <p class="pg-plate__desc">
-        Everything published on the open web stays free to read and verify. Below is the structured
-        product and advisory layer built on top of it: print-grade compendiums, offline interview
-        vaults, enterprise claims intelligence, campus cohort packs, and fixed-scope engineering sprints.
+        Everything published on the open web stays free to read and verify. Below is the product and
+        advisory enquiry catalogue: indicative descriptions and prices for compendiums, research
+        packs, workshops, and fixed-scope engineering sprints. Availability and terms are confirmed individually.
       </p>
 
       <div class="prod-hero__actions">
@@ -105,7 +89,7 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
           Browse all 5 products
         </a>
         <a class="prod-btn prod-btn--ghost" href="/advisory/" data-product-cta="hero-advisory" data-cta-action="explore">
-          Book B2B Red-Team Advisory
+          Explore B2B Red-Team Advisory
         </a>
         <a class="linkish prod-hero__link" href="/inference/">
           Explore INFERENCE 2027 →
@@ -143,8 +127,8 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
     <section class="prod-sec" id="catalog" aria-labelledby="catalog-heading">
       <div class="prod-sec__head prod-sec__head--controls">
         <div>
-          <p class="prod-kicker">Storefront · Dual-rail INR &amp; USD pricing</p>
-          <h2 id="catalog-heading">Filter by buyer role and currency</h2>
+          <p class="prod-kicker">Enquiry catalogue · Indicative INR &amp; USD pricing</p>
+          <h2 id="catalog-heading">Browse by buyer role and indicative price</h2>
         </div>
 
         <div class="prod-currency" role="group" aria-label="Currency selector">
@@ -166,6 +150,8 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
           </button>
         </div>
       </div>
+
+      <p class="prod-enquiry-note">Prices are indicative. Product buttons open prefilled email enquiries; online payment is not currently enabled. Availability, rights, final scope, delivery, payment and taxes are confirmed before an order is accepted.</p>
 
       <div class="prod-segments" role="tablist" aria-label="Filter catalog by buyer persona">
         {BUYER_SEGMENTS.map((seg, idx) => (
@@ -216,6 +202,7 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
               </div>
 
               <div class="prod-card__pricebox">
+                <span class="prod-card__price-note">Indicative price</span>
                 <strong
                   class="prod-card__amount"
                   data-price-inr={item.priceInrLabel}
@@ -260,12 +247,12 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
 
               <div class="prod-card__actions">
                 <a
-                  href={item.checkout.razorpayUrl}
+                  href={item.inquiry.inrInquiryUrl}
                   class:list={['prod-btn', item.highlighted ? 'prod-btn--primary' : 'prod-btn--secondary', 'prod-card__buy']}
                   data-product-cta={item.id}
-                  data-cta-action="checkout"
-                  data-href-inr={item.checkout.razorpayUrl}
-                  data-href-usd={item.checkout.globalMorUrl}
+                  data-cta-action="inquiry"
+                  data-href-inr={item.inquiry.inrInquiryUrl}
+                  data-href-usd={item.inquiry.usdInquiryUrl}
                   data-label-inr={item.ctaLabelInr}
                   data-label-usd={item.ctaLabelUsd}
                 >
@@ -275,16 +262,16 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
                 <div class="prod-card__links">
                   <a
                     class="linkish"
-                    href={item.checkout.primaryHref}
+                    href={item.inquiry.primaryHref}
                     data-product-cta={item.id}
                     data-cta-action="explore"
                   >
                     {item.primaryRouteLabel} →
                   </a>
-                  {item.checkout.secondaryHref && item.secondaryCtaLabel && (
+                  {item.inquiry.secondaryHref && item.secondaryCtaLabel && (
                     <a
                       class="linkish"
-                      href={item.checkout.secondaryHref}
+                      href={item.inquiry.secondaryHref}
                       data-product-cta={item.id}
                       data-cta-action="secondary"
                     >
@@ -325,7 +312,7 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
           <text x="306" y="98" fill="var(--ink)" font-family="var(--font)" font-size="11.5" font-weight="600">B-School Interview Dossier</text>
           <text x="306" y="122" fill="var(--ink)" font-family="var(--font)" font-size="11.5" font-weight="600">NotebookLM Audio &amp; Slides</text>
           <text x="306" y="146" fill="var(--ink)" font-family="var(--font)" font-size="11.5" font-weight="600">Enterprise Claims Pack</text>
-          <text x="306" y="206" fill="var(--ink-faint)" font-family="var(--font)" font-size="11">Razorpay INR · Global USD MoR</text>
+          <text x="306" y="206" fill="var(--ink-faint)" font-family="var(--font)" font-size="11">Indicative pricing · enquiry only</text>
 
           <line x1="502" y1="125" x2="538" y2="125" stroke="var(--hanko)" stroke-width="1.75" />
           <polygon points="538,120 548,125 538,130" fill="var(--hanko)" />
@@ -437,7 +424,7 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
 </Base>
 
 <script>
-  import { getProductCheckoutUrl, type Currency, type BuyerSegmentId } from '../../data/products';
+  import { getProductInquiryUrl, type Currency, type BuyerSegmentId } from '../../data/products';
 
   const currencyBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-currency-btn]')];
   const segmentBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-segment-btn]')];
@@ -480,7 +467,7 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
     }
     for (const cta of document.querySelectorAll<HTMLAnchorElement>('[data-href-inr][data-href-usd]')) {
       const id = cta.dataset.productCta || '';
-      cta.href = id ? getProductCheckoutUrl(id, curr) : (curr === 'INR' ? cta.dataset.hrefInr || '#' : cta.dataset.hrefUsd || '#');
+      cta.href = id ? getProductInquiryUrl(id, curr) : (curr === 'INR' ? cta.dataset.hrefInr || '#' : cta.dataset.hrefUsd || '#');
       const nextLabel = curr === 'INR' ? cta.dataset.labelInr : cta.dataset.labelUsd;
       if (nextLabel) cta.textContent = nextLabel;
     }
@@ -834,6 +821,20 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
     border-radius: 50%;
     background: var(--seg-accent);
     flex-shrink: 0;
+  }
+  .prod-enquiry-note {
+    margin: .65rem 0 1.15rem;
+    max-width: 72rem;
+    color: var(--ink-soft);
+    font-size: .875rem;
+    line-height: 1.55;
+  }
+  .prod-card__price-note {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--ink-faint);
+    font-size: .72rem;
+    font-weight: 600;
   }
   .prod-segment-note {
     margin: 0 0 1.5rem;
