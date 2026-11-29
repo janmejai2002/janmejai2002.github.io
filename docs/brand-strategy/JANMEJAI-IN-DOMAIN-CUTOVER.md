@@ -5,11 +5,16 @@ Status: implementation prepared on an isolated branch; production cutover is not
 ## Code changes in this branch
 
 - Astro canonical site URL set to https://janmejai.in.
-- GitHub Pages CNAME artifact file added at site/public/CNAME.
 - robots.txt sitemap host changed to janmejai.in.
 - generated llms.txt absolute links changed to janmejai.in.
 - IndexNow URL generation changed to janmejai.in.
 - Existing routes and publishing workflow are otherwise unchanged.
+
+## Owner actions in GitHub (do this before DNS)
+
+1. Open the website repository `janmejai2002/janmejai2002.github.io` → Settings → Pages.
+2. Under Custom domain, enter `janmejai.in` and save. The domain has already been verified at the account level; keep the verification TXT record in Spaceship.
+3. GitHub Pages is published with a custom GitHub Actions workflow. GitHub says a repository CNAME file is not created or required for this publishing method; the custom domain must be configured in Settings → Pages.
 
 ## Owner actions in Spaceship
 
@@ -25,9 +30,7 @@ In Advanced DNS → DNS Records, retain the GitHub Pages verification TXT record
 
 Use TTL 30 minutes if offered. Before saving, inspect for existing A, AAAA, ALIAS/ANAME, or CNAME records at @ or www. Remove/replace only conflicting web-routing records after confirming they are not used by another service. Do not alter MX, mail-related TXT, the GitHub verification TXT, nameservers, or DNSSEC.
 
-## GitHub Pages owner action
-
-After the code PR is reviewed and merged, open the website repository Settings → Pages and set the custom domain to janmejai.in. Save and wait for GitHub's DNS check. Enable Enforce HTTPS only after GitHub has issued the certificate and the option becomes available.
+After DNS records are saved, wait for propagation and use the GitHub Pages DNS check. Enable Enforce HTTPS only after GitHub has issued the certificate and the option becomes available.
 
 ## Verification after cutover
 
