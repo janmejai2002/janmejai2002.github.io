@@ -11,7 +11,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
-const SITE = 'https://janmejai2002.github.io';
+const SITE = 'https://janmejai.in';
 
 export const GET: APIRoute = async () => {
   const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(

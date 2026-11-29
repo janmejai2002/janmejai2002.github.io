@@ -81,21 +81,21 @@ jobs:
           fi
           urls=$(git diff --name-only --diff-filter=ACMR "$before" "${{ github.sha }}" | while IFS= read -r f; do
             case "$f" in
-              site/src/content/blog/*.md) echo "https://janmejai2002.github.io/blog/$(basename "$f" .md)/";;
-              site/src/pages/index.astro) echo "https://janmejai2002.github.io/";;
-              site/src/pages/about.astro) echo "https://janmejai2002.github.io/about/";;
-              site/src/pages/blog/index.astro) echo "https://janmejai2002.github.io/blog/";;
-              site/src/pages/news/index.astro|"site/src/pages/news/[archive].astro"|site/src/data/news.json|site/src/data/news-archive.ts) echo "https://janmejai2002.github.io/news/";;
-              site/src/pages/tracker.astro|site/src/data/agent-tracker.ts) echo "https://janmejai2002.github.io/tracker/";;
-              site/src/pages/tools/prompt-caching-calculator.astro|site/src/data/caching.ts) echo "https://janmejai2002.github.io/tools/prompt-caching-calculator/";;
+              site/src/content/blog/*.md) echo "https://janmejai.in/blog/$(basename "$f" .md)/";;
+              site/src/pages/index.astro) echo "https://janmejai.in/";;
+              site/src/pages/about.astro) echo "https://janmejai.in/about/";;
+              site/src/pages/blog/index.astro) echo "https://janmejai.in/blog/";;
+              site/src/pages/news/index.astro|"site/src/pages/news/[archive].astro"|site/src/data/news.json|site/src/data/news-archive.ts) echo "https://janmejai.in/news/";;
+              site/src/pages/tracker.astro|site/src/data/agent-tracker.ts) echo "https://janmejai.in/tracker/";;
+              site/src/pages/tools/prompt-caching-calculator.astro|site/src/data/caching.ts) echo "https://janmejai.in/tools/prompt-caching-calculator/";;
               "site/src/pages/topics/[topic].astro"|site/src/data/topics.ts)
                 for id in $(sed -n "s/^[[:space:]]*id:[[:space:]]*'\([^']*\)'.*/\1/p" site/src/data/topics.ts); do
-                  echo "https://janmejai2002.github.io/topics/${id}/"
+                  echo "https://janmejai.in/topics/${id}/"
                 done
                 ;;
               "site/src/pages/[track].astro"|site/src/data/tracks.ts)
                 for id in $(sed -n "s/^[[:space:]]*id:[[:space:]]*'\([^']*\)'.*/\1/p" site/src/data/tracks.ts); do
-                  echo "https://janmejai2002.github.io/${id}/"
+                  echo "https://janmejai.in/${id}/"
                 done
                 ;;
             esac
