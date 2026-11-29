@@ -7,18 +7,14 @@
  *
  * ── How to fill these in ────────────────────────────────────────────────────
  *
- * Google (https://search.google.com/search-console):
- *   1. Add property → **URL prefix** → https://janmejai2002.github.io
- *      Do NOT pick "Domain" — that needs DNS records for github.io, which
- *      belong to GitHub, not to you.
- *   2. Choose the "HTML tag" verification method.
- *   3. Copy only the `content="..."` value into GOOGLE_SITE_VERIFICATION below.
- *   4. Commit and let it deploy, then press Verify.
- *   5. Once verified: Sitemaps → submit `sitemap-index.xml`.
+ * Google Search Console: the canonical site is now https://janmejai.in.
+ * The owner verified the new domain property through DNS. The HTML verification
+ * token below is retained for any legacy URL-prefix property that still uses it;
+ * it is not a substitute for DNS verification of the new domain property.
  *
- * Bing (https://www.bing.com/webmasters) is optional but nearly free: it also
- * feeds DuckDuckGo, and Bing's index is what several answer engines read.
- * Same flow, meta-tag method, value goes in BING_SITE_VERIFICATION.
+ * Bing Webmaster Tools: the canonical site is now https://janmejai.in.
+ * Keep the existing meta token for any property that still relies on it, and
+ * ensure the Bing site property and API connection point to the new host.
  *
  * An empty string renders no tag at all, which is the correct default.
  */
@@ -33,9 +29,10 @@ export const BING_SITE_VERIFICATION = '8AE472167560C6B10D02A15F64EA2389';
  * Umami-instrumented site.
  *
  * ── How to fill this in (cloud.umami.is, account already created) ──────────
- *   1. Log in → Settings (gear icon) → Websites → **Add website**.
- *   2. Name: wAIbi-sabi. Domain: janmejai2002.github.io. Save.
- *   3. The website row now shows **Edit → Tracking code**; copy the
+ *   1. Log in → Settings (gear icon) → Websites → open the existing site.
+ *   2. Confirm its configured domain is janmejai.in; update the dashboard
+ *      property if it still says janmejai2002.github.io.
+ *   3. The website row shows **Edit → Tracking code**; copy the
  *      `data-website-id` value (a UUID) into UMAMI_WEBSITE_ID below.
  *   4. Commit, deploy, open the live site once, and the dashboard starts
  *      counting.
