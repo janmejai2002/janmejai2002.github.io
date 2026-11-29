@@ -169,3 +169,13 @@ These are draft copy suggestions only. Do not publish the wording automatically;
 | 9 | Add payment reconciliation and HubSpot Deal/payment status process | After the provider integration and the first genuine transaction | Deferred |
 
 No payment account, bank account, GST, IEC, invoice, checkout link, API credential, product licence, or website payment route was created or changed in this research pass.
+
+## 9. Implementation follow-through — 29 November 2026
+
+A separate reviewable source-code PR has been opened:
+- [PR #18 — label product actions as enquiries until checkout is live](https://github.com/janmejai2002/janmejai2002.github.io/pull/18)
+- Branch: `fix/product-enquiry-not-checkout`
+- Scope: align the product catalogue copy, CTA semantics, data model and structured metadata with email-based enquiry routing; remove unsupported claims about live payment rails, GST-compliant invoicing and INFERENCE bundled licences; add a commerce guard to the production build.
+- Verification workflow: `.github/workflows/site-check.yml`, read-only `contents: read`, pull-request-only, no deployment.
+
+The PR is separate from this documentation branch and remains unmerged. It does not create payment links, change prices, alter the dedicated INFERENCE product page, or resolve the co-author licence. Merge only after the full quality-gate run on its final head is successful and the owner reviews the diff.
