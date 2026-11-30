@@ -25,7 +25,11 @@ on:
         type: string
         required: false
         default: ''
-
+      list_models:
+        description: 'List the models this key can call, then exit'
+        type: boolean
+        required: false
+        default: false
 concurrency:
   group: geo-probe
   cancel-in-progress: false
@@ -57,6 +61,9 @@ jobs:
           GEO_PROBE_LIMIT: ${{ inputs.limit }}
         run: |
           args=()
+          if [ "${{ inputs.list_models }}" = "true" ]; then
+            args+=("--list-models")
+          fi
           if [ "${DRY_RUN}" = "true" ]; then
             args+=("--dry-run")
           fi

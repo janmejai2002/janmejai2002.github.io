@@ -486,6 +486,28 @@ export async function run(
   const now = options.now ?? new Date();
 
   const { dryRun, limit, delayMs, model, apiKey } = parseArgs(argv, env);
+
+  // --list-models: report which models this key can actually call with generateContent.
+  // Never prints the key.
+  if (argv.includes('--list-models')) {
+    if (!apiKey) throw new Error('GEMINI_API_KEY is not set.');
+    const res = await fetchImpl(`${GEMINI_API_BASE}?key=${encodeURIComponent(apiKey)}`);
+    const text = await res.text();
+    if (!res.ok) {
+      throw new Error(
+        `Model listing failed with HTTP ${res.status}: ${redactSecrets(text, apiKey).slice(0, 240)}`,
+      );
+    }
+    const data = JSON.parse(text);
+    const rows = (data.models ?? [])
+      .filter((m) => (m.supportedGenerationMethods ?? []).includes('generateContent'))
+      .map((m) => String(m.name ?? '').replace(/^models\//, ''));
+    console.log(`Models callable with generateContent (${rows.length}):`);
+    for (const row of rows) console.log(`  ${row}`);
+    console.log(`  default: ${model}`);
+    return { listModels: true, models: rows, defaultModel: model };
+  }
+
   const prompts = loadAndValidatePrompts(promptsPath, blogDir);
   validateCitationsFile(citationsPath);
 
