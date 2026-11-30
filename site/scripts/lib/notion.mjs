@@ -150,6 +150,106 @@ export async function blocksDeep(blockId) {
   return list;
 }
 
+export async function getPage(pageId, apiFn = api) {
+  return apiFn(`/pages/${pageId}`);
+}
+
+export async function patchPage(pageId, properties, apiFn = api) {
+  return apiFn(`/pages/${pageId}`, { method: 'PATCH', body: { properties } });
+}
+
+export async function patchBlock(blockId, body, apiFn = api) {
+  return apiFn(`/blocks/${blockId}`, { method: 'PATCH', body });
+}
+
+const META_LINE_RE = /^([ \t]*\*{0,2}meta description[ \t]*\*{0,2}[ \t]*:\*{0,2}[ \t]*)([^\r\n]*)/im;
+
+function toWritableTextSpan(span, content) {
+  const out = {
+    type: 'text',
+    text: {
+      content,
+      ...(span?.text?.link ? { link: span.text.link } : {}),
+    },
+  };
+  if (span?.annotations) out.annotations = { ...span.annotations };
+  return out;
+}
+
+function toWritableSpan(span, text) {
+  if (!span?.type || span.type === 'text') return toWritableTextSpan(span, text);
+  return span;
+}
+
+/**
+ * Rewrites the value on an existing `Meta description:` line inside a Notion
+ * rich_text array while preserving all surrounding text, spans, and
+ * annotations byte-for-byte. Returns `{ richText, oldValue, newValue }` or
+ * `null` if no `Meta description:` line exists in `richText`.
+ */
+export function replaceMetaLineInRichText(richText, newMeta) {
+  const spans = Array.isArray(richText) ? richText : [];
+  const fullText = spans.map((s) => s.plain_text ?? s.text?.content ?? '').join('');
+  const match = META_LINE_RE.exec(fullText);
+  if (!match) return null;
+
+  const prefix = match[1];
+  const oldValue = match[2];
+  const valStart = match.index + prefix.length;
+  const valEnd = valStart + oldValue.length;
+  const replacement = (/[ \t]$/.test(prefix) ? '' : ' ') + newMeta;
+
+  const out = [];
+  let pos = 0;
+  let inserted = false;
+
+  for (const span of spans) {
+    const text = span.plain_text ?? span.text?.content ?? '';
+    const start = pos;
+    const end = pos + text.length;
+    pos = end;
+
+    if (end <= valStart) {
+      out.push(toWritableSpan(span, text));
+      continue;
+    }
+
+    if (start >= valEnd) {
+      if (!inserted) {
+        if (!span.type || span.type === 'text') {
+          out.push(toWritableTextSpan(span, replacement + text));
+          inserted = true;
+          continue;
+        }
+        out.push(toWritableTextSpan(null, replacement));
+        inserted = true;
+      }
+      out.push(toWritableSpan(span, text));
+      continue;
+    }
+
+    const before = valStart > start ? text.slice(0, valStart - start) : '';
+    const after = valEnd < end ? text.slice(valEnd - start) : '';
+
+    if (!inserted) {
+      out.push(toWritableTextSpan(span, before + replacement + after));
+      inserted = true;
+    } else if (after) {
+      out.push(toWritableTextSpan(span, after));
+    }
+  }
+
+  if (!inserted) {
+    out.push(toWritableTextSpan(null, replacement));
+  }
+
+  return {
+    richText: out,
+    oldValue: oldValue.replace(/\*+$/, '').trim(),
+    newValue: newMeta,
+  };
+}
+
 export const plain = (rich) => (rich ?? []).map((r) => r.plain_text).join('');
 
 /** Rich text → inline markdown, preserving links and the usual annotations. */

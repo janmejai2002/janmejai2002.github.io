@@ -144,6 +144,39 @@ of 2026-08-26 — see "What the generator now handles itself" below.
 
 ---
 
+## Changing copy on a published article
+
+Use `set-copy` in `site/scripts/notion.mjs` to update an Article Production
+row's copy in Notion without touching `Draft Status`:
+
+```bash
+node site/scripts/notion.mjs set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--commit]
+```
+
+- **Dry run by default.** Without `--commit`, it prints the current and proposed
+  values side by side (prefixed with the row's slug/title) and writes nothing.
+- **Where each field lives:** `--title` updates the page's `Name` title
+  property, `--meta` rewrites the existing `Meta description:` line inside the
+  opening callout/quote block (preserving the rest of the block byte-for-byte,
+  and refusing if no `Meta description:` line exists), and `--question` updates
+  the `Reader Question` rich-text property.
+- **Hard character caps (from `site/harness/registry.mjs`):** validated before
+  any Notion request and never truncated silently — Title `max 70`, Meta
+  description `max 160`, Reader Question `max 120`.
+- **`Approved` stays human-only.** `set-copy` never modifies `Draft Status`, and
+  refuses outright if the row's current `Draft Status` is `Approved` (or any
+  approval-state status matching `/approv/i`, such as `Pending Approval` or
+  `Pre-Approved`), because changing approved copy requires approval changes by
+  the owner.
+- **Notion alone does not rewrite a live page.** `publish-article.mjs` skips any
+  row whose `notionId` is already present in `site/src/content/blog/*.md`. After
+  updating Notion with `set-copy --commit`, you must also mirror the updated
+  frontmatter/copy in `site/src/content/blog/<slug>.md`, run a build/re-render
+  (`cd site && npm run build`), and commit (and push/deploy) to `main` so the
+  live site updates.
+
+---
+
 ## When it refuses
 
 The caps are enforced in the script so you get a readable message instead of a

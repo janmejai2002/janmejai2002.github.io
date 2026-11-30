@@ -11,6 +11,7 @@
  *   node scripts/notion.mjs covered "text to look for"
  *   node scripts/notion.mjs get <page-id> [--json]
  *   node scripts/notion.mjs set-status <page-id> "Draft Ready" [--commit]
+ *   node scripts/notion.mjs set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--commit]
  *   node scripts/notion.mjs file-idea --track Technical --title "..." --question "..." [--pitch-file p.md] [--keywords "a, b, c"] [--commit]
  *   node scripts/notion.mjs promote <radar-idea-id> [--commit]
  *
@@ -18,18 +19,28 @@
  * sets the Source Idea relation and flips the radar row to Status = Drafting.
  *
  * NEVER sets Draft Status = Approved — that is the owner's alone, on every
- * track. set-status refuses it outright.
+ * track. set-status refuses it outright, and set-copy never touches Draft
+ * Status (and refuses Approved / approval-state rows).
  */
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   api,
   queryAll,
+  blocks,
   blocksDeep,
   toMarkdown,
   plain,
+  getPage,
+  patchPage,
+  patchBlock,
+  replaceMetaLineInRichText,
   PIPELINE_DS,
   PRODUCTION_DS,
 } from './lib/notion.mjs';
+import { parseHeader, HEADER_TYPES, HEADER_PARAGRAPH } from './lib/header.mjs';
+import { CAPS } from '../harness/registry.mjs';
 
 const argv = process.argv.slice(2);
 const verb = argv[0];
@@ -161,6 +172,218 @@ async function cmdSetStatus() {
   console.log(`Draft Status = "${status}" set on ${id}.`);
 }
 
+const SET_COPY_FLAGS = new Set(['--title', '--meta', '--question', '--commit', '--help', '-h', '--json']);
+
+export function parseSetCopyArgs(args) {
+  const usage = 'Usage: notion.mjs set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--commit]';
+  const id = args[0];
+  if (!id || id.startsWith('--')) throw new Error(usage);
+
+  const out = { id, commit: false };
+  for (let i = 1; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '--commit') {
+      out.commit = true;
+      continue;
+    }
+    let flag = arg;
+    let value;
+    const eq = arg.indexOf('=');
+    if (eq > 0 && arg.startsWith('--')) {
+      flag = arg.slice(0, eq);
+      value = arg.slice(eq + 1);
+    }
+    if (flag === '--title' || flag === '--meta' || flag === '--question') {
+      if (value === undefined) {
+        const next = args[i + 1];
+        if (next === undefined || SET_COPY_FLAGS.has(next)) {
+          throw new Error(`Missing value for ${flag}. ${usage}`);
+        }
+        value = next;
+        i++;
+      }
+      if (!String(value).trim()) {
+        throw new Error(`${flag} must not be empty.`);
+      }
+      out[flag.slice(2)] = String(value);
+      continue;
+    }
+    throw new Error(`Unknown argument for set-copy: ${arg}. ${usage}`);
+  }
+
+  if (out.title === undefined && out.meta === undefined && out.question === undefined) {
+    throw new Error(`Provide at least one of --title, --meta, or --question. ${usage}`);
+  }
+  return out;
+}
+
+export function validateCopyCaps({ title, meta, question }) {
+  const errors = [];
+  if (title !== undefined && title.length > CAPS.title) {
+    errors.push(`Title is ${title.length} chars, max ${CAPS.title} (over by ${title.length - CAPS.title}). Shorten it; never truncating silently.`);
+  }
+  if (meta !== undefined && meta.length > CAPS.description) {
+    errors.push(`Meta description is ${meta.length} chars, max ${CAPS.description} (over by ${meta.length - CAPS.description}). Shorten it; never truncating silently.`);
+  }
+  if (question !== undefined && question.length > CAPS.question) {
+    errors.push(`Reader Question is ${question.length} chars, max ${CAPS.question} (over by ${question.length - CAPS.question}). Shorten it; never truncating silently.`);
+  }
+  if (errors.length) throw new Error(errors.join(' '));
+}
+
+/**
+ * Enforces the approval guardrail for `set-copy`:
+ * `set-copy` never writes `Draft Status`, and refuses outright when the row's
+ * current `Draft Status` is `Approved` or any approval-state value matching
+ * `/approv/i` (e.g. `Pending Approval`, `Pre-Approved`), because modifying copy
+ * under an approval stamp requires approval changes that remain human-only.
+ */
+export function assertCopyEditableStatus(draftStatus) {
+  if (draftStatus && /approv/i.test(String(draftStatus).trim())) {
+    throw new Error(
+      `Refusing set-copy: Draft Status is "${draftStatus}". set-copy never touches Draft Status, and editing copy on an Approved or approval-gated row requires the owner to update approval status in Notion.`
+    );
+  }
+}
+
+const defaultCopyClient = {
+  getPage: (id) => getPage(id),
+  getBlocks: (id) => blocks(id),
+  patchPage: (id, properties) => patchPage(id, properties),
+  patchBlock: (id, body) => patchBlock(id, body),
+};
+
+export async function setCopy(input, { client = defaultCopyClient, log = console.log } = {}) {
+  const opts = Array.isArray(input) ? parseSetCopyArgs(input) : { ...input };
+  const { id, title, meta, question, commit = false } = opts;
+  if (!id) throw new Error('Usage: notion.mjs set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--commit]');
+  if (title === undefined && meta === undefined && question === undefined) {
+    throw new Error('Provide at least one of --title, --meta, or --question.');
+  }
+
+  // Validate hard character caps BEFORE making any Notion request.
+  validateCopyCaps({ title, meta, question });
+
+  const page = await client.getPage(id);
+  const props = page?.properties ?? {};
+  const draftStatus = sel(props, 'Draft Status');
+  assertCopyEditableStatus(draftStatus);
+
+  const tKey = titleKey(props);
+  const currentTitle = titleOf(page);
+  const currentQuestion = rich(props, 'Reader Question');
+
+  const topBlocks = await client.getBlocks(id);
+  const childCache = new Map();
+  const getChildren = async (blockId) => {
+    if (!childCache.has(blockId)) childCache.set(blockId, await client.getBlocks(blockId));
+    return childCache.get(blockId);
+  };
+  const { header } = await parseHeader(topBlocks, getChildren);
+  const slug = header?.slug ? header.slug.replace(/^\/+|\/+$/g, '').trim() : null;
+  const currentMeta = header?.description ?? '';
+
+  let headerEnd = 0;
+  while (
+    headerEnd < topBlocks.length &&
+    (HEADER_TYPES.has(topBlocks[headerEnd]?.type) ||
+      (topBlocks[headerEnd]?.type === 'paragraph' && HEADER_PARAGRAPH.test(plain(topBlocks[headerEnd].paragraph?.rich_text))))
+  ) {
+    headerEnd++;
+  }
+
+  let metaTarget = null;
+  if (meta !== undefined) {
+    for (const block of topBlocks.slice(0, headerEnd)) {
+      const rt = block?.[block.type]?.rich_text;
+      const rewritten = Array.isArray(rt) ? replaceMetaLineInRichText(rt, meta) : null;
+      if (rewritten) {
+        metaTarget = { blockId: block.id, blockType: block.type, ...rewritten };
+        break;
+      }
+      if (block?.has_children) {
+        const children = await getChildren(block.id);
+        for (const child of children) {
+          const crt = child?.[child.type]?.rich_text;
+          const childRewritten = Array.isArray(crt) ? replaceMetaLineInRichText(crt, meta) : null;
+          if (childRewritten) {
+            metaTarget = { blockId: child.id, blockType: child.type, ...childRewritten };
+            break;
+          }
+        }
+        if (metaTarget) break;
+      }
+    }
+    if (!metaTarget) {
+      throw new Error(
+        `Refusing set-copy: no "Meta description:" line found in the opening callout block of ${id}${slug ? ` (${slug})` : ''}.`
+      );
+    }
+  }
+
+  // Never include Draft Status in any write payload.
+  const propertiesPatch = {};
+  if (title !== undefined) {
+    propertiesPatch[tKey] = { title: [{ type: 'text', text: { content: title } }] };
+  }
+  if (question !== undefined) {
+    propertiesPatch['Reader Question'] = { rich_text: [{ type: 'text', text: { content: question } }] };
+  }
+  const blockPatch = metaTarget
+    ? { blockId: metaTarget.blockId, body: { [metaTarget.blockType]: { rich_text: metaTarget.richText } } }
+    : null;
+
+  const prefix = slug && currentTitle ? `${slug} — ${currentTitle}` : slug || currentTitle || id;
+  const changes = [];
+  if (title !== undefined) changes.push({ field: 'Title', current: currentTitle, proposed: title, cap: CAPS.title });
+  if (meta !== undefined) {
+    changes.push({
+      field: 'Meta description',
+      current: metaTarget.oldValue || currentMeta,
+      proposed: meta,
+      cap: CAPS.description,
+      blockId: metaTarget.blockId,
+    });
+  }
+  if (question !== undefined) {
+    changes.push({ field: 'Reader Question', current: currentQuestion, proposed: question, cap: CAPS.question });
+  }
+
+  const fieldList = changes.map((c) => c.field).join(', ');
+  if (!commit) {
+    log(`[dry run] ${prefix} (${id}) — would update ${fieldList} (Draft Status "${draftStatus ?? 'unset'}" untouched):`);
+    for (const c of changes) {
+      log(
+        `  [${prefix}] ${c.field}: ${JSON.stringify(c.current)} (${c.current.length}/${c.cap}) -> ${JSON.stringify(c.proposed)} (${c.proposed.length}/${c.cap})`
+      );
+    }
+    log('Re-run with --commit to apply.');
+    return { dryRun: true, id, prefix, slug, draftStatus: draftStatus ?? null, changes, propertiesPatch, blockPatch };
+  }
+
+  if (Object.keys(propertiesPatch).length > 0) {
+    await client.patchPage(id, propertiesPatch);
+  }
+  if (blockPatch) {
+    await client.patchBlock(blockPatch.blockId, blockPatch.body);
+  }
+
+  log(`Updated ${prefix} (${id}) [${fieldList}]:`);
+  for (const c of changes) {
+    const where = c.blockId ? ` (block ${c.blockId})` : '';
+    log(`  ${c.field}: ${JSON.stringify(c.current)} -> ${JSON.stringify(c.proposed)}${where}`);
+  }
+  return { dryRun: false, id, prefix, slug, draftStatus: draftStatus ?? null, changes, propertiesPatch, blockPatch };
+}
+
+async function cmdSetCopy() {
+  try {
+    await setCopy(argv.slice(1));
+  } catch (err) {
+    die(err.message);
+  }
+}
+
 async function cmdFileIdea() {
   const track = val('--track');
   const question = val('--question');
@@ -242,19 +465,46 @@ async function cmdPromote() {
   console.log(`Promoted to ${page.id}; radar row ${ideaId} → Drafting.`);
 }
 
+export const USAGE = [
+  'Usage: node scripts/notion.mjs <verb> [options]',
+  '',
+  'Verbs: radar | covered | get | set-status | set-copy | file-idea | promote',
+  '  radar [--unrated] [--track Technical] [--json]',
+  '  covered "text to look for"',
+  '  get <page-id> [--json]',
+  '  set-status <page-id> "Draft Ready" [--commit]',
+  '  set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--commit]',
+  '  file-idea --track Technical --title "..." --question "..." [--pitch-file p.md] [--keywords "a, b, c"] [--commit]',
+  '  promote <radar-idea-id> [--commit]',
+  '',
+  'Read verbs run anytime. Write verbs dry-run by default unless --commit is passed.',
+].join('\n');
+
 const table = {
   radar: cmdRadar,
   covered: cmdCovered,
   get: cmdGet,
   'set-status': cmdSetStatus,
+  'set-copy': cmdSetCopy,
   'file-idea': cmdFileIdea,
   promote: cmdPromote,
 };
 
-if (!table[verb]) {
-  console.error('Verbs: radar | covered | get | set-status | file-idea | promote');
-  console.error('Read verbs run anytime. Write verbs need --commit; without it they print the payload.');
-  process.exit(1);
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  const a = resolve(process.argv[1]);
+  const b = fileURLToPath(import.meta.url);
+  return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
 }
 
-await table[verb]();
+if (isMainModule()) {
+  if (verb === '--help' || verb === '-h' || verb === 'help') {
+    console.log(USAGE);
+    process.exit(0);
+  }
+  if (!table[verb]) {
+    console.error(USAGE);
+    process.exit(1);
+  }
+  await table[verb]();
+}
