@@ -34,7 +34,12 @@ project ID can never be reused.
 | `healthbandx` | HealthBandX, 2021-08-29 | iOS + Android + browser Firebase keys, 1 SA |
 | `healthx-6cbd7` | healthx, 2021-08-31 | Android + browser Firebase keys, 1 SA |
 | `iomtxband` | iomtxband, 2021-12-02 | Android + browser Firebase keys, 1 SA |
-| `iomt-healthband` | iomt-healthband, 2021-08-04 | App Engine + Firestore, 2 SAs, buckets `iomt-healthband.appspot.com`, `staging.iomt-healthband.appspot.com` |
+
+`iomt-healthband` was **not** deleted: its IAM policy makes **abhipriyab5@gmail.com the owner**
+and `janmejai2002@gmail.com` only an editor, so the API returns `403 PERMISSION_DENIED` and the
+console's "Shut down" button is disabled. It needs the owning account (or an ownership transfer)
+to remove it. The same applies to the two projects this account cannot even read:
+`notional-bedrock-4ndpd` and `esoteric-artwork-q53bd`.
 
 ## Deliberately kept
 
