@@ -224,6 +224,22 @@ export async function run(argv = process.argv.slice(2), env = process.env, fetch
     throw new Error('OAuth token response did not include access_token.');
   }
 
+  // Which properties can this service account actually see? A brand-new domain
+  // property reports zero rows, which looks identical to a permissions mistake;
+  // printing the visible properties separates the two.
+  const sitesData = await postOrFail(
+    'https://www.googleapis.com/webmasters/v3/sites',
+    { method: 'GET', headers: { Authorization: `Bearer ${accessToken}` } },
+    'List Search Console properties',
+    fetchImpl,
+  );
+  const visible = (sitesData?.siteEntry ?? []).map((s) => `${s.siteUrl} (${s.permissionLevel})`);
+  console.log('Properties visible to this service account:');
+  for (const line of visible) console.log(`  - ${line}`);
+  if (!visible.some((line) => line.startsWith(site))) {
+    throw new Error(`The service account cannot see "${site}". Add its client_email in Search Console > Settings > Users and permissions.`);
+  }
+
   const queryUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`;
   const analyticsData = await postOrFail(
     queryUrl,
