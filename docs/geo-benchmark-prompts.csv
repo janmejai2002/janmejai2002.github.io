@@ -1,0 +1,32 @@
+prompt_id,track,slug,target_url,prompt_text
+p01,technical,kv-cache-explained,https://janmejai.in/blog/kv-cache-explained/,how does kv caching cut llm inference cost
+p02,technical,prefix-caching-agent-harness,https://janmejai.in/blog/prefix-caching-agent-harness/,why do dynamic tool definitions break prefix caching in ai agents
+p03,technical,speculative-decoding-agent-tool-calling,https://janmejai.in/blog/speculative-decoding-agent-tool-calling/,why does speculative decoding slow down during structured tool calling
+p04,technical,structured-outputs-latency-overhead,https://janmejai.in/blog/structured-outputs-latency-overhead/,how much latency overhead does grammar constrained json decoding add to llms
+p05,technical,coding-agent-diff-application-failure,https://janmejai.in/blog/coding-agent-diff-application-failure/,why do coding agents fail to apply unified diffs and how do search-replace blocks fix it
+p06,business,ai-latency-ttft-for-product-teams,https://janmejai.in/blog/ai-latency-ttft-for-product-teams/,what is the difference between ttft and total latency for ai product teams
+p07,business,enterprise-ai-bill-rising-token-price-falling,https://janmejai.in/blog/enterprise-ai-bill-rising-token-price-falling/,why are enterprise ai bills rising even though llm token prices dropped
+p08,business,open-weight-vs-closed-api-total-cost-ownership,https://janmejai.in/blog/open-weight-vs-closed-api-total-cost-ownership/,when is self hosting open weight llms cheaper than closed apis on total cost of ownership
+p09,business,ai-overviews-traffic-loss-measure-your-own,https://janmejai.in/blog/ai-overviews-traffic-loss-measure-your-own/,how much organic search traffic do google ai overviews actually cut and how to measure it
+p10,business,fine-tuning-vs-prompting-when,https://janmejai.in/blog/fine-tuning-vs-prompting-when/,when should a product team choose fine tuning over prompt engineering
+p11,case-studies,klarna-ai-customer-service-graded-honestly,https://janmejai.in/blog/klarna-ai-customer-service-graded-honestly/,did klarna ai customer service chatbot really replace 700 agents and why did they rehire
+p12,case-studies,uber-querygpt-text-to-sql-case-study,https://janmejai.in/blog/uber-querygpt-text-to-sql-case-study/,how does uber querygpt scope schemas for enterprise text to sql
+p13,case-studies,airbnb-glowc-classifier-autopsy,https://janmejai.in/blog/airbnb-glowc-classifier-autopsy/,how did airbnb replace frontier llm apis with a fine tuned 2b classifier for support
+p14,case-studies,shopify-sidekick-task-experts-autopsy,https://janmejai.in/blog/shopify-sidekick-task-experts-autopsy/,how did shopify cut sidekick ai latency and api cost with post trained moe models
+p15,case-studies,duolingo-max-gpt4-autopsy,https://janmejai.in/blog/duolingo-max-gpt4-autopsy/,how did gpt-4 token costs affect duolingo max gross margins
+p16,talks,dont-build-agents-build-skills,https://janmejai.in/blog/dont-build-agents-build-skills/,why does anthropic recommend building executable agent skills instead of custom agents
+p17,talks,stanford-cs329z-gepa-vs-grpo-distillation,https://janmejai.in/blog/stanford-cs329z-gepa-vs-grpo-distillation/,how does gepa prompt evolution compare to grpo and on-policy distillation
+p18,talks,stanford-cs329z-when-multi-agent-systems-hurt,https://janmejai.in/blog/stanford-cs329z-when-multi-agent-systems-hurt/,when do multi agent swarms lose accuracy compared to single agents on coding tasks
+p19,talks,agent-memory-memgpt-kv-cache-memoryarena,https://janmejai.in/blog/agent-memory-memgpt-kv-cache-memoryarena/,why do agent memory systems like memgpt lose to long context windows on memoryarena
+p20,talks,reiner-pope-blackwell-roofline-fast-mode,https://janmejai.in/blog/reiner-pope-blackwell-roofline-fast-mode/,why does 6x fast mode pricing only deliver 2.5x speed on blackwell nvl72 gpus
+p21,basics,byte-pair-encoding-explained-simple,https://janmejai.in/blog/byte-pair-encoding-explained-simple/,how does byte pair encoding tokenization explain why llms struggle to count letters
+p22,basics,context-rot-lost-in-the-middle-explained,https://janmejai.in/blog/context-rot-lost-in-the-middle-explained/,what is context rot and why do llms forget information in the middle of long prompts
+p23,basics,rag-chunking-size-overlap-ai,https://janmejai.in/blog/rag-chunking-size-overlap-ai/,what chunk size and overlap percentage work best for rag document retrieval
+p24,basics,why-ai-hallucinates-next-token-exam,https://janmejai.in/blog/why-ai-hallucinates-next-token-exam/,why does next token prediction training cause llms to hallucinate instead of saying i dont know
+p25,basics,lora-adapters-explained-freezing-base-weights,https://janmejai.in/blog/lora-adapters-explained-freezing-base-weights/,how do lora adapters fine tune large language models without adding inference latency
+p26,tracker,tracker,https://janmejai.in/tracker/,which public enterprise ai deployment roi and deflection claims are backed by primary evidence
+p27,tracker,tracker,https://janmejai.in/tracker/,evidence tracker checking klarna block uber and commonwealth bank ai deployment claims
+p28,tracker,tracker,https://janmejai.in/tracker/,how accurate is gartner forecast that 40 percent of agentic ai projects will be canceled
+p29,inference,inference,https://janmejai.in/inference/,applied ai casebook and unit economics compendium for mba consulting and product placements
+p30,inference,inference,https://janmejai.in/inference/,"how do dpdp act, rbi free-ai framework, and indic tokenizer tax affect enterprise ai in india"
+p31,inference,inference,https://janmejai.in/inference/,how to audit ai ticket deflection claims and blended token margins in consulting case interviews

@@ -1,0 +1,74 @@
+# Weekly Generative Engine Optimization (GEO) citation probe.
+# Queries Gemini with Google Search grounding across the frozen benchmark prompt
+# set in docs/geo-benchmark-prompts.csv and appends results to docs/geo-citations.csv.
+
+name: GEO citation probe
+
+on:
+  # Weekly Monday 05:00 UTC (10:30 IST).
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate prompts and print request plan without calling Gemini API'
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: geo-probe
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    name: Run GEO citation probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run GEO citation probe
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "${DRY_RUN}" = "true" ]; then
+            node site/scripts/geo-probe.mjs --dry-run
+          else
+            node site/scripts/geo-probe.mjs
+          fi
+
+      - name: Commit updated citations CSV
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- docs/geo-citations.csv; then
+            echo "No new rows in docs/geo-citations.csv — nothing to commit."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/geo-citations.csv
+          git commit -m "Record weekly GEO citation probe ($(date -u +%Y-%m-%d))"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep 2
+            fi
+          done
+          echo "Failed to push docs/geo-citations.csv after retries."
+          exit 1
