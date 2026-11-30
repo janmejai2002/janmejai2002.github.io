@@ -62,11 +62,14 @@ export function redactSecrets(text, apiKey = '') {
 export function parseArgs(argv, env = process.env) {
   let dryRun = false;
   let cliLimit = null;
+  let listModels = false;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--dry-run') {
       dryRun = true;
+    } else if (arg === '--list-models') {
+      listModels = true;
     } else if (arg.startsWith('--limit=')) {
       cliLimit = Number(arg.slice('--limit='.length));
     } else if (arg === '--limit') {
@@ -98,7 +101,7 @@ export function parseArgs(argv, env = process.env) {
   const model = String(env?.GEO_PROBE_MODEL ?? '').trim() || DEFAULT_MODEL;
   const apiKey = String(env?.GEMINI_API_KEY ?? '').trim();
 
-  return { dryRun, limit, delayMs, model, apiKey };
+  return { dryRun, listModels, limit, delayMs, model, apiKey };
 }
 
 export function parseCsv(text) {
@@ -485,11 +488,11 @@ export async function run(
   const sleepImpl = options.sleepImpl ?? defaultSleep;
   const now = options.now ?? new Date();
 
-  const { dryRun, limit, delayMs, model, apiKey } = parseArgs(argv, env);
+  const { dryRun, listModels, limit, delayMs, model, apiKey } = parseArgs(argv, env);
 
   // --list-models: report which models this key can actually call with generateContent.
   // Never prints the key.
-  if (argv.includes('--list-models')) {
+  if (listModels) {
     if (!apiKey) throw new Error('GEMINI_API_KEY is not set.');
     const res = await fetchImpl(`${GEMINI_API_BASE}?key=${encodeURIComponent(apiKey)}`);
     const text = await res.text();
