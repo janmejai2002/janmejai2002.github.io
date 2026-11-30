@@ -1,0 +1,30 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Hybrid Offline Indexing to Agentic Search Loop</title>
+  <desc>Minimal geometric diagram of parallel dense and sparse offline indexing tracks merging through a vermilion hanko rank-fusion gate into an iterative agentic search loop.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="190" y="210" width="320" height="190" fill="none" stroke="{{ink}}" stroke-width="3.5"/>
+  <rect x="225" y="245" width="70" height="120" fill="{{ink}}"/>
+  <rect x="315" y="245" width="70" height="120" fill="{{ink}}"/>
+  <rect x="405" y="245" width="70" height="120" fill="{{ink}}"/>
+  <rect x="190" y="500" width="320" height="190" fill="none" stroke="{{border}}" stroke-width="3" stroke-dasharray="12 8"/>
+  <rect x="225" y="535" width="44" height="120" fill="{{ink}}"/>
+  <rect x="315" y="535" width="44" height="120" fill="none" stroke="{{border}}" stroke-width="2.5"/>
+  <rect x="405" y="535" width="44" height="120" fill="{{ink}}"/>
+  <line x1="510" y1="305" x2="730" y2="450" stroke="{{ink}}" stroke-width="3"/>
+  <line x1="510" y1="595" x2="730" y2="450" stroke="{{ink}}" stroke-width="3"/>
+  <rect x="730" y="385" width="130" height="130" fill="{{hanko}}"/>
+  <line x1="860" y1="450" x2="1010" y2="450" stroke="{{ink}}" stroke-width="3"/>
+  <rect x="1010" y="210" width="400" height="480" fill="none" stroke="{{ink}}" stroke-width="4"/>
+  <rect x="1065" y="275" width="290" height="64" fill="{{ink}}"/>
+  <rect x="1065" y="385" width="290" height="64" fill="{{ink}}"/>
+  <rect x="1065" y="495" width="290" height="64" fill="{{hanko}}"/>
+  <path d="M 1355 527 L 1385 527 L 1385 307 L 1355 307" fill="none" stroke="{{hanko}}" stroke-width="3"/>
+  <circle cx="1355" cy="307" r="7" fill="{{hanko}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
