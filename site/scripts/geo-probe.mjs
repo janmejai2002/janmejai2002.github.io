@@ -23,7 +23,7 @@ export const DEFAULT_PROMPTS_PATH = resolve(REPO_ROOT, 'docs', 'geo-benchmark-pr
 export const DEFAULT_CITATIONS_PATH = resolve(REPO_ROOT, 'docs', 'geo-citations.csv');
 export const DEFAULT_BLOG_DIR = resolve(SITE_DIR, 'src', 'content', 'blog');
 
-export const DEFAULT_MODEL = 'gemini-2.5-flash';
+export const DEFAULT_MODEL = 'gemini-3.8-flash';
 export const DEFAULT_DELAY_MS = 4000;
 export const ENGINE_NAME = 'gemini-search';
 export const PROBE_MODE = 'grounded';
@@ -446,8 +446,14 @@ export function extractCitation(responseJson, promptRow, dateStr) {
 export function classifyApiFailure(status, bodyText) {
   const body = String(bodyText ?? '');
   const isQuotaText = /quota|rate.?limit|resource.?exhausted|too many requests/i.test(body);
+  const isRetiredModel = /no longer available|not found|unsupported model|not supported/i.test(body);
   if (status === 429 || (status === 403 && isQuotaText)) {
     return 'quota';
+  }
+  // A retired model name or a wrong endpoint is a configuration bug: fail the run
+  // loudly instead of recording zero rows and calling it a quiet week.
+  if (status === 404 || isRetiredModel) {
+    return 'fatal';
   }
   if (status === 400 || status === 401 || status === 403) {
     return 'auth';
@@ -554,7 +560,7 @@ export async function run(
     if (!res.ok) {
       const snippet = redactSecrets(text, apiKey).replace(/\s+/g, ' ').trim().slice(0, 240);
       const kind = classifyApiFailure(res.status, text);
-      if (kind === 'auth') {
+      if (kind === 'auth' || kind === 'fatal') {
         throw new Error(
           `Gemini API request failed with HTTP ${res.status}: ${snippet || '(empty body)'}`,
         );
@@ -598,6 +604,12 @@ export async function run(
   console.log(
     `GEO probe complete: recorded=${recorded}, cited=${citedCount}, quota_errors=${quotaErrors}, transient_errors=${transientErrors}`,
   );
+
+  if (recorded === 0 && planned.length > 0) {
+    throw new Error(
+      `GEO probe recorded no rows for model "${model}" (quota_errors=${quotaErrors}, transient_errors=${transientErrors}). A weekly run that records nothing is a failure, not a quiet week.`,
+    );
+  }
 
   return {
     dryRun: false,
