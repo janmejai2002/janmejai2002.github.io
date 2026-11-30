@@ -4,13 +4,16 @@ on:
   pull_request:
     paths:
       - 'site/**'
+      - '.htmlvalidate.json'
       - '.github/workflows/site-check.yml'
+  # Manual run so the blocking gates can be verified on main without opening a PR.
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: site-check-${{ github.event.pull_request.number }}
+  group: site-check-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
