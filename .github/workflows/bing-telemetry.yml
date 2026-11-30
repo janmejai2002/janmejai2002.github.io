@@ -1,0 +1,40 @@
+# Unattended Bing Webmaster telemetry.
+# This workflow only reads data from the Bing Webmaster API (traffic, queries, pages, and submission quota).
+
+name: Bing telemetry
+
+on:
+  workflow_dispatch:
+  # Weekly Monday 06:15 UTC, just after the Search Console job — this job only reads data.
+  schedule:
+    - cron: '15 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  telemetry:
+    name: Fetch Bing Webmaster telemetry
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Bing Webmaster telemetry script
+        working-directory: site
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          BING_WEBMASTER_API_KEY_2: ${{ secrets.BING_WEBMASTER_API_KEY_2 }}
+        run: node scripts/bing-telemetry.mjs
+
+      - name: Upload Bing Webmaster reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: bing-telemetry
+          path: site/reports/bing-telemetry-*.json
