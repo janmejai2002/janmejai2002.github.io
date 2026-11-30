@@ -31,6 +31,13 @@ import {
   plain,
   token,
 } from './lib/notion.mjs';
+import {
+  cadenceStatus,
+  hoursSince,
+  isRepairSelfTest,
+  newestPublishMs,
+  queueCounts,
+} from './lib/cadence.mjs';
 import { AUTO_TRACKS, REPAIR, routeFailure } from '../harness/registry.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -173,15 +180,10 @@ if (notionUp) {
       fix: needsRev.length ? 'Fix the text in Notion (never relax the build cap), then set Draft Status back to Draft Ready / Approved.' : '',
     });
 
-    // The Conductor's one-click repair self-test (gas/RepairTest.js) files a row
-    // titled "TEST <timestamp> Repair loop check" into Production on purpose and
-    // leaves its dry-run report in Blocked Reason. It is a fixture, not content,
-    // so it must never read as a stalled article.
-    const isRepairSelfTest = (p) => /^TEST\b.*Repair loop check/i.test(name(p));
-
     // A Blocked Reason on a row that is NOT Needs Revision is the pipeline
     // telling you a post that passed every content gate still did not go live —
     // a failed build, a URL that never came up, a stuck poll.
+    // (Repair self-test fixtures from gas/RepairTest.js are skipped by isRepairSelfTest.)
     const stalled = prodRows.filter((p) => reason(p) && dstatus(p) !== 'Needs Revision' && !isRepairSelfTest(p));
     add({
       id: 'production-blocked-reason',
@@ -197,22 +199,16 @@ if (notionUp) {
     // watches a draft; this one watches the *blog*. A dead writer task, a poll
     // that never fires, or a quiet deploy leaves no row behind to complain, so
     // the only evidence is how long it has been since anything went live.
-    const published = prodRows.filter((p) => dstatus(p) === 'Published');
-    const dateOf = (p) => {
-      const d = p.properties['Publish Date']?.date?.start;
-      return d ? new Date(d).getTime() : new Date(p.last_edited_time).getTime();
-    };
-    const lastPublish = published.length ? Math.max(...published.map(dateOf)) : 0;
-    const ageH = lastPublish ? (Date.now() - lastPublish) / 3.6e6 : Infinity;
-    const ready = prodRows.filter((p) => ['Draft Ready', 'Approved'].includes(dstatus(p))).length;
-    const researching = prodRows.filter((p) => !isRepairSelfTest(p) && ['Queued', 'Researching', 'Writing'].includes(dstatus(p))).length;
-    const cadence = !lastPublish || ageH >= 50 ? 'fail' : ageH >= 26 ? 'warn' : 'ok';
+    const lastPublish = newestPublishMs(prodRows);
+    const ageH = hoursSince(lastPublish);
+    const q = queueCounts(prodRows);
+    const cadence = cadenceStatus(ageH);
     add({
       id: 'cadence',
       title: 'Cadence — last article that went live',
       status: cadence,
       detail: lastPublish
-        ? `${new Date(lastPublish).toISOString().slice(0, 16).replace('T', ' ')}Z · ${Math.round(ageH)}h ago · queue: ${ready} ready, ${researching} drafting, ${needsRev.length} needs revision`
+        ? `${new Date(lastPublish).toISOString().slice(0, 16).replace('T', ' ')}Z · ${Math.round(ageH)}h ago · queue: ${q.ready} ready, ${q.drafting} drafting, ${q.needsRevision} needs revision`
         : 'no Published row carries a date',
       fix:
         cadence === 'ok'
