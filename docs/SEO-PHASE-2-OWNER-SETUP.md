@@ -6,6 +6,7 @@ This runbook covers the manual account and credential steps required to move `ht
 
 | Step | Account | Time Estimate | What It Unlocks |
 |---|---|---|---|
+| Part 0: Google Cloud project housekeeping | Google Cloud | ~20 min | Frees or avoids using a project slot before Part A |
 | Part A: GSC Service Account | Google Cloud + Search Console | ~10 min | Unattended Search Analytics & URL Inspection API access |
 | Part B: Bing Webmaster API Key | Bing Webmaster Tools | ~5 min | Programmatic Bing search stats & Copilot/ChatGPT grounding counts |
 | Part C: Cloudflare Free (Optional) | Cloudflare + Domain Registrar | ~15 min | `AI Crawl Control` bot counts, edge caching, Full (strict) SSL |
@@ -22,6 +23,11 @@ This runbook covers the manual account and credential steps required to move `ht
 | Google Cloud — Enable Search Console API (one-click) | [Enable API flow](https://console.cloud.google.com/apis/enableflow?apiid=searchconsole.googleapis.com) (requires signed-in Google session) |
 | Google Cloud — Search Console API library | [API library page](https://console.cloud.google.com/apis/library/searchconsole.googleapis.com) (requires signed-in Google session) |
 | Google Cloud — Service accounts | [IAM & Admin → Service Accounts](https://console.cloud.google.com/iam-admin/serviceaccounts) (requires signed-in Google session) |
+| Google Cloud — IAM & Admin Settings | [IAM & Admin → Settings](https://console.cloud.google.com/iam-admin/settings) (requires signed-in Google session) |
+| Google Cloud — Manage resources | [IAM & Admin → Manage resources](https://console.cloud.google.com/iam-admin/projects) (requires signed-in Google session) |
+| Google Cloud — Secret Manager | [Security → Secret Manager](https://console.cloud.google.com/security/secret-manager) (requires signed-in Google session) |
+| Google Cloud — Cloud Shell | [console.cloud.google.com/cloudshell](https://console.cloud.google.com/cloudshell) (requires signed-in Google session) |
+| Google Cloud — Project quota support | [Project quota support](https://support.google.com/cloud/answer/6330231) (requires signed-in Google session) |
 | Bing Webmaster Tools — Console | [bing.com/webmasters](https://www.bing.com/webmasters) (requires signed-in Microsoft/Google/Facebook session) |
 | Bing Webmaster Tools — API Access | [Settings → API Access](https://www.bing.com/webmasters/apiapplication) (requires signed-in Bing session) |
 | Cloudflare — Add site | [Add site](https://dash.cloudflare.com/?to=/:account/add-site) (requires signed-in Cloudflare dashboard) |
@@ -29,6 +35,40 @@ This runbook covers the manual account and credential steps required to move `ht
 | GitHub — Repository Actions secrets | [Settings → Secrets and variables → Actions](https://github.com/janmejai2002/janmejai2002.github.io/settings/secrets/actions) (requires signed-in GitHub session; 404s otherwise) |
 | GitHub — Repository Pages settings | [Settings → Pages](https://github.com/janmejai2002/janmejai2002.github.io/settings/pages) (requires signed-in GitHub session; 404s otherwise) |
 | Google AI Studio — API keys | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (requires signed-in Google session) |
+
+---
+
+## Part 0 — If you are at the Google Cloud project limit
+
+> [!WARNING]
+> **Shutting down a project does NOT free a slot today.**
+> A project continues to count toward your project quota until it is **permanently deleted**, which happens **30 days** after you shut it down. If your goal is to run Part A now, the fastest route is **not** deletion: use an existing project. Part A needs only one project with the Search Console API enabled — creating a new project is optional, not required. Deletion is the right move only for projects you genuinely no longer need, and it pays off in 30 days.
+
+**Three ways out, in order of speed:**
+1. **Reuse an existing project (fastest):** Open the [New Project page](https://console.cloud.google.com/projectcreate) to see how many projects you have remaining, or select an existing project directly in Part A and enable the Search Console API there.
+2. **Request a quota increase:** Request a higher project limit through Cloud support via [Google Cloud project quota support](https://support.google.com/cloud/answer/6330231) (see [Resource Manager limits](https://docs.cloud.google.com/resource-manager/docs/limits) and [IAM & Admin Quotas](https://console.cloud.google.com/iam-admin/quotas)).
+3. **Shut down truly unused projects and wait out the 30 days:** Audit what is inside each candidate first (see [Deleting and restoring projects](https://docs.cloud.google.com/resource-manager/docs/delete-restore-projects)).
+
+**Pre-deletion audit (export before shutting anything down):**
+- [ ] **Enabled APIs:** `gcloud services list --enabled --project PROJECT_ID` — records active services so you know what relies on the project.
+- [ ] **Service accounts:** `gcloud iam service-accounts list --project PROJECT_ID` (download any key still needed with `gcloud iam service-accounts keys create key.json --iam-account SA_EMAIL`) — prevents losing automation credentials.
+- [ ] **API keys:** `gcloud services api-keys list --project PROJECT_ID` — identifies API keys that will stop working after shutdown.
+- [ ] **Secret Manager values:** `gcloud secrets list --project PROJECT_ID` then `gcloud secrets versions access latest --secret SECRET_NAME --project PROJECT_ID` (or check [Secret Manager](https://console.cloud.google.com/security/secret-manager)) — exports secret payloads, which cannot be recovered after permanent deletion.
+- [ ] **Cloud Storage buckets:** `gcloud storage cp --recursive gs://BUCKET ./backup/BUCKET` (or inspect [Cloud Storage](https://console.cloud.google.com/storage/browser)) — backs up bucket data before early purge.
+- [ ] **Billing and live OAuth clients:** Review [Billing](https://console.cloud.google.com/billing) for active charges and confirm no live app depends on an **OAuth** client in the project. OAuth client IDs and secrets live only inside the project and **cannot be exported** (moving one requires creating a new OAuth client and updating the app).
+
+**Shut down or restore within 30 days:**
+- [ ] **Shut down an unused project:** In Console via [IAM & Admin > Settings](https://console.cloud.google.com/iam-admin/settings) (`select project > Shut down > type the project ID > Shut down anyway`) or [Manage resources](https://console.cloud.google.com/iam-admin/projects) (`select project > Delete > type the project ID > Shut down`), or in [Cloud Shell](https://console.cloud.google.com/cloudshell) via [`gcloud projects delete`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/delete) (`gcloud projects delete PROJECT_ID`). Track status with `gcloud projects describe PROJECT_ID` (`lifecycleState: DELETE_REQUESTED`).
+- [ ] **Restore within 30 days (if needed):** In Console via [Manage resources](https://console.cloud.google.com/iam-admin/projects) (`Project picker > select the organization > "Resources pending deletion" > Restore`), or via [`gcloud projects undelete`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/undelete) (`gcloud projects undelete PROJECT_ID`).
+
+**Shutdown and restore caveats:**
+- **Billing:** Billing is disconnected on shutdown and is **not** automatically re-linked after a restore.
+- **Cloud Storage:** Buckets may be purged sooner than 30 days (7 days with soft delete, or immediately if soft delete is off); do not rely on the recovery window for bucket data.
+- **OAuth & service recovery:** After a restore, OAuth clients can take 1 to 3 days to work again, and other services up to 36 hours.
+- **Project ID permanence:** Once a project is permanently deleted, that project ID can never be used again.
+- **Project liens:** Project liens can block deletion until removed.
+
+**Done when:** You have either reused an existing project (or confirmed remaining quota on the [New Project page](https://console.cloud.google.com/projectcreate)), requested a quota increase, or audited and shut down unused projects.
 
 ---
 
