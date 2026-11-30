@@ -18,6 +18,7 @@ import { routeFailure, REPAIR } from './registry.mjs';
 import { normalizeProse, liftArtworkSvg } from '../scripts/lib/prose.mjs';
 import { gateSheetDraft } from '../scripts/lib/gate.mjs';
 import { verifyRepair, rejectedAttempts } from '../scripts/lib/repair.mjs';
+import { parseHeader } from '../scripts/lib/header.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => readFileSync(join(here, 'fixtures', name), 'utf8');
@@ -296,3 +297,74 @@ test('liftArtworkSvg: rejects a truncated SVG that ends before </svg>', () => {
   assert.equal(warns.length, 1);
   assert.match(warns[0], /malformed SVG:.*<\/svg>/);
 });
+
+// ── Notion header parsing (5c5d011 regression guard) ─────────────────────────
+
+const block = (type, text, extra = {}) => ({
+  id: extra.id ?? 'id',
+  type,
+  ...extra,
+  [type]: { rich_text: text === null ? [] : [{ plain_text: text }] },
+});
+
+test('parseHeader: quote-only header extracts description and slug and leaves trailing body', async () => {
+  const quote = block('quote', '**Meta description:** Why evals drift in CI.\n**Slug:** evals-drift-ci');
+  const h2 = block('heading_2', 'Executive TL;DR');
+  const p = block('paragraph', 'Body opening.');
+  const res = await parseHeader([quote, h2, p]);
+  assert.deepEqual(res.header, {
+    description: 'Why evals drift in CI.',
+    slug: 'evals-drift-ci',
+  });
+  assert.deepEqual(res.body, [h2, p]);
+});
+
+test('parseHeader: consumes duplicated metadata paragraphs after a quote (5c5d011 regression)', async () => {
+  const quote = block('quote', '**Meta description:** Hybrid retrieval with BM25 and agents.\n**Slug:** bm25-to-agentic-rag');
+  const dupMeta = block('paragraph', 'Meta description: Hybrid retrieval with BM25 and agents.');
+  const dupSlug = block('paragraph', '**Slug:** bm25-to-agentic-rag');
+  const dupQuestion = block('paragraph', 'Reader Question: When does BM25 still beat dense vectors?');
+  const h2 = block('heading_2', 'Executive TL;DR');
+  const p = block('paragraph', 'First real paragraph.');
+  const res = await parseHeader([quote, dupMeta, dupSlug, dupQuestion, h2, p]);
+  assert.deepEqual(res.header, {
+    description: 'Hybrid retrieval with BM25 and agents.',
+    slug: 'bm25-to-agentic-rag',
+  });
+  assert.deepEqual(res.body, [h2, p]);
+});
+
+test('parseHeader: genuine opening paragraph starting "Meta description is ..." stays in body', async () => {
+  const quote = block('quote', 'Meta description: Short summary.\nSlug: short-summary');
+  const intro = block('paragraph', 'Meta description is often treated as an afterthought by engineering teams.');
+  const res = await parseHeader([quote, intro]);
+  assert.deepEqual(res.header, { description: 'Short summary.', slug: 'short-summary' });
+  assert.deepEqual(res.body, [intro]);
+});
+
+test('parseHeader: reads child blocks via getChildren when has_children is true', async () => {
+  const callout = block('callout', 'Meta description: Child block test.', { id: 'callout-1', has_children: true });
+  const h2 = block('heading_2', 'Executive TL;DR');
+  const seen = [];
+  const getChildren = async (id) => {
+    seen.push(id);
+    return [block('paragraph', 'Slug: from-child-block')];
+  };
+  const res = await parseHeader([callout, h2], getChildren);
+  assert.deepEqual(seen, ['callout-1']);
+  assert.deepEqual(res.header, { description: 'Child block test.', slug: 'from-child-block' });
+  assert.deepEqual(res.body, [h2]);
+});
+
+test('parseHeader: missing labels return nulls without throwing', async () => {
+  const quoteWithoutLabels = block('quote', 'Just an epigraph with no metadata labels.');
+  const p = block('paragraph', 'Opening.');
+  const withQuote = await parseHeader([quoteWithoutLabels, p]);
+  assert.deepEqual(withQuote.header, { description: null, slug: null });
+  assert.deepEqual(withQuote.body, [p]);
+
+  const noHeader = await parseHeader([p]);
+  assert.deepEqual(noHeader.header, null);
+  assert.deepEqual(noHeader.body, [p]);
+});
+
