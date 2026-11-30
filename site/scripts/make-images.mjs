@@ -62,6 +62,7 @@ import { existsSync } from 'node:fs';
 const newArtOnly = process.argv.includes('--new-art-only');
 
 const artFiles = readdirSync(artSrc).filter((f) => f.endsWith('.svg'));
+const artFailures = [];
 for (const file of artFiles) {
   const slug = basename(file, '.svg');
   if (
@@ -71,15 +72,29 @@ for (const file of artFiles) {
   ) {
     continue;
   }
-  const svg = readFileSync(join(artSrc, file), 'utf8');
-  if (/(?:fill|stroke)="#/i.test(svg)) {
-    throw new Error(`${file} hardcodes a hex colour — use a {{token}} (docs/ARTWORK.md)`);
+  const srcPath = join(artSrc, file);
+  try {
+    const svg = readFileSync(srcPath, 'utf8');
+    if (/(?:fill|stroke)="#/i.test(svg)) {
+      throw new Error(`${file} hardcodes a hex colour — use a {{token}} (docs/ARTWORK.md)`);
+    }
+    for (const theme of ['light', 'dark']) {
+      const buf = await renderArt(paint(svg, theme), 1600, 900);
+      writeFileSync(join(artOut, `${slug}-${theme}.webp`), buf);
+      console.log(`art/${slug}-${theme}.webp`.padEnd(46) + `${(buf.length / 1024).toFixed(1)} KB`);
+    }
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    console.error(`ERROR rendering ${srcPath}: ${detail}`);
+    artFailures.push({ file, srcPath, detail });
   }
-  for (const theme of ['light', 'dark']) {
-    const buf = await renderArt(paint(svg, theme), 1600, 900);
-    writeFileSync(join(artOut, `${slug}-${theme}.webp`), buf);
-    console.log(`art/${slug}-${theme}.webp`.padEnd(46) + `${(buf.length / 1024).toFixed(1)} KB`);
-  }
+}
+
+if (artFailures.length) {
+  console.error(
+    `\nmake-images: ${artFailures.length} artwork source(s) failed: ${artFailures.map((f) => f.file).join(', ')}`
+  );
+  process.exit(1);
 }
 
 // ---- fixed assets ----------------------------------------------------------

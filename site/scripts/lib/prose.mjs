@@ -41,6 +41,225 @@ export function liftArtworkBrief(markdown) {
   return { markdown: rest + '\n', brief: brief || null };
 }
 
+const XML_NAME_RE = /[A-Za-z_][\w:.-]*/y;
+
+function matchXmlName(str, pos) {
+  XML_NAME_RE.lastIndex = pos;
+  const m = XML_NAME_RE.exec(str);
+  return m ? m[0] : null;
+}
+
+/**
+ * Skips a <!DOCTYPE ...> declaration starting at `pos`, handling quoted
+ * strings and an optional internal subset `[ ... ]`. Returns the index just
+ * past the closing `>`, or -1 if unclosed.
+ */
+function skipDoctype(str, pos) {
+  const n = str.length;
+  let j = pos + 9; // after "<!DOCTYPE"
+  let quote = null;
+  let depth = 0;
+  while (j < n) {
+    const ch = str[j];
+    if (quote) {
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === '[') {
+      depth++;
+    } else if (ch === ']' && depth > 0) {
+      depth--;
+    } else if (ch === '>' && depth === 0) {
+      return j + 1;
+    }
+    j++;
+  }
+  return -1;
+}
+
+/** True when `svg` starts with an <svg> element after any XML prolog. */
+function hasSvgStart(svg) {
+  const n = svg.length;
+  let i = 0;
+  while (i < n) {
+    while (i < n && /\s/.test(svg[i])) i++;
+    if (svg.startsWith('<?', i)) {
+      const end = svg.indexOf('?>', i + 2);
+      if (end === -1) return false;
+      i = end + 2;
+    } else if (svg.startsWith('<!--', i)) {
+      const end = svg.indexOf('-->', i + 4);
+      if (end === -1) return false;
+      i = end + 3;
+    } else if (svg.startsWith('<!DOCTYPE', i) && /[\s[>]/.test(svg[i + 9] || '')) {
+      const end = skipDoctype(svg, i);
+      if (end === -1) return false;
+      i = end;
+    } else {
+      return /^<svg(?=$|[\s/>])/.test(svg.slice(i, i + 5));
+    }
+  }
+  return false;
+}
+
+/**
+ * Dependency-free XML well-formedness check for lifted artwork SVGs.
+ *
+ * Nov-2026 incident guard: a writer-generated SVG with an unclosed <circle>
+ * passed liftArtworkSvg() and crashed Sharp (libxml2) inside make-images.mjs,
+ * taking down the entire "Publish from Notion" batch including healthy drafts.
+ * Catching malformed XML here lets the caller fall back to deterministic art
+ * and emit the existing G-ART warning instead of poisoning the render step.
+ *
+ * Never throws; returns null when well-formed or a human-readable reason.
+ */
+function checkSvgXml(svg) {
+  try {
+    const n = svg.length;
+    const stack = [];
+    let sawRoot = false;
+    let rootClosed = false;
+    let i = 0;
+
+    while (i < n) {
+      const lt = svg.indexOf('<', i);
+      if (lt === -1) {
+        if (/\S/.test(svg.slice(i))) {
+          return sawRoot
+            ? 'malformed SVG: trailing content after </svg>'
+            : 'malformed SVG: unexpected content before <svg>';
+        }
+        break;
+      }
+      if (lt > i && stack.length === 0 && /\S/.test(svg.slice(i, lt))) {
+        return sawRoot
+          ? 'malformed SVG: trailing content after </svg>'
+          : 'malformed SVG: unexpected content before <svg>';
+      }
+      i = lt;
+
+      if (svg.startsWith('<!--', i)) {
+        const close = svg.indexOf('-->', i + 4);
+        if (close === -1) return 'malformed SVG: unclosed comment';
+        i = close + 3;
+        continue;
+      }
+      if (svg.startsWith('<![CDATA[', i)) {
+        if (stack.length === 0) return 'malformed SVG: CDATA outside root element';
+        const close = svg.indexOf(']]>', i + 9);
+        if (close === -1) return 'malformed SVG: unclosed CDATA section';
+        i = close + 3;
+        continue;
+      }
+      if (svg.startsWith('<?', i)) {
+        const close = svg.indexOf('?>', i + 2);
+        if (close === -1) return 'malformed SVG: unclosed processing instruction';
+        i = close + 2;
+        continue;
+      }
+      if (svg.startsWith('<!DOCTYPE', i) && /[\s[>]/.test(svg[i + 9] || '')) {
+        const end = skipDoctype(svg, i);
+        if (end === -1) return 'malformed SVG: unclosed <!DOCTYPE>';
+        i = end;
+        continue;
+      }
+      if (svg.startsWith('<!', i)) {
+        return 'malformed SVG: invalid declaration';
+      }
+      if (svg.startsWith('</', i)) {
+        const tag = matchXmlName(svg, i + 2);
+        if (!tag) return 'malformed SVG: invalid closing tag';
+        let j = i + 2 + tag.length;
+        while (j < n && /\s/.test(svg[j])) j++;
+        if (j >= n || svg[j] !== '>') return `malformed SVG: invalid closing </${tag}>`;
+        if (stack.length === 0) return `malformed SVG: unexpected closing </${tag}>`;
+        const top = stack.pop();
+        if (top !== tag) return `malformed SVG: </${tag}> closes <${top}>`;
+        if (stack.length === 0) rootClosed = true;
+        i = j + 1;
+        continue;
+      }
+
+      if (rootClosed) return 'malformed SVG: multiple root elements';
+      const tag = matchXmlName(svg, i + 1);
+      if (!tag) return 'malformed SVG: invalid start tag';
+      let j = i + 1 + tag.length;
+      if (j < n && !/[\s/>]/.test(svg[j])) {
+        return `malformed SVG: unclosed <${tag}>`;
+      }
+
+      const seenAttrs = new Set();
+      let selfClosing = false;
+      let closed = false;
+      while (j < n) {
+        while (j < n && /\s/.test(svg[j])) j++;
+        if (j >= n) return `malformed SVG: unclosed <${tag}>`;
+        if (svg[j] === '>') {
+          j++;
+          closed = true;
+          break;
+        }
+        if (svg[j] === '/') {
+          if (svg[j + 1] === '>') {
+            selfClosing = true;
+            j += 2;
+            closed = true;
+            break;
+          }
+          return `malformed SVG: unclosed <${tag}>`;
+        }
+        if (svg[j] === '<') {
+          return `malformed SVG: unclosed <${tag}>`;
+        }
+
+        const attrName = matchXmlName(svg, j);
+        if (!attrName) return `malformed SVG: malformed attribute in <${tag}>`;
+        if (seenAttrs.has(attrName)) return `malformed SVG: duplicate attribute ${attrName} in <${tag}>`;
+        seenAttrs.add(attrName);
+        j += attrName.length;
+
+        while (j < n && /\s/.test(svg[j])) j++;
+        if (svg[j] !== '=') return `malformed SVG: missing '=' in <${tag}>`;
+        j++;
+        while (j < n && /\s/.test(svg[j])) j++;
+
+        if (j >= n || (svg[j] !== '"' && svg[j] !== "'")) {
+          return `malformed SVG: unquoted attribute in <${tag}>`;
+        }
+        const quote = svg[j++];
+        while (j < n && svg[j] !== quote) {
+          if (svg[j] === '<') return `malformed SVG: unclosed <${tag}>`;
+          j++;
+        }
+        if (j >= n) return `malformed SVG: unclosed <${tag}>`;
+        j++;
+        if (j < n && !/[\s/>]/.test(svg[j])) {
+          return `malformed SVG: missing space between attributes in <${tag}>`;
+        }
+      }
+      if (!closed) return `malformed SVG: unclosed <${tag}>`;
+
+      if (!sawRoot) {
+        sawRoot = true;
+        if (tag !== 'svg') return `malformed SVG: unexpected root <${tag}>`;
+      }
+      if (!selfClosing) stack.push(tag);
+      else if (stack.length === 0) rootClosed = true;
+      i = j;
+    }
+
+    if (!sawRoot) return 'malformed SVG: missing <svg> root element';
+    if (stack.length > 0) {
+      const top = stack[stack.length - 1];
+      if (stack.length === 1 && top === 'svg') return 'malformed SVG: missing closing </svg>';
+      return `malformed SVG: unclosed <${top}>`;
+    }
+    return null;
+  } catch (err) {
+    return `malformed SVG: ${err?.message || 'parse error'}`;
+  }
+}
+
 /**
  * Lifts a trailing "## Artwork SVG" section out of the article body.
  *
@@ -76,7 +295,7 @@ export function liftArtworkSvg(markdown, warn, slug = null) {
   // Validate here, with a reason, rather than letting make-images throw later
   // inside a CI run nobody is watching.
   const reasons = [];
-  if (!svg || !svg.startsWith('<svg')) reasons.push('no <svg> code block');
+  if (!svg || !hasSvgStart(svg)) reasons.push('no <svg> code block');
   else {
     if (!svg.includes('{{paper}}')) reasons.push('no {{paper}} ground token');
     if (/(?:fill|stroke)="#/i.test(svg)) reasons.push('hardcodes a hex colour');
@@ -104,6 +323,12 @@ export function liftArtworkSvg(markdown, warn, slug = null) {
         }
       }
     }
+
+    // Nov-2026 incident guard: verify the SVG is well-formed XML before it ever
+    // reaches Sharp/libxml2 inside make-images.mjs, where one bad plate would
+    // crash the whole publish batch.
+    const xmlReason = checkSvgXml(svg);
+    if (xmlReason) reasons.push(xmlReason);
   }
   if (!alt) reasons.push('no "Alt:" line');
 

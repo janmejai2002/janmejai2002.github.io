@@ -15,7 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkArticle, formatFindings, RULES_VERSION, RULES_STAMP_RE } from './rules.mjs';
 import { routeFailure, REPAIR } from './registry.mjs';
-import { normalizeProse } from '../scripts/lib/prose.mjs';
+import { normalizeProse, liftArtworkSvg } from '../scripts/lib/prose.mjs';
 import { gateSheetDraft } from '../scripts/lib/gate.mjs';
 import { verifyRepair, rejectedAttempts } from '../scripts/lib/repair.mjs';
 
@@ -209,4 +209,90 @@ test('the one-click repair test article has exactly one fix to make, in one sect
   const plan = plain(GAS.sectionPlan_(['G-ASCII', 'G-STYLE'], JSON.parse(findingsJson(findings)), draft));
   assert.deepEqual(plan.map((s) => s.heading), [ARCH]);
   assert.equal(typeof GAS.startRepairTest, 'function');
+});
+
+// ── Artwork SVG XML well-formedness (Nov-2026 incident guard) ────────────────
+
+const wrapArt = (svg, alt = 'Geometric plate on warm paper.') =>
+  `Body paragraph.\n\n## Artwork SVG\n\nAlt: ${alt}\n\n\`\`\`svg\n${svg}\n\`\`\`\n`;
+
+test('liftArtworkSvg: accepts a valid 1600x900 SVG with palette tokens', () => {
+  const svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">',
+    '  <rect width="1600" height="900" fill="{{paper}}"/>',
+    '  <g stroke="{{ink}}" fill="none">',
+    '    <circle cx="800" cy="450" r="180" stroke="{{mizu}}"/>',
+    '  </g>',
+    '</svg>',
+  ].join('\n');
+  const warns = [];
+  const res = liftArtworkSvg(wrapArt(svg), (w) => warns.push(w));
+  assert.equal(res.svg, svg);
+  assert.equal(res.alt, 'Geometric plate on warm paper.');
+  assert.equal(res.markdown, 'Body paragraph.\n');
+  assert.deepEqual(warns, []);
+});
+
+test('liftArtworkSvg: rejects an SVG with an unclosed <circle> start tag', () => {
+  const svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">',
+    '  <rect width="1600" height="900" fill="{{paper}}"/>',
+    '  <circle cx="800" cy="450" r="180" fill="{{mizu}}"',
+    '  <line x1="100" y1="450" x2="1500" y2="450" stroke="{{ink}}"/>',
+    '</svg>',
+  ].join('\n');
+  const warns = [];
+  const res = liftArtworkSvg(wrapArt(svg), (w) => warns.push(w));
+  assert.equal(res.svg, null);
+  assert.equal(res.alt, null);
+  assert.equal(res.markdown, 'Body paragraph.\n');
+  assert.equal(warns.length, 1);
+  assert.match(warns[0], /malformed SVG:.*circle/i);
+});
+
+test('liftArtworkSvg: rejects an SVG with a mismatched closing tag', () => {
+  const svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">',
+    '  <rect width="1600" height="900" fill="{{paper}}"/>',
+    '  <circle cx="800" cy="450" r="180" fill="{{mizu}}"></rect>',
+    '</svg>',
+  ].join('\n');
+  const warns = [];
+  const res = liftArtworkSvg(wrapArt(svg), (w) => warns.push(w));
+  assert.equal(res.svg, null);
+  assert.equal(res.alt, null);
+  assert.equal(warns.length, 1);
+  assert.match(warns[0], /malformed SVG:.*<\/rect> closes <circle>/);
+});
+
+test('liftArtworkSvg: allows XML PI, DOCTYPE, comments, CDATA, self-closing tags, and > or / in quoted attrs', () => {
+  const svg = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">',
+    '<!-- Plate with special XML constructs: <not-a-tag> -->',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" data-expr="a > b / c">',
+    '  <style><![CDATA[ .mark { fill: {{ink}}; } /* <ignored> > / */ ]]></style>',
+    '  <rect width="1600" height="900" fill="{{paper}}"/>',
+    '  <circle cx="800" cy="450" r="120" fill="{{mizu}}" />',
+    '</svg>',
+  ].join('\n');
+  const warns = [];
+  const res = liftArtworkSvg(wrapArt(svg), (w) => warns.push(w));
+  assert.equal(res.svg, svg);
+  assert.equal(res.alt, 'Geometric plate on warm paper.');
+  assert.deepEqual(warns, []);
+});
+
+test('liftArtworkSvg: rejects a truncated SVG that ends before </svg>', () => {
+  const svg = [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">',
+    '  <rect width="1600" height="900" fill="{{paper}}"/>',
+    '  <circle cx="800" cy="450" r="120" fill="{{mizu}}"/>',
+  ].join('\n');
+  const warns = [];
+  const res = liftArtworkSvg(wrapArt(svg), (w) => warns.push(w));
+  assert.equal(res.svg, null);
+  assert.equal(res.alt, null);
+  assert.equal(warns.length, 1);
+  assert.match(warns[0], /malformed SVG:.*<\/svg>/);
 });
