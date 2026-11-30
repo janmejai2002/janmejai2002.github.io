@@ -15,6 +15,16 @@ on:
         type: boolean
         required: false
         default: false
+      model:
+        description: 'Gemini model (leave empty for the script default)'
+        type: string
+        required: false
+        default: ''
+      limit:
+        description: 'Probe only the first N prompts (0 = all)'
+        type: string
+        required: false
+        default: ''
 
 concurrency:
   group: geo-probe
@@ -43,12 +53,17 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run }}
+          GEO_PROBE_MODEL: ${{ inputs.model }}
+          GEO_PROBE_LIMIT: ${{ inputs.limit }}
         run: |
+          args=()
           if [ "${DRY_RUN}" = "true" ]; then
-            node site/scripts/geo-probe.mjs --dry-run
-          else
-            node site/scripts/geo-probe.mjs
+            args+=("--dry-run")
           fi
+          if [ -n "${GEO_PROBE_LIMIT}" ] && [ "${GEO_PROBE_LIMIT}" != "0" ]; then
+            args+=("--limit=${GEO_PROBE_LIMIT}")
+          fi
+          node site/scripts/geo-probe.mjs "${args[@]}"
 
       - name: Commit updated citations CSV
         run: |
