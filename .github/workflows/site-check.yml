@@ -36,3 +36,19 @@ jobs:
       - name: Run production build and all quality gates
         run: npm run build
         working-directory: site
+
+      - name: Validate JSON-LD schema
+        run: node scripts/check-schema.mjs
+        working-directory: site
+
+      - name: Check links in built HTML
+        uses: lycheeverse/lychee-action@v2
+        # TODO(plan-next): flip to blocking once the pre-existing broken links are fixed
+        continue-on-error: true
+        with:
+          args: '--no-progress --offline site/dist/**/*.html'
+
+      - name: Validate built HTML
+        run: npx --yes html-validate@8 "site/dist/**/*.html"
+        # TODO(plan-next): flip to blocking once the pre-existing broken links are fixed
+        continue-on-error: true
