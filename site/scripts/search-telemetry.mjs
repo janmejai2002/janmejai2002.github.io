@@ -17,12 +17,16 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DEFAULT_SITE = 'sc-domain:janmejai.in';
+export const DEFAULT_CANDIDATE_SITES = [
+  'sc-domain:janmejai.in',
+  'https://janmejai2002.github.io/',
+];
 const DEFAULT_DAYS = 28;
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const GSC_SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
 
-export function parseArgs(argv) {
-  let site = DEFAULT_SITE;
+export function parseArgsWithSites(argv) {
+  const rawSites = [];
   let days = DEFAULT_DAYS;
   let dryRun = false;
 
@@ -31,10 +35,14 @@ export function parseArgs(argv) {
     if (arg === '--dry-run') {
       dryRun = true;
     } else if (arg.startsWith('--site=')) {
-      site = arg.slice('--site='.length);
+      const value = arg.slice('--site='.length);
+      if (!value) throw new Error('--site must not be empty');
+      rawSites.push(value);
     } else if (arg === '--site') {
       if (i + 1 >= argv.length) throw new Error('--site requires a value');
-      site = argv[++i];
+      const value = argv[++i];
+      if (!value) throw new Error('--site must not be empty');
+      rawSites.push(value);
     } else if (arg.startsWith('--days=')) {
       days = Number(arg.slice('--days='.length));
     } else if (arg === '--days') {
@@ -45,13 +53,18 @@ export function parseArgs(argv) {
     }
   }
 
-  if (!site) {
-    throw new Error('--site must not be empty');
-  }
   if (!Number.isInteger(days) || days <= 0) {
     throw new Error('--days must be a positive integer');
   }
 
+  const sites = [...new Set(rawSites)];
+  const site = rawSites.length > 0 ? rawSites[rawSites.length - 1] : DEFAULT_SITE;
+
+  return { site, sites, explicit: sites.length > 0, days, dryRun };
+}
+
+export function parseArgs(argv) {
+  const { site, days, dryRun } = parseArgsWithSites(argv);
   return { site, days, dryRun };
 }
 
@@ -195,17 +208,26 @@ export function formatTelemetryReport(data, { site, startDate, endDate, days }) 
   return lines.join('\n');
 }
 
-export async function run(argv = process.argv.slice(2), env = process.env, fetchImpl = fetch) {
-  const { site, days, dryRun } = parseArgs(argv);
+export async function run(
+  argv = process.argv.slice(2),
+  env = process.env,
+  fetchImpl = fetch,
+  options = {},
+) {
+  const { site, sites: explicitSites, explicit, days, dryRun } = parseArgsWithSites(argv);
+  const candidateSites = explicit ? explicitSites : [...DEFAULT_CANDIDATE_SITES];
   const serviceAccount = parseServiceAccount(env.GSC_SA_JSON);
   const { startDate, endDate } = computeDateRange(days);
   const { header, jwt } = createServiceJwt(serviceAccount);
 
   if (dryRun) {
     console.log(`Site: ${site}`);
+    if (candidateSites.length > 1) {
+      console.log(`Candidate sites: ${candidateSites.join(', ')}`);
+    }
     console.log(`Date range (UTC): ${startDate} .. ${endDate}`);
     console.log(`JWT header: ${JSON.stringify(header)}`);
-    return { dryRun: true, site, startDate, endDate, header };
+    return { dryRun: true, site, sites: candidateSites, startDate, endDate, header };
   }
 
   const tokenData = await postOrFail(
@@ -233,43 +255,106 @@ export async function run(argv = process.argv.slice(2), env = process.env, fetch
     'List Search Console properties',
     fetchImpl,
   );
-  const visible = (sitesData?.siteEntry ?? []).map((s) => `${s.siteUrl} (${s.permissionLevel})`);
+  const visibleEntries = sitesData?.siteEntry ?? [];
+  const visible = visibleEntries.map((s) => `${s.siteUrl} (${s.permissionLevel})`);
   console.log('Properties visible to this service account:');
-  for (const line of visible) console.log(`  - ${line}`);
-  if (!visible.some((line) => line.startsWith(site))) {
-    throw new Error(`The service account cannot see "${site}". Add its client_email in Search Console > Settings > Users and permissions.`);
+  if (visible.length === 0) {
+    console.log('  (none)');
+  } else {
+    for (const line of visible) console.log(`  - ${line}`);
   }
 
-  const queryUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`;
-  const analyticsData = await postOrFail(
-    queryUrl,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        startDate,
-        endDate,
-        dimensions: ['query'],
-        rowLimit: 25,
-        orderBy: [{ field: 'clicks', direction: 'descending' }],
-      }),
-    },
-    'Search Analytics query',
-    fetchImpl,
-  );
+  const visibleUrls = new Set(visibleEntries.map((s) => s.siteUrl));
+  const triedSites = [];
+  let chosen = null;
+  let firstVisibleFallback = null;
 
-  const report = formatTelemetryReport(analyticsData, { site, startDate, endDate, days });
+  for (const candidate of candidateSites) {
+    if (!visibleUrls.has(candidate)) {
+      triedSites.push({ site: candidate, visible: false, rowCount: 0 });
+      continue;
+    }
+
+    const queryUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(candidate)}/searchAnalytics/query`;
+    const analyticsData = await postOrFail(
+      queryUrl,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          startDate,
+          endDate,
+          dimensions: ['query'],
+          rowLimit: 25,
+          orderBy: [{ field: 'clicks', direction: 'descending' }],
+        }),
+      },
+      'Search Analytics query',
+      fetchImpl,
+    );
+
+    const rowCount = Array.isArray(analyticsData?.rows) ? analyticsData.rows.length : 0;
+    triedSites.push({ site: candidate, visible: true, rowCount });
+
+    if (!firstVisibleFallback) {
+      firstVisibleFallback = { site: candidate, data: analyticsData };
+    }
+    if (rowCount > 0) {
+      chosen = { site: candidate, data: analyticsData };
+      break;
+    }
+  }
+
+  if (!firstVisibleFallback) {
+    throw new Error(
+      `The service account cannot see any requested property (tried: ${candidateSites.join(', ')}). Add its client_email in Search Console > Settings > Users and permissions.`,
+    );
+  }
+
+  if (!chosen) {
+    chosen = firstVisibleFallback;
+    const summary = triedSites
+      .map((entry) => `${entry.site} [${entry.visible ? '0 rows' : 'not visible'}]`)
+      .join(', ');
+    console.log(
+      `WARNING: Google Search Console returned 0 rows across all properties tried (${summary}) — do not treat this as confirmed zero traffic.`,
+    );
+  }
+
+  const report = formatTelemetryReport(chosen.data, {
+    site: chosen.site,
+    startDate,
+    endDate,
+    days,
+  });
   console.log(report);
 
-  const outPath = resolve('reports', 'search-telemetry.json');
+  const payload = {
+    site: chosen.site,
+    startDate,
+    endDate,
+    fetchedAt: new Date().toISOString(),
+    triedSites,
+    ...chosen.data,
+  };
+  const outPath =
+    options.outPath ?? resolve(options.reportsDir ?? resolve('reports'), 'search-telemetry.json');
   mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, `${JSON.stringify(analyticsData, null, 2)}\n`, 'utf8');
+  writeFileSync(outPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
   console.log(`Raw response written to: ${outPath}`);
 
-  return { dryRun: false, site, startDate, endDate, outPath, data: analyticsData };
+  return {
+    dryRun: false,
+    site: chosen.site,
+    startDate,
+    endDate,
+    outPath,
+    data: payload,
+    triedSites,
+  };
 }
 
 const isMain =

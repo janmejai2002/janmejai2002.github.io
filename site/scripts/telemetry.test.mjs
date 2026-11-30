@@ -8,9 +8,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createVerify, generateKeyPairSync } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import {
+  DEFAULT_CANDIDATE_SITES,
   parseArgs as parseSearchArgs,
+  parseArgsWithSites,
   parseServiceAccount,
   computeDateRange,
   createServiceJwt,
@@ -28,6 +34,18 @@ import {
   parseBingDate,
   formatSiteReport,
 } from './bing-telemetry.mjs';
+
+import {
+  parseArgs as parseSummaryArgs,
+  discoverTelemetryInputs,
+  parseBingReports,
+  parseGscReports,
+  mergeTelemetryReports,
+  run as runTelemetrySummary,
+} from './telemetry-summary.mjs';
+
+const TEST_DIR = dirname(fileURLToPath(import.meta.url));
+const BASELINE_DIR = resolve(TEST_DIR, '..', '..', 'docs', 'telemetry', 'baseline');
 
 const { privateKey: TEST_PRIVATE_KEY, publicKey: TEST_PUBLIC_KEY } = generateKeyPairSync('rsa', {
   modulusLength: 2048,
@@ -360,4 +378,336 @@ test('neither telemetry script leaks service-account private keys or API keys in
   assert.equal(redacted.includes(fixtureApiKey), false);
   assert.equal(redacted.includes(encodeURIComponent(fixtureApiKey)), false);
   assert.match(redacted, /\[REDACTED\]/);
+});
+
+// ── search-telemetry.mjs multi-property fallback ─────────────────────────────
+
+test('search-telemetry parseArgsWithSites: repeatable --site and default candidate order', () => {
+  assert.deepEqual(DEFAULT_CANDIDATE_SITES, [
+    'sc-domain:janmejai.in',
+    'https://janmejai2002.github.io/',
+  ]);
+
+  assert.deepEqual(parseArgsWithSites([]), {
+    site: 'sc-domain:janmejai.in',
+    sites: [],
+    explicit: false,
+    days: 28,
+    dryRun: false,
+  });
+
+  assert.deepEqual(
+    parseArgsWithSites([
+      '--site=sc-domain:janmejai.in',
+      '--site',
+      'https://janmejai2002.github.io/',
+      '--site=sc-domain:janmejai.in',
+    ]),
+    {
+      site: 'sc-domain:janmejai.in',
+      sites: ['sc-domain:janmejai.in', 'https://janmejai2002.github.io/'],
+      explicit: true,
+      days: 28,
+      dryRun: false,
+    },
+  );
+});
+
+test('search-telemetry run: falls back to second default property with rows and warns loudly when all are empty', async () => {
+  const saJson = JSON.stringify({
+    client_email: TEST_CLIENT_EMAIL,
+    private_key: TEST_PRIVATE_KEY,
+  });
+
+  const makeFetchMock = ({ visibleSites, rowsBySite }) => async (url) => {
+    if (url === 'https://oauth2.googleapis.com/token') {
+      return new Response(JSON.stringify({ access_token: 'mock-access-token' }), { status: 200 });
+    }
+    if (url === 'https://www.googleapis.com/webmasters/v3/sites') {
+      return new Response(
+        JSON.stringify({
+          siteEntry: visibleSites.map((siteUrl) => ({ siteUrl, permissionLevel: 'siteRestrictedUser' })),
+        }),
+        { status: 200 },
+      );
+    }
+    const match = /\/sites\/([^/]+)\/searchAnalytics\/query$/.exec(url);
+    if (match) {
+      const siteUrl = decodeURIComponent(match[1]);
+      return new Response(JSON.stringify({ rows: rowsBySite[siteUrl] ?? [] }), { status: 200 });
+    }
+    throw new Error(`Unexpected fetch URL: ${url}`);
+  };
+
+  const tempDir = mkdtempSync(join(tmpdir(), 'waibi-gsc-'));
+  try {
+    // Case 1: first default property visible with 0 rows, second visible with rows -> selects second
+    const logsFallback = [];
+    const origLog = console.log;
+    console.log = (...args) => logsFallback.push(args.join(' '));
+    let fallbackRes;
+    try {
+      fallbackRes = await runSearchTelemetry(
+        [],
+        { GSC_SA_JSON: saJson },
+        makeFetchMock({
+          visibleSites: ['sc-domain:janmejai.in', 'https://janmejai2002.github.io/'],
+          rowsBySite: {
+            'sc-domain:janmejai.in': [],
+            'https://janmejai2002.github.io/': [
+              { keys: ['uber text to sql'], clicks: 2, impressions: 40, ctr: 0.05, position: 3.5 },
+            ],
+          },
+        }),
+        { reportsDir: tempDir },
+      );
+    } finally {
+      console.log = origLog;
+    }
+
+    assert.equal(fallbackRes.site, 'https://janmejai2002.github.io/');
+    assert.equal(fallbackRes.data.rows.length, 1);
+    assert.ok(existsSync(fallbackRes.outPath));
+    const saved = JSON.parse(readFileSync(fallbackRes.outPath, 'utf8'));
+    assert.equal(saved.site, 'https://janmejai2002.github.io/');
+
+    // Case 2: only first property visible with 0 rows, second invisible -> loud warning naming all tried
+    const logsEmpty = [];
+    console.log = (...args) => logsEmpty.push(args.join(' '));
+    let emptyRes;
+    try {
+      emptyRes = await runSearchTelemetry(
+        [],
+        { GSC_SA_JSON: saJson },
+        makeFetchMock({
+          visibleSites: ['sc-domain:janmejai.in'],
+          rowsBySite: { 'sc-domain:janmejai.in': [] },
+        }),
+        { reportsDir: tempDir },
+      );
+    } finally {
+      console.log = origLog;
+    }
+
+    assert.equal(emptyRes.site, 'sc-domain:janmejai.in');
+    const warningLine = logsEmpty.find((line) => line.startsWith('WARNING:'));
+    assert.ok(warningLine, 'expected a loud WARNING line when all properties return 0 rows');
+    assert.ok(warningLine.includes('sc-domain:janmejai.in'));
+    assert.ok(warningLine.includes('https://janmejai2002.github.io/'));
+  } finally {
+    rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+// ── telemetry-summary.mjs ─────────────────────────────────────────────────────
+
+test('telemetry-summary: parses committed baseline Bing fixtures, totals math, and ranking-but-invisible filter', async () => {
+  const { bingFiles, gscFiles } = discoverTelemetryInputs(BASELINE_DIR);
+  assert.equal(bingFiles.length, 2);
+  assert.equal(gscFiles.length, 0);
+
+  const bing = parseBingReports(bingFiles);
+  const gsc = parseGscReports(gscFiles);
+  const merged = mergeTelemetryReports({ bing, gsc, date: '2026-11-30' });
+
+  assert.equal(bing.present, true);
+  assert.equal(gsc.present, false);
+  assert.equal(merged.totals.impressions, 185);
+  assert.equal(merged.totals.clicks, 6);
+  assert.ok(Math.abs(merged.totals.ctr - (6 / 185) * 100) < 1e-6);
+  assert.equal(merged.totals.distinctQueries, 120);
+  assert.equal(merged.totals.distinctPages, 25);
+
+  assert.equal(merged.topQueries.length, 20);
+  assert.equal(merged.topQueries[0].query, 'uber text to sql');
+  assert.equal(merged.topQueries[0].impressions, 8);
+  assert.equal(merged.topQueries[0].clicks, 1);
+
+  assert.ok(merged.rankingButInvisible.length > 0);
+  for (let i = 0; i < merged.rankingButInvisible.length; i += 1) {
+    const q = merged.rankingButInvisible[i];
+    assert.ok(q.avgPosition !== null && q.avgPosition <= 10, `expected pos <= 10 for ${q.query}`);
+    assert.equal(q.clicks, 0, `expected 0 clicks for ${q.query}`);
+    if (i > 0) {
+      assert.ok(
+        merged.rankingButInvisible[i - 1].impressions >= q.impressions,
+        'rankingButInvisible should be sorted by impressions descending',
+      );
+    }
+  }
+  assert.equal(
+    merged.rankingButInvisible.some((q) => q.query === 'uber text to sql'),
+    false,
+    'queries with clicks > 0 must not appear in rankingButInvisible',
+  );
+  assert.equal(merged.rankingButInvisible[0].query, 'uber querygpt');
+
+  assert.equal(merged.topPages.length, 10);
+  assert.equal(
+    merged.topPages[0].page,
+    'https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/',
+  );
+  assert.equal(merged.topPages[0].impressions, 65);
+  assert.equal(merged.topPages[0].clicks, 4);
+});
+
+test('telemetry-summary: merges Bing + GSC real shapes, enforces <=10 && clicks===0 boundary, and tracks WoW deltas', async () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'waibi-summary-'));
+  const inDir = join(tempRoot, 'in');
+  const outDir = join(tempRoot, 'out');
+  mkdirSync(inDir, { recursive: true });
+
+  try {
+    // Older Bing file for same property (should be ignored in favor of newer)
+    const oldBingPath = join(inDir, '2026-11-16-bing.json');
+    writeFileSync(
+      oldBingPath,
+      JSON.stringify({
+        site: 'https://janmejai.in/',
+        fetchedAt: '2026-11-16T06:15:00.000Z',
+        traffic: [{ Date: '/Date(1794787200000)/', Impressions: 999, Clicks: 99 }],
+        queries: [],
+        pages: [],
+      }),
+    );
+
+    const newBingPath = join(inDir, '2026-11-23-bing.json');
+    writeFileSync(
+      newBingPath,
+      JSON.stringify({
+        site: 'https://janmejai.in/',
+        fetchedAt: '2026-11-23T06:15:00.000Z',
+        traffic: [
+          { Date: '/Date(1795392000000)/', Impressions: 60, Clicks: 3 },
+          { Date: '/Date(1795478400000)/', Impressions: 40, Clicks: 1 },
+        ],
+        queries: [
+          { Query: 'boundary pos 10', Impressions: 20, Clicks: 0, AvgImpressionPosition: 10 },
+          { Query: 'too low pos 10.1', Impressions: 30, Clicks: 0, AvgImpressionPosition: 10.1 },
+          { Query: 'shared query', Impressions: 25, Clicks: 2, AvgImpressionPosition: 4 },
+        ],
+        pages: [
+          { Query: 'https://janmejai.in/blog/a/', Impressions: 50, Clicks: 2 },
+          { DocumentUrl: 'https://janmejai.in/blog/b/', Impressions: 50, Clicks: 2 },
+        ],
+      }),
+    );
+
+    const gscPath = join(inDir, 'search-telemetry.json');
+    writeFileSync(
+      gscPath,
+      JSON.stringify({
+        site: 'sc-domain:janmejai.in',
+        startDate: '2026-10-26',
+        endDate: '2026-11-23',
+        fetchedAt: '2026-11-23T06:00:00.000Z',
+        rows: [
+          { keys: ['shared query'], clicks: 3, impressions: 75, ctr: 0.04, position: 2.0 },
+          { keys: ['gsc invisible'], clicks: 0, impressions: 15, ctr: 0, position: 6.5 },
+        ],
+      }),
+    );
+    utimesSync(oldBingPath, 1_700_000_000, 1_700_000_000);
+
+    // Dry-run must write nothing
+    const dryOutDir = join(tempRoot, 'dry-out');
+    const origLog = console.log;
+    const dryLogs = [];
+    console.log = (...args) => dryLogs.push(args.join(' '));
+    let dryRes;
+    try {
+      dryRes = await runTelemetrySummary([
+        '--dry-run',
+        `--dir=${inDir}`,
+        `--out=${dryOutDir}`,
+        '--date=2026-11-23',
+      ]);
+    } finally {
+      console.log = origLog;
+    }
+
+    assert.equal(dryRes.dryRun, true);
+    assert.equal(existsSync(dryOutDir), false, '--dry-run must not create output directory or files');
+    assert.ok(dryLogs.join('\n').includes('# Search Telemetry Summary — 2026-11-23'));
+
+    // Real write for week 1 (2026-11-23)
+    console.log = () => {};
+    let week1;
+    try {
+      week1 = await runTelemetrySummary([
+        `--dir=${inDir}`,
+        `--out=${outDir}`,
+        '--date=2026-11-23',
+      ]);
+    } finally {
+      console.log = origLog;
+    }
+
+    assert.equal(week1.merged.bing.impressions, 100);
+    assert.equal(week1.merged.bing.clicks, 4);
+    assert.equal(week1.merged.gsc.impressions, 90);
+    assert.equal(week1.merged.gsc.clicks, 3);
+    assert.equal(week1.merged.totals.impressions, 190);
+    assert.equal(week1.merged.totals.clicks, 7);
+    assert.ok(Math.abs(week1.merged.totals.ctr - (7 / 190) * 100) < 1e-6);
+    assert.equal(week1.merged.totals.distinctQueries, 4);
+    assert.equal(week1.merged.totals.distinctPages, 2);
+
+    const shared = week1.merged.allQueries.find((q) => q.query === 'shared query');
+    assert.equal(shared.impressions, 100);
+    assert.equal(shared.clicks, 5);
+    assert.deepEqual(shared.sources, ['Bing', 'GSC']);
+    assert.ok(Math.abs(shared.avgPosition - (4 * 25 + 2 * 75) / 100) < 1e-6);
+
+    const rbiQueries = week1.merged.rankingButInvisible.map((q) => q.query);
+    assert.deepEqual(rbiQueries, ['boundary pos 10', 'gsc invisible']);
+
+    assert.ok(existsSync(join(outDir, '2026-11-23.md')));
+    assert.ok(existsSync(join(outDir, '2026-11-23.json')));
+
+    // Week 2 (2026-11-30) with increased GSC traffic -> checks WoW deltas
+    writeFileSync(
+      gscPath,
+      JSON.stringify({
+        site: 'sc-domain:janmejai.in',
+        startDate: '2026-11-02',
+        endDate: '2026-11-30',
+        fetchedAt: '2026-11-30T06:00:00.000Z',
+        rows: [
+          { keys: ['shared query'], clicks: 6, impressions: 105, ctr: 6 / 105, position: 2.0 },
+          { keys: ['gsc invisible'], clicks: 0, impressions: 15, ctr: 0, position: 6.5 },
+        ],
+      }),
+    );
+
+    console.log = () => {};
+    let week2;
+    try {
+      week2 = await runTelemetrySummary([
+        `--dir=${inDir}`,
+        `--out=${outDir}`,
+        '--date=2026-11-30',
+      ]);
+    } finally {
+      console.log = origLog;
+    }
+
+    assert.equal(week2.deltas.previousDate, '2026-11-23');
+    assert.equal(week2.deltas.combined.impressions, 30);
+    assert.equal(week2.deltas.combined.clicks, 3);
+    assert.match(week2.markdown, /Comparing against earlier report from \*\*2026-11-23\*\*/);
+    assert.match(week2.markdown, /\*\*Combined\*\* \| \+30 \| \+3 \|/);
+
+    // Missing both inputs must reject (exit 1 in CLI)
+    const emptyInDir = join(tempRoot, 'empty-in');
+    mkdirSync(emptyInDir, { recursive: true });
+    await assert.rejects(
+      () => runTelemetrySummary([`--dir=${emptyInDir}`, `--out=${outDir}`]),
+      /No telemetry JSON files/,
+    );
+
+    assert.throws(() => parseSummaryArgs(['--date=not-a-date']), /--date must be a valid/);
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
 });

@@ -10,7 +10,7 @@ on:
     - cron: '15 6 * * 1'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   telemetry:
@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -38,3 +40,29 @@ jobs:
         with:
           name: bing-telemetry
           path: site/reports/bing-telemetry-*.json
+
+      - name: Generate telemetry summary
+        run: node site/scripts/telemetry-summary.mjs
+
+      - name: Commit telemetry summary
+        run: |
+          set -euo pipefail
+          git add -- 'docs/telemetry/*.md' 'docs/telemetry/*.json'
+          if git diff --cached --quiet -- 'docs/telemetry/'; then
+            echo "No telemetry summary changes — nothing to commit."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record weekly telemetry summary ($(date -u +%Y-%m-%d))"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep 2
+            fi
+          done
+          echo "Failed to push docs/telemetry/ after retries."
+          exit 1
