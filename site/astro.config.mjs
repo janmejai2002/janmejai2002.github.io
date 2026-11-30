@@ -4,6 +4,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { rehypeFigure } from './plugins/rehype-figure.mjs';
 import { rehypeInternalLinks } from './plugins/rehype-internal-links.mjs';
+import { rehypeTableSemantics } from './plugins/rehype-table-semantics.mjs';
+import { rehypeEscapeText } from './plugins/rehype-escape-text.mjs';
 
 // Post dates, read straight off the markdown so the sitemap can carry lastmod.
 // The content collection is not available this early — the config is evaluated
@@ -77,6 +79,6 @@ export default defineConfig({
   ],
   markdown: {
     shikiConfig: { theme: 'github-dark-dimmed', wrap: true },
-    rehypePlugins: [rehypeFigure, rehypeInternalLinks],
+    rehypePlugins: [rehypeFigure, rehypeInternalLinks, rehypeTableSemantics, rehypeEscapeText],
   },
 });

@@ -107,7 +107,7 @@ const glossaryEntries = sortedGlossary.map((item) => {
         </span>
       </div>
 
-      <div class="gl-az" role="navigation" aria-label="Jump to glossary letter">
+      <nav class="gl-az" aria-label="Jump to glossary letter">
         <span class="gl-az__label">Jump A–Z</span>
         <div class="gl-az__list">
           {ALPHABET.map((letter) => {
@@ -125,7 +125,7 @@ const glossaryEntries = sortedGlossary.map((item) => {
             );
           })}
         </div>
-      </div>
+      </nav>
 
       <div class="gl-filters" role="group" aria-label="Filter terms by INFERENCE track">
         <button type="button" class="gl-pill is-active" data-track-filter="all" aria-pressed="true">
