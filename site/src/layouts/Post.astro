@@ -163,6 +163,73 @@ const wordCount = (post.body ?? '')
   .trim()
   .split(/\s+/).length;
 
+const cleanSourceUrl = (raw: string): string | null => {
+  let url = raw.trim();
+  while (url.length > 0) {
+    if (/[.,;:!?'"\]>]$/.test(url)) {
+      url = url.slice(0, -1);
+    } else if (url.endsWith(')')) {
+      const opens = (url.match(/\(/g) ?? []).length;
+      const closes = (url.match(/\)/g) ?? []).length;
+      if (closes > opens) url = url.slice(0, -1);
+      else break;
+    } else {
+      break;
+    }
+  }
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? url : null;
+  } catch {
+    return null;
+  }
+};
+
+const extractSources = (body: string | undefined): string[] => {
+  if (!body) return [];
+  let fence: string | null = null;
+  let inSources = false;
+  const sectionLines: string[] = [];
+
+  for (const line of body.split(/\r?\n/)) {
+    const fenceMatch = line.match(/^\s*(`{3,}|~{3,})(.*)$/);
+    if (fenceMatch) {
+      const [, marker, rest] = fenceMatch;
+      if (!fence) {
+        if (marker[0] === '~' || !rest.includes('`')) fence = marker;
+      } else if (marker[0] === fence[0] && marker.length >= fence.length && rest.trim() === '') {
+        fence = null;
+      }
+      continue;
+    }
+    if (!fence) {
+      const trimmed = line.trim();
+      if (!inSources) {
+        if (/^##\s+sources(?:\s*:|\s|$)/i.test(trimmed)) inSources = true;
+        continue;
+      }
+      if (/^#{1,2}\s/.test(trimmed)) break;
+      sectionLines.push(line);
+    }
+  }
+
+  if (!sectionLines.length) return [];
+  const sourceRe =
+    /(!?\[[^\]]*\]\(\s*(?:<([^>\s]+)>|([^\s()]+(?:\([^\s()]*\)[^\s()]*)*))(?:\s+(?:"[^"]*"|'[^']*'))?\s*\))|<(https?:\/\/[^\s>]+)>|(https?:\/\/[^\s<>]+)/g;
+  const seen = new Set<string>();
+  for (const m of sectionLines.join('\n').matchAll(sourceRe)) {
+    if (m[1]?.startsWith('!')) continue;
+    const raw = m[2] ?? m[3] ?? m[4] ?? m[5];
+    if (!raw) continue;
+    const cleaned = cleanSourceUrl(raw);
+    if (cleaned) seen.add(cleaned);
+    if (seen.size >= 20) break;
+  }
+  return [...seen];
+};
+
+const sources = extractSources(post.body);
+
 const topics = topicsFor(post.id);
 const candidates = [
   ...all.filter((p) => topics.some((t) => (t.slugs as readonly string[]).includes(p.id))),
@@ -194,6 +261,8 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     { name: title },
   ]}
   faq={faq}
+  track={track}
+  sources={sources}
   progress={true}
   immersive
   grain={false}

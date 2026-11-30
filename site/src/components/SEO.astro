@@ -27,6 +27,8 @@ export interface Props {
   /** Extra schema.org properties merged into the page's WebPage node. */
   schema?: Record<string, unknown>;
   faq?: { question: string; answer: string }[];
+  track?: string;
+  sources?: string[];
 }
 const {
   title,
@@ -48,6 +50,8 @@ const {
   pageType = 'WebPage',
   schema: pageSchema = {},
   faq = [],
+  track,
+  sources = [],
 } = Astro.props;
 
 const shareCard = card ? await findCard(card) : undefined;
@@ -156,6 +160,20 @@ const faqNode = faq.length
     ]
   : [];
 
+const citations = [
+  ...new Set(
+    sources.filter((u) => {
+      try {
+        const parsed = new URL(u);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    })
+  ),
+].slice(0, 20);
+const articleType = track === 'technical' ? ['BlogPosting', 'TechArticle'] : 'BlogPosting';
+
 const graph =
   type === 'article'
     ? [
@@ -165,7 +183,7 @@ const graph =
         ...breadcrumbNode,
         ...faqNode,
         {
-          '@type': 'BlogPosting',
+          '@type': articleType,
           headline: socialTitle,
           ...(alternativeHeadline ? { alternativeHeadline } : {}),
           ...(articleSection ? { articleSection } : {}),
@@ -181,6 +199,7 @@ const graph =
           image: ogImage,
           mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
           ...(keywords.length ? { keywords: keywords.join(', ') } : {}),
+          ...(citations.length ? { citation: citations } : {}),
         },
       ]
     : isHome
