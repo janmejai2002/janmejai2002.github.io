@@ -53,7 +53,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith('/status/'),
+      filter: (page) => !page.endsWith('/status/') && !page.endsWith('/work/'),
       serialize(item) {
         const path = new URL(item.url).pathname;
         const lastmod = DATES.get(path);
