@@ -120,7 +120,13 @@ export function liveArt(name: string): { markup: string; parts: number } | undef
   });
 
   return {
-    markup: wrapped.replace(/\u0000(\d+)\u0000/g, (_, n) => defs[+n]).replace(/\n\s*/g, ''),
+    // Normalise line endings before collapsing: a bare \n-strip leaves the \r of
+    // a CRLF checkout glued between two SVG attributes, which is invalid markup
+    // ("No space between attributes") and made the build platform-dependent.
+    markup: wrapped
+      .replace(/\u0000(\d+)\u0000/g, (_, n) => defs[+n])
+      .replace(/\r\n?/g, '\n')
+      .replace(/\n\s*/g, ' '),
     parts: total,
   };
 }
