@@ -179,24 +179,43 @@ export function formatTelemetryReport(data, { site, startDate, endDate, days }) 
     '-'.repeat(widths.position),
   ].join('-+-');
 
+  const hasAggregateTotals = data?.totals != null && typeof data.totals === 'object';
+  const totalClicks = hasAggregateTotals
+    ? Number(data.totals.clicks ?? 0)
+    : rows.reduce((sum, r) => sum + (r.clicks ?? 0), 0);
+  const totalImpressions = hasAggregateTotals
+    ? Number(data.totals.impressions ?? 0)
+    : rows.reduce((sum, r) => sum + (r.impressions ?? 0), 0);
+  const totalCtr = hasAggregateTotals
+    ? Number.isFinite(data.totals.ctr)
+      ? (data.totals.ctr * 100).toFixed(2)
+      : totalImpressions > 0
+        ? ((totalClicks / totalImpressions) * 100).toFixed(2)
+        : '0.00'
+    : totalImpressions > 0
+      ? ((totalClicks / totalImpressions) * 100).toFixed(2)
+      : '0.00';
+  const avgPosition = hasAggregateTotals
+    ? Number(data.totals.position ?? 0).toFixed(1)
+    : totalImpressions > 0
+      ? (rows.reduce((sum, r) => sum + (r.position ?? 0) * (r.impressions ?? 0), 0) / totalImpressions).toFixed(1)
+      : rows.length > 0
+        ? (rows.reduce((sum, r) => sum + (r.position ?? 0), 0) / rows.length).toFixed(1)
+        : '0.0';
+
+  const hasNonZeroTotals = totalImpressions > 0 || totalClicks > 0;
   const lines = [formatRow(headers), divider];
   if (tableRows.length === 0) {
-    lines.push('(no query rows returned)');
+    lines.push(
+      hasNonZeroTotals
+        ? 'query-level detail withheld by Google (low-volume property); totals below are authoritative'
+        : '(no query rows returned)',
+    );
   } else {
     for (const row of tableRows) {
       lines.push(formatRow(row));
     }
   }
-
-  const totalClicks = rows.reduce((sum, r) => sum + (r.clicks ?? 0), 0);
-  const totalImpressions = rows.reduce((sum, r) => sum + (r.impressions ?? 0), 0);
-  const totalCtr = totalImpressions > 0 ? ((totalClicks / totalImpressions) * 100).toFixed(2) : '0.00';
-  const avgPosition =
-    totalImpressions > 0
-      ? (rows.reduce((sum, r) => sum + (r.position ?? 0) * (r.impressions ?? 0), 0) / totalImpressions).toFixed(1)
-      : rows.length > 0
-        ? (rows.reduce((sum, r) => sum + (r.position ?? 0), 0) / rows.length).toFixed(1)
-        : '0.0';
 
   lines.push('');
   lines.push(`Site: ${site}`);
@@ -271,19 +290,37 @@ export async function run(
 
   for (const candidate of candidateSites) {
     if (!visibleUrls.has(candidate)) {
-      triedSites.push({ site: candidate, visible: false, rowCount: 0 });
+      triedSites.push({ site: candidate, visible: false, rowCount: 0, impressions: 0, clicks: 0 });
       continue;
     }
 
     const queryUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(candidate)}/searchAnalytics/query`;
+    const headers = {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    };
+
+    const aggregateData = await postOrFail(
+      queryUrl,
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          startDate,
+          endDate,
+          dimensions: [],
+          rowLimit: 1,
+        }),
+      },
+      'Search Analytics aggregate query',
+      fetchImpl,
+    );
+
     const analyticsData = await postOrFail(
       queryUrl,
       {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
+        headers,
         body: JSON.stringify({
           startDate,
           endDate,
@@ -296,14 +333,31 @@ export async function run(
       fetchImpl,
     );
 
+    const rawTotals =
+      Array.isArray(aggregateData?.rows) && aggregateData.rows.length > 0
+        ? aggregateData.rows[0]
+        : null;
+    const totals = {
+      clicks: Number(rawTotals?.clicks ?? 0),
+      impressions: Number(rawTotals?.impressions ?? 0),
+      ctr: Number(rawTotals?.ctr ?? 0),
+      position: Number(rawTotals?.position ?? 0),
+    };
     const rowCount = Array.isArray(analyticsData?.rows) ? analyticsData.rows.length : 0;
-    triedSites.push({ site: candidate, visible: true, rowCount });
+    const dataWithTotals = { ...analyticsData, totals };
+    triedSites.push({
+      site: candidate,
+      visible: true,
+      rowCount,
+      impressions: totals.impressions,
+      clicks: totals.clicks,
+    });
 
     if (!firstVisibleFallback) {
-      firstVisibleFallback = { site: candidate, data: analyticsData };
+      firstVisibleFallback = { site: candidate, data: dataWithTotals };
     }
-    if (rowCount > 0) {
-      chosen = { site: candidate, data: analyticsData };
+    if (totals.impressions > 0) {
+      chosen = { site: candidate, data: dataWithTotals };
       break;
     }
   }
@@ -317,10 +371,10 @@ export async function run(
   if (!chosen) {
     chosen = firstVisibleFallback;
     const summary = triedSites
-      .map((entry) => `${entry.site} [${entry.visible ? '0 rows' : 'not visible'}]`)
+      .map((entry) => `${entry.site} [${entry.visible ? '0 impressions' : 'not visible'}]`)
       .join(', ');
     console.log(
-      `WARNING: Google Search Console returned 0 rows across all properties tried (${summary}) — do not treat this as confirmed zero traffic.`,
+      `WARNING: Google Search Console returned 0 impressions across all properties tried (${summary}) — do not treat this as confirmed zero traffic.`,
     );
   }
 

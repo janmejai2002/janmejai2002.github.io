@@ -52,6 +52,8 @@ export default defineConfig({
   redirects: {
     '/blog/klarna-ai-customer-service-case-study/': '/blog/klarna-ai-customer-service-graded-honestly/',
     '/topics/': '/blog/',
+    // Overwrite stale orphan /unstop-mcp/ page still indexed by search engines.
+    '/unstop-mcp/': '/blog/what-is-mcp-model-context-protocol/',
   },
   integrations: [
     sitemap({

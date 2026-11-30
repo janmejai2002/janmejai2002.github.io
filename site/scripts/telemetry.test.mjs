@@ -204,6 +204,32 @@ test('search-telemetry formatTelemetryReport: renders rows and totals for popula
     empty,
     /Totals \(0 rows\): clicks=0 \| impressions=0 \| ctr=0\.00% \| position=0\.0/,
   );
+
+  const withheldBreakdown = formatTelemetryReport(
+    {
+      rows: [],
+      totals: { clicks: 1, impressions: 22, ctr: 1 / 22, position: 8.5 },
+    },
+    meta,
+  );
+  assert.match(withheldBreakdown, /query-level detail withheld by Google/);
+  assert.equal(withheldBreakdown.includes('(no query rows returned)'), false);
+  assert.match(
+    withheldBreakdown,
+    /Totals \(0 rows\): clicks=1 \| impressions=22 \| ctr=4\.55% \| position=8\.5/,
+  );
+
+  const aggregateOverridesRows = formatTelemetryReport(
+    {
+      rows: [{ keys: ['waibi-sabi ai'], clicks: 2, impressions: 50, ctr: 0.04, position: 4.0 }],
+      totals: { clicks: 5, impressions: 120, ctr: 5 / 120, position: 6.3 },
+    },
+    meta,
+  );
+  assert.match(
+    aggregateOverridesRows,
+    /Totals \(1 rows\): clicks=5 \| impressions=120 \| ctr=4\.17% \| position=6\.3/,
+  );
 });
 
 // ── bing-telemetry.mjs ────────────────────────────────────────────────────────
@@ -419,7 +445,7 @@ test('search-telemetry run: falls back to second default property with rows and 
     private_key: TEST_PRIVATE_KEY,
   });
 
-  const makeFetchMock = ({ visibleSites, rowsBySite }) => async (url) => {
+  const makeFetchMock = ({ visibleSites, rowsBySite, totalsBySite = {} }) => async (url, init = {}) => {
     if (url === 'https://oauth2.googleapis.com/token') {
       return new Response(JSON.stringify({ access_token: 'mock-access-token' }), { status: 200 });
     }
@@ -434,6 +460,39 @@ test('search-telemetry run: falls back to second default property with rows and 
     const match = /\/sites\/([^/]+)\/searchAnalytics\/query$/.exec(url);
     if (match) {
       const siteUrl = decodeURIComponent(match[1]);
+      const reqBody = JSON.parse(init.body ?? '{}');
+      if (Array.isArray(reqBody.dimensions) && reqBody.dimensions.length === 0) {
+        assert.equal(reqBody.rowLimit, 1);
+        assert.equal(reqBody.orderBy, undefined);
+        if (Object.hasOwn(totalsBySite, siteUrl)) {
+          const agg = totalsBySite[siteUrl];
+          return new Response(JSON.stringify(agg ? { rows: [agg] } : {}), { status: 200 });
+        }
+        const siteRows = rowsBySite[siteUrl] ?? [];
+        if (siteRows.length === 0) {
+          return new Response(JSON.stringify({}), { status: 200 });
+        }
+        const impressions = siteRows.reduce((s, r) => s + (r.impressions ?? 0), 0);
+        const clicks = siteRows.reduce((s, r) => s + (r.clicks ?? 0), 0);
+        const position =
+          impressions > 0
+            ? siteRows.reduce((s, r) => s + (r.position ?? 0) * (r.impressions ?? 0), 0) / impressions
+            : 0;
+        return new Response(
+          JSON.stringify({
+            rows: [
+              {
+                clicks,
+                impressions,
+                ctr: impressions > 0 ? clicks / impressions : 0,
+                position,
+              },
+            ],
+          }),
+          { status: 200 },
+        );
+      }
+      assert.deepEqual(reqBody.dimensions, ['query']);
       return new Response(JSON.stringify({ rows: rowsBySite[siteUrl] ?? [] }), { status: 200 });
     }
     throw new Error(`Unexpected fetch URL: ${url}`);
@@ -467,11 +526,68 @@ test('search-telemetry run: falls back to second default property with rows and 
 
     assert.equal(fallbackRes.site, 'https://janmejai2002.github.io/');
     assert.equal(fallbackRes.data.rows.length, 1);
+    assert.deepEqual(fallbackRes.data.totals, {
+      clicks: 2,
+      impressions: 40,
+      ctr: 0.05,
+      position: 3.5,
+    });
     assert.ok(existsSync(fallbackRes.outPath));
     const saved = JSON.parse(readFileSync(fallbackRes.outPath, 'utf8'));
     assert.equal(saved.site, 'https://janmejai2002.github.io/');
+    assert.equal(saved.totals.impressions, 40);
 
-    // Case 2: only first property visible with 0 rows, second invisible -> loud warning naming all tried
+    // Case 2: aggregate has data (1 click, 22 impressions) while query breakdown is empty -> treated as data, no warning
+    const logsAggregateOnly = [];
+    console.log = (...args) => logsAggregateOnly.push(args.join(' '));
+    let aggOnlyRes;
+    try {
+      aggOnlyRes = await runSearchTelemetry(
+        [],
+        { GSC_SA_JSON: saJson },
+        makeFetchMock({
+          visibleSites: ['sc-domain:janmejai.in', 'https://janmejai2002.github.io/'],
+          totalsBySite: {
+            'sc-domain:janmejai.in': null,
+            'https://janmejai2002.github.io/': {
+              clicks: 1,
+              impressions: 22,
+              ctr: 1 / 22,
+              position: 8.5,
+            },
+          },
+          rowsBySite: {
+            'sc-domain:janmejai.in': [],
+            'https://janmejai2002.github.io/': [],
+          },
+        }),
+        { reportsDir: tempDir },
+      );
+    } finally {
+      console.log = origLog;
+    }
+
+    assert.equal(aggOnlyRes.site, 'https://janmejai2002.github.io/');
+    assert.deepEqual(aggOnlyRes.data.totals, {
+      clicks: 1,
+      impressions: 22,
+      ctr: 1 / 22,
+      position: 8.5,
+    });
+    assert.equal(aggOnlyRes.data.rows.length, 0);
+    assert.equal(
+      logsAggregateOnly.some((line) => line.startsWith('WARNING:')),
+      false,
+      'aggregate impressions > 0 must not trigger zero-traffic WARNING',
+    );
+    const aggOutput = logsAggregateOnly.join('\n');
+    assert.match(aggOutput, /query-level detail withheld by Google/);
+    assert.match(aggOutput, /Totals \(0 rows\): clicks=1 \| impressions=22 \| ctr=4\.55% \| position=8\.5/);
+    const savedAggOnly = JSON.parse(readFileSync(aggOnlyRes.outPath, 'utf8'));
+    assert.equal(savedAggOnly.totals.impressions, 22);
+    assert.equal(savedAggOnly.totals.clicks, 1);
+
+    // Case 3: only first property visible with 0 aggregate impressions, second invisible -> loud warning naming all tried
     const logsEmpty = [];
     console.log = (...args) => logsEmpty.push(args.join(' '));
     let emptyRes;
@@ -491,7 +607,7 @@ test('search-telemetry run: falls back to second default property with rows and 
 
     assert.equal(emptyRes.site, 'sc-domain:janmejai.in');
     const warningLine = logsEmpty.find((line) => line.startsWith('WARNING:'));
-    assert.ok(warningLine, 'expected a loud WARNING line when all properties return 0 rows');
+    assert.ok(warningLine, 'expected a loud WARNING line when all properties return 0 aggregate impressions');
     assert.ok(warningLine.includes('sc-domain:janmejai.in'));
     assert.ok(warningLine.includes('https://janmejai2002.github.io/'));
   } finally {

@@ -31,6 +31,10 @@ Run a local dry run against the baseline fixtures:
 node site/scripts/telemetry-summary.mjs --dry-run --dir=docs/telemetry/baseline
 ```
 
+### Aggregate vs breakdown
+
+Google Search Console withholds query-level rows (`dimensions: ['query']`) on low-volume properties and omits rare anonymized queries from breakdowns, so an empty query response does not mean zero traffic. `site/scripts/search-telemetry.mjs` therefore sends an aggregate query (`dimensions: []`, `rowLimit: 1`) alongside the `dimensions: ['query']` breakdown for each candidate property: report `totals` come from the aggregate response, a property counts as having data when aggregate impressions exceed zero, and when totals are non-zero while the query breakdown is empty, the report notes that Google withheld query-level detail instead of warning about zero traffic.
+
 ## How to Read "Ranking but Invisible"
 
 The **Ranking but Invisible** table lists every query with:
