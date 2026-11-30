@@ -1,0 +1,295 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { CLAIMS, type ClaimStatus, type TrackerClaim } from '../../../data/agent-tracker';
+
+export function getStaticPaths() {
+  return CLAIMS.map((claim) => ({
+    params: { id: claim.id },
+    props: { claim },
+  }));
+}
+
+interface Props {
+  claim: TrackerClaim;
+}
+
+const { claim } = Astro.props;
+
+const htmlAttrLen = (s: string) =>
+  s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&#34;')
+    .replace(/'/g, '&#39;')
+    .length;
+
+const fitPlain = (raw: string, maxLen: number): string => {
+  if (htmlAttrLen(raw) <= maxLen) return raw;
+  const words = raw.trim().split(/\s+/);
+  while (words.length > 1) {
+    words.pop();
+    const candidate = `${words.join(' ').replace(/[\s&,:;–—-]+$/, '')}…`;
+    if (htmlAttrLen(candidate) <= maxLen) return candidate;
+  }
+  let trimmed = raw;
+  while (trimmed.length > 1 && htmlAttrLen(`${trimmed}…`) > maxLen) {
+    trimmed = trimmed.slice(0, -1);
+  }
+  return `${trimmed.trimEnd()}…`;
+};
+
+const SUFFIX = ' — wAIbi-sabi';
+const fullTitle = `${claim.who}: ${claim.verdict}${SUFFIX}`;
+const statusTitle = `${claim.who} (${claim.status})${SUFFIX}`;
+const pageTitle =
+  htmlAttrLen(fullTitle) <= 70
+    ? fullTitle
+    : htmlAttrLen(statusTitle) <= 70
+      ? statusTitle
+      : fitPlain(`${claim.who}${SUFFIX}`, 70);
+
+const pageDescription = fitPlain(
+  `${claim.who}: ${claim.claim} Verdict (${claim.status}): ${claim.verdict}.`,
+  160
+);
+
+const claimHeadline = `${claim.who}: ${claim.verdict}`;
+
+const reviewedLabel = new Date(`${claim.reviewed}T00:00:00Z`).toLocaleDateString('en-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const accessedDate = new Date().toISOString().slice(0, 10);
+const citationLine = `Minhas, J.S. — wAIbi-sabi evidence tracker, claim ${claim.id}, accessed ${accessedDate}.`;
+
+const STATUS_ACCENT: Record<ClaimStatus, string> = {
+  holds: 'moss',
+  partly: 'ochre',
+  'walked back': 'hanko',
+  unsupported: 'plum',
+  'mechanism open': 'indigo',
+};
+
+const accentToken = STATUS_ACCENT[claim.status];
+
+const claimSchema = {
+  author: { '@id': new URL('/#person', Astro.site).href },
+  datePublished: claim.reviewed,
+  dateModified: claim.reviewed,
+  isPartOf: {
+    '@type': 'Dataset',
+    '@id': new URL('/tracker/', Astro.site).href,
+    url: new URL('/tracker/', Astro.site).href,
+    name: 'AI deployment claims tracker',
+  },
+  claimReviewed: claim.claim,
+  itemReviewed: {
+    '@type': 'Claim',
+    name: claim.claim,
+    author: { '@type': 'Organization', name: claim.who },
+    appearance: claim.sources.map(([, url]) => url),
+  },
+  reviewRating: {
+    '@type': 'Rating',
+    alternateName: `${claim.status} — ${claim.verdict}`,
+  },
+  reviewBody: claim.evidence,
+  citation: [
+    new URL(`/blog/${claim.article}/`, Astro.site).href,
+    ...claim.sources.map(([, url]) => url),
+  ],
+};
+---
+
+<Base
+  card="tracker"
+  title={pageTitle}
+  description={pageDescription}
+  headline={claimHeadline}
+  section="Tracker"
+  pageType="ClaimReview"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'AI claims tracker', path: '/tracker/' },
+    { name: claim.who },
+  ]}
+  schema={claimSchema}
+>
+  <article class="claim-page fade-up d1" style={`--status-accent: var(--${accentToken})`}>
+    <header class="hero claim-head">
+      <a class="hanko hanko--link" href="/tracker/">Tracker</a>
+      <h1>{claim.who}: {claim.verdict}</h1>
+      <p class="meta">
+        Status: <span class="status-label">{claim.status}</span> · Reviewed{' '}
+        <time datetime={claim.reviewed}>{reviewedLabel}</time>
+      </p>
+    </header>
+
+    <section class="claim-card" aria-labelledby="circulated-h">
+      <h2 id="circulated-h">Claim as it circulated</h2>
+      <blockquote class="claim-quote">{claim.claim}</blockquote>
+
+      <h2>Verdict</h2>
+      <p class="verdict-line">
+        <span class="verdict-dot" aria-hidden="true" />
+        <strong>{claim.verdict}</strong>
+        <span class="status-tag">({claim.status})</span>
+      </p>
+
+      <h2>Evidence summary</h2>
+      <p>{claim.evidence}</p>
+
+      <h2>Full autopsy</h2>
+      <p>
+        <a class="linkish" href={`/blog/${claim.article}/`}>
+          Read the full analysis on wAIbi-sabi →
+        </a>
+      </p>
+
+      <h2>Sources</h2>
+      <ul class="source-list">
+        {
+          claim.sources.map(([name, url]) => (
+            <li>
+              <a href={url} rel="noopener">{name}</a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>Citation</h2>
+      <p class="citation-note">Copyable citation line for this claim entry:</p>
+      <p class="citation-box">
+        <code>{citationLine}</code>
+      </p>
+    </section>
+
+    <nav class="claim-nav" aria-label="Tracker navigation">
+      <a class="linkish" href="/tracker/">← All audited claims</a>
+      <a class="linkish" href={`/tracker/#${claim.id}`}>Jump to entry in table</a>
+      <a class="linkish" href="/tracker/feed.xml">Tracker RSS feed</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .claim-page {
+    max-width: var(--measure);
+  }
+  .claim-head {
+    padding-bottom: 1.5rem;
+  }
+  .claim-head h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+    margin: 1rem 0 1rem;
+  }
+  .status-label {
+    color: var(--status-accent);
+  }
+  .claim-card {
+    padding: 1.5rem 0 2rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .claim-card h2 {
+    margin: 1.75rem 0 .6rem;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .claim-card h2:first-child {
+    margin-top: 0;
+  }
+  .claim-card p {
+    margin: 0;
+    line-height: 1.7;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+  .claim-quote {
+    margin: 0;
+    padding: .85rem 1.25rem;
+    border-left: 3px solid var(--status-accent);
+    background: var(--card);
+    border-radius: 0 10px 10px 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .verdict-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    color: var(--ink) !important;
+  }
+  .verdict-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--status-accent);
+    flex-shrink: 0;
+  }
+  .status-tag {
+    color: var(--ink-faint);
+    font-size: .875rem;
+  }
+  .source-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    line-height: 1.7;
+  }
+  .source-list li + li {
+    margin-top: .35rem;
+  }
+  .source-list a {
+    color: var(--ink);
+  }
+  .source-list a:hover {
+    color: var(--mizu);
+  }
+  .citation-note {
+    font-size: .875rem !important;
+    color: var(--ink-faint) !important;
+    margin-bottom: .5rem !important;
+  }
+  .citation-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    overflow-x: auto;
+  }
+  .citation-box code {
+    font-family: monospace;
+    font-size: .875rem;
+    color: var(--ink);
+    user-select: all;
+  }
+  .claim-nav {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    font-size: .875rem;
+  }
+  .linkish {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+  .linkish:hover {
+    color: var(--mizu);
+    border-bottom-color: var(--mizu);
+  }
+</style>

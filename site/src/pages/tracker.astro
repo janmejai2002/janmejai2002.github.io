@@ -1,13 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CLAIMS, LAST_REVIEWED } from '../data/agent-tracker';
+import {
+  CLAIM_STATUSES,
+  LAST_REVIEWED,
+  STATUS_COUNTS,
+  claimsNewestFirst,
+  type ClaimStatus,
+} from '../data/agent-tracker';
 
-const reviewed = new Date(`${LAST_REVIEWED}T00:00:00Z`).toLocaleDateString('en-IN', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+const sortedClaims = claimsNewestFirst();
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const reviewed = formatDate(LAST_REVIEWED);
+
+const STATUS_ACCENT: Record<ClaimStatus, string> = {
+  holds: 'moss',
+  partly: 'ochre',
+  'walked back': 'hanko',
+  unsupported: 'plum',
+  'mechanism open': 'indigo',
+};
+
+const itemListSchema = {
+  creator: { '@id': new URL('/#person', Astro.site).href },
+  dateModified: LAST_REVIEWED,
+  keywords: ['AI deployment claims', 'AI ROI evidence', 'AI case studies', 'AI agents'],
+  isAccessibleForFree: true,
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Audited AI deployment claims',
+    numberOfItems: sortedClaims.length,
+    itemListElement: sortedClaims.map((c, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      url: new URL(`/tracker/claim/${c.id}/`, Astro.site).href,
+      item: {
+        '@type': 'ClaimReview',
+        '@id': new URL(`/tracker/claim/${c.id}/`, Astro.site).href,
+        url: new URL(`/tracker/claim/${c.id}/`, Astro.site).href,
+        name: `${c.who}: ${c.verdict}`,
+        claimReviewed: c.claim,
+        datePublished: c.reviewed,
+      },
+    })),
+  },
+};
 ---
 
 <Base
@@ -17,12 +61,7 @@ const reviewed = new Date(`${LAST_REVIEWED}T00:00:00Z`).toLocaleDateString('en-I
   section="Tracker"
   pageType="Dataset"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'AI claims tracker' }]}
-  schema={{
-    creator: { '@id': new URL('/#person', Astro.site).href },
-    dateModified: LAST_REVIEWED,
-    keywords: ['AI deployment claims', 'AI ROI evidence', 'AI case studies', 'AI agents'],
-    isAccessibleForFree: true,
-  }}
+  schema={itemListSchema}
 >
   <section class="hero fade-up d1">
     <span class="hanko">Tracker</span>
@@ -31,20 +70,44 @@ const reviewed = new Date(`${LAST_REVIEWED}T00:00:00Z`).toLocaleDateString('en-I
       Which public AI success numbers survive a look at the source? Each entry records the claim,
       what the evidence supports, and where to check it yourself.
     </p>
-    <p class="meta">Last reviewed {reviewed}. {CLAIMS.length} claims.</p>
+    <p class="meta">
+      Last reviewed {reviewed}. {sortedClaims.length} claims.{' '}
+      <a href="/tracker/feed.xml">Tracker RSS</a>
+    </p>
+    <ul class="status-bar">
+      {
+        CLAIM_STATUSES.map((status) => (
+          <li class="status-chip" style={`--status-accent: var(--${STATUS_ACCENT[status]})`}>
+            <span class="status-dot" aria-hidden="true" />
+            <span class="status-count">{STATUS_COUNTS[status]}</span>
+            <span class="status-label">{status}</span>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <div class="claims">
     {
-      CLAIMS.map((c) => (
-        <article class="claim">
+      sortedClaims.map((c) => (
+        <article
+          class="claim"
+          id={c.id}
+          style={`--status-accent: var(--${STATUS_ACCENT[c.status]})`}
+        >
           <header>
-            <h2>{c.who}</h2>
-            <span class="verdict">{c.verdict}</span>
+            <h2>
+              <a href={`/tracker/claim/${c.id}/`}>{c.who}</a>
+            </h2>
+            <span class="verdict">
+              <span class="status-badge">{c.status}</span> · {c.verdict}
+            </span>
           </header>
           <p><strong>Claim.</strong> {c.claim}</p>
           <p><strong>Evidence.</strong> {c.evidence}</p>
           <p class="links">
+            <span class="reviewed">Reviewed {formatDate(c.reviewed)}</span>
+            <a href={`/tracker/claim/${c.id}/`}>Permalink &amp; citation</a>
             <a href={`/blog/${c.article}/`}>Full analysis</a>
             {c.sources.map(([name, url]) => (
               <a href={url} rel="noopener">{name}</a>
@@ -57,17 +120,99 @@ const reviewed = new Date(`${LAST_REVIEWED}T00:00:00Z`).toLocaleDateString('en-I
 </Base>
 
 <style>
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .3rem .65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: .75rem;
+    line-height: 1.2;
+    color: var(--ink-soft);
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--status-accent);
+    flex-shrink: 0;
+  }
+  .status-count {
+    font-weight: 800;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .status-label {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: .6875rem;
+  }
   .claims { margin-top: 2rem; }
-  .claim { padding: 1.4rem 0; border-top: 1px solid var(--border); }
-  .claim header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; }
+  .claim {
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: calc(var(--nav-h, 4rem) + 1rem);
+  }
+  .claim header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+  }
   .claim h2 { margin: 0; font-size: 1.2rem; }
+  .claim h2 a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+  .claim h2 a:hover {
+    color: var(--mizu);
+    border-bottom-color: var(--mizu);
+  }
   .verdict {
-    display: inline-flex; align-items: center; gap: .4rem;
-    font-size: .8125rem; font-weight: 700; color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8125rem;
+    font-weight: 700;
+    color: var(--ink);
   }
   .verdict::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--hanko); flex-shrink: 0;
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--status-accent, var(--hanko));
+    flex-shrink: 0;
+  }
+  .status-badge {
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: .6875rem;
+    color: var(--status-accent, var(--hanko));
   }
   .claim p { margin: .7rem 0 0; line-height: 1.6; font-size: .9375rem; }
-  .links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .8125rem !important; }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .4rem 1rem;
+    font-size: .8125rem !important;
+  }
+  .reviewed {
+    color: var(--ink-faint);
+    font-size: .75rem;
+  }
 </style>

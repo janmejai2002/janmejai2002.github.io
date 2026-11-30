@@ -6,7 +6,7 @@ import Bowl from '../components/Bowl.astro';
 import Crew from '../components/Crew.astro';
 import CrewActor from '../components/CrewActor.astro';
 import { TRACKS } from '../data/tracks';
-import { CLAIMS } from '../data/claims';
+import { CLAIMS as TRACKER_CLAIMS } from '../data/agent-tracker';
 import { plateEdge, EDGE_DEPTH } from '../lib/bowl';
 import { pickCrew, WHO, type Mood, type Who } from '../lib/crew';
 import { newestFirst } from '../lib/posts';
@@ -34,21 +34,45 @@ const JAG = [
   [-0.5, 100],
 ];
 const seamOf = (x: number) => JAG.map(([dx, y]) => [+(x + dx).toFixed(2), y] as const);
+const HERO_CLAIM_IDS = [
+  'klarna-ai-customer-service-graded-honestly',
+  'the-95-percent-number',
+  'agent-memory-filesystem',
+  'ai-overviews-traffic-loss-measure-your-own',
+  'eu-ai-act-timeline-chatgpt-kratsios',
+] as const;
+
+const seamFor = (slug: string) => 36 + ([...slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % 12);
+
 // A renamed or retired post drops out of the hero instead of failing the build:
 // publishing is automated, and one stale slug must never be able to block it.
-const live = CLAIMS.flatMap((c) => {
-  const post = posts.find((p) => slugOf(p) === c.slug);
-  if (!post) console.warn(`claims.ts: skipping missing post ${c.slug}`);
-  return post ? [{ c, post }] : [];
+const live = HERO_CLAIM_IDS.flatMap((id) => {
+  const entry = TRACKER_CLAIMS.find((t) => t.id === id);
+  if (!entry) {
+    console.warn(`agent-tracker.ts: skipping missing claim ${id}`);
+    return [];
+  }
+  const post = posts.find((p) => slugOf(p) === entry.article);
+  if (!post) {
+    console.warn(`agent-tracker.ts: skipping missing post ${entry.article}`);
+    return [];
+  }
+  const c = {
+    slug: entry.article,
+    subject: entry.subject ?? entry.who,
+    claim: entry.teaserClaim ?? entry.claim,
+    mend: entry.mend ?? entry.evidence,
+    seam: entry.seam ?? seamFor(entry.article),
+  };
+  return [{ c, post }];
 });
 
 /* One article per track, picked at random on each visit (the inline script
    after the cues). The page ships a small pool per track: its hand-written
-   claims from claims.ts, plus its newest posts, which use their Reader Question
+   claims from agent-tracker.ts, plus its newest posts, which use their Reader Question
    as the line and their meta description as the finding. */
 const POOL_PER_TRACK = 4;
 const handSlugs = new Set(live.map(({ c }) => c.slug));
-const seamFor = (slug: string) => 36 + ([...slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % 12);
 const pool = TRACKS.flatMap((t) => [
   ...live.filter(({ post }) => post.data.track === t.id).map(({ c, post }) => ({ ...c, kind: 'claim' as const, post })),
   ...posts
