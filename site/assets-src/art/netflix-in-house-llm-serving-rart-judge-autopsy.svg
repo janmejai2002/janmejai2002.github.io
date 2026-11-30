@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Netflix in-house vLLM-on-Triton serving and RART judge lifecycle</title>
+  <desc>A layered serving stack on the left feeds a three-step moss retry loop and a judge-reflector-meta-judge triangle on the right, with one snapped dashed line escaping the upper boundary.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="80" y="80" width="1440" height="740" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="140" y="210" width="260" height="95" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="140" y="340" width="260" height="110" fill="{{moss}}" fill-opacity="0.18" stroke="{{moss}}" stroke-width="2.5"/>
+  <rect x="140" y="485" width="260" height="95" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <path d="M270,210 L270,145 L490,145" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="7,7"/>
+  <circle cx="490" cy="145" r="7" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="400" y1="395" x2="560" y2="395" stroke="{{moss}}" stroke-width="3.5"/>
+  <circle cx="670" cy="395" r="110" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <path d="M670,285 A110,110 0 1,1 560,395" fill="none" stroke="{{moss}}" stroke-width="4"/>
+  <circle cx="670" cy="285" r="9" fill="{{moss}}"/>
+  <circle cx="780" cy="395" r="9" fill="{{moss}}"/>
+  <circle cx="670" cy="505" r="9" fill="{{ink}}"/>
+  <line x1="670" y1="505" x2="670" y2="675" stroke="{{ink}}" stroke-width="2" stroke-dasharray="6,6"/>
+  <line x1="630" y1="675" x2="710" y2="675" stroke="{{ink}}" stroke-width="3"/>
+  <line x1="780" y1="395" x2="960" y2="395" stroke="{{moss}}" stroke-width="3.5"/>
+  <polygon points="1170,220 990,510 1350,510" fill="{{moss}}" fill-opacity="0.14" stroke="{{moss}}" stroke-width="2.5"/>
+  <circle cx="1170" cy="220" r="16" fill="{{paper}}" stroke="{{moss}}" stroke-width="3"/>
+  <circle cx="990" cy="510" r="16" fill="{{paper}}" stroke="{{ink}}" stroke-width="2.5"/>
+  <circle cx="1350" cy="510" r="16" fill="{{paper}}" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="940" y1="640" x2="1420" y2="640" stroke="{{border}}" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="940" y1="710" x2="1420" y2="710" stroke="{{border}}" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="960" y1="675" x2="1390" y2="675" stroke="{{moss}}" stroke-width="3"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
