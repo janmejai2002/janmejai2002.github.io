@@ -1,0 +1,2379 @@
+{
+  "site": "https://janmejai2002.github.io/",
+  "fetchedAt": "2026-11-30T13:18:44.268Z",
+  "traffic": [
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1787788800000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1787875200000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1787961600000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788048000000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788134400000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788220800000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788307200000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788393600000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788480000000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788566400000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788652800000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788739200000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788825600000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788912000000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1788998400000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789084800000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789171200000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789257600000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789344000000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789430400000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789516800000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789603200000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789689600000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789776000000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789862400000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1789948800000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790035200000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790121600000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790208000000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790380800000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790467200000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 1,
+      "Date": "/Date(1790553600000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 1,
+      "Date": "/Date(1790640000000)/",
+      "Impressions": 4
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790726400000)/",
+      "Impressions": 5
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790812800000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1790985600000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791072000000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791158400000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791244800000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791331200000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 1,
+      "Date": "/Date(1791417600000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 4
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791590400000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791676800000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791763200000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791849600000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1791936000000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792022400000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792195200000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792281600000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792368000000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792454400000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792540800000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792627200000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792800000000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792886400000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1792972800000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793059200000)/",
+      "Impressions": 4
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 1,
+      "Date": "/Date(1793145600000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793232000000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793404800000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793491200000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793577600000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793664000000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793750400000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793836800000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794009600000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794096000000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794182400000)/",
+      "Impressions": 6
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794268800000)/",
+      "Impressions": 6
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794355200000)/",
+      "Impressions": 4
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794441600000)/",
+      "Impressions": 12
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 5
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794614400000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794700800000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794787200000)/",
+      "Impressions": 4
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 2,
+      "Date": "/Date(1794873600000)/",
+      "Impressions": 10
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1794960000000)/",
+      "Impressions": 5
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795046400000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 7
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795219200000)/",
+      "Impressions": 2
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795305600000)/",
+      "Impressions": 0
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795392000000)/",
+      "Impressions": 3
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795478400000)/",
+      "Impressions": 7
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795564800000)/",
+      "Impressions": 7
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795651200000)/",
+      "Impressions": 5
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1
+    },
+    {
+      "__type": "RankAndTrafficStats:#Microsoft.Bing.Webmaster.Api",
+      "Clicks": 0,
+      "Date": "/Date(1795824000000)/",
+      "Impressions": 1
+    }
+  ],
+  "queries": [
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1789084800000)/",
+      "Impressions": 3,
+      "Query": "github janmejai 2002"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1789084800000)/",
+      "Impressions": 1,
+      "Query": "unstop mcp"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1789689600000)/",
+      "Impressions": 1,
+      "Query": "warning: mcp support is experimental and its specification changes often, which can lead to incompatibilities. openapi specification support is directly maintained by the open webui team, making it the more reliable option for compatibility. read more →"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1789689600000)/",
+      "Impressions": 1,
+      "Query": "mcp gateway idle connection http handshake state machine rfc 8446"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 1,
+      "Clicks": 0,
+      "Date": "/Date(1789689600000)/",
+      "Impressions": 1,
+      "Query": "mcp sessions removed"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1789689600000)/",
+      "Impressions": 1,
+      "Query": "what is mcp-session-id is it depricated and how it affects power automate connection"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 2,
+      "Query": "uber text to sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 1,
+      "Query": "uber text to sql paper"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 1,
+      "Query": "sql gpt from uber"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 1,
+      "Query": "neo mcp: the session handle lives only in _meta"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt working"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt evaluation \"intent accuracy\" \"table overlap\" \"successful run\" \"run has output\" percent"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 1,
+      "Query": "leave mcp servers connected between sessions"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 1,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 3,
+      "Query": "uber text to sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 1,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "case study uber text to sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "querygpt uber github using ollama"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "uber nlq to sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "there is a mcp server used with no interaction just passing json spec"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "querygpt uber github using claude agents md"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "uber text to sql paper"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "agent memory filesystem knowledge notes trajectories manifests indexing folders runbook longmemeval"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "2026.9.7 mcp session runtime"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "is goose getting better for the block team"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "can we cache a claude haiku model?"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 1,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 1,
+      "Query": "querygpt uber github"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 2,
+      "Query": "uber text sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 1,
+      "Query": "uber test schema table data for querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 1,
+      "Query": "mcp specification 2026 stateless session removal sep-2575 deadline servers must adapt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 1,
+      "Query": "opus vs haiku vs sonnet in snowflake"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 1,
+      "Query": "feynman technique 2026 ai era latest application cases prompt engineering"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 3,
+      "Query": "text to sql uber paper"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 2,
+      "Query": "uber querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "does mcp use a session"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "ai temperature meaning is zero deterministic"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "isekai zero ai temperature"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "medium text to sql uber"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "ubers query gpt sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "variability in ai temperature"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "open webui mcp server connection deleted still available to model"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt text-to-sql accuracy production eval"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 1,
+      "Query": "uber query sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 2,
+      "Query": "sonnet cache reads vs opus cache reads"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 2,
+      "Query": "uber text to sql structured data llm"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 1,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1,
+      "Query": "mcp spec no sessions"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1,
+      "Query": "site.block.xyz 2025 goose engineering productivity cost ai"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1,
+      "Query": "\"zoubin ghahramani\" interview 2026 said"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1,
+      "Query": "explanation of feynman loop in a prompt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 1,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "uber text to sql eval"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 2,
+      "Query": "janmejai singh"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 2,
+      "Query": "opus tier haiku tier"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 2,
+      "Query": "uber engineering: \"querygpt\""
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 2,
+      "Query": "uber query resolution case study"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "uber case study query gpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "ai coding assistant pilot cohort champions adoption results engineering org"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "haiku pice vs  opus"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "in ai, what does temperature actually change?"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "\"zoubin ghahramani\" interview 2026 said"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "meaning of ai temperature"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "uber query got"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "mcp-session-id deprecated"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "why is ai temperature called that"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "\"unstop\" search currently open software development"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "uber text to sql engineering blog"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt linkedin data agent architecture semantic layer planner validator"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 1,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "sonnet vs opus cache"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "uber's querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "what is ai temperature and greedy"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "can you have an ai temperatire of 0"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "how uber leveraged sql and rage"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "querygpt – natural language to sql using generative ai"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 2,
+      "Query": "uber querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 2,
+      "Query": "stateless mcp changes your security model: hardening guide"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 2,
+      "Query": "randomness dial means"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "mcp stateless design shifts session risk to llm-carried handles"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "ai temperature and what difference temperature means"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "read the arams_querygpt_question_benchmark and evaluate the whole pdf that give the accuracy along with the current result"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "is ai temperature set by the model or can this be changed by the user?"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 1,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "can sonnet use haiku cache"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "why cant sonnet use the cache that haiku already has"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "if i change model from sonnet to haiku, will my cache prompt still be available?"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "uber sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "mcp spec 2026-07-28 mcp-session-id removed 401 www-authenticate"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "commonwealth bank scam losses 70 per cent namecheck 2025"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 2,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 4,
+      "Query": "janmejai waibi sabi"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 3,
+      "Query": "uber text to sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 2,
+      "Query": "unstop mcp"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "did mcpinspector stop supporting stateless connection?"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "set temperature 0 ai"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "mc kinsey keine billable hours mehr"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "gui agent accessibility tree vs screenshot ablation study"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "sonnet vs opus vs haiku cached read cost"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "c janmejai"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "enterprise ai bill rising token price falling"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "how does temperature level out possible results ai#?"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "how much randomness is baked into claude"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "uber query txt to sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt successor 2026 engineering blog natural language sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt engineering blog"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "3hr takedown rule india"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "ai temperature of zero"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "agent framework install bug"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt text to sql engineering accuracy"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "text-to-sql in production at companies: uber querygpt, linkedin sql bot, pinterest text-to-sql, airbnb, vanna, wren ai, at&t ask data — reported accuracy, adoption, and lessons learned. dates and urls."
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 2,
+      "Query": "what is temperature 0 ai"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 2,
+      "Query": "mckinsey ends billable hours"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 2,
+      "Query": "ai temperature"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 2,
+      "Query": "uber engineering blog 《querygpt – natural language to sql using generative ai》"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "uber querygpt"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 1,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "dynamic tool definitions invalidate prompt cache prefix llm agents trade-off"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "role temprature in ai in one line"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "how much of a mckinsey bonus is tied to billable hours -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "ai temperature jelentese"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "is temperature still a thing with ai"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "unstop mcp"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "janmejai singh"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "india three hour takedown rule take it down act"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "mckinsey partner billable"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "uber blog text to sql"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "does the model charge $5 mtok even for a single word of output -filetype:pdf -site:reddit.com -site:quora.com -site:facebook.com -site:youtube.com -site:instagram.com -site:wikipedia.org"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "mickinsey drops billable hour"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "query builder uber"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "temperature zero in ai ml"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "benchmarking ai agent memory: is a filesystem all you need?"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "what is ai core temperature"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "with ai higher temperature values will produce what"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "llm prompt engineering techniques clear technical explanations feynman mental models"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "mcp remove protocol-level sessions mcp-session-id 2026 stateless migration official"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "xgrammar outlines constrained decoding throughput slowdown percent benchmark structured output latency"
+    }
+  ],
+  "pages": [
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1789084800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/unstop-mcp/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1789084800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/digit-classifier/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1789084800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/STM-notes/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1789084800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/gemini-3-7-flash-deepseek-v4-cheap-vision-models/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1789689600000)/",
+      "Impressions": 4,
+      "Query": "https://janmejai2002.github.io/blog/mcp-stateless-spec-2026-migration-guide/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 6,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1790294400000)/",
+      "Impressions": 2,
+      "Query": "https://janmejai2002.github.io/blog/mcp-stateless-spec-2026-migration-guide/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 2,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 9,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 2,
+      "Query": "https://janmejai2002.github.io/blog/mcp-stateless-spec-2026-migration-guide/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/agent-memory-filesystem/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/claude-model-tiers-opus-sonnet-haiku/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1790899200000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/block-ai-champions-program-goose/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 1,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 4,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/mcp-stateless-spec-2026-migration-guide/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/feynman-technique-prompt-engineering-mental-models/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1791504000000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/claude-model-tiers-opus-sonnet-haiku/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 10,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 3,
+      "Query": "https://janmejai2002.github.io/blog/what-is-temperature-in-ai/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1792108800000)/",
+      "Impressions": 2,
+      "Query": "https://janmejai2002.github.io/blog/mcp-stateless-spec-2026-migration-guide/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 3,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 2,
+      "Query": "https://janmejai2002.github.io/blog/claude-model-tiers-opus-sonnet-haiku/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 1,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/mcp-stateless-spec-2026-migration-guide/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/feynman-technique-prompt-engineering-mental-models/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/ai-uncertainty-ghahramani-deepmind-podcast/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1792713600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/block-ai-champions-program-goose/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 1,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 8,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 3,
+      "Query": "https://janmejai2002.github.io/blog/claude-model-tiers-opus-sonnet-haiku/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/what-is-temperature-in-ai/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/my_portfolio/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/about/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1793318400000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/block-ai-champions-program-goose/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 6,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 4,
+      "Query": "https://janmejai2002.github.io/blog/what-is-temperature-in-ai/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/mcp-stateless-spec-2026-migration-guide/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 9,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/unstop-mcp/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 1,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/claude-model-tiers-opus-sonnet-haiku/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1793923200000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/ai-uncertainty-ghahramani-deepmind-podcast/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 5,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 4,
+      "Query": "https://janmejai2002.github.io/blog/what-is-temperature-in-ai/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 4,
+      "Query": "https://janmejai2002.github.io/blog/mcp-stateless-spec-2026-migration-guide/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 3,
+      "Query": "https://janmejai2002.github.io/blog/claude-model-tiers-opus-sonnet-haiku/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1794528000000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/commonwealth-bank-ai-fraud-detection/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 1,
+      "Clicks": 1,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 2,
+      "Query": "https://janmejai2002.github.io/topics/ai-basics/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 1,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 2,
+      "Query": "https://janmejai2002.github.io/business/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 9,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 4,
+      "Query": "https://janmejai2002.github.io/blog/what-is-temperature-in-ai/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 2,
+      "Query": "https://janmejai2002.github.io/unstop-mcp/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/mckinsey-outcome-based-pricing-billable-hour/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 4,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/it-rules-2026-ai-takedown-compliance/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/agent-framework-20-year-old-bugs/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/enterprise-ai-bill-rising-token-price-falling/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/about/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/claude-model-tiers-opus-sonnet-haiku/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795132800000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/openai-agent-stack-computer-use/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 7,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 10,
+      "Query": "https://janmejai2002.github.io/blog/what-is-temperature-in-ai/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 6,
+      "Query": "https://janmejai2002.github.io/blog/mckinsey-outcome-based-pricing-billable-hour/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 5,
+      "Query": "https://janmejai2002.github.io/blog/uber-querygpt-text-to-sql-case-study/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 1,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/prefix-caching-agent-harness/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/agent-memory-filesystem/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 5,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/budget-ai-costs-per-token-pricing/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 2,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/mcp-stateless-spec-2026-migration-guide/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/unstop-mcp/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 10,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/my_portfolio/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 6,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/it-rules-2026-ai-takedown-compliance/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 3,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/feynman-technique-prompt-engineering-mental-models/"
+    },
+    {
+      "__type": "QueryStats:#Microsoft.Bing.Webmaster.Api",
+      "AvgClickPosition": -1,
+      "AvgImpressionPosition": 8,
+      "Clicks": 0,
+      "Date": "/Date(1795737600000)/",
+      "Impressions": 1,
+      "Query": "https://janmejai2002.github.io/blog/structured-outputs-latency-overhead/"
+    }
+  ],
+  "quota": {
+    "__type": "UrlSubmissionQuota:#Microsoft.Bing.Webmaster.Api",
+    "DailyQuota": 100,
+    "MonthlyQuota": 100
+  }
+}
