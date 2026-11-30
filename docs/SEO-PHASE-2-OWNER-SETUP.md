@@ -156,6 +156,11 @@ Existing repository secrets already include `NOTION_TOKEN` and `NOTIFY_TOPIC`. D
 | `BING_WEBMASTER_API_KEY` | Single-user Bing Webmaster API key | Generated in Part B ([Bing Webmaster Tools > Settings > API Access](https://www.bing.com/webmasters/apiapplication)) |
 | `GEMINI_API_KEY` | Google AI Studio API key (for later Phase 3 GEO probe) | Created in [Google AI Studio](https://aistudio.google.com/apikey) (verify exact key path in the vendor console) |
 
+> **Restrict the Gemini key to one API.** An *unrestricted* key returns `400 API_KEY_INVALID` from
+> `generativelanguage.googleapis.com`, which reads like a broken key. Restricted to that service it
+> works immediately:
+> `gcloud services api-keys create --display-name="waibi-geo-probe" --api-target=service=generativelanguage.googleapis.com --project PROJECT_ID`
+
 Add secrets via the GitHub UI or the `gh` CLI:
 
 - **GitHub UI path:** [GitHub > Repository > Settings > Secrets and variables > Actions > New repository secret](https://github.com/janmejai2002/janmejai2002.github.io/settings/secrets/actions) (requires signed-in GitHub session; see [GitHub Actions secrets documentation](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)).
