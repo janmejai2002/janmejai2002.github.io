@@ -14,24 +14,39 @@ import { fileURLToPath } from 'node:url';
 const BLOG = fileURLToPath(new URL('../src/content/blog/', import.meta.url));
 const MAX_LINKS = 5;
 
-// [pattern, target slug]. Order is priority: specific phrases come first.
+// [pattern, target slug or /path/]. Order is priority: specific phrases come first.
 const TERMS = [
+  [/\b(?:company )?case stud(?:y|ies)\b/i, '/topics/case-studies/'],
+  [/\btalks and interviews\b|\b(?:Stanford )?CS329Z(?: Lecture \d+)?\b|\b(?:conference|keynote|podcast) (?:talks?|interviews?)\b/i, '/topics/talks/'],
+  [/\b(?:the|this) (?:talk|lecture|keynote)\b/i, '/topics/talks/'],
   [/\bKV cache\b/, 'kv-cache-explained'],
   [/\bprefix cach(?:e|ing)\b/i, 'prefix-caching-agent-harness'],
   [/\bprompt caching\b/i, 'prompt-caching-scheduled-agent-savings'],
   [/\bcontext windows?\b/i, 'what-a-context-window-is-and-why-it-fills-up'],
+  [/\bcontext rot\b/i, 'context-rot-lost-in-the-middle-explained'],
   [/\b(?:time to first token|TTFT)\b/i, 'ai-latency-ttft-for-product-teams'],
   [/\bModel Context Protocol\b|\bMCP\b/, 'what-is-mcp-model-context-protocol'],
   [/\bA2A\b/, 'the-agent-protocol-shortlist-is-now-two-mcp-and-a2a'],
   [/\bretrieval[- ]augmented generation\b|\bRAG\b/i, 'what-is-rag-retrieval-augmented-generation'],
+  [/\bBM25\b/, 'bm25-to-agentic-rag-cs329z'],
   [/\bnon-?determinis(?:m|tic)\b/i, 'why-ai-gives-different-answers-every-time'],
   [/\btemperature (?:zero|0|setting)\b/i, 'what-is-temperature-in-ai'],
   [/\bfine-tuning\b/i, 'fine-tuning-vs-prompting-when'],
+  [/\bmodel distillation\b/i, 'model-distillation-teacher-student-soft-labels'],
+  [/\bmodel routing\b/i, 'enterprise-ai-model-routing-cost-optimization'],
+  [/\bspeculative decoding\b/i, 'speculative-decoding-agent-tool-calling'],
+  [/\btest-time compute\b/i, 'test-time-compute-scaling-frontier'],
   [/\bper-token pricing\b|\btoken-based pricing\b/i, 'budget-ai-costs-per-token-pricing'],
+  [/\btoken costs?\b/i, 'enterprise-ai-bill-rising-token-price-falling'],
   [/\b(?:input|output) tokens\b/i, 'what-is-a-token-ai-billing'],
   [/\bprompt injection\b/i, 'agent-framework-20-year-old-bugs'],
+  [/\bzero[- ](?:data[- ])?retention\b|\bZDR\b/i, 'canary-tokens-llm-inference-prompt-theft-zdr'],
   [/\bagent washing\b/i, 'enterprise-ai-agent-roi'],
   [/\bagent memory\b/i, 'agent-memory-filesystem'],
+  [/\bagent harness(?:es)?\b/i, 'why-the-harness-matters-more-than-model'],
+  [/\beval(?:uation)? harness(?:es)?\b|\btrajectory gates?\b/i, 'ai-agent-eval-harness-ci-cd'],
+  [/\bTerminal-Bench\b|\bagent eval(?:uation)?s?\b/i, 'terminal-bench-harbor-agent-evals'],
+  [/\bmulti-agent (?:systems?|swarms?|teams?|orchestration)\b/i, 'stanford-cs329z-when-multi-agent-systems-hurt'],
   [/\bagentic AI\b/i, 'agentic-shift-llms-chat-to-autonomous-actions'],
   [/\bcoding agents?\b/i, 'why-coding-agents-replace-rag-local-search'],
   [/\bvector databases?\b/i, 'why-coding-agents-replace-rag-local-search'],
@@ -43,7 +58,17 @@ const TERMS = [
   [/\bCERT-In\b/, 'cert-in-ai-agent-incident-reporting-vs-safe'],
   [/\bEU AI Act\b/, 'eu-ai-act-timeline-chatgpt-kratsios'],
   [/\bKlarna\b/, 'klarna-ai-customer-service-graded-honestly'],
-  [/\bAgentforce\b/, 'salesforce-agentforce-autopsy'],
+  [/\bAgentforce\b/i, 'salesforce-agentforce-autopsy'],
+  [/\b(?:Goose|Builderbot)\b/i, 'block-goose-builderbot-ai-autopsy'],
+  [/\bServiceNow\b|\bNow Assist\b/, 'servicenow-now-assist-autopsy'],
+  [/\bSnowflake Cortex\b/, 'snowflake-cortex-gross-margin-ai-credits-autopsy'],
+  [/\b(?:Datadog )?Bits AI\b/, 'datadog-bits-ai-scout-mcp-autopsy'],
+  [/\bAtlassian Rovo\b|\bTeamwork Graph\b/, 'atlassian-rovo-mcp-teamwork-graph-autopsy'],
+  [/\b(?:Shopify )?Sidekick\b/, 'shopify-sidekick-task-experts-autopsy'],
+  [/\bGitLab Duo\b/, 'gitlab-duo-ai-gateway-autopsy'],
+  [/\bHubSpot Breeze\b/, 'hubspot-breeze-outcome-pricing-nrr-autopsy'],
+  [/\bClaude Code\b/, 'rethinking-claude-code-sandboxed-loops'],
+  [/\bCursor\b/, 'coding-agent-telemetry-secret-scrubbing'],
   [/\bDuolingo Max\b/, 'duolingo-max-gpt4-autopsy'],
   [/\bCommonwealth Bank\b/, 'commonwealth-bank-ai-fraud-detection'],
   [/\bQueryGPT\b/, 'uber-querygpt-text-to-sql-case-study'],
@@ -51,6 +76,7 @@ const TERMS = [
   [/\bFeynman technique\b/i, 'feynman-technique-prompt-engineering-mental-models'],
   [/\bprompt engineering\b/i, 'feynman-technique-prompt-engineering-mental-models'],
   [/\btool (?:definitions|schemas)\b/i, 'prefix-caching-agent-harness'],
+  [/\btool calling\b/i, 'ai-tool-calling-explained-plain-english'],
   [/\btext-to-SQL\b/i, 'uber-querygpt-text-to-sql-case-study'],
   [/\bcustomer (?:service|support) (?:agents?|automation|chatbots?)\b/i, 'klarna-ai-customer-service-graded-honestly'],
   [/\bdeflection\b/i, 'salesforce-agentforce-autopsy'],
@@ -70,6 +96,11 @@ const TERMS = [
   [/\bdeprecat(?:ed|ion|ions)\b/i, 'openai-keeps-deleting-models-you-depend-on-here-s-the-archit'],
   [/\bAI search\b|\bsearch rankings?\b|\bSEO\b/, 'optimising-for-ai-what-works-repackaged-seo'],
   [/\bprompts? cach(?:e|ed)\b|\bcached (?:input|tokens|prefix)\b/i, 'prompt-caching-scheduled-agent-savings'],
+  [/\bmixture of experts\b|\bMoE\b/, 'mixture-of-experts-explained-simple'],
+  [/\bquantization\b/i, 'llm-quantization-explained-simply'],
+  [/\bLoRA\b/, 'lora-adapters-explained-freezing-base-weights'],
+  [/\bRLHF\b/, 'rlhf-explained-pretraining-sft-reward-models'],
+  [/\bGRPO\b/, 'stanford-cs329z-gepa-vs-grpo-distillation'],
   [/\blatency\b/i, 'ai-latency-ttft-for-product-teams'],
   [/\binference\b/i, 'kv-cache-explained'],
   [/\btokens\b/i, 'what-is-a-token-ai-billing'],
@@ -80,8 +111,9 @@ const TERMS = [
 
 const SKIP_TAGS = new Set(['a', 'code', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'svg', 'figcaption', 'script', 'style']);
 
-const isPublished = (slug) => {
-  const file = join(BLOG, `${slug}.md`);
+const isPublished = (target) => {
+  if (target.startsWith('/')) return true;
+  const file = join(BLOG, `${target}.md`);
   if (!existsSync(file)) return false;
   const raw = readFileSync(file, 'utf8');
   const frontmatter = raw.slice(0, raw.indexOf('\n---', 3));
@@ -90,9 +122,9 @@ const isPublished = (slug) => {
 
 export function rehypeInternalLinks() {
   const live = new Map();
-  const published = (slug) => {
-    if (!live.has(slug)) live.set(slug, isPublished(slug));
-    return live.get(slug);
+  const published = (target) => {
+    if (!live.has(target)) live.set(target, isPublished(target));
+    return live.get(target);
   };
 
   return (tree, file) => {
@@ -105,10 +137,10 @@ export function rehypeInternalLinks() {
     const link = (value) => {
       if (count >= MAX_LINKS) return null;
       let best = null;
-      for (const [pattern, slug] of TERMS) {
-        if (slug === self || used.has(slug) || !published(slug)) continue;
+      for (const [pattern, target] of TERMS) {
+        if (target === self || used.has(target) || !published(target)) continue;
         const match = pattern.exec(value);
-        if (match && (!best || match.index < best.match.index)) best = { match, slug };
+        if (match && (!best || match.index < best.match.index)) best = { match, target };
       }
       return best;
     };
@@ -116,15 +148,16 @@ export function rehypeInternalLinks() {
     const expand = (value) => {
       const hit = link(value);
       if (!hit) return [{ type: 'text', value }];
-      const { match, slug } = hit;
-      used.add(slug);
+      const { match, target } = hit;
+      used.add(target);
       count++;
+      const href = target.startsWith('/') ? target : `/blog/${target}/`;
       const out = [];
       if (match.index > 0) out.push({ type: 'text', value: value.slice(0, match.index) });
       out.push({
         type: 'element',
         tagName: 'a',
-        properties: { href: `/blog/${slug}/` },
+        properties: { href },
         children: [{ type: 'text', value: match[0] }],
       });
       const rest = value.slice(match.index + match[0].length);
