@@ -34,7 +34,9 @@ jobs:
         working-directory: site
         env:
           GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
-        run: node scripts/search-telemetry.mjs
+        # 90 days, to match the Bing window: at this traffic level a 28-day slice
+        # is routinely empty and an empty API response reads like zero traffic.
+        run: node scripts/search-telemetry.mjs --days=90
 
       - name: Upload Search Console report
         uses: actions/upload-artifact@v4
