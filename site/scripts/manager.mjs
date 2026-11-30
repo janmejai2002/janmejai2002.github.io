@@ -224,7 +224,7 @@ if (digestDue) {
         timeout: 180000,
       }).trim();
       await notify('Daily blog digest', out || '(the digest came back empty)', {
-        url: 'https://janmejai2002.github.io/status/',
+        url: 'https://janmejai.in/status/',
         priority: 'default',
         tag: 'newspaper',
       });

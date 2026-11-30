@@ -26,7 +26,7 @@ import { notify } from './notify.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const BLOG = join(here, '..', 'src', 'content', 'blog');
-const SITE = process.env.SITE_URL ?? 'https://janmejai2002.github.io';
+const SITE = process.env.SITE_URL ?? 'https://janmejai.in';
 const dryRun = process.argv.includes('--dry-run');
 
 const front = (src, key) => src.match(new RegExp(`^${key}:\\s*'?([^'\\n]+)'?`, 'm'))?.[1]?.trim();

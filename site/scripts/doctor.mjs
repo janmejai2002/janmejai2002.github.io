@@ -37,7 +37,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, '..', '..');
 const SITE = join(here, '..');
 const BLOG = join(SITE, 'src', 'content', 'blog');
-const LIVE = process.env.SITE_URL ?? 'https://janmejai2002.github.io';
+const LIVE = process.env.SITE_URL ?? 'https://janmejai.in';
 
 // AUTO_TRACKS (tracks that publish with no human in the path) comes from
 // site/harness/registry.mjs, so "ready and not live for half a day" is unambiguous.
