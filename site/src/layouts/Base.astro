@@ -41,6 +41,7 @@ const path = Astro.url.pathname;
 // Labels only — the routes stay put so nothing already published breaks.
 const nav = [
   { href: '/', label: 'Blog' },
+  { href: '/work/', label: 'Work' },
   { href: '/news/', label: 'BSchool' },
   { href: '/inference/', label: 'INFERENCE' },
   { href: '/about/', label: 'About' },
@@ -128,6 +129,8 @@ const year = new Date().getFullYear();
           </span>
           <span>
             <a href="/blog/">All articles</a>
+            &nbsp;·&nbsp;
+            <a href="/work/">Work</a>
             &nbsp;·&nbsp;
             <a href="/tracker/">AI claims tracker</a>
             &nbsp;·&nbsp;
