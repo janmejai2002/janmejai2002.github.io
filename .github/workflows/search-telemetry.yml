@@ -1,0 +1,41 @@
+# Unattended Google Search Console telemetry.
+# The service account (waibi-publisher@gen-lang-client-0393518573.iam.gserviceaccount.com)
+# has Restricted access (read-only) to the sc-domain:janmejai.in domain property.
+# Service-account JSON keys never expire, so no human re-login or token refresh is needed.
+
+name: Search telemetry
+
+on:
+  workflow_dispatch:
+  # Weekly Monday 06:00 UTC — this job only reads Search Console data.
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  telemetry:
+    name: Fetch Search Console telemetry
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Search Console telemetry script
+        working-directory: site
+        env:
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+        run: node scripts/search-telemetry.mjs
+
+      - name: Upload Search Console report
+        uses: actions/upload-artifact@v4
+        with:
+          name: search-telemetry
+          path: site/reports/search-telemetry.json
