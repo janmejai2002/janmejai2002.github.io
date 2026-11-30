@@ -1,5 +1,45 @@
 [
   {
+    "headline": "70% of India's $15B Urban Freight Stays Offline Over 80% Low Trust",
+    "date": "2026-11-30",
+    "category": "Operations",
+    "summary": "A November 29 urban freight paper shows roughly 70% of India's $15 billion intracity logistics market remains unorganised, even as sub-1-tonne vehicles account for 54% of small commercial vehicle sales and 57% of FY25 three-wheelers were electric. While Porter grew FY25 revenue 57% to Rs 4,306 crore and turned profitable, 80% of small businesses report low platform trust and 73% cite volatile pricing.",
+    "angle": "An IIM or XLRI operations panel will ask how an asset-light logistics platform solves the 20-250 kg payload gap and wins over kiranas that prefer local stand brokers. Expect questions on why electric three-wheelers (57% EV share) and e-Shram gig formalisation (12 lakh registered) change fleet unit economics.",
+    "source": "https://srijansanchar.com/Blogs/Detail/MOBILITY/Urban-Local-Freight-in-India-Survey--System-Concepts-and-Opportunity-Assessment"
+  },
+  {
+    "headline": "FII Equity Inflows Halve to Rs 17,600 Cr as Rupee Hits 92.99",
+    "date": "2026-11-30",
+    "category": "Finance",
+    "summary": "Foreign institutional investors stayed net buyers for a fifth straight week, though inflows nearly halved to around Rs 17,600 crore from Rs 32,600 crore the previous week as the rupee slipped 0.6% to 92.9900 per dollar. Nifty dipped nearly 1% for the week while Midcap 150 and Smallcap 250 gained up to 0.52%, with HDFC Bank's 26% monthly rally supporting benchmark weightings.",
+    "angle": "An IIM finance panel will ask how a 92.99 rupee and rising Brent crude affect FII dollar returns and sector rotation ahead of the RBI's December 4 policy meeting. Be ready to explain why index-heavyweights like HDFC Bank (9.9% Nifty weight) can mask broader market churn.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/oil-prices-fii-flows-rupee-and-largecap-rally-among-key-factors-to-watch-for-markets-this-week/136264197"
+  },
+  {
+    "headline": "Indian Vibe-Coding Startup Rocket to Shut Down Despite 1.5M Users",
+    "date": "2026-11-30",
+    "category": "Product Management",
+    "summary": "Gujarat-based vibe-coding startup Rocket, backed by $25.2 million from Salesforce Ventures and Accel and claiming over 1.5 million users, will shut down on December 31. Its planned $40 million to $50 million fundraise at a $500 million valuation collapsed after founder Vishal Virani's late-September health crisis and reported EY diligence questions over its $60 million ARR claim.",
+    "angle": "A PM panel will ask why a PLG AI coding tool with 1.5 million free or trial users still failed to build durable enterprise retention and clean ARR economics. You should discuss the difference between gross usage spikes in vibe-coding tools and net dollar retention, plus key-person risk in early-stage startups.",
+    "source": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/"
+  },
+  {
+    "headline": "Knight Frank: India's >100 MW Data Centre Pipeline Jumps 80%",
+    "date": "2026-11-30",
+    "category": "Consulting",
+    "summary": "Knight Frank India's Q3 2026 study shows India's data centre pipeline grew 14% to 80 facilities, with projects above 50 MW rising from 44.3% to 55% of total capacity. The above-100 MW tier expanded 80% from 15 to 27 sites, led by Mumbai with 34 facilities and Hyderabad jumping 36.4% to 15.",
+    "angle": "A consulting panel will ask how an infrastructure advisory team evaluates site selection between Mumbai (42.5% of pipeline) and Hyderabad (up 36.4%) when AI workloads push campuses past 100 MW. Expect follow-ups on grid power bottlenecks, land readiness, and hyperscaler credit risk.",
+    "source": "https://datacenters.economictimes.indiatimes.com/news/market-insights-analysis/indias-data-centre-pipeline-shifts-to-larger-facilities/136258340"
+  },
+  {
+    "headline": "Samay Raina Crosses 10L Paid YouTube Memberships at 8.1% Conversion",
+    "date": "2026-11-30",
+    "category": "Marketing",
+    "summary": "Comedian Samay Raina became the first YouTube creator globally to pass 10 lakh paid channel memberships, converting 8.1% of his 1.24 crore subscribers across Rs 59, Rs 599, and Rs 1,999 monthly tiers. More than 12 lakh Indian viewers bought a membership for his channel in June 2026 alone, lifting Indian creator membership revenue over 25% year over year.",
+    "angle": "An IIM marketing panel will ask how creators and D2C brands shift from ad-funded reach to recurring community subscriptions with an 8.1% paid conversion rate. Expect follow-ups on tiered pricing psychology (Rs 59 vs Rs 1,999) and brand-safety risk after Raina's 2025 controversy.",
+    "source": "https://www.livemint.com/technology/tech-news/samay-raina-becomes-1st-youtube-creator-globally-to-cross-10-lakh-paid-channel-memberships-how-is-it-different-11795930476693.html"
+  },
+  {
     "headline": "India Black Friday Orders Rise 27% as Quick Commerce Jumps 125%",
     "date": "2026-11-29",
     "category": "Marketing",
