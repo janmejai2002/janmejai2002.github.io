@@ -81,7 +81,7 @@ const SEAM = Array.from({ length: 41 }, (_, i) => {
 const rendered = await Astro.slots.render('default');
 const TLDR = /<div class="tldr">[\s\S]*?<\/div>/;
 const tldr = rendered.match(TLDR)?.[0].replace(/(<h2\b[^>]*>)[\s\S]*?(<\/h2>)/, '$1The short version$2');
-const prose = tldr ? rendered.replace(TLDR, '') : rendered;
+const prose = tldr ? rendered.replace(TLDR, '').trimStart() : rendered;
 
 // Extract clean summary bullets from the TL;DR list for FAQPage schema without
 // splitting on hyphens (which truncates compound words like "multi-action").
@@ -290,7 +290,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
             {/* The question the piece exists to answer: the reader's entry point. */}
             {question && <p class="ahead__q" set:html={unbroken(escapeHtml(question))} />}
 
-            <h1 set:html={unbroken(title)} />
+            <h1 set:html={unbroken(escapeHtml(title))} />
           </div>
 
           {
@@ -466,10 +466,10 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
               </svg>
             </button>
           </div>
-          <dialog class="sheet" data-sheet aria-label="In this piece">
+          <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
             <div class="sheet__top">
-              <p class="sheet__k">In this piece</p>
-              <form method="dialog"><button class="sheet__close">Close</button></form>
+              <p class="sheet__k" id="sheet-title">In this piece</p>
+              <form method="dialog"><button class="sheet__close" type="submit">Close</button></form>
             </div>
             <ol>
               {sections.map((s: { slug: string; text: string }) => (

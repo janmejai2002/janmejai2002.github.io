@@ -179,7 +179,7 @@ const productSchema = {
           <a class="inf-plate-link" href="/inference/glossary/">Browse {INFERENCE_STATS.glossaryTerms}-term glossary →</a>
         </div>
 
-        <dl class="inf-specs" aria-label="Compendium specifications">
+        <dl class="inf-specs">
           <div><dt>Words</dt><dd>{INFERENCE_STATS.words}</dd></div>
           <div><dt>Units</dt><dd>{INFERENCE_STATS.unitsTotal} complete</dd></div>
           <div><dt>Primary sources</dt><dd>{INFERENCE_STATS.sources} verified</dd></div>
@@ -192,6 +192,7 @@ const productSchema = {
           <canvas
             class="inf-monolith__canvas"
             data-inference-3d
+            role="img"
             aria-label="Interactive 3D INFERENCE compendium hardcover with etched causal self-attention matrix and seven ceramic domain nodes"
           ></canvas>
 
@@ -475,10 +476,10 @@ const productSchema = {
             <table class="inf-table">
               <thead>
                 <tr>
-                  <th>Regulatory regime</th>
-                  <th>Scope &amp; trigger</th>
-                  <th>Mandatory control</th>
-                  <th>Room-ready audit artifact</th>
+                  <th scope="col">Regulatory regime</th>
+                  <th scope="col">Scope &amp; trigger</th>
+                  <th scope="col">Mandatory control</th>
+                  <th scope="col">Room-ready audit artifact</th>
                 </tr>
               </thead>
               <tbody>

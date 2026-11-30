@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "doctor": "node scripts/doctor.mjs",
     "dashboard": "node scripts/dashboard.mjs",
-    "test": "node --test harness/regression.test.mjs scripts/telemetry.test.mjs"
+    "test": "node --test harness/regression.test.mjs scripts/telemetry.test.mjs",
+    "check:html": "node scripts/check-html.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.11",
@@ -22,5 +23,8 @@
     "d3-delaunay": "6.0.4",
     "satori": "^0.63.2",
     "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "html-validate": "^8.29.1"
   }
 }

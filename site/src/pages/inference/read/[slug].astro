@@ -20,12 +20,19 @@ const { Content } = await render(entry);
 // allowing clean static injection of the subtle mid-article contextual callout.
 const renderedHtml = (entry as unknown as { rendered?: { html?: string } }).rendered?.html ?? '';
 
+const escapeHtml = (text: string) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
 const contextualCallout = `
 <aside class="inf-midgate" aria-label="Continue this track">
   <span class="inf-midgate__dot" aria-hidden="true"></span>
   <div class="inf-midgate__body">
-    <p class="inf-midgate__title">Preparing for ${entry.data.track} interviews or deployment reviews?</p>
-    <p class="inf-midgate__copy">This unit is one of 5 free previews from INFERENCE (36 units total). The full edition adds ${entry.data.nextLocked.title} and all six domain casebooks.</p>
+    <p class="inf-midgate__title">Preparing for ${escapeHtml(entry.data.track)} interviews or deployment reviews?</p>
+    <p class="inf-midgate__copy">This unit is one of 5 free previews from INFERENCE (36 units total). The full edition adds ${escapeHtml(entry.data.nextLocked.title)} and all six domain casebooks.</p>
     <div class="inf-midgate__links">
       <a href="/inference/#pricing">Get the 2027 Edition (from ₹499 / $19)</a>
       <a href="/inference/glossary/">Open 116-term glossary</a>
@@ -33,11 +40,28 @@ const contextualCallout = `
   </div>
 </aside>`;
 
+function labelAsides(html: string): string {
+  const seen = new Map<string, number>();
+  return html.replace(/<aside\b([^>]*)>([\s\S]*?)<\/aside>/gi, (full, attrs, inner) => {
+    if (/\baria-(?:label|labelledby)\s*=/i.test(attrs)) return full;
+    const rawLabel = inner.match(/<p\s+class="inf-box__(?:label|stat)"[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? 'Note';
+    const clean = rawLabel
+      .replace(/<[^>]*>/g, '')
+      .replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ')
+      .trim() || 'Note';
+    const n = (seen.get(clean) ?? 0) + 1;
+    seen.set(clean, n);
+    const uniqueLabel = n === 1 ? clean : `${clean} (${n})`;
+    return `<aside${attrs} aria-label="${escapeHtml(uniqueLabel)}">${inner}</aside>`;
+  });
+}
+
 function injectMidCallout(html: string): string {
   if (!html) return '';
   let count = 0;
   let injected = false;
-  const out = html.replace(/<h2\b/g, (match) => {
+  let out = html.replace(/<h2\b/g, (match) => {
     count += 1;
     if (count === 3 && !injected) {
       injected = true;
@@ -49,10 +73,10 @@ function injectMidCallout(html: string): string {
     // Fallback: inject before the last <h2> if fewer than 3 <h2> headings
     const lastIdx = out.lastIndexOf('<h2');
     if (lastIdx > 0) {
-      return out.slice(0, lastIdx) + contextualCallout + '\n' + out.slice(lastIdx);
+      out = out.slice(0, lastIdx) + contextualCallout + '\n' + out.slice(lastIdx);
     }
   }
-  return out;
+  return labelAsides(out);
 }
 
 const processedHtml = renderedHtml ? injectMidCallout(renderedHtml) : '';
@@ -167,7 +191,7 @@ const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${d.toFixed(1)
           </div>
         </div>
 
-        <aside class="inf-gate__next">
+        <aside class="inf-gate__next" aria-label="Next free unit">
           <span class="gate-next__label">Next free unit ({nextFree.data.order} of {allFree.length})</span>
           <a class="gate-next__card" href={`/inference/read/${nextFree.id}/`}>
             <strong>{nextFree.data.unitNumber}: {nextFree.data.title}</strong>

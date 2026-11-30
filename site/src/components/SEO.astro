@@ -82,6 +82,37 @@ const ogLocale = isNewsRoute ? 'en_IN' : 'en_US';
 // og:site_name already says wAIbi-sabi under every card, so the suffix <title>
 // carries for search results is noise in a feed.
 const socialTitle = headline ?? shareCard?.title ?? (title.replace(/\s+[—|–-]\s+wAIbi-sabi$/, '') || title);
+
+// html-validate enforces <=70 chars on the emitted <title> text (after entity escaping).
+const TITLE_SUFFIX = ' — wAIbi-sabi';
+const htmlTitleLength = (s: string) =>
+  s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .length;
+const fitTitle = (raw: string, maxLen = 70): string => {
+  if (htmlTitleLength(raw) <= maxLen) return raw;
+  if (raw.endsWith(TITLE_SUFFIX)) {
+    const stripped = raw.slice(0, -TITLE_SUFFIX.length).trimEnd();
+    if (htmlTitleLength(stripped) <= maxLen) return stripped;
+    raw = stripped;
+  }
+  const words = raw.trim().split(/\s+/);
+  while (words.length > 1) {
+    words.pop();
+    const candidate = `${words.join(' ').replace(/[\s&,:;–—-]+$/, '')}…`;
+    if (htmlTitleLength(candidate) <= maxLen) return candidate;
+  }
+  let trimmed = raw;
+  while (trimmed.length > 1 && htmlTitleLength(`${trimmed}…`) > maxLen) {
+    trimmed = trimmed.slice(0, -1);
+  }
+  return `${trimmed.trimEnd()}…`;
+};
+const docTitle = fitTitle(title);
 const ogImageAlt =
   imageAlt ?? (image ? socialTitle : 'wAIbi-sabi: applied AI, written while it is still wrong. By Janmejai Singh Minhas.');
 
@@ -227,7 +258,7 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{title}</title>
+<title>{docTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <meta name="author" content="Janmejai Singh Minhas" />

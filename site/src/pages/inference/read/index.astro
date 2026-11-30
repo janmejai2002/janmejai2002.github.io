@@ -211,19 +211,19 @@ function getUnitTierLabel(u: InferenceUnit): string {
                           aria-controls={`peek-${u.id}`}
                           data-peek-unit={u.id}
                         >
-                          <div class="roadmap-item__left">
+                          <span class="roadmap-item__left">
                             <span class="roadmap-item__num">{u.unitNumber}</span>
-                            <div>
+                            <span class="roadmap-item__text">
                               <strong>{u.title}</strong>
-                              <p>{u.deck}</p>
-                            </div>
-                          </div>
-                          <div class="roadmap-item__right">
+                              <span class="roadmap-item__deck">{u.deck}</span>
+                            </span>
+                          </span>
+                          <span class="roadmap-item__right">
                             <span class="roadmap-badge roadmap-badge--locked">
                               <span class="roadmap-badge__label">Peek unit</span>
                               <span class="roadmap-badge__chevron" aria-hidden="true">+</span>
                             </span>
-                          </div>
+                          </span>
                         </button>
 
                         <div id={`peek-${u.id}`} class="roadmap-peek" hidden>
@@ -944,11 +944,19 @@ function getUnitTierLabel(u: InferenceUnit): string {
     line-height: 1.35;
     color: var(--ink);
   }
-  .roadmap-item__left p {
+  .roadmap-item__text {
+    display: block;
+  }
+  .roadmap-item__left p,
+  .roadmap-item__deck {
+    display: block;
     margin: .2rem 0 0;
     font-size: .8125rem;
     line-height: 1.45;
     color: var(--ink-soft);
+  }
+  .roadmap-item__right {
+    display: block;
   }
   .roadmap-badge {
     display: inline-flex;

@@ -96,7 +96,7 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
         </a>
       </div>
 
-      <dl class="prod-proof" aria-label="Knowledge base corpus metrics">
+      <dl class="prod-proof">
         <div>
           <dt>Applied-AI articles</dt>
           <dd>{articleCount} published</dd>
@@ -195,7 +195,7 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
               <p class="prod-card__tagline">{item.tagline}</p>
               <p class="prod-card__desc">{item.description}</p>
 
-              <div class="prod-card__buyers" aria-label="Recommended buyers">
+              <div class="prod-card__buyers" role="group" aria-label="Recommended buyers">
                 {item.buyerSegments.map((segId) => (
                   <span class="prod-buyer-pill">{segmentLabels[segId]}</span>
                 ))}
@@ -214,7 +214,7 @@ const segmentLabels = Object.fromEntries(BUYER_SEGMENTS.map((s) => [s.id, s.labe
               </div>
 
               {item.subTiers && (
-                <ul class="prod-tiers" aria-label={`${item.name} tier breakdown`}>
+                <ul class="prod-tiers">
                   {item.subTiers.map((tier) => (
                     <li>
                       <span class="prod-tiers__name">{tier.label}</span>

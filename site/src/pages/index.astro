@@ -294,12 +294,12 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
 
       <aside class="pv">
         <Bowl posts={posts}>
-          <span class="pv__who" data-pv-who hidden>
-            <span class="seat__who">
+          <div class="pv__who" data-pv-who hidden>
+            <div class="seat__who">
               {WHO.filter((w) => castMoods[w].length).map((w) => <CrewActor who={w} moods={castMoods[w]} />)}
-            </span>
+            </div>
             <span class="pv__with" data-pv-with></span>
-          </span>
+          </div>
         </Bowl>
       </aside>
     </div>

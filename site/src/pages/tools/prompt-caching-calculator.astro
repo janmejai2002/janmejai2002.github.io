@@ -45,6 +45,9 @@ const fields = [
         </label>
       ))
     }
+    <div class="calc__actions">
+      <button type="submit" class="calc__submit">Calculate</button>
+    </div>
   </form>
 
   <div class="out" aria-live="polite">
@@ -85,6 +88,12 @@ const fields = [
     border-radius: 8px; background: var(--card); color: var(--ink);
   }
   .calc small { font-weight: 400; color: var(--ink-faint); }
+  .calc__actions { grid-column: 1 / -1; }
+  .calc__submit {
+    font: inherit; font-size: .875rem; font-weight: 600; min-height: 2.5rem; padding: .55rem 1.25rem;
+    border: 0; border-radius: 99px; background: var(--solid); color: var(--on-solid); cursor: pointer;
+  }
+  .calc__submit:hover, .calc__submit:focus-visible { background: color-mix(in srgb, var(--solid) 85%, var(--gold)); }
   .out { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .75rem; margin: 0 0 3rem; }
   .out div { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
   .out span { display: block; font-size: .75rem; color: var(--ink-soft); margin-bottom: .35rem; }
@@ -100,7 +109,7 @@ const fields = [
   const set = (id: string, text: string) => {
     document.getElementById(id)!.textContent = text;
   };
-  form.addEventListener('input', () => {
+  const recalculate = () => {
     const values = Object.fromEntries(
       [...new FormData(form).entries()].map(([k, v]) => [k, Math.max(Number(v) || 0, 0)])
     ) as unknown as CacheInputs;
@@ -110,6 +119,10 @@ const fields = [
     set('saved', money(r.saved));
     set('pct', `${r.pct.toFixed(1)}%`);
     set('breakeven', r.breakEven === null ? 'Never' : String(r.breakEven));
+  };
+  form.addEventListener('input', recalculate);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    recalculate();
   });
-  form.addEventListener('submit', (e) => e.preventDefault());
 </script>

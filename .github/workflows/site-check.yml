@@ -43,12 +43,11 @@ jobs:
 
       - name: Check links in built HTML
         uses: lycheeverse/lychee-action@v2
-        # TODO(plan-next): flip to blocking once the pre-existing broken links are fixed
-        continue-on-error: true
         with:
-          args: '--no-progress --offline site/dist/**/*.html'
+          args: '--no-progress --offline --root-dir site/dist site/dist/**/*.html'
 
+      # /news/ archive listings (up to 5.4 MB) are excluded inside check-html.mjs
+      # because html-validate takes >10 minutes on those pages.
       - name: Validate built HTML
-        run: npx --yes html-validate@8 "site/dist/**/*.html"
-        # TODO(plan-next): flip to blocking once the pre-existing broken links are fixed
-        continue-on-error: true
+        run: npm run check:html
+        working-directory: site
