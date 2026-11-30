@@ -49,7 +49,7 @@ const glossaryEntries = sortedGlossary.map((item) => {
       '@type': 'DefinedTerm',
       name: g.term,
       description: g.def,
-      url: `https://janmejai2002.github.io/inference/glossary/#term-${g.id}`,
+      url: new URL(`/inference/glossary/#term-${g.id}`, Astro.site).href,
     })),
   }}
   immersive={true}

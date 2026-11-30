@@ -21,7 +21,7 @@ const edge = plateEdge('products-catalog');
 const clip = `polygon(0 0, 100% 0, ${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
 const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
 
-const siteOrigin = Astro.site?.href ?? 'https://janmejai2002.github.io/';
+const siteOrigin = Astro.site?.href ?? 'https://janmejai.in/';
 const itemListSchema = {
   mainEntity: {
     '@type': 'ItemList',

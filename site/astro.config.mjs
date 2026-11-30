@@ -41,9 +41,8 @@ const NEWS_LATEST = JSON.parse(readFileSync(newsFile, 'utf8'))
   .sort()
   .pop();
 
-// GitHub Pages custom domain. The CNAME file is copied from site/public/ into
-// the Pages artifact root; the domain itself must also be set in repository
-// Settings → Pages before the DNS cutover is completed.
+// GitHub Pages custom domain. Pages publishes via Actions with the custom domain
+// configured in repository Settings → Pages (no CNAME file needed).
 export default defineConfig({
   site: 'https://janmejai.in',
   // Static hosting has no server redirects, so Astro emits a page with an

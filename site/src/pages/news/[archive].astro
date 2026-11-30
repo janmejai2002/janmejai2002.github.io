@@ -52,16 +52,21 @@ const faqEntities = items.slice(0, 15).map((i: any) => ({
   },
 }));
 
+const archivePath = `/news/${isCategory ? catSlug(categoryName!) : ''}/`;
+const archiveUrl = new URL(archivePath, Astro.site).href;
+const websiteUrl = new URL('/#website', Astro.site).href;
+const archiveFaqUrl = new URL(`${archivePath}#faq`, Astro.site).href;
+
 const pageSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'CollectionPage',
-      '@id': `https://janmejai2002.github.io/news/${isCategory ? catSlug(categoryName!) : ''}/`,
-      url: `https://janmejai2002.github.io/news/${isCategory ? catSlug(categoryName!) : ''}/`,
+      '@id': archiveUrl,
+      url: archiveUrl,
       name: title,
       description: description,
-      isPartOf: { '@id': 'https://janmejai2002.github.io/#website' },
+      isPartOf: { '@id': websiteUrl },
       about: [
         'MBA interview preparation India',
         `${categoryName ?? heading} business news`,
@@ -70,7 +75,7 @@ const pageSchema = {
     },
     {
       '@type': 'FAQPage',
-      '@id': `https://janmejai2002.github.io/news/${isCategory ? catSlug(categoryName!) : ''}/#faq`,
+      '@id': archiveFaqUrl,
       mainEntity: faqEntities,
     },
   ],

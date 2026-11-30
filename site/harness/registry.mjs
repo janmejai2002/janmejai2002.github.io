@@ -15,7 +15,7 @@
  * Script and for the skill reference files.
  */
 
-export const SITE_URL = 'https://janmejai2002.github.io';
+export const SITE_URL = 'https://janmejai.in';
 export const REPO = 'janmejai2002/janmejai2002.github.io';
 
 export const NOTION = {

@@ -357,7 +357,7 @@ export async function articleCard(a: ArticleCard) {
       )
     ),
     await standing(a.cast),
-    strip('Janmejai Singh Minhas  ·  janmejai2002.github.io')
+    strip('Janmejai Singh Minhas  ·  janmejai.in')
   );
   return render(a.slug, tree, pic ? { x: 936, y: 256, color: accent } : undefined);
 }
