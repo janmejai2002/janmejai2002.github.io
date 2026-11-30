@@ -66,7 +66,7 @@ for (const page of rows) {
 // stopped filing drafts leaves an empty queue, no failure code and no row to
 // flag — the blog simply goes quiet. This is the only check that would have
 // noticed the 2026-11 silence on its own, so it runs on every sweep.
-const CADENCE_HOURS = 30;
+const CADENCE_HOURS = Number(process.env.CADENCE_HOURS ?? 30);
 const published = await queryAll(PRODUCTION_DS, {
   property: 'Draft Status',
   select: { equals: 'Published' },
