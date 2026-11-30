@@ -1,0 +1,116 @@
+<!--
+  Design lab: a scratch page of UI experiments (glitch reveal, magnetic slider,
+  and friends). The leading underscore keeps it out of Astro routing, so it is
+  never a public URL and never reaches the sitemap. Copy what you want into a
+  real page; this file is the sketchbook, not the shop window.
+-->
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Design Lab | wAIbi-sabi" description="Experimental UI components.">
+  <div class="wrap" style="padding-top: 4rem;">
+    <h1>Design Lab</h1>
+    <p>Experimental UI concepts inspired by wAIbi-sabi design principles.</p>
+
+    <div style="display: grid; gap: 4rem; margin-top: 4rem;">
+      <!-- 1. Glitch Reveal -->
+      <section>
+        <h2>1. Glitch Reveal</h2>
+        <p>Hover to fracture the surface and reveal the underlying technical truth.</p>
+        <div class="glitch-container" style="padding: 2rem; background: var(--card);">
+          <span class="glitch-text" data-text="The production model is failing.">The model is finished.</span>
+        </div>
+      </section>
+
+      <!-- 2. Magnetic Slider -->
+      <section>
+        <h2>2. Magnetic Constraints</h2>
+        <p>Drag through the resistance of theory, prototype, and production.</p>
+        <input type="range" class="magnetic-slider" min="0" max="100" value="0" style="width: 100%; accent-color: var(--mizu);" />
+      </section>
+
+      <!-- 3. The Resonant Fracture (New) -->
+      <section>
+        <h2>3. The Resonant Fracture</h2>
+        <p>Move mouse to create tension; click to mend the gold.</p>
+        <canvas id="fracture-canvas" width="600" height="200" style="background: var(--paper); border: 1px solid var(--border); cursor: crosshair;"></canvas>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* Glitch Styles */
+  .glitch-container { font-size: 2rem; font-weight: 800; cursor: pointer; display: inline-block; }
+  .glitch-text { position: relative; display: inline-block; color: var(--ink); }
+  .glitch-text:hover::before { content: attr(data-text); position: absolute; left: -2px; text-shadow: 2px 0 var(--hanko); clip: rect(0, 900px, 0, 0); animation: glitch 2s infinite linear alternate-reverse; }
+  
+  @keyframes glitch { 
+    0% { clip: rect(20px, 9999px, 14px, 0); } 
+    50% { clip: rect(10px, 9999px, 80px, 0); } 
+    100% { clip: rect(5px, 9999px, 60px, 0); } 
+  }
+</style>
+
+<script>
+  // Resonant Fracture Logic
+  const canvas = document.getElementById('fracture-canvas') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+  let points = [{x: 50, y: 100}, {x: 150, y: 80}, {x: 250, y: 120}, {x: 350, y: 90}, {x: 550, y: 110}];
+  let tension = 0;
+  let mendProgress = 0;
+
+  // Web Audio API
+  const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+  function playHaptic(freq: number, type: OscillatorType, duration: number) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Draw Seam
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i < points.length; i++) {
+      const p = points[i];
+      const offsetX = Math.random() * tension - (tension / 2);
+      const offsetY = Math.random() * tension - (tension / 2);
+      ctx.lineTo(p.x + offsetX, p.y + offsetY);
+    }
+    
+    ctx.strokeStyle = mendProgress > 0 ? '#C2913A' : '#1A2639';
+    ctx.lineWidth = 2 + mendProgress * 4;
+    ctx.stroke();
+
+    if (mendProgress > 0 && mendProgress < 1) {
+      mendProgress += 0.01;
+      if (Math.random() < 0.1) playHaptic(200 + mendProgress * 400, 'sine', 0.05);
+    }
+    tension *= 0.9;
+    requestAnimationFrame(draw);
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    const speed = Math.hypot(e.movementX, e.movementY);
+    tension = Math.min(50, tension + speed);
+    if (speed > 5) playHaptic(100, 'square', 0.02);
+  });
+
+  canvas.addEventListener('click', () => {
+    mendProgress = 0.01;
+    playHaptic(880, 'triangle', 0.2);
+  });
+
+  draw();
+</script>
