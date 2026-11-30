@@ -19,6 +19,12 @@ import { normalizeProse, liftArtworkSvg } from '../scripts/lib/prose.mjs';
 import { gateSheetDraft } from '../scripts/lib/gate.mjs';
 import { verifyRepair, rejectedAttempts } from '../scripts/lib/repair.mjs';
 import { parseHeader } from '../scripts/lib/header.mjs';
+import {
+  cadenceStatus,
+  hoursSince,
+  newestPublishMs,
+  queueCounts,
+} from '../scripts/lib/cadence.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => readFileSync(join(here, 'fixtures', name), 'utf8');
@@ -366,5 +372,78 @@ test('parseHeader: missing labels return nulls without throwing', async () => {
   const noHeader = await parseHeader([p]);
   assert.deepEqual(noHeader.header, null);
   assert.deepEqual(noHeader.body, [p]);
+});
+
+// ── Cadence arithmetic (shared by doctor.mjs & sweep-stuck-rows.mjs) ─────────
+
+const notionRow = ({ name = 'Article', status, publishDate, lastEdited }) => ({
+  last_edited_time: lastEdited,
+  properties: {
+    Name: { title: name ? [{ plain_text: name }] : [] },
+    ...(status !== undefined ? { 'Draft Status': { select: status ? { name: status } : null } } : {}),
+    ...(publishDate !== undefined ? { 'Publish Date': { date: publishDate ? { start: publishDate } : null } } : {}),
+  },
+});
+
+test('newestPublishMs: newest date wins across Published rows and ignores non-Published rows', () => {
+  const older = notionRow({ status: 'Published', publishDate: '2026-11-27T10:00:00Z', lastEdited: '2026-11-27T10:00:00Z' });
+  const newer = notionRow({ status: 'Published', publishDate: '2026-11-29T14:30:00Z', lastEdited: '2026-11-29T15:00:00Z' });
+  const draft = notionRow({ status: 'Draft Ready', publishDate: '2026-11-30T12:00:00Z', lastEdited: '2026-11-30T12:00:00Z' });
+  assert.equal(newestPublishMs([older, draft, newer]), Date.parse('2026-11-29T14:30:00Z'));
+  assert.equal(newestPublishMs([draft]), 0);
+  assert.equal(newestPublishMs([]), 0);
+});
+
+test('newestPublishMs: missing or undefined Publish Date falls back to last_edited_time', () => {
+  const withNullDate = notionRow({ status: 'Published', publishDate: null, lastEdited: '2026-11-28T08:00:00Z' });
+  const withoutProp = notionRow({ status: 'Published', lastEdited: '2026-11-29T09:15:00Z' });
+  assert.equal(newestPublishMs([withNullDate]), Date.parse('2026-11-28T08:00:00Z'));
+  assert.equal(newestPublishMs([withNullDate, withoutProp]), Date.parse('2026-11-29T09:15:00Z'));
+});
+
+test('hoursSince: computes elapsed hours against a fixed now and returns Infinity when missing', () => {
+  const now = Date.parse('2026-11-30T12:00:00Z');
+  assert.equal(hoursSince(Date.parse('2026-11-29T10:00:00Z'), now), 26);
+  assert.equal(hoursSince(Date.parse('2026-11-30T10:30:00Z'), now), 1.5);
+  assert.equal(hoursSince(0, now), Infinity);
+  assert.equal(hoursSince(undefined, now), Infinity);
+});
+
+test('queueCounts: counts non-Published statuses and ignores repair self-test rows', () => {
+  const pages = [
+    notionRow({ name: 'Live Post', status: 'Published' }),
+    notionRow({ name: 'Ready A', status: 'Draft Ready' }),
+    notionRow({ name: 'Approved B', status: 'Approved' }),
+    notionRow({ name: 'Drafting C', status: 'Writing' }),
+    notionRow({ name: 'Queued D', status: 'Queued' }),
+    notionRow({ name: 'Broken E', status: 'Needs Revision' }),
+    notionRow({ name: 'Unset F', status: null }),
+    notionRow({ name: 'TEST 2026-11-30 10:00 Repair loop check', status: 'Needs Revision' }),
+    notionRow({ name: 'TEST 2026-11-30 10:05 Repair loop check', status: 'Queued' }),
+  ];
+  assert.deepEqual(queueCounts(pages), {
+    byStatus: {
+      'Draft Ready': 1,
+      Approved: 1,
+      Writing: 1,
+      Queued: 1,
+      'Needs Revision': 1,
+      '(none)': 1,
+    },
+    ready: 2,
+    drafting: 2,
+    needsRevision: 1,
+  });
+});
+
+test('cadenceStatus: enforces 26h warn / 50h fail boundaries and custom thresholds', () => {
+  assert.equal(cadenceStatus(0), 'ok');
+  assert.equal(cadenceStatus(25.9), 'ok');
+  assert.equal(cadenceStatus(26), 'warn');
+  assert.equal(cadenceStatus(49.9), 'warn');
+  assert.equal(cadenceStatus(50), 'fail');
+  assert.equal(cadenceStatus(Infinity), 'fail');
+  assert.equal(cadenceStatus(29.9, { warnH: 30, failH: 30 }), 'ok');
+  assert.equal(cadenceStatus(30, { warnH: 30, failH: 30 }), 'fail');
 });
 

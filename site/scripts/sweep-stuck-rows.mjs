@@ -21,6 +21,7 @@
  * reason is skipped, so this does not re-stamp the same rows every day.
  */
 import { queryAll, plain, flagBlocked, PRODUCTION_DS } from './lib/notion.mjs';
+import { cadenceStatus, hoursSince, newestPublishMs, queueCounts } from './lib/cadence.mjs';
 import { notify } from './notify.mjs';
 
 const dryRun = process.argv.includes('--dry-run');
@@ -71,22 +72,12 @@ const published = await queryAll(PRODUCTION_DS, {
   property: 'Draft Status',
   select: { equals: 'Published' },
 });
-const dateOf = (page) => {
-  const d = page.properties['Publish Date']?.date?.start;
-  return d ? new Date(d).getTime() : new Date(page.last_edited_time).getTime();
-};
-const lastPublish = published.length ? Math.max(...published.map(dateOf)) : 0;
-const cadenceH = lastPublish ? (Date.now() - lastPublish) / 3.6e6 : Infinity;
+const lastPublish = newestPublishMs(published);
+const cadenceH = hoursSince(lastPublish);
 const nonPublishing = await queryAll(PRODUCTION_DS);
-const queue = nonPublishing
-  .filter((page) => (page.properties['Draft Status']?.select?.name ?? '') !== 'Published')
-  .reduce((acc, page) => {
-    const s = page.properties['Draft Status']?.select?.name ?? '(none)';
-    acc[s] = (acc[s] ?? 0) + 1;
-    return acc;
-  }, {});
+const { byStatus: queue } = queueCounts(nonPublishing);
 
-if (cadenceH >= CADENCE_HOURS) {
+if (cadenceStatus(cadenceH, { warnH: CADENCE_HOURS, failH: CADENCE_HOURS }) !== 'ok') {
   const summary = `Last article went live ${Number.isFinite(cadenceH) ? Math.round(cadenceH) + 'h ago' : 'never'}` +
     ` (threshold ${CADENCE_HOURS}h). Notion queue: ${Object.entries(queue).map(([k, v]) => `${k} ${v}`).join(', ') || 'empty'}.`;
   console.log(`! cadence: ${summary}`);
