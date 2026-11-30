@@ -18,6 +18,8 @@ readingTime: '8 min read'
 heroImage: '../../assets/art/how-this-blog-builds-itself-light.webp'
 heroImageDark: '../../assets/art/how-this-blog-builds-itself-dark.webp'
 heroAlt: 'A ring of sixty evenly spaced tick marks enclosed by a single heavy arc that runs almost the whole way round. The arc breaks at the lower left, and a short, slightly crooked red stroke sits in the gap.'
+# Written in the repo, never filed in Notion: nothing for close-loop to reconcile.
+notionId: 'local-only'
 ---
 
 <div class="tldr">

@@ -37,7 +37,8 @@ const posts = readdirSync(BLOG)
     const src = readFileSync(join(BLOG, f), 'utf8');
     return { slug: f.replace(/\.md$/, ''), notionId: front(src, 'notionId'), draft: front(src, 'draft') };
   })
-  .filter((p) => p.notionId && p.draft !== 'true');
+  // 'local-only' is the documented marker for a post with no Notion row at all.
+  .filter((p) => p.notionId && p.notionId !== 'local-only' && p.draft !== 'true');
 
 if (!posts.length) {
   console.log('No posts carry a notionId. Nothing to reconcile.');

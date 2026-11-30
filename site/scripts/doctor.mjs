@@ -173,10 +173,16 @@ if (notionUp) {
       fix: needsRev.length ? 'Fix the text in Notion (never relax the build cap), then set Draft Status back to Draft Ready / Approved.' : '',
     });
 
+    // The Conductor's one-click repair self-test (gas/RepairTest.js) files a row
+    // titled "TEST <timestamp> Repair loop check" into Production on purpose and
+    // leaves its dry-run report in Blocked Reason. It is a fixture, not content,
+    // so it must never read as a stalled article.
+    const isRepairSelfTest = (p) => /^TEST\b.*Repair loop check/i.test(name(p));
+
     // A Blocked Reason on a row that is NOT Needs Revision is the pipeline
     // telling you a post that passed every content gate still did not go live —
     // a failed build, a URL that never came up, a stuck poll.
-    const stalled = prodRows.filter((p) => reason(p) && dstatus(p) !== 'Needs Revision');
+    const stalled = prodRows.filter((p) => reason(p) && dstatus(p) !== 'Needs Revision' && !isRepairSelfTest(p));
     add({
       id: 'production-blocked-reason',
       title: 'Production — stalled after generation',
@@ -190,6 +196,7 @@ if (notionUp) {
     // The sweep-stuck backstop, run live: unattended rows ready too long.
     const now = Date.now();
     const stuck = prodRows.filter((p) => {
+      if (isRepairSelfTest(p)) return false;
       if (!AUTO_TRACKS.includes(track(p))) return false;
       if (!['Draft Ready', 'Approved'].includes(dstatus(p))) return false;
       return (now - new Date(p.last_edited_time).getTime()) / 3.6e6 >= STALE_HOURS;
@@ -246,6 +253,8 @@ try {
       const fm = (k) => src.match(new RegExp(`^${k}:\\s*'?"?([^'"\\n]+)`, 'm'))?.[1]?.trim();
       return { slug: f.replace(/\.md$/, ''), notionId: fm('notionId'), draft: fm('draft') };
     });
+  // notionId: 'local-only' marks a post that was written directly in the repo
+  // and has no Article Production row, so there is nothing to reconcile.
   const noId = posts.filter((p) => !p.notionId && p.draft !== 'true');
   add({
     id: 'content-notionid',
