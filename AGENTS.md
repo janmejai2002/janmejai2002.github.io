@@ -99,3 +99,30 @@ The following skills are configured in `.agents/skills/` and global config:
 ## 7. Current handoff
 
 Before doing any work, read `docs/AGY-HANDOFF.md` (current state and first tasks, 2026-11-11), then `docs/HOW-IT-WORKS.md`. For site design, `docs/DESIGN-SYSTEM.md` overrides older docs. Do not commit or push unless the owner asks in the conversation.
+
+## Resume protocol (OpenCode) — read this first
+
+When the user says "resume", "resume working", or opens this project with no specific ask:
+run this before proposing anything.
+
+1. `git status -sb` and `git log --oneline -10`. If behind origin, `git pull --ff-only` first.
+2. Read `PROGRESS.md` (this file) then `PLAN.md` / current phase docs.
+3. Reply in <=6 lines: last thing done, what is in flight, next action. Then act.
+
+### Standing mission (as of 2026-11-30)
+The blog must auto-publish daily from Notion. It has NOT been landing daily. Investigate the
+pipeline, not just the symptom:
+- Workflows: `.github/workflows/{publish-from-notion,sync-news,sweep-stuck,site-check,deploy}.yml`
+- Check: cron schedules and last run conclusions (`gh run list`), Notion status/date filters,
+  `sweep-stuck` behaviour, and whether deploys succeed after publish.
+- Site is served from `https://janmejai.in` (custom domain, set in `site/astro.config.mjs`).
+  Domain migration branch `migration/janmejai-in-custom-domain` is already merged into `main`.
+
+### Verify before claiming done
+`cd site && npm run build` (runs crew/commerce/regression checks, astro build, build+design checks).
+Never report success without its real output.
+
+### How to work here
+Delegate implementation to the `3harness` pool: `pool_accounts` -> `pool_dispatch` with explicit
+`files` claims and `verify_cmd`. Keep this session for investigation, review, and merging.
+Content/SEO analysis is research, not code — do that here, dispatch only the writing.

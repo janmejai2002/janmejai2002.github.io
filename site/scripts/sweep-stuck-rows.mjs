@@ -61,6 +61,46 @@ for (const page of rows) {
   stuck.push({ id: page.id, title, status, track, ageH: Math.round(ageH), alreadyFlagged });
 }
 
+// ---- cadence: something must land every day --------------------------------
+// The stuck-row check above only knows about rows that exist. A writer task that
+// stopped filing drafts leaves an empty queue, no failure code and no row to
+// flag — the blog simply goes quiet. This is the only check that would have
+// noticed the 2026-11 silence on its own, so it runs on every sweep.
+const CADENCE_HOURS = 30;
+const published = await queryAll(PRODUCTION_DS, {
+  property: 'Draft Status',
+  select: { equals: 'Published' },
+});
+const dateOf = (page) => {
+  const d = page.properties['Publish Date']?.date?.start;
+  return d ? new Date(d).getTime() : new Date(page.last_edited_time).getTime();
+};
+const lastPublish = published.length ? Math.max(...published.map(dateOf)) : 0;
+const cadenceH = lastPublish ? (Date.now() - lastPublish) / 3.6e6 : Infinity;
+const nonPublishing = await queryAll(PRODUCTION_DS);
+const queue = nonPublishing
+  .filter((page) => (page.properties['Draft Status']?.select?.name ?? '') !== 'Published')
+  .reduce((acc, page) => {
+    const s = page.properties['Draft Status']?.select?.name ?? '(none)';
+    acc[s] = (acc[s] ?? 0) + 1;
+    return acc;
+  }, {});
+
+if (cadenceH >= CADENCE_HOURS) {
+  const summary = `Last article went live ${Number.isFinite(cadenceH) ? Math.round(cadenceH) + 'h ago' : 'never'}` +
+    ` (threshold ${CADENCE_HOURS}h). Notion queue: ${Object.entries(queue).map(([k, v]) => `${k} ${v}`).join(', ') || 'empty'}.`;
+  console.log(`! cadence: ${summary}`);
+  if (!dryRun) {
+    await notify(
+      'Nothing published in over a day',
+      `${summary} The publish poll is separate from the writer: check that the Gemini writer is still filing drafts into the Sheet, then that the Sheet has rows at Draft Ready.`,
+      { url: 'https://github.com/janmejai2002/janmejai2002.github.io/actions/workflows/publish-from-notion.yml' }
+    );
+  }
+} else {
+  console.log(`✓ cadence: last article ${Math.round(cadenceH)}h ago`);
+}
+
 if (!stuck.length) {
   console.log(`No unattended row has been ready longer than ${STALE_HOURS}h. Pipeline looks healthy.`);
   process.exit(0);

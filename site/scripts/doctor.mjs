@@ -193,6 +193,33 @@ if (notionUp) {
       fix: stalled.length ? 'Read the reason on the row, check the matching "Publish from Notion" / deploy run, fix the cause, then re-trigger the poll (or clear the Blocked Reason and wait).' : '',
     });
 
+    // The mission is "one article lands every day". Every other check here
+    // watches a draft; this one watches the *blog*. A dead writer task, a poll
+    // that never fires, or a quiet deploy leaves no row behind to complain, so
+    // the only evidence is how long it has been since anything went live.
+    const published = prodRows.filter((p) => dstatus(p) === 'Published');
+    const dateOf = (p) => {
+      const d = p.properties['Publish Date']?.date?.start;
+      return d ? new Date(d).getTime() : new Date(p.last_edited_time).getTime();
+    };
+    const lastPublish = published.length ? Math.max(...published.map(dateOf)) : 0;
+    const ageH = lastPublish ? (Date.now() - lastPublish) / 3.6e6 : Infinity;
+    const ready = prodRows.filter((p) => ['Draft Ready', 'Approved'].includes(dstatus(p))).length;
+    const researching = prodRows.filter((p) => !isRepairSelfTest(p) && ['Queued', 'Researching', 'Writing'].includes(dstatus(p))).length;
+    const cadence = !lastPublish || ageH >= 50 ? 'fail' : ageH >= 26 ? 'warn' : 'ok';
+    add({
+      id: 'cadence',
+      title: 'Cadence — last article that went live',
+      status: cadence,
+      detail: lastPublish
+        ? `${new Date(lastPublish).toISOString().slice(0, 16).replace('T', ' ')}Z · ${Math.round(ageH)}h ago · queue: ${ready} ready, ${researching} drafting, ${needsRev.length} needs revision`
+        : 'no Published row carries a date',
+      fix:
+        cadence === 'ok'
+          ? ''
+          : 'Nothing has landed in a day. The publish poll is provably running (see the workflow list), so look upstream: is the Gemini writer still filing drafts into the Sheet, and does the Sheet have anything at Draft Ready? A quiet writer produces exactly this and no failure code.',
+    });
+
     // The sweep-stuck backstop, run live: unattended rows ready too long.
     const now = Date.now();
     const stuck = prodRows.filter((p) => {
