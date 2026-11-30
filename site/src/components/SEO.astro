@@ -263,15 +263,6 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={siteName} href={new URL('rss.xml', Astro.site)} />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-{/* Newsreader sets all article prose, so it needs its italic and the range of
-    weights from body text up to bold. */}
-<link
-  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap"
-  rel="stylesheet"
-/>
-
 {/* Umami Cloud: cookieless page counts and referrers, nothing personal, and a
     read API the topic feedback loop can query. Production only, and only once
     a website ID exists — see src/seo.ts for the fill-in steps. */}
