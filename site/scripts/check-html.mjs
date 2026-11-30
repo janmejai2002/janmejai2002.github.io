@@ -119,7 +119,17 @@ for (const batch of batches) {
     console.error(`check-html: failed to run html-validate: ${res.error.message}`);
     process.exit(1);
   }
-  if (typeof res.status === 'number' && res.status !== 0) {
+  // spawnSync reports a killed child as status: null + signal set, with no
+  // res.error. Treat that as a failure: a gate that dies must never look green.
+  if (res.signal) {
+    console.error(`check-html: html-validate was killed by signal ${res.signal}`);
+    process.exit(1);
+  }
+  if (typeof res.status !== 'number') {
+    console.error('check-html: html-validate exited without a status code');
+    process.exit(1);
+  }
+  if (res.status !== 0) {
     exitCode = res.status;
   }
 }
