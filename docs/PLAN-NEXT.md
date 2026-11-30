@@ -64,7 +64,8 @@ Consumes weekly JSON outputs from `.github/workflows/search-telemetry.yml` (Mond
 
 - [x] **Automate weekly Gemini `google_search` citation probe (2026-11-30).**
   - Files: `site/scripts/geo-probe.mjs` (new file), `.github/workflows/geo-probe.yml` (new file, Mondays 05:00 UTC), `docs/geo-citations.csv`
-  - `--dry-run` validates the CSV and prints the plan with no network calls; the API key is never printed or echoed in the request URL.
+  - `--dry-run` validates the CSV and prints the plan with no network calls; the API key is never printed or echoed in the request URL. `--list-models` audits which models the key can call. The run fails loudly on a retired model, an auth error, or zero recorded rows.
+  - **Blocker for the first data:** every grounded call returns `HTTP 429 … exceeded your current quota … check your plan and billing` on `gemini-3.8-flash`, `gemini-3.5-flash-lite` and the rest, while `--list-models` shows 49 callable models. The `GEMINI_API_KEY` project has no Search-grounding quota, so it needs billing enabled (or a key from a project that has grounding quota) before `docs/geo-citations.csv` can fill.
   - Verify: `node site/scripts/geo-probe.mjs --dry-run`
 
 - [x] **Expand internal linking terms and topic hubs (2026-11-30).**
