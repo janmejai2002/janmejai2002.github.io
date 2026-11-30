@@ -86,11 +86,23 @@ function readingTime(words) {
  */
 const HEADER_TYPES = new Set(['callout', 'quote']);
 
+// Some writer runs emit the metadata twice: once as a quote, once as separate
+// plain paragraphs ("Meta description: …", "Slug: …", "Reader Question: …").
+// Those paragraphs are metadata, not an opening — leaving them in the body made
+// preflight read the article as not starting with its Executive TL;DR (G-TLDR)
+// and would have printed the raw labels above the first paragraph.
+const HEADER_PARAGRAPH = /^\s*\**\s*(?:meta description|slug|reader question)\s*\**\s*:/i;
+
 async function parseHeader(list) {
   // Consume the leading run — the description and slug are sometimes one block
   // with a line break, sometimes two consecutive blocks.
   let end = 0;
-  while (end < list.length && HEADER_TYPES.has(list[end]?.type)) end++;
+  while (
+    end < list.length &&
+    (HEADER_TYPES.has(list[end]?.type) ||
+      (list[end]?.type === 'paragraph' && HEADER_PARAGRAPH.test(plain(list[end].paragraph?.rich_text))))
+  )
+    end++;
   if (end === 0) return { header: null, body: list };
 
   const parts = [];
