@@ -50,3 +50,6 @@ needs-human.json
 
 # skill zips for uploading to Gemini (rebuilt from gemini/skills)
 /gemini/upload/
+
+# Lighthouse CI local runs
+.lighthouseci/
