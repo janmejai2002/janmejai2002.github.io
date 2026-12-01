@@ -41,7 +41,9 @@ jobs:
   probe:
     name: Run GEO citation probe
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 31 grounded prompts at ~30s each run to ~16 minutes; 15 min was cancelling
+    # every full baseline before it could commit its rows.
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
