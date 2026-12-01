@@ -28,6 +28,8 @@ notionId: '414ced67-050a-8151-8232-fc1ac90b5409'
 
 </div>
 
+Corporate AI invoices are tripling despite a 95% per-token price drop because autonomous agents—now driving 80% of OpenRouter tokens after growing 37x—multiply consumption 50x in 10-cycle loops ($5.00 to $8.00 per task) while quadratic context growth fills turns past 120,000 tokens. Meanwhile, raw model inference represents just 18.5% ($28,800) of a $156,000 Year-1 production stack, with data prep, vector databases, and governance absorbing roughly 70%.
+
 ## The token price paradox: why cheap intelligence produces expensive invoices
 
 Per [Epoch AI](https://epoch.ai/publications/the-plunging-price-of-thought), the price to reach a fixed benchmark score fell 47% per quarter (13x annually) since 2023, with task-specific drops of [9x to 900x per year](https://epoch.ai/data-insights/llm-inference-price-trends) (see the [Epoch AI vs. enterprise spend claim record](/tracker/claim/epoch-ai-inference-prices-13x-bills-rise/)). On GPQA Diamond, [OpenAI](https://developers.openai.com/api/docs/pricing) o3 cost $0.30/question in January 2025; 18 months later, GPT-5.6 Luna matched that accuracy for [$0.0004/question (-725x)](https://epoch.ai/publications/the-plunging-price-of-thought), while [GPT-4o-mini](https://developers.openai.com/api/docs/models/gpt-4o-mini) charges $0.15/MTok input and [$0.07/MTok cached](https://explainx.ai/models/openai/gpt-4o-mini/cost).

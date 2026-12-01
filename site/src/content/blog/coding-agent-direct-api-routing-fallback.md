@@ -28,6 +28,8 @@ notionId: '417ced67-050a-818b-ac66-f8a1bbc76ab0'
 
 </div>
 
+Interactive Claude Code sessions stalled for 67 minutes on November 13, 2026 (09:58 to 11:05 UTC) while api.anthropic.com stayed operational because browser OAuth logins must refresh session leases against identity servers before spawning tools. Stateless API keys and AWS IAM credentials authenticate directly at the gateway edge, letting $20-$200 monthly seats fail over to Bedrock for $4 to $9 per developer in a one-hour outage without WebSearch.
+
 ## The Auth Bottleneck: Why Healthy Model Weights Cannot Save an OAuth Lockout
 
 At `09:58 UTC` on Friday, November 13, 2026, engineering teams running autonomous coding loops inside `Claude Code` watched their terminal sessions freeze with authentication errors. Within minutes, Downdetector reports in India spiked to **2,906 against a baseline of two** ([AI Weekly](https://aiweekly.co/alerts/anthropic-logs-login-outage-on-claudeai-and-claude-code)). On [Anthropic's status page](https://status.claude.com/), `claude.ai` flipped to a major outage, `Claude Console` (`platform.claude.com`) and `Claude Code` registered partial outages, and `Claude Cowork` showed degraded performance until a fix landed at `11:05 UTC` ([AI Weekly](https://aiweekly.co/alerts/anthropic-logs-login-outage-on-claudeai-and-claude-code)).

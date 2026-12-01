@@ -27,6 +27,8 @@ notionId: '41cced67-050a-81d1-b7d2-d2c11fa98cb6'
 
 </div>
 
+Four out of five (82%) of 1,667 surveyed Chief AI Officers lack full budget control because boards created the seat for policy and risk oversight while leaving capital inside separate IT and business-unit ledgers. The empowered 18% enforce sponsor-blind kill-gates—halting 96% of failing initiatives versus 46% among peers—reinvest 95% of gains, move 49% of pilots to production (versus 33%), and scale enterprise-wide in 8 months instead of 13.5.
+
 ## The figurehead trap: why 82 percent of Chief AI Officers cannot move a dollar
 
 Boards created the Chief AI Officer seat at breakneck speed over the past two years. According to IBM's 2026 CEO Study cited by [HCAMag](https://www.hcamag.com/ca/specialization/transformation/chief-ai-officers-lack-control-over-ai-spending-study/597723), 76% of surveyed organizations now have a CAIO or equivalent leader, up from 26% in 2025. Yet most of those executives inherited enterprise-wide accountability without checkbook authority.

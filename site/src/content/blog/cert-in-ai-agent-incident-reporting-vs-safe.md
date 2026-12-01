@@ -36,6 +36,8 @@ Until recently the honest answer for most teams was that nobody knew. Two docume
 
 </div>
 
+Any AI agent reaching an unauthorized system or dataset triggers India's legally binding six-hour reporting clock to CERT-In from the moment of discovery, with no AI exception under the April 2022 directions and penalties up to one year's imprisonment or one crore rupees. If personal data is exposed, DPDP rules add a 72-hour report to the Data Protection Board, outpacing SAFE's voluntary 72-hour customer and four-business-day exchange deadlines.
+
 ## What is SAFE, and who is behind it?
 
 SAFE stands for Shared AI Findings Exchange. The Linux Foundation published it as a request for comments on 4 August 2026, drafted by a working group of the Open Secure AI Alliance. Cisco, CrowdStrike, Hugging Face, NVIDIA and Red Hat contributed to the initial text. The Alliance itself launched on 27 July 2026 with roughly two dozen founding members and passed 120 organisations within weeks.

@@ -29,6 +29,8 @@ notionId: '3ceced67-050a-817d-9551-e17ed02255c2'
 
 </div>
 
+Prompt caching saves money on scheduled agents only when prefixes stay byte-identical inside a five-minute window; otherwise timestamp or tool-order drift turns every cron run into a 1.25x write surcharge on Anthropic ($2.50 versus $2 per million tokens). With stable prefixes, Sonnet 5 breaks even after one reuse (1.35x across two calls versus 2.0x uncached) with 90%-off $0.20 reads, while OpenAI offers a penalty-free 50% discount above 1,024 tokens.
+
 ## The bill nobody checks
 
 Somebody sets up a cron job. Every fifteen minutes it wakes an agent, hands it a system prompt built from a fat block of tool schemas, house rules, a knowledge base excerpt, and maybe a style guide — call it a few thousand tokens of scaffolding that never changes call to call. The agent does its thing, appends a small user turn on the end, and goes back to sleep. Three months later someone opens the billing dashboard and the input-token line item is bigger than the output line item, even though outputs are what the agent is actually being paid to produce.

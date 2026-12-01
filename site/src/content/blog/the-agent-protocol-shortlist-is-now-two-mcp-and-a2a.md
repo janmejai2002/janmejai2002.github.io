@@ -24,6 +24,8 @@ Ask an engineer in April 2025 whether they were on MCP or A2A and you'd get a bl
 
 </div>
 
+Teams building multi-agent systems need both protocols because each solves a distinct architectural boundary: MCP uses a client-server JSON-RPC interface with rigid schemas to fetch read-only resources and invoke tools, whereas Google's A2A (backed by over 50 partners) uses public JSON Agent Cards and stateful Task IDs over HTTP and SSE to delegate work between peer agents, a four-layer pattern Elastic already runs in production.
+
 ## What does MCP do?
 
 MCP, built by Anthropic, runs a client-server model: an LLM-driven client connects to an MCP server over HTTP, SSE, or local stdio, and that server exposes tools, files, or APIs behind a fixed JSON schema ([Auth0](https://auth0.com/blog/mcp-vs-a2a/); [A Survey of Agent Interoperability Protocols](https://arxiv.org/abs/2505.02279)). The shape of a call is rigid on purpose. Auth0's walkthrough traces the sequence: the agent hits a question it can't answer from its own context, sends a structured request to the MCP server, the server checks permission and returns a result, and that result gets folded into the agent's working memory before it replies ([Auth0](https://auth0.com/blog/mcp-vs-a2a/)). One request, one typed response, done. Rakesh Gohel's breakdown of the same flow adds the piece Auth0 leaves implicit: an optional human-in-the-loop approval step sits between the LLM choosing a server and that server actually running ([Rakesh Gohel, LinkedIn](https://www.linkedin.com/posts/rakeshgohel01_both-mcp-and-a2a-have-changed-how-we-use-activity-7320066606284304386-IO-s)).

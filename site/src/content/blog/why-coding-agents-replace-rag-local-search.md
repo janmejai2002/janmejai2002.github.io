@@ -29,6 +29,8 @@ notionId: '411ced67-050a-8167-9189-fe95212e57ce'
 
 </div>
 
+Cloud vector RAG stalls coding agents across 6 to 14 iterative retrieval turns, adding 215ms to 545ms per query while cosine similarity returns only 34% to 52% precision on exact error symbols and 500-token chunks inject 25% to 40% noise. Local ripgrep and ast-grep hit 100% identifier precision in 4ms to 15ms (a 96% latency cut), while Tree-sitter PageRank maps compress repository structure into 1,024 tokens.
+
 ## How does cloud vector latency compare with local search?
 
 When developers first connected autonomous AI agents to enterprise software repositories, the default blueprint came directly from enterprise chatbots: chunk the codebase, send the text to a hosted embedding API, store high-dimensional vectors in a managed cloud database, and execute cosine similarity searches on every user prompt.

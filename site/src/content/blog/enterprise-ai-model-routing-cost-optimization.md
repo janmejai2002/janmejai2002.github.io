@@ -27,6 +27,8 @@ notionId: '420ced67-050a-813f-9443-cf4c5031af59'
 
 </div>
 
+Anthropic, OpenAI, and Google capture 69% of USD 176.8 billion in enterprise AI spend because buyers hold hyperscaler cloud credits and default coding workflows (USD 34 billion of the USD 77 billion app market) to flagship APIs. Yet open-weight models process 20% of tokens for 4% of dollars, and routing 60% of 10 billion monthly routine tokens to 30%-cheaper serverless endpoints saves USD 64,800 annually before caching.
+
 ## The 69 percent concentration: why frontier labs still own most enterprise AI dollars
 
 Enterprise AI budgets expanded far faster than corporate procurement teams anticipated in 2026. According to Menlo Ventures' November 3, 2026 [State of Enterprise AI](https://www.globenewswire.com/news-release/2026/11/03/3394279/0/en/menlo-ventures-2026-state-of-enterprise-ai-report-enterprise-ai-spending-hits-177b-up-5-4x-in-one-year-as-agents-take-over.html) report, surveying nearly 400 U.S. enterprise decision-makers overseeing over USD 4 billion in AI spending, total enterprise AI deployment spend hit an annualized USD 176.8 billion by September 2026, up 5.4x from USD 33 billion in 2025. Yet the share of enterprises paying for AI rose modestly from 55 percent to 65 percent, meaning existing buyers are driving the surge by spending 2.5x what they budgeted.
