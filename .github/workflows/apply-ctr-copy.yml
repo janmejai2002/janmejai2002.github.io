@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: apply-ctr-copy
@@ -89,3 +90,16 @@ jobs:
           done
           echo "Failed to push after retries."
           exit 1
+
+      # A push made with GITHUB_TOKEN does not trigger another workflow, so the
+      # deploy has to be asked for explicitly or the new copy never goes live.
+      - name: Deploy the new copy
+        if: ${{ inputs.commit }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet HEAD~1 HEAD -- site/src/content/blog; then
+            echo "No content change in the last commit — no deploy needed."
+            exit 0
+          fi
+          gh workflow run deploy.yml --ref main
