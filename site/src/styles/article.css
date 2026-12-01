@@ -18,7 +18,7 @@
   --nav-h: 0px; /* the nav scrolls away here, so nothing needs to clear it */
 }
 /* The whole height of a laptop screen goes to the writing. */
-.main--immersive:has(.apage) .topnav { position: static; }
+.main--immersive:has(.apage) .topnav { position: static; backdrop-filter: none; }
 
 /* ---------- the broken edge, shared by both plates ---------- */
 .edge { position: absolute; left: 0; width: 100%; height: 22px; overflow: visible; pointer-events: none; }
@@ -311,7 +311,7 @@ html:not(.js) .keeper { display: none; }
 .reading .body #sources ~ p { font-size: .9375rem; line-height: 1.55; margin-bottom: .75rem; }
 
 /* ---------- related questions: the serif's voice, the sans's job ---------- */
-.related { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.related { content-visibility: auto; contain-intrinsic-size: auto 16rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 .related__h { margin: 0 0 .85rem; font-size: 1rem; font-weight: 700; color: var(--ink); }
 .related ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
 .related li a {
@@ -323,7 +323,7 @@ html:not(.js) .keeper { display: none; }
 .related__topics a { color: var(--ink); }
 
 /* ---------- the closing plate: the shard goes home ---------- */
-.aend { position: relative; margin-top: clamp(3.5rem, 6vw, 5.5rem); color: var(--tldr-ink); }
+.aend { content-visibility: auto; contain-intrinsic-size: auto 32rem; position: relative; margin-top: clamp(3.5rem, 6vw, 5.5rem); color: var(--tldr-ink); }
 .aend__in {
   display: grid; grid-template-columns: minmax(0, 1fr) var(--shard); gap: clamp(2rem, 5vw, 5rem); align-items: center;
   padding-block: calc(22px + clamp(2.5rem, 5vw, 4.5rem)) clamp(2.5rem, 5vw, 4.5rem);
