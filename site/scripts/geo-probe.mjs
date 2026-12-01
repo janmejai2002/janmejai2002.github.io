@@ -357,6 +357,47 @@ export function doesUrlMatchSlug(citedUrl, slug) {
   return pathname.includes(normSlug);
 }
 
+const GOOGLE_REDIRECT_RE = /^https:\/\/vertexaisearch\.cloud\.google\.com\/grounding-api-redirect\//i;
+
+/** Google wraps grounding citations in its own redirector; the real host is behind it. */
+export function isGoogleRedirect(uri) {
+  return GOOGLE_REDIRECT_RE.test(String(uri ?? ''));
+}
+
+/**
+ * Follow a vertexaisearch redirect to the publisher URL. Many of these answer a
+ * HEAD with the final 200 and no usable Location, so a manual redirect walk is
+ * used and any failure simply leaves the wrapper in place.
+ */
+export async function followRedirect(uri, fetchImpl = fetch, timeoutMs = 5000) {
+  let current = uri;
+  for (let hop = 0; hop < 4; hop += 1) {
+    let res;
+    try {
+      res = await fetchImpl(current, {
+        method: 'GET',
+        redirect: 'manual',
+        signal: typeof AbortSignal?.timeout === 'function' ? AbortSignal.timeout(timeoutMs) : undefined,
+      });
+    } catch {
+      return null;
+    }
+    const location = res?.headers?.get?.('location');
+    if (res && res.status >= 300 && res.status < 400 && location) {
+      try {
+        current = new URL(location, current).toString();
+      } catch {
+        return null;
+      }
+      if (!isGoogleRedirect(current)) return current;
+      continue;
+    }
+    // A 200 from the wrapper: the response body is an interstitial, not the page.
+    return isGoogleRedirect(current) ? null : current;
+  }
+  return null;
+}
+
 export function extractCitation(responseJson, promptRow, dateStr) {
   const candidate = responseJson?.candidates?.[0] ?? {};
   const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
@@ -549,6 +590,28 @@ export async function run(
     appendFileSync(citationsPath, '\n', 'utf8');
   }
 
+  // Google wraps every grounding citation in a vertexaisearch redirect URL, so the
+  // chunk's host is never the publisher's. Resolve the wrappers to their final URL
+  // before matching, otherwise no citation can ever be attributed.
+  const resolvedChunkCache = new Map();
+  const resolveChunks = async (data) => {
+    const chunks = data?.candidates?.[0]?.groundingMetadata?.groundingChunks;
+    if (!Array.isArray(chunks)) return;
+    for (const chunk of chunks) {
+      const uri = String(chunk?.web?.uri ?? '');
+      if (!uri || !isGoogleRedirect(uri)) continue;
+      if (resolvedChunkCache.has(uri)) {
+        chunk.web.uri = resolvedChunkCache.get(uri);
+        continue;
+      }
+      const resolved = await followRedirect(uri, fetchImpl);
+      if (resolved) {
+        resolvedChunkCache.set(uri, resolved);
+        chunk.web.uri = resolved;
+      }
+    }
+  };
+
   const dateStr = now.toISOString().slice(0, 10);
   const endpoint = buildGeminiEndpoint(model, apiKey);
 
@@ -571,6 +634,16 @@ export async function run(
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt.prompt_text }] }],
+          // Without this the model often answers from memory and returns no
+          // grounding chunks at all, which reads as "not cited" when nothing was
+          // actually retrieved. Force a search before answering.
+          systemInstruction: {
+            parts: [
+              {
+                text: 'Search the web before answering. Base every factual claim on a retrieved source and prefer primary sources over summaries.',
+              },
+            ],
+          },
           tools: [{ google_search: {} }],
         }),
       });
@@ -613,6 +686,7 @@ export async function run(
       continue;
     }
 
+    await resolveChunks(data);
     const result = extractCitation(data, prompt, dateStr);
     appendFileSync(citationsPath, `${formatCsvRow(result.fields)}\n`, 'utf8');
     recorded += 1;
