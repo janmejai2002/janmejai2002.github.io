@@ -1,0 +1,93 @@
+# Monthly verification pass for /tracker/ audited claims.
+# Queries Gemini with Google Search grounding across CLAIMS in
+# site/src/data/agent-tracker.ts and writes docs/tracker-verification/<YYYY-MM-DD>.json.
+
+name: Verify tracker claims
+
+on:
+  # Monthly on the 1st at 06:00 UTC (11:30 IST).
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate claims and print verification plan without calling Gemini API'
+        type: boolean
+        required: false
+        default: true
+      limit:
+        description: 'Verify only the first N claims (0 = all)'
+        type: string
+        required: false
+        default: '5'
+      model:
+        description: 'Gemini model (leave empty for the script default)'
+        type: string
+        required: false
+        default: ''
+
+concurrency:
+  group: claims-verify
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: Verify audited tracker claims
+    runs-on: ubuntu-latest
+    # Grounded Gemini calls take ~30s each; 45+ claims exceed 20 minutes.
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run tracker claims verification
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          VERIFY_LIMIT: ${{ inputs.limit }}
+          GEO_PROBE_MODEL: ${{ inputs.model }}
+        run: |
+          args=()
+          if [ "${DRY_RUN}" = "true" ]; then
+            args+=("--dry-run")
+          fi
+          if [ -n "${VERIFY_LIMIT}" ] && [ "${VERIFY_LIMIT}" != "0" ]; then
+            args+=("--limit=${VERIFY_LIMIT}")
+          fi
+          if [ -n "${GEO_PROBE_MODEL}" ]; then
+            args+=("--model=${GEO_PROBE_MODEL}")
+          fi
+          node --experimental-strip-types --no-warnings site/scripts/verify-claims.mjs "${args[@]}"
+
+      - name: Commit verification report
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- 'docs/tracker-verification/*.json')" ]; then
+            echo "No new or updated files in docs/tracker-verification/*.json — nothing to commit."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- 'docs/tracker-verification/*.json'
+          git commit -m "Record tracker claims verification ($(date -u +%Y-%m-%d))"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep 2
+            fi
+          done
+          echo "Failed to push docs/tracker-verification/*.json after retries."
+          exit 1
