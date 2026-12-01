@@ -154,8 +154,26 @@ if (pushNotion) {
         const out = execFileSync(process.execPath, args, { encoding: 'utf8' });
         console.log(`  ok ${fix.slug}: ${out.trim().split('\n').slice(-1)[0]}`);
       } catch (err) {
-        failures += 1;
-        console.log(`  FAILED ${fix.slug}: ${(err.stderr || err.message || '').toString().slice(0, 200)}`);
+        const detail = (err.stderr || err.message || '').toString();
+        // A page whose opening callout has no "Meta description:" line cannot take
+        // a meta rewrite. Push the title and question anyway rather than leaving
+        // the whole row stale, and say so.
+        const metaRefusal = /no "Meta description:" line found/i.test(detail);
+        if (metaRefusal && fix.meta) {
+          const retry = ['site/scripts/notion.mjs', 'set-copy', pageId, '--commit'];
+          if (fix.title) retry.push('--title', fix.title);
+          if (fix.question) retry.push('--question', fix.question);
+          try {
+            const out = execFileSync(process.execPath, retry, { encoding: 'utf8' });
+            console.log(`  ok ${fix.slug} (title+question only; no Meta description line): ${out.trim().split('\n').slice(-1)[0]}`);
+          } catch (err2) {
+            failures += 1;
+            console.log(`  FAILED ${fix.slug}: ${(err2.stderr || err2.message || '').toString().slice(0, 200)}`);
+          }
+        } else {
+          failures += 1;
+          console.log(`  FAILED ${fix.slug}: ${detail.slice(0, 200)}`);
+        }
       }
     }
   }
