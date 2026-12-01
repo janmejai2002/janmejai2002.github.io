@@ -1,1 +1,4 @@
 date,prompt_id,engine,mode,cited_domain,cited_url,citation_rank,matches_tldr,notes
+2026-12-01,p01,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p02,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p03,gemini-search,grounded,,,,,top domain: vertexaisearch.cloud.google.com (9/9)
