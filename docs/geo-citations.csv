@@ -6,3 +6,34 @@ date,prompt_id,engine,mode,cited_domain,cited_url,citation_rank,matches_tldr,not
 2026-12-01,p02,gemini-search,grounded,,,,,"top domain: medium.com (2/11); also: machinelearningmastery.com, arxiv.org, sankalp.bearblog.dev"
 2026-12-01,p03,gemini-search,grounded,,,,,"top domain: arxiv.org (4/19); also: particula.tech, towardsdatascience.com, www.topic-breakdown.com"
 2026-12-01,p04,gemini-search,grounded,,,,,"top domain: github.com (3/16); also: arxiv.org, www.gmicloud.ai, rajatpandit.com"
+2026-12-01,p01,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p02,gemini-search,grounded,,,,,"top domain: platform.claude.com (2/11); also: handbook.modular.com, www.analyticsvidhya.com, medium.com"
+2026-12-01,p03,gemini-search,grounded,,,,,"top domain: arxiv.org (4/12); also: www.topic-breakdown.com, medium.com, www.spheron.network"
+2026-12-01,p04,gemini-search,grounded,,,,,"top domain: arxiv.org (3/12); also: medium.com, www.gmicloud.ai, blog.squeezebits.com"
+2026-12-01,p05,gemini-search,grounded,,,,,"top domain: www.morphllm.com (2/5); also: dev.to, agentpatterns.ai, aider.chat"
+2026-12-01,p06,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p07,gemini-search,grounded,,,,,"top domain: www.reddit.com (2/10); also: bricks-bytes.com, www.softwareseni.com, medium.com"
+2026-12-01,p08,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p09,gemini-search,grounded,,,,,"top domain: www.searchenginejournal.com (2/15); also: www.reddit.com, contently.com, webxeros.com"
+2026-12-01,p10,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p11,gemini-search,grounded,,,,,"top domain: www.digitalapplied.com (1/7); also: kaamfu.ai, www.youtube.com, futureskills.academy"
+2026-12-01,p12,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/uber-querygpt-text-to-sql-case-study/,2,true,janmejai.in
+2026-12-01,p13,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/airbnb-glowc-classifier-autopsy/,6,true,janmejai.in
+2026-12-01,p14,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/shopify-sidekick-task-experts-autopsy/,2,true,janmejai.in
+2026-12-01,p15,gemini-search,grounded,,,,,"top domain: investors.duolingo.com (2/17); also: www.tikr.com, techcrunch.com, www.valuaize.com"
+2026-12-01,p16,gemini-search,grounded,,,,,"top domain: www.anthropic.com (5/20); also: www.youtube.com, medium.com, www.reddit.com"
+2026-12-01,p17,gemini-search,grounded,,,,,"top domain: dspy.ai (1/12); also: observablehq.com, github.com, decagon.ai"
+2026-12-01,p18,gemini-search,grounded,,,,,"top domain: www.augmentcode.com (3/20); also: arxiv.org, www.reddit.com, medium.com"
+2026-12-01,p19,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/agent-memory-memgpt-kv-cache-memoryarena/,12,true,janmejai.in
+2026-12-01,p20,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/reiner-pope-blackwell-roofline-fast-mode/,3,true,janmejai.in
+2026-12-01,p21,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p22,gemini-search,grounded,,,,,"top domain: www.ovaledge.com (2/11); also: harshitdawar.medium.com, www.mindstudio.ai, redis.io"
+2026-12-01,p23,gemini-search,grounded,,,,,"top domain: www.reddit.com (1/14); also: docs.langchain.com, www.premai.io, arize.com"
+2026-12-01,p24,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p25,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p26,gemini-search,grounded,,,,,"top domain: www.rsmus.com (1/16); also: www.querynow.com, academic.oup.com, minerval.ai"
+2026-12-01,p27,gemini-search,grounded,,,,,"top domain: www.youtube.com (3/18); also: www.forbes.com, cxtoday.com, imagine.ai"
+2026-12-01,p28,gemini-search,grounded,,,,,"top domain: www.gartner.com (3/11); also: www.moring.ai, www.forbes.com, dev.to"
+2026-12-01,p29,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p30,gemini-search,grounded,,,,,"top domain: arxiv.org (2/15); also: assets.kpmg.com, www.legal500.com, kpmg.com"
+2026-12-01,p31,gemini-search,grounded,,,,,no grounding chunks returned
