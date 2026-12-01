@@ -1,9 +1,9 @@
 ---
-title: 'What AI Temperature Really Does (And Why Zero Isn''t Safe)'
-description: 'Temperature controls how predictable an AI''s output is — but setting it to zero doesn''t guarantee the same answer twice. Here''s the mechanism, explained.'
+title: What is temperature in AI? Randomness, and why 0 is not deterministic
+description: AI temperature scales how randomly a model picks each token. At 0 it always takes the likeliest token, yet identical prompts can still return different answers.
 pubDate: 2026-09-01
 track: basics
-question: 'What is the temperature setting, and does turning it to zero make AI predictable?'
+question: What does AI temperature actually change, and is temperature 0 really deterministic?
 keywords:
   - what is temperature in AI
   - LLM temperature explained

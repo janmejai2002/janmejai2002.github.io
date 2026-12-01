@@ -1,9 +1,9 @@
 ---
-title: 'The Billable Hour Is Breaking at McKinsey. The Fix Is Messier.'
-description: 'About a quarter of McKinsey''s fees are now tied to outcomes. What that contract actually contains, where attribution breaks, how buyers should respond.'
+title: McKinsey ends billable hours? What the 25% outcome-based shift means
+description: 'A quarter of McKinsey''s fees now come from outcome-based pricing, not hours. What the contract contains, where attribution breaks, and what buyers should ask.'
 pubDate: 2026-08-27
 track: business
-question: 'If AI does the analyst work in hours, why am I still paying consultants by the day, and what replaces it?'
+question: McKinsey is moving off billable hours — what actually replaced them, and what does the contract say?
 keywords:
   - outcome-based pricing consulting
   - McKinsey outcomes-based pricing

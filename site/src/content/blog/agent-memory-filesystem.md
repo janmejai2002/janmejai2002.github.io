@@ -1,9 +1,9 @@
 ---
-title: "Your Agent's Memory Might Just Want to Be a Filesystem"
-description: 'A UCLA benchmark put agent-memory designs head to head. The best pure-retrieval baseline scored 48.5%. A coding agent reading the raw files got 69.3%.'
+title: 'Agent memory benchmark: files beat retrieval, 69.3% vs 48.5%'
+description: 'LongMemEval-V2 put agent-memory designs head to head: pure retrieval averaged 48.5%, a coding agent reading plain files 69.3%, a documented filesystem 72.5%.'
 pubDate: 2026-08-24
 track: technical
-question: 'Does an AI agent really need a vector database, or are plain files and scripts more accurate?'
+question: Is a filesystem all an agent needs for memory, or does retrieval actually beat it on a benchmark?
 keywords:
   - AI agent memory
   - LongMemEval-V2

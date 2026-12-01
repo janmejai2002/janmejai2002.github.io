@@ -1,9 +1,9 @@
 ---
-title: 'Uber''s QueryGPT: text-to-SQL that scopes the schema before asking'
-description: 'Uber''s QueryGPT turns plain-English questions into SQL by narrowing the schema first. What Uber actually published, and what transfers to your data team.'
+title: 'Uber text to SQL: how QueryGPT picks the tables before it writes SQL'
+description: 'Uber text to SQL in production: QueryGPT routes each question to 7 vetted tables and 20 sample queries, cutting query authoring from 10 minutes to 3.'
 pubDate: 2026-08-27
 track: case-studies
-question: 'Can natural-language-to-SQL work for my data team, and what makes it reliable enough to ship?'
+question: 'What did Uber''s QueryGPT actually build for text to SQL, and how accurate is it in production?'
 keywords:
   - natural language to SQL
   - text-to-SQL enterprise

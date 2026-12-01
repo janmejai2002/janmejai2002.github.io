@@ -1,9 +1,9 @@
 ---
-title: 'Block''s AI Champions Program: How 50 Engineers scaled AI internally'
-description: 'Block turned 50 engineers into AI champions and saw AI-authored code jump 69% — but its layoff-linked productivity claims don''t hold up as well.'
+title: 'Block Goose AI champions: did the program make engineers faster?'
+description: Block gave 50 engineers 30% of their week to make repos agent-ready. AI-authored code rose 69%, and the later layoff-linked productivity claims do not hold up.
 pubDate: 2026-08-26
 track: case-studies
-question: 'Would an AI champions program actually get my engineering team to adopt coding agents?'
+question: Block gave 50 engineers time to make repos agent-ready — did Goose adoption actually speed teams up?
 keywords:
   - AI champions program engineering
   - Block Goose AI agent

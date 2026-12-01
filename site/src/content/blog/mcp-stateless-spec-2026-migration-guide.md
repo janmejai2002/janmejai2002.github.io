@@ -1,9 +1,9 @@
 ---
-title: 'MCP Just Deleted Its Own Session Model. Here''s What Changes.'
-description: 'MCP''s July 2026 spec deleted sessions entirely. What breaks, what "stateless" actually means, and how to migrate a production server.'
+title: 'MCP sessions removed: mcp-session-id is gone in the 2026-07-28 spec'
+description: 'MCP sessions are removed in the 2026-07-28 spec: no Mcp-Session-Id header, no initialize handshake. What breaks, and the migration steps that matter.'
 pubDate: 2026-08-25
 track: technical
-question: 'How does the 2026-07-28 stateless MCP spec remove sessions, and what steps are required to migrate servers?'
+question: Did the 2026-07-28 MCP spec remove sessions entirely, and what does mcp-session-id become?
 keywords:
   - MCP stateless spec
   - Model Context Protocol 2026-07-28

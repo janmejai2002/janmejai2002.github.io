@@ -1,9 +1,9 @@
 ---
-title: 'Opus vs Sonnet vs Haiku: What Caching Changes About Tier Cost'
-description: 'Picking a Claude tier isn''t just about capability. Here''s how prompt caching''s 5-minute clock and 1-hour option reshape what moving up actually costs.'
+title: Can Sonnet use a Haiku prompt cache? What actually carries over
+description: Prompt caches are keyed to one model, so switching from Haiku to Sonnet starts cold. What carries over, what does not, and what the 5-minute clock costs you.
 pubDate: 2026-09-01
 track: technical
-question: 'Which Claude model should I use, and what does moving up a tier actually cost?'
+question: If I switch from Haiku to Sonnet, can Sonnet reuse the prompt cache Haiku already wrote?
 keywords:
   - Claude model tiers
   - Opus vs Sonnet vs Haiku

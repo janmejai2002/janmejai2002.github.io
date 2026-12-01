@@ -1,9 +1,9 @@
 ---
-title: 'Applying the Feynman Technique to Prompt Engineering'
-description: 'Prompt engineering has a mental-model problem, not a syntax problem. The Feynman Technique fixes it — with consulting, HR, and marketing examples.'
+title: 'The Feynman loop in a prompt: four steps, run as a prompting pattern'
+description: 'The Feynman Technique as a prompt loop: explain it simply, find where the explanation goes vague, then prompt at that gap. With consulting and HR examples.'
 pubDate: 2026-08-25
 track: technical
-question: 'How can applying the Feynman Technique improve prompt engineering for complex AI workflows?'
+question: How do I run the Feynman technique as a loop inside a prompt instead of a one-shot explanation?
 keywords:
   - Prompt Engineering
   - Mental Models
