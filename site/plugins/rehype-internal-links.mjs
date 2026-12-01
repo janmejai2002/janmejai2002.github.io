@@ -16,6 +16,11 @@ const MAX_LINKS = 5;
 
 // [pattern, target slug or /path/]. Order is priority: specific phrases come first.
 const TERMS = [
+  [/\bevidence tracker\b|\bclaims? tracker\b|\bclaims? audit(?:s|ed|ing)?\b|\bdeployment claims?\b/i, '/tracker/'],
+  [/\bprompt[- ]caching (?:cost |break-even |savings )?calculator\b|\bcaching calculator\b|\b(?:prompt[- ])?cache break-even\b/i, '/tools/prompt-caching-calculator/'],
+  [/\bagent security\b|\b(?:AI |agent )?red[- ]teaming\b/i, '/topics/agent-security/'],
+  [/\bharness engineering\b|\bagent harness(?:es)? design\b/i, '/topics/harness-engineering/'],
+  [/\b(?:AI )?unit economics\b|\btoken economics\b|\binference economics\b/i, '/topics/ai-unit-economics/'],
   [/\b(?:company )?case stud(?:y|ies)\b/i, '/topics/case-studies/'],
   [/\btalks and interviews\b|\b(?:Stanford )?CS329Z(?: Lecture \d+)?\b|\b(?:conference|keynote|podcast) (?:talks?|interviews?)\b/i, '/topics/talks/'],
   [/\b(?:the|this) (?:talk|lecture|keynote)\b/i, '/topics/talks/'],
