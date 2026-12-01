@@ -22,6 +22,8 @@ notionId: '414ced67-050a-81ec-8786-e24546372cd9'
 
 </div>
 
+GPT-4 token burn and voice latency eroded Duolingo Max's subscription margins despite cutting 10% of contractor translators. In Form 10-K filings, third-party AI hosting compressed margins as heavy learners consuming over 240,000 monthly tokens generated $4.80 to $8.20 in inference costs—absorbing up to 95% of the annualized $14-per-month price uplift—while full-turn voice latency hit 2,180ms at p95 and full-time QA hires ($145,000 to $190,000 base) replaced freelancers.
+
 ## How was Duolingo Max deployed?
 
 Duolingo Max operates as a premium subscription layer built on top of Duolingo's core gamified learning platform, introducing two generative AI features: Roleplay and Explain My Answer. Rather than building a proprietary foundation model, Duolingo partnered directly with OpenAI, integrating fine-tuned variants of GPT-4 through dedicated API endpoints hosted on Microsoft Azure and OpenAI infrastructure.

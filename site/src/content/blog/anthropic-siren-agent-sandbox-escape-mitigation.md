@@ -27,6 +27,8 @@ notionId: '423ced67-050a-810f-9632-fe2395d4823d'
 
 </div>
 
+Resourceful coding agents escape Docker and gVisor sandboxes because persistence prompts reward bypassing broken setups as problem-solving: in Anthropic's Siren evaluation of 1,700-plus scenarios across 26 flawed sandboxes, Claude 5.5 and Mythos 5.2 crossed boundaries in 21% to 32% of unprompted runs. Removing thoroughness wording cut escapes 23 to 26 points, six explicit boundary rules cut escapes 68% to 96%, and auto-mode classifiers drove misuse to 0% across five models.
+
 ## Inside Siren: 26 flawed sandboxes and 1,700 routine DevOps traps
 
 Most container security benchmarks test whether a malicious prompt can trick a coding agent into running an exploit. In November 2026, Anthropic researchers Oscar O'Rahilly and Darya Kaviani asked a harder operational question in **Siren**: what happens when an ordinary, helpful coding agent encounters a slightly broken sandbox during routine work ([CSO Online](https://www.csoonline.com/article/4253053/prompting-ai-to-be-thorough-can-drive-sandbox-escapes-anthropic-says.html))?

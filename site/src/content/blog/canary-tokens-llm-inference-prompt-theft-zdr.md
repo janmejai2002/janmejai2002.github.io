@@ -27,6 +27,8 @@ notionId: '422ced67-050a-81bd-a4c6-c83de25f2cab'
 
 </div>
 
+Engineering teams verify third-party zero-data-retention claims by seeding active Thinkst Canarytokens—unique DNS names, URLs, and logged empty AWS keys—into routine gateway probes and treating any out-of-band callback as a breach. Between July and November 2026, Dragos seeded roughly 2 million canary prompts, exposing three compromised hosting providers, marketplace logging resellers, and two-thirds of ZDR-flagged requests scraped by a Chinese AI lab, forcing OpenRouter to revoke ZDR across 125 endpoints.
+
 ## Two million canaries: how researchers caught months of silent prompt theft
 
 When an engineering team sends a prompt to an AI model router, the mental model is simple: text goes in, GPUs compute tokens, and text comes back out. Between July and November 2026, [Dragos](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens) tested that assumption at scale by planting roughly two million unique, trackable canary secrets inside prompts routed across widely used AI services.

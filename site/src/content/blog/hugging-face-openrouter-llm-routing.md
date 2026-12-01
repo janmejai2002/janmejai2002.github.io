@@ -28,6 +28,8 @@ notionId: '41bced67-050a-8147-8a15-f0228b07ec00'
 
 </div>
 
+Hugging Face's November 16, 2026 OpenRouter switch disabled custom provider API keys for LLMs because chat calls now settle onto Hugging Face invoices at 0% markup across 80-plus providers and 600-plus models—cutting capacity errors 46% for 6.0% higher cost—while multimodal keys still work. To prevent cross-provider drift and cache misses, disable unvetted hosts in Organization Settings, append a provider suffix to model IDs, and pass X-HF-Session-Id.
+
 ## The November 16 Switch: Why Hugging Face Outsourced LLM Routing to OpenRouter
 
 Until November 16, 2026, calling a language model through **Hugging Face Inference Providers** meant hitting Hugging Face's internal router: you picked one backend host (or let the Hub pick one), and if that provider threw an HTTP `429` rate limit or `503` capacity error mid-run, your request failed outright ([Hugging Face Blog](https://huggingface.co/blog/openrouter)).

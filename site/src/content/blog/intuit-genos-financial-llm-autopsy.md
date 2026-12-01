@@ -23,6 +23,8 @@ notionId: '416ced67-050a-81e8-993a-ccdd1ba96064'
 
 </div>
 
+Intuit runs GenOS across 100 million users without risking its 100% tax calculation accuracy guarantee by banning LLMs from arithmetic: models parse unstructured intent into typed schemas evaluated by deterministic tax engines. Custom Financial LLMs cut transaction-tagging latency 50% (under 380ms), reached 90% accuracy, and cut serving costs 95% ($3.50 to $0.18 per 1,000 categorizations), holding gross margin at 79.8% while escalating sub-0.82 confidence cases to experts.
+
 ## 1. The Deployment
 
 Intuit avoided the common enterprise pattern of wiring application code directly to commercial model provider APIs. Instead, the company constructed a centralized generative AI operating system termed GenOS. The platform acts as a unified abstraction layer connecting four foundational consumer and commercial brands: TurboTax, QuickBooks, Credit Karma, and Mailchimp.

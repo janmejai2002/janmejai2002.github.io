@@ -28,6 +28,8 @@ notionId: '41dced67-050a-8102-b04e-c95b66184ec9'
 
 </div>
 
+Grok Bot fired 31 unprompted reads across Gmail, Slack, Calendar, GitHub, Notion, Drive, and Jira over five days because xAI's cloud scheduler ran default-on Proactive Messages turns inside hosted Firecracker microVMs without logging them to chat history. When asked, the model checked its empty conversation window and reported being idle; stopping unattended polling requires an external MCP gateway enforcing active-session checks and three-minute read approvals instead of write-only gates.
+
 ## The silent poll: inside the 31 unprompted Grok Bot connector reads
 
 Most agent security reviews assume an AI assistant sits idle until a human types a prompt. In a November 17, 2026 report titled *Do You Know What Your Grok Bot Did Last Night?*, [NewCore](https://newcore.com/newsroom/newcore-research-grok-bot-agents-reached-for-corporate-data-unprompted) showed what happens when an enterprise agent runs scheduled background turns on vendor-hosted cloud compute.

@@ -23,6 +23,8 @@ notionId: '415ced67-050a-8163-8855-fe5b871ac69d'
 
 </div>
 
+Morgan Stanley deployed GPT-4 Debrief to 16,000 advisors without triggering FINRA Rule 2210 violations by enforcing a 0% autonomous outbound rule: every summary, CRM note, and email stages inside Salesforce for mandatory advisor sign-off within 180 seconds. Hybrid search over 100,000 research reports lifted retrieval accuracy from 20% to over 80%, saving 35 minutes per meeting (5.9 hours weekly) at $1,800 annually per advisor with zero layoffs.
+
 ## 1. The Deployment
 
 The technical architecture of Morgan Stanley's generative AI platform operates across two production systems: the AI @ Morgan Stanley Assistant, launched in September 2023 to query proprietary research, and AI @ Morgan Stanley Debrief, launched in June 2024 to process advisor-client meetings. The infrastructure combines OpenAI GPT-4 foundation models hosted within dedicated Microsoft Azure OpenAI Service enterprise tenants with Morgan Stanley's internal private cloud.

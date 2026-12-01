@@ -27,6 +27,8 @@ notionId: '41fced67-050a-8157-99db-ebe2dd5a693d'
 
 </div>
 
+Looping 12 middle transformer layers three times lets Thinking Machines Lab's 26.4B Inkling 2 Mini score 79.2% on SWE-bench Verified inside a 20 GB checkpoint—beating 27B to 31B dense rivals—via 48 layer visits and 1.51x-1.91x training efficiency. Decode pays the bandwidth cost: GPUs reread 5.4B effective weights per token (versus 3.4B per pass) and maintain 48 KV caches, using 13.41 GiB BF16 or 7.41 GiB FP8 at 262K.
+
 ## Depth without parameters: how Inkling 2 Mini loops layers to beat 31B rivals
 
 For the past three years, scaling coding performance in open-weight models meant shipping larger parameter checkpoints or paying for higher active parameter counts per token. On November 20, 2026, Thinking Machines Lab broke that assumption with [Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/), an open-weight multimodal MoE model under Apache 2.0 that packs 26.4B total parameters into a roughly 20 GB mixed NVFP4/MXFP8 checkpoint yet beats 27B to 31B dense models on software engineering evaluations.

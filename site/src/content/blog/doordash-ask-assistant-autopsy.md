@@ -23,6 +23,8 @@ notionId: '419ced67-050a-81b5-a03f-c09addf9e1f6'
 
 </div>
 
+DoorDash cut grocery reorder latency from roughly 16 seconds to 2 seconds—and avoided 20-to-30-second, 6-to-8-call live loops—by moving 90-day purchase reasoning into daily offline batch jobs while lifting reorder conversion 34%. Dynamically loading task-specific skills cut instruction payloads 50% to 60% across more than 2 million sessions, and requiring active-turn MCP tool calls against live catalog records eliminated stale-inventory hallucinations.
+
 ## 1. The Deployment
 
 DoorDash built Ask DoorDash as an orchestration layer over its existing local-commerce services rather than a standalone chatbot. Client apps on iOS send text, image, or voice inputs to a Gateway built with the Vercel AI SDK, which translates HTTP streams into Agent2Agent (A2A) streaming gRPC calls and pushes partial text and interactive widget payloads back to the client over Server-Sent Events (SSE).

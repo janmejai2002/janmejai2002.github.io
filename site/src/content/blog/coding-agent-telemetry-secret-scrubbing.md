@@ -28,6 +28,8 @@ notionId: '418ced67-050a-81e1-b7d5-de58c4f0a46a'
 
 </div>
 
+Coding-agent telemetry traces capture file reads and terminal stdout—where over 64% of leaked credentials stay valid four years later—turning read-only training buckets into lateral-movement vaults. In Cursor's November 2026 breach, an exposed Fireworks AI key leaked unredacted secrets in under 0.01% of customer traces, letting attackers pivot into internal SaaS tools and poison Cursor's marketplace cache for 11 hours across up to 5,000 users without inline scrubbing and signature checks.
+
 ## From Read-Only Bucket to Marketplace RCE: Anatomy of the November 14 Cursor Disclosure
 
 Security teams routinely treat "read-only" training buckets as low-impact data stores. If an external model-training vendor gets breached, the worst-case scenario on the risk register is usually leaked prompt text.
