@@ -16,16 +16,22 @@
 <canvas id="grain" aria-hidden="true"></canvas>
 
 <script>
-  const cvs = document.getElementById('grain') as HTMLCanvasElement | null;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const saveData = Boolean(
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  );
+  const shouldSkip = () => reduced.matches || saveData || window.innerWidth < 768;
 
-  const gl =
-    cvs &&
-    (cvs.getContext('webgl', { alpha: true, antialias: false, depth: false }) as
-      | WebGLRenderingContext
-      | null);
+  const initGrain = () => {
+    if (shouldSkip()) return;
+    const cvs = document.getElementById('grain') as HTMLCanvasElement | null;
+    const gl =
+      cvs &&
+      (cvs.getContext('webgl', { alpha: true, antialias: false, depth: false }) as
+        | WebGLRenderingContext
+        | null);
+    if (!cvs || !gl) return;
 
-  if (cvs && gl) {
     const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 
     // fbm over value noise. Two tinted bands drift against each other at
@@ -170,7 +176,7 @@
     resize();
     readPalette();
     paintOnce();
-    if (!reduced.matches) start();
+    start();
 
     window.addEventListener('resize', () => {
       resize();
@@ -180,7 +186,8 @@
     reduced.addEventListener('change', () => {
       if (reduced.matches) {
         stop();
-        paintOnce();
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
       } else start();
     });
 
@@ -193,6 +200,25 @@
       readPalette();
       paintOnce();
     });
+  };
+
+  if (!shouldSkip()) {
+    const schedule = () => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(initGrain, { timeout: 1200 });
+      } else {
+        window.setTimeout(initGrain, 1200);
+      }
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener(
+        'DOMContentLoaded',
+        () => requestAnimationFrame(() => window.setTimeout(schedule, 0)),
+        { once: true }
+      );
+    } else {
+      requestAnimationFrame(() => window.setTimeout(schedule, 0));
+    }
   }
 </script>
 

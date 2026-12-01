@@ -390,17 +390,17 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
 </Base>
 
 <script>
-  import { createPlate } from '../scripts/kintsugi';
-  import { createCast } from '../lib/crew-actor';
-  import { createEdgeStage, type SceneName } from '../scripts/edge-scenes';
-  import { createDirector, fill, choose } from '../lib/crew-director';
-  import { createBowl } from '../scripts/bowl';
-  import { createBowlScenes } from '../scripts/bowl-scenes';
-  import { linesFor, JOB, type Moment } from '../lib/crew-lines';
+  import type { SceneName } from '../scripts/edge-scenes';
+  import type { Moment } from '../lib/crew-lines';
+  import type { Bowl } from '../scripts/bowl';
 
   const CAP = 8;
   const DWELL_END = 'cue-fill';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = Boolean(
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  );
+  const skipArt = reduced || saveData || window.innerWidth < 768;
   const touch = matchMedia('(hover: none)').matches;
 
   /* ---------- the cracked claim ---------- */
@@ -410,201 +410,21 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   const pause = document.querySelector<HTMLButtonElement>('[data-pause]');
   const claimsBox = document.querySelector<HTMLElement>('[data-claims]');
   const plateEl = document.querySelector<HTMLElement>('.plate');
-  const seatEl = document.querySelector<HTMLElement>('[data-seat]');
-  const hint = document.querySelector<HTMLElement>('[data-hint]');
 
   let current = 0;
   let auto = false;
 
-  // Null without WebGL2, in which case the CSS crack below it stays in charge.
-  const plate = plateEl ? createPlate({ plate: plateEl, claims: claimEls, reduced }) : null;
-
-  /* ---------- the crew's seat ----------
-     One place in the layout, at the end of the cue row. Oops sits there with
-     his hammer, which is the invitation. Breaking a claim leaves the crack
-     open; the reader pours the gold by holding the plate, and the finding is
-     written in as the gold goes in. If they don't, Tsugi does it for them. */
-  const cast = seatEl ? createCast(seatEl, { reduced }) : null;
-  // One director for the whole page, so the crew in the hero and the crew on
-  // the bowl never talk over each other. The bowl has its own small budget.
-  const director = createDirector({
-    gapMs: 8000,
-    budget: 3,
-    budgets: { bowl: 4 },
-    rules: {
-      'new-since': { once: true, priority: true },
-      'mended-reader': { cooldownMs: 30000 },
-      'strike-again': { once: true },
-      gilded: { once: true, channel: 'bowl', priority: true },
-      picked: { cooldownMs: 20000, channel: 'bowl' },
-      spun: { once: true, channel: 'bowl' },
-      reread: { once: true, channel: 'bowl' },
-      tally: { once: true, channel: 'bowl', priority: true },
-      unwritten: { once: true, channel: 'bowl' },
-    },
-  });
-  const HINT = {
-    rest: touch ? 'Tap the plate to break the next claim' : 'Click the plate to break the next claim',
-    open: touch ? 'Press and hold the plate to pour the gold' : 'Hold the mouse down on the plate to pour the gold',
-    mending: 'Tsugi is mending it',
-  };
-  const setHint = (text: string) => {
-    if (hint) hint.textContent = text;
-  };
-  // Characters who have hopped down onto the edge are not in the seat.
-  const away = new Set<string>();
-  /** Whoever sits in the seat now, in which mood. The others fade out. */
-  const sit = (who: string, mood: string) => {
-    if (!cast) return;
-    for (const id of ['oops', 'tsugi', 'kiki']) {
-      const a = cast.get(id);
-      if (!a) continue;
-      if (id === who && !away.has(id)) {
-        a.mood(mood);
-        a.show();
-      } else a.hide();
-    }
-  };
-  const speak = (moment: Moment, who: string, vars: Record<string, number> = {}, ms = 4600) => {
-    const a = cast?.get(who);
-    const options = linesFor(moment, who as never);
-    if (!cast || !a || !options.length || !director.take(moment, performance.now())) return false;
-    cast.say(a, fill(choose(options, `${moment}:${Math.floor(Date.now() / 6e4)}`), vars), ms);
-    return true;
-  };
-
-  /* ---------- scenes on the edge below the plate ---------- */
-  const edgeEl = document.querySelector<HTMLElement>('[data-edge-stage]');
-  const edgeCast = edgeEl ? createCast(edgeEl, { reduced }) : null;
-  const edge = edgeEl && edgeCast
-    ? createEdgeStage({
-        stage: edgeEl,
-        cast: edgeCast,
-        reduced,
-        depth: Number(edgeEl.dataset.depth ?? 22),
-        points: (edgeEl.dataset.edge ?? '').split(' ').map((p) => p.split(',').map(Number) as [number, number]),
-        // A character sitting in the seat hops down from where they sit.
-        seatOf: (who) => {
-          const a = cast?.get(who);
-          if (!a?.visible || !seatEl || seatEl.hidden) return null;
-          const r = a.el.getBoundingClientRect();
-          const b = edgeEl.getBoundingClientRect();
-          return { x: r.left + r.width / 2 - b.left, y: r.bottom - b.top - r.height * 0.06 };
-        },
-        onSeat: (who, gone) => {
-          if (gone) {
-            away.add(who);
-            cast?.get(who)?.hide();
-            return;
-          }
-          away.delete(who);
-          const someone = ['oops', 'tsugi', 'kiki'].some((id) => cast?.get(id)?.visible);
-          if (phase === 'whole' && !someone) rest();
-        },
-      })
-    : null;
-  // Ambient scenes give way to a reader who is busy with the plate.
-  let touchedAt = -Infinity;
-  plateEl?.addEventListener('pointerdown', () => (touchedAt = performance.now()));
-  const scene = (name?: SceneName) => {
-    if (!edge || !edge.inView) return;
-    if (!name && performance.now() - touchedAt < 6000) return;
-    if (name) edge.play(name, true);
-    else edge.playFresh();
-  };
-
-  /* The repair, as a small state machine. 'whole' is the resting state. */
-  type Phase = 'whole' | 'breaking' | 'open' | 'mending';
-  let phase: Phase = 'whole';
-  let gold = 0; // 0..1 of the plate's full gold reach
-  let poured = 0; // the reader's share of it
-  let pouring = false;
-  let lastPour = 0;
-  let wholeAt = 0;
-  let strikes = 0;
-  let downOnBreak = false;
-  let brush = { x: 0, y: 0, speed: 0 };
-  let loop = 0;
-  let lastTick = 0;
-  let restTimer = 0;
-  const STALL = 2400; // how long Tsugi waits before helping
-  const BREAK = 1250; // the crack has finished spreading (kintsugi.ts OUT + break)
-
-  const setMend = (v: number) => claimEls[current]?.style.setProperty('--mend', v.toFixed(3));
-
-  const rest = () => {
-    clearTimeout(restTimer);
-    sit('oops', 'idle');
-    setHint(HINT.rest);
-  };
-
-  const close = (byReader: boolean) => {
-    phase = 'whole';
-    wholeAt = performance.now();
-    pouring = false;
-    gold = 1;
-    plate?.setGoldProgress(1);
-    setMend(1);
-    claimEls[current]?.classList.remove('held');
-    if (byReader) {
-      try {
-        localStorage.setItem('waibi:mended', String(Number(localStorage.getItem('waibi:mended') ?? 0) + 1));
-      } catch {
-        // Private windows can refuse storage. Nothing depends on it.
-      }
-    }
-    sit('tsugi', 'proud');
-    const spoke = byReader && speak('mended-reader', 'tsugi');
-    setHint(HINT.rest);
-    restTimer = window.setTimeout(rest, spoke ? 4800 : 1800);
-    // Pleased with the repair, Tsugi goes down to see to the edge as well.
-    window.setTimeout(() => scene('gild'), spoke ? 1500 : 900);
-  };
-
-  const tick = (now: number) => {
-    loop = 0;
-    if (phase !== 'open' && phase !== 'mending') return;
-    const dt = Math.min(0.05, (now - lastTick) / 1000);
-    lastTick = now;
-    let add = 0;
-    if (pouring) {
-      // A still hold pours steadily; brushing back and forth pours faster.
-      add = dt * (0.3 + Math.min(0.4, brush.speed / 1800));
-      poured += add;
-      brush.speed *= 0.9;
-      lastPour = now;
-    } else if (phase === 'open' && now - lastPour > STALL) {
-      phase = 'mending';
-      sit('tsugi', 'paint');
-      setHint(HINT.mending);
-    }
-    if (phase === 'mending' && !pouring) add = dt * 0.4;
-    gold = Math.min(1, gold + add);
-    plate?.setGoldProgress(gold);
-    setMend(gold);
-    if (gold >= 1) {
-      close(poured / Math.max(gold, 1e-6) >= 0.5);
-      return;
-    }
-    loop = requestAnimationFrame(tick);
-  };
-  const run = () => {
-    if (loop) return;
-    lastTick = performance.now();
-    loop = requestAnimationFrame(tick);
-  };
-
-  /** Leave any open repair, finished, before a different claim is shown. */
-  const abandon = () => {
-    if (phase === 'whole') return;
-    cancelAnimationFrame(loop);
-    loop = 0;
-    phase = 'whole';
-    pouring = false;
-    setMend(1);
-    claimEls[current]?.classList.remove('held');
-    rest();
-  };
+  interface ArtController {
+    abandon(): void;
+    onShow(n: number, at?: { x: number; y: number }, held?: boolean): void;
+    onPreview(slug: string): void;
+    isDragging(): boolean;
+    getBowl(): Bowl | null;
+    focusRow(slug: string): void;
+    leaveHover(): void;
+    onShelfLeave(): void;
+  }
+  let artCtrl: ArtController | null = null;
 
   const syncAuto = () => {
     stage?.classList.toggle('auto', auto);
@@ -616,7 +436,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
 
   /** Show claim n. `held` leaves its crack open for the reader to mend. */
   const show = (n: number, at?: { x: number; y: number }, held = false) => {
-    abandon();
+    artCtrl?.abandon();
     current = n;
     claimEls.forEach((el, i) => {
       el.classList.toggle('on', i === n);
@@ -626,88 +446,12 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       c.classList.toggle('cue--on', i === n);
       c.setAttribute('aria-pressed', String(i === n));
     });
-    const hold = held && !!plate && !reduced;
-    plate?.strike(n, at, hold);
     if (!reduced) {
       void claimEls[n].offsetWidth;
       claimEls[n].classList.add('play');
     }
-    if (!hold) return;
-
-    // Oops did it. The swing lands as the crack starts to spread.
-    strikes++;
-    gold = poured = 0;
-    phase = 'breaking';
-    claimEls[n].classList.add('held');
-    setMend(0);
-    clearTimeout(restTimer);
-    cast?.hush();
-    sit('oops', 'swing');
-    cast?.get('oops')?.act('hit', 360);
-    window.setTimeout(() => {
-      if (phase !== 'breaking' || current !== n) return;
-      sit('oops', 'panic');
-      // The first time, and now and then after, he makes a run for it.
-      if (strikes === 1 || Math.random() < 0.35) window.setTimeout(() => scene('tumble'), 260);
-    }, 420);
-    window.setTimeout(() => {
-      if (phase !== 'breaking' || current !== n) return;
-      phase = 'open';
-      lastPour = performance.now();
-      setHint(HINT.open);
-      if (strikes >= 3 && !pouring) {
-        sit('oops', 'sideeye');
-        if (speak('strike-again', 'oops', {}, 3000)) {
-          window.setTimeout(() => phase === 'open' && current === n && sit('tsugi', 'idle'), 3000);
-        } else sit('tsugi', 'idle');
-      } else sit('tsugi', 'idle');
-      run();
-    }, BREAK);
+    artCtrl?.onShow(n, at, held);
   };
-
-  // Pouring: hold anywhere on the plate that isn't a link or a button.
-  const onPlate = (e: Event) => !(e.target as HTMLElement).closest('a, button, input');
-  plateEl?.addEventListener('pointerdown', (e) => {
-    downOnBreak = phase !== 'whole';
-    if (!downOnBreak || !onPlate(e) || e.button > 0) return;
-    pouring = true;
-    brush = { x: e.clientX, y: e.clientY, speed: 0 };
-    if (phase === 'mending') {
-      phase = 'open';
-      sit('tsugi', 'idle');
-      setHint(HINT.open);
-    }
-    run();
-  });
-  addEventListener('pointermove', (e) => {
-    cast?.look({ x: e.clientX, y: e.clientY });
-    if (!pouring) return;
-    brush.speed = Math.min(3000, brush.speed * 0.6 + Math.hypot(e.clientX - brush.x, e.clientY - brush.y) * 24);
-    brush.x = e.clientX;
-    brush.y = e.clientY;
-  }, { passive: true });
-  const lift = () => {
-    if (!pouring) return;
-    pouring = false;
-    lastPour = performance.now();
-  };
-  addEventListener('pointerup', lift);
-  addEventListener('pointercancel', lift);
-  // Holding a finger still must not open a menu.
-  plateEl?.addEventListener('contextmenu', (e) => {
-    if (phase !== 'whole') e.preventDefault();
-  });
-
-  plateEl?.addEventListener('click', (e) => {
-    if (!plate || !onPlate(e)) return;
-    // The click that ends a pour is not a request to break the next claim.
-    if (downOnBreak || phase !== 'whole' || performance.now() - wholeAt < 450) return;
-    if (getSelection()?.toString()) return;
-    auto = false;
-    syncAuto();
-    claimsBox?.setAttribute('aria-live', 'polite');
-    show((current + 1) % claimEls.length, { x: e.clientX, y: e.clientY }, true);
-  });
 
   cues.forEach((c, i) => {
     c.addEventListener('click', () => {
@@ -741,51 +485,6 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   if (reduced && pause) pause.hidden = true;
   syncAuto();
 
-  if (seatEl && plate) {
-    seatEl.hidden = false;
-    rest();
-  }
-
-  /** Called once the question list knows what is new since the last visit. */
-  const greet = (fresh: number) => {
-    if (!seatEl || !plate || !fresh || phase !== 'whole') return;
-    sit('kiki', 'listen');
-    if (!speak('new-since', 'kiki', { n: fresh }, 5200)) return rest();
-    restTimer = window.setTimeout(() => phase === 'whole' && rest(), 5400);
-  };
-
-  // When the edge comes into view (on landing, or scrolled to), and after a
-  // quiet stretch while it is on screen, someone turns up on it.
-  if (edgeEl && edge) {
-    let first = true;
-    new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
-      const delay = first ? 1900 : 450;
-      first = false;
-      window.setTimeout(() => phase === 'whole' && scene(), delay);
-    }, { threshold: 0.6 }).observe(edgeEl);
-    let quiet = 0;
-    const stir = () => {
-      clearTimeout(quiet);
-      quiet = window.setTimeout(() => phase === 'whole' && scene(), 14000);
-    };
-    for (const ev of ['pointermove', 'pointerdown', 'scroll', 'keydown']) addEventListener(ev, stir, { passive: true });
-    stir();
-  }
-
-  const startPlate = () => {
-    claimEls.forEach((el, i) => {
-      el.classList.toggle('on', i === 0);
-      el.classList.remove('play');
-    });
-    cues.forEach((c, i) => {
-      c.classList.toggle('cue--on', i === 0);
-      c.setAttribute('aria-pressed', String(i === 0));
-    });
-    plate?.settle(0);
-  };
-  if (plate) document.fonts.load('800 80px Inter').then(startPlate, startPlate);
-
   /* ---------- the question list ---------- */
   const rows = [...document.querySelectorAll<HTMLElement>('[data-q]')];
   const doors = [...document.querySelectorAll<HTMLButtonElement>('[data-door]')];
@@ -800,6 +499,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   const shards = [...document.querySelectorAll<SVGElement>('[data-shard]')];
   const bowlNow = document.querySelector<HTMLElement>('[data-bowl-now]');
   const rowOf = new Map(rows.map((r) => [r.dataset.q, r]));
+  const shardOf = new Map(shards.map((s) => [s.dataset.shard ?? '', s]));
 
   const state = { track: 'all', text: '', open: false };
 
@@ -838,7 +538,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   const toGild = finished.filter((s) => !(gildedBefore ?? finished.slice(0, -3)).includes(s));
   for (const s of shards) {
     const slug = s.dataset.shard ?? '';
-    if (finished.includes(slug) && !toGild.includes(slug)) s.classList.add('read');
+    if (finished.includes(slug) && (skipArt || !toGild.includes(slug))) s.classList.add('read');
   }
   for (const slug of finished) flag(rowOf.get(slug), 'Read');
   const progress = document.querySelector<HTMLElement>('[data-bowl-progress]');
@@ -875,29 +575,13 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   const fresh = since ? rows.filter((r) => Number(r.dataset.at) > since) : [];
   for (const r of fresh) if (!finished.includes(r.dataset.q ?? '')) flag(r, 'New');
   const newNote = fresh.length ? ` ${fresh.length} new since your last visit.` : '';
-  greet(fresh.length);
 
-  // Who is on the piece being previewed: the same character the reader will
-  // meet inside it. Changes with the preview, never on its own.
-  const pvWho = document.querySelector<HTMLElement>('[data-pv-who]');
-  const pvWith = document.querySelector<HTMLElement>('[data-pv-with]');
-  const pvCast = pvWho ? createCast(pvWho, { reduced }) : null;
-  const castFor = (row?: HTMLElement) => {
-    const who = row?.dataset.who;
-    const actor = who ? pvCast?.get(who) : undefined;
-    if (!pvWho || !actor || !row) return;
-    for (const id of ['tsugi', 'oops', 'kiki', 'fude', 'uso']) if (id !== who) pvCast?.get(id)?.hide();
-    actor.mood(row.dataset.mood ?? 'idle');
-    actor.show();
-    if (pvWith) pvWith.textContent = `With ${actor.el.dataset.name}, who ${JOB[who as keyof typeof JOB]}.`;
-    pvWho.hidden = false;
-  };
-
+  let lastPreviewSlug: string | undefined;
   const preview = (slug?: string, exploring = false) => {
-    if (!slug || bowlApi?.dragging) return;
-    if (bowlApi) bowlApi.selected = slug;
+    if (!slug || artCtrl?.isDragging()) return;
+    lastPreviewSlug = slug;
+    artCtrl?.onPreview(slug);
     const row = rowOf.get(slug);
-    castFor(row);
     for (const s of shards) {
       const on = s.dataset.shard === slug;
       // Last in the group paints on top, so a lifted shard clears its neighbours.
@@ -951,38 +635,16 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       render();
     });
   }
-  let listHoverSlug: string | null = null;
-  let listHoverTimer = 0;
-  let listOpenedByHover = false;
-  const focusPieceFromList = (slug?: string) => {
-    if (!slug) return;
-    preview(slug, true);
-    if (!bowlApi || bowlApi.dragging || touch) return;
-    if (listHoverSlug === slug) return;
-    listHoverSlug = slug;
-    for (const r of rows) r.classList.toggle('q--on', r.dataset.q === slug);
-    clearTimeout(listHoverTimer);
-    // Short dwell prevents frantic spinning when sweeping quickly across rows,
-    // while rotating smoothly to bring the hovered piece to the front with its card.
-    listHoverTimer = window.setTimeout(() => {
-      if (listHoverSlug !== slug || bowlApi.dragging) return;
-      listOpenedByHover = true;
-      bowlApi.turnTo(slug, { at: 110, ms: 420 });
-      bowlApi.open(slug, { mode: 'hover' });
-    }, 85);
-  };
-  const leaveListHover = () => {
-    listHoverSlug = null;
-    clearTimeout(listHoverTimer);
-    rows.forEach((r) => r.classList.remove('q--on'));
-  };
 
   for (const r of rows) {
     r.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') focusPieceFromList(r.dataset.q);
+      if (e.pointerType === 'mouse' && artCtrl) artCtrl.focusRow(r.dataset.q!);
       else preview(r.dataset.q, true);
     });
-    r.addEventListener('focusin', () => focusPieceFromList(r.dataset.q));
+    r.addEventListener('focusin', () => {
+      if (artCtrl) artCtrl.focusRow(r.dataset.q!);
+      else preview(r.dataset.q, true);
+    });
   }
   const qsEl = document.querySelector<HTMLElement>('[data-qs]');
   const shelfEl = document.querySelector<HTMLElement>('.shelf');
@@ -994,15 +656,15 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   }, { passive: true });
   qsEl?.addEventListener('pointerleave', () => {
     listPtr = null;
-    leaveListHover();
+    artCtrl?.leaveHover();
   });
   addEventListener('scroll', () => {
-    if (!listPtr || touch || scrollRaf || !bowlApi || bowlApi.dragging) return;
+    if (!listPtr || touch || scrollRaf || !artCtrl?.getBowl() || artCtrl.isDragging()) return;
     scrollRaf = requestAnimationFrame(() => {
       scrollRaf = 0;
       if (!listPtr) return;
       const el = document.elementFromPoint(listPtr.x, listPtr.y)?.closest<HTMLElement>('[data-q]');
-      if (el && !el.hidden && el.dataset.q) focusPieceFromList(el.dataset.q);
+      if (el && !el.hidden && el.dataset.q) artCtrl?.focusRow(el.dataset.q);
     });
   }, { passive: true });
 
@@ -1016,12 +678,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
 
   shelfEl?.addEventListener('pointerleave', () => {
     listPtr = null;
-    leaveListHover();
+    artCtrl?.onShelfLeave();
     bowl?.classList.remove('hot');
-    if (listOpenedByHover && bowlApi?.opened) {
-      listOpenedByHover = false;
-      bowlApi.close();
-    }
   });
 
   // Thumbnails wait until the bowl is close, and follow the theme.
@@ -1032,167 +690,30 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   const artOf = [...document.querySelectorAll<SVGImageElement>('.shard__art')];
   let artLoaded = false;
   const loadArt = () => {
-    if (!artLoaded) return;
+    if (!artLoaded || bowl?.classList.contains('gl3d')) return;
     const dark = isDark();
     for (const a of artOf) {
       const src = dark ? a.dataset.dark : a.dataset.light;
       if (src) a.setAttribute('href', src); // a post with no art keeps its plain glaze
     }
   };
-  if (bowl) {
+  if (bowl && !saveData) {
     new IntersectionObserver(
       (entries, io) => {
         if (!entries[0].isIntersecting) return;
         io.disconnect();
         artLoaded = true;
         loadArt();
-        // A one-off. Left on, re-stacking a hovered shard would replay it.
-        bowl.classList.add('grow');
-        setTimeout(() => bowl.classList.remove('grow'), shards.length * 26 + 800);
+        if (!reduced) {
+          // A one-off. Left on, re-stacking a hovered shard would replay it.
+          bowl.classList.add('grow');
+          setTimeout(() => bowl.classList.remove('grow'), shards.length * 26 + 800);
+        }
       },
       { rootMargin: '200px' }
     ).observe(bowl);
     new MutationObserver(loadArt).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', loadArt);
-  }
-
-  /* ---------- the bowl as a thing to handle, and its crew ---------- */
-  // Arriving from the bowl at the foot of an article: lift that piece out.
-  const askedFor = new URLSearchParams(location.search).get('piece');
-  function setupBowl() {
-    if (!bowl) return null;
-    const api = createBowl({
-      root: bowl,
-      reduced,
-      isDark,
-      info(slug) {
-        const row = rowOf.get(slug);
-        if (!row) return null;
-        return {
-          ask: row.querySelector('.q__ask')?.textContent ?? '',
-          title: row.querySelector('.q__title')?.textContent ?? '',
-          track: row.dataset.track ?? '',
-          meta: row.dataset.meta ?? '',
-          href: `/blog/${slug}/`,
-          read: finished.includes(slug),
-          who: row.dataset.who,
-        };
-      },
-      preview: (slug) => {
-        preview(slug, true);
-        for (const r of rows) r.classList.toggle('q--on', r.dataset.q === slug);
-      },
-      // Every piece the current filter leaves lit, in list order.
-      order: () => rows.filter((r) => !shardOf.get(r.dataset.q ?? '')?.classList.contains('off')).map((r) => r.dataset.q!),
-    });
-    const how = bowl.querySelector('[data-bowl-how]');
-    if (how) how.textContent = touch
-      ? ' Drag it to turn it. Tap a piece to see it, and tap its card to read it.'
-      : ' Drag it to turn it, rest on a piece to see it, and click to read it. The arrow keys work too.';
-    const bar = bowl.querySelector<HTMLElement>('[data-bowl-bar]');
-    if (bar) bar.hidden = false;
-    return api;
-  }
-  const shardOf = new Map(shards.map((s) => [s.dataset.shard ?? '', s]));
-  const bowlApi = setupBowl();
-
-  const talk = bowl?.querySelector<HTMLElement>('[data-bowl-talk]');
-  const rimEl = bowl?.querySelector<HTMLElement>('[data-bowl-stage]');
-  const rimCast = rimEl ? createCast(rimEl, { reduced, bubble: talk?.querySelector('[data-say]'), voice: talk }) : null;
-  const rim = bowlApi && rimCast
-    ? createBowlScenes({
-        bowl: bowlApi,
-        cast: rimCast,
-        reduced,
-        speak(moment, who, vars = {}) {
-          const a = rimCast.get(who);
-          const options = linesFor(moment, who as never);
-          if (!a || !options.length || !director.take(moment, performance.now())) return false;
-          rimCast.say(a, fill(choose(options, `${moment}:${Math.floor(Date.now() / 6e4)}`), vars), 4800);
-          return true;
-        },
-      })
-    : null;
-
-  /** A piece for the reader: unread first, inside whatever filter is on,
-   *  preferring the same theme as `near` when there is one. */
-  const choosePiece = (not?: string) => {
-    const live = rows.filter((r) => !shardOf.get(r.dataset.q ?? '')?.classList.contains('off')).map((r) => r.dataset.q!);
-    const pool = live.length ? live : rows.map((r) => r.dataset.q!);
-    const unread = pool.filter((s) => s !== not && !finished.includes(s));
-    const track = not ? rowOf.get(not)?.dataset.track : undefined;
-    const sameTrack = track ? unread.filter((s) => rowOf.get(s)?.dataset.track === track) : [];
-    const from = sameTrack.length ? sameTrack : unread.length ? unread : pool.filter((s) => s !== not);
-    return from[Math.floor(Math.random() * from.length)];
-  };
-
-  if (bowlApi) {
-    bowlApi.on('open', (slug) => {
-      listOpenedByHover = false;
-      preview(slug, true);
-      for (const r of rows) r.classList.toggle('q--on', r.dataset.q === slug);
-      if (finished.includes(slug)) rim?.reread();
-    });
-    bowlApi.on('close', () => {
-      listOpenedByHover = false;
-      rows.forEach((r) => r.classList.remove('q--on'));
-    });
-    bowlApi.on('pick', () => {
-      const slug = choosePiece(bowlApi.opened ?? undefined);
-      if (!slug) return;
-      bowlApi.close();
-      if (rim) rim.pick(slug);
-      else bowlApi.turnTo(slug, { spins: 1, ms: 1400 }).then(() => bowlApi.open(slug));
-    });
-    bowlApi.on('another', (from) => {
-      const slug = choosePiece(from);
-      if (!slug) return;
-      bowlApi.close();
-      window.setTimeout(() => (rim ? rim.pick(slug) : bowlApi.open(slug)), reduced ? 0 : 220);
-    });
-    bowlApi.on('flick', (v) => rim?.flung(v));
-    bowlApi.on('grab', () => store.set('waibi:turned', true));
-    bowlApi.on('ghost', () => {
-      if (bowlNow) bowlNow.textContent = 'Unwritten. The next article goes in this ring.';
-      rim?.unwritten();
-    });
-    for (const g of bowl?.querySelectorAll<SVGElement>('[data-ghost]') ?? []) {
-      g.addEventListener('pointerenter', () => {
-        if (bowlApi.dragging) return;
-        g.classList.add('on');
-        if (bowlNow) bowlNow.textContent = 'Unwritten. The next article goes in this ring.';
-      });
-      g.addEventListener('pointerleave', () => g.classList.remove('on'));
-    }
-
-    // When the bowl first comes properly into view, once it has assembled:
-    // Tsugi gilds what the reader finished since last time, or Fude notes a
-    // milestone. Both answer the reader's own reading, never a timer.
-    const MILESTONES = [1, 3, 5, 10, 20, 35, 50, 75, 100];
-    new IntersectionObserver(
-      (entries, io) => {
-        if (!entries[0].isIntersecting) return;
-        io.disconnect();
-        window.setTimeout(async () => {
-          if (askedFor && rowOf.has(askedFor)) {
-            await bowlApi.turnTo(askedFor, { at: -90, ms: 900 });
-            bowlApi.open(askedFor);
-          }
-          // Someone who has never turned the bowl gets shown that it turns.
-          if (!askedFor && !toGild.length && !store.get('waibi:turned', false)) await bowlApi.nudge();
-          const gilded = toGild.length && rim ? await rim.gild(toGild) : false;
-          if (!gilded) for (const s of toGild) shardOf.get(s)?.classList.add('read');
-          store.set('waibi:gilded', finished);
-          const told = store.get<number>('waibi:tally', 0);
-          const reached = MILESTONES.filter((m) => m <= finished.length).pop() ?? 0;
-          if (reached > told) {
-            store.set('waibi:tally', reached);
-            if (!toGild.length) rim?.tally(finished.length);
-          }
-        }, reduced ? 0 : Math.min(2600, shards.length * 26 + 400));
-      },
-      { threshold: 0.55 }
-    ).observe(bowl!);
   }
 
   more?.addEventListener('click', () => {
@@ -1235,7 +756,530 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   fromHash();
   // Sent here from an article's bowl: go to the bowl once the list has settled
   // its length, or the jump lands somewhere the page has since moved away from.
+  const askedFor = new URLSearchParams(location.search).get('piece');
   if (askedFor && bowl) requestAnimationFrame(() => bowl.scrollIntoView({ block: 'center' }));
+
+  /* ---------- deferred interactive art & crew (desktop only, after first paint) ---------- */
+  const yieldMain = () => new Promise<void>((r) => window.setTimeout(r, 0));
+
+  async function initArt() {
+    if (skipArt) return;
+    const [
+      { createPlate },
+      { createCast },
+      { createEdgeStage },
+      { createDirector, fill, choose },
+      { createBowl },
+      { createBowlScenes },
+      { linesFor, JOB },
+    ] = await Promise.all([
+      import('../scripts/kintsugi'),
+      import('../lib/crew-actor'),
+      import('../scripts/edge-scenes'),
+      import('../lib/crew-director'),
+      import('../scripts/bowl'),
+      import('../scripts/bowl-scenes'),
+      import('../lib/crew-lines'),
+    ]);
+
+    await yieldMain();
+
+    const seatEl = document.querySelector<HTMLElement>('[data-seat]');
+    const hint = document.querySelector<HTMLElement>('[data-hint]');
+
+    // Null without WebGL2, in which case the CSS crack below it stays in charge.
+    const plate = plateEl ? createPlate({ plate: plateEl, claims: claimEls, reduced }) : null;
+    const cast = seatEl ? createCast(seatEl, { reduced }) : null;
+    const director = createDirector({
+      gapMs: 8000,
+      budget: 3,
+      budgets: { bowl: 4 },
+      rules: {
+        'new-since': { once: true, priority: true },
+        'mended-reader': { cooldownMs: 30000 },
+        'strike-again': { once: true },
+        gilded: { once: true, channel: 'bowl', priority: true },
+        picked: { cooldownMs: 20000, channel: 'bowl' },
+        spun: { once: true, channel: 'bowl' },
+        reread: { once: true, channel: 'bowl' },
+        tally: { once: true, channel: 'bowl', priority: true },
+        unwritten: { once: true, channel: 'bowl' },
+      },
+    });
+    const HINT = {
+      rest: touch ? 'Tap the plate to break the next claim' : 'Click the plate to break the next claim',
+      open: touch ? 'Press and hold the plate to pour the gold' : 'Hold the mouse down on the plate to pour the gold',
+      mending: 'Tsugi is mending it',
+    };
+    const setHint = (text: string) => {
+      if (hint) hint.textContent = text;
+    };
+    const away = new Set<string>();
+    const sit = (who: string, mood: string) => {
+      if (!cast) return;
+      for (const id of ['oops', 'tsugi', 'kiki']) {
+        const a = cast.get(id);
+        if (!a) continue;
+        if (id === who && !away.has(id)) {
+          a.mood(mood);
+          a.show();
+        } else a.hide();
+      }
+    };
+    const speak = (moment: Moment, who: string, vars: Record<string, number> = {}, ms = 4600) => {
+      const a = cast?.get(who);
+      const options = linesFor(moment, who as never);
+      if (!cast || !a || !options.length || !director.take(moment, performance.now())) return false;
+      cast.say(a, fill(choose(options, `${moment}:${Math.floor(Date.now() / 6e4)}`), vars), ms);
+      return true;
+    };
+
+    await yieldMain();
+
+    /* ---------- scenes on the edge below the plate ---------- */
+    const edgeEl = document.querySelector<HTMLElement>('[data-edge-stage]');
+    const edgeCast = edgeEl ? createCast(edgeEl, { reduced }) : null;
+    const edge = edgeEl && edgeCast
+      ? createEdgeStage({
+          stage: edgeEl,
+          cast: edgeCast,
+          reduced,
+          depth: Number(edgeEl.dataset.depth ?? 22),
+          points: (edgeEl.dataset.edge ?? '').split(' ').map((p) => p.split(',').map(Number) as [number, number]),
+          seatOf: (who) => {
+            const a = cast?.get(who);
+            if (!a?.visible || !seatEl || seatEl.hidden) return null;
+            const r = a.el.getBoundingClientRect();
+            const b = edgeEl.getBoundingClientRect();
+            return { x: r.left + r.width / 2 - b.left, y: r.bottom - b.top - r.height * 0.06 };
+          },
+          onSeat: (who, gone) => {
+            if (gone) {
+              away.add(who);
+              cast?.get(who)?.hide();
+              return;
+            }
+            away.delete(who);
+            const someone = ['oops', 'tsugi', 'kiki'].some((id) => cast?.get(id)?.visible);
+            if (phase === 'whole' && !someone) rest();
+          },
+        })
+      : null;
+    let touchedAt = -Infinity;
+    plateEl?.addEventListener('pointerdown', () => (touchedAt = performance.now()));
+    const scene = (name?: SceneName) => {
+      if (!edge || !edge.inView) return;
+      if (!name && performance.now() - touchedAt < 6000) return;
+      if (name) edge.play(name, true);
+      else edge.playFresh();
+    };
+
+    /* The repair, as a small state machine. 'whole' is the resting state. */
+    type Phase = 'whole' | 'breaking' | 'open' | 'mending';
+    let phase: Phase = 'whole';
+    let gold = 0;
+    let poured = 0;
+    let pouring = false;
+    let lastPour = 0;
+    let wholeAt = 0;
+    let strikes = 0;
+    let downOnBreak = false;
+    let brush = { x: 0, y: 0, speed: 0 };
+    let loop = 0;
+    let lastTick = 0;
+    let restTimer = 0;
+    const STALL = 2400;
+    const BREAK = 1250;
+
+    const setMend = (v: number) => claimEls[current]?.style.setProperty('--mend', v.toFixed(3));
+
+    const rest = () => {
+      clearTimeout(restTimer);
+      sit('oops', 'idle');
+      setHint(HINT.rest);
+    };
+
+    const close = (byReader: boolean) => {
+      phase = 'whole';
+      wholeAt = performance.now();
+      pouring = false;
+      gold = 1;
+      plate?.setGoldProgress(1);
+      setMend(1);
+      claimEls[current]?.classList.remove('held');
+      if (byReader) {
+        try {
+          localStorage.setItem('waibi:mended', String(Number(localStorage.getItem('waibi:mended') ?? 0) + 1));
+        } catch {
+          // Private windows can refuse storage. Nothing depends on it.
+        }
+      }
+      sit('tsugi', 'proud');
+      const spoke = byReader && speak('mended-reader', 'tsugi');
+      setHint(HINT.rest);
+      restTimer = window.setTimeout(rest, spoke ? 4800 : 1800);
+      window.setTimeout(() => scene('gild'), spoke ? 1500 : 900);
+    };
+
+    const tick = (now: number) => {
+      loop = 0;
+      if (phase !== 'open' && phase !== 'mending') return;
+      const dt = Math.min(0.05, (now - lastTick) / 1000);
+      lastTick = now;
+      let add = 0;
+      if (pouring) {
+        add = dt * (0.3 + Math.min(0.4, brush.speed / 1800));
+        poured += add;
+        brush.speed *= 0.9;
+        lastPour = now;
+      } else if (phase === 'open' && now - lastPour > STALL) {
+        phase = 'mending';
+        sit('tsugi', 'paint');
+        setHint(HINT.mending);
+      }
+      if (phase === 'mending' && !pouring) add = dt * 0.4;
+      gold = Math.min(1, gold + add);
+      plate?.setGoldProgress(gold);
+      setMend(gold);
+      if (gold >= 1) {
+        close(poured / Math.max(gold, 1e-6) >= 0.5);
+        return;
+      }
+      loop = requestAnimationFrame(tick);
+    };
+    const run = () => {
+      if (loop) return;
+      lastTick = performance.now();
+      loop = requestAnimationFrame(tick);
+    };
+
+    const abandon = () => {
+      if (phase === 'whole') return;
+      cancelAnimationFrame(loop);
+      loop = 0;
+      phase = 'whole';
+      pouring = false;
+      setMend(1);
+      claimEls[current]?.classList.remove('held');
+      rest();
+    };
+
+    const onShow = (n: number, at?: { x: number; y: number }, held = false) => {
+      const holdBreak = held && !!plate && !reduced;
+      plate?.strike(n, at, holdBreak);
+      if (!holdBreak) return;
+      strikes++;
+      gold = poured = 0;
+      phase = 'breaking';
+      claimEls[n].classList.add('held');
+      setMend(0);
+      clearTimeout(restTimer);
+      cast?.hush();
+      sit('oops', 'swing');
+      cast?.get('oops')?.act('hit', 360);
+      window.setTimeout(() => {
+        if (phase !== 'breaking' || current !== n) return;
+        sit('oops', 'panic');
+        if (strikes === 1 || Math.random() < 0.35) window.setTimeout(() => scene('tumble'), 260);
+      }, 420);
+      window.setTimeout(() => {
+        if (phase !== 'breaking' || current !== n) return;
+        phase = 'open';
+        lastPour = performance.now();
+        setHint(HINT.open);
+        if (strikes >= 3 && !pouring) {
+          sit('oops', 'sideeye');
+          if (speak('strike-again', 'oops', {}, 3000)) {
+            window.setTimeout(() => phase === 'open' && current === n && sit('tsugi', 'idle'), 3000);
+          } else sit('tsugi', 'idle');
+        } else sit('tsugi', 'idle');
+        run();
+      }, BREAK);
+    };
+
+    const onPlate = (e: Event) => !(e.target as HTMLElement).closest('a, button, input');
+    plateEl?.addEventListener('pointerdown', (e) => {
+      downOnBreak = phase !== 'whole';
+      if (!downOnBreak || !onPlate(e) || e.button > 0) return;
+      pouring = true;
+      brush = { x: e.clientX, y: e.clientY, speed: 0 };
+      if (phase === 'mending') {
+        phase = 'open';
+        sit('tsugi', 'idle');
+        setHint(HINT.open);
+      }
+      run();
+    });
+    addEventListener('pointermove', (e) => {
+      cast?.look({ x: e.clientX, y: e.clientY });
+      if (!pouring) return;
+      brush.speed = Math.min(3000, brush.speed * 0.6 + Math.hypot(e.clientX - brush.x, e.clientY - brush.y) * 24);
+      brush.x = e.clientX;
+      brush.y = e.clientY;
+    }, { passive: true });
+    const lift = () => {
+      if (!pouring) return;
+      pouring = false;
+      lastPour = performance.now();
+    };
+    addEventListener('pointerup', lift);
+    addEventListener('pointercancel', lift);
+    plateEl?.addEventListener('contextmenu', (e) => {
+      if (phase !== 'whole') e.preventDefault();
+    });
+    plateEl?.addEventListener('click', (e) => {
+      if (!plate || !onPlate(e)) return;
+      if (downOnBreak || phase !== 'whole' || performance.now() - wholeAt < 450) return;
+      if (getSelection()?.toString()) return;
+      auto = false;
+      syncAuto();
+      claimsBox?.setAttribute('aria-live', 'polite');
+      show((current + 1) % claimEls.length, { x: e.clientX, y: e.clientY }, true);
+    });
+
+    if (seatEl && plate) {
+      seatEl.hidden = false;
+      rest();
+    }
+    const greet = (freshCount: number) => {
+      if (!seatEl || !plate || !freshCount || phase !== 'whole') return;
+      sit('kiki', 'listen');
+      if (!speak('new-since', 'kiki', { n: freshCount }, 5200)) return rest();
+      restTimer = window.setTimeout(() => phase === 'whole' && rest(), 5400);
+    };
+    greet(fresh.length);
+
+    if (edgeEl && edge) {
+      let first = true;
+      new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        const delay = first ? 1900 : 450;
+        first = false;
+        window.setTimeout(() => phase === 'whole' && scene(), delay);
+      }, { threshold: 0.6 }).observe(edgeEl);
+      let quiet = 0;
+      const stir = () => {
+        clearTimeout(quiet);
+        quiet = window.setTimeout(() => phase === 'whole' && scene(), 14000);
+      };
+      for (const ev of ['pointermove', 'pointerdown', 'scroll', 'keydown']) addEventListener(ev, stir, { passive: true });
+      stir();
+    }
+
+    const startPlate = () => {
+      claimEls.forEach((el, i) => {
+        el.classList.toggle('on', i === current);
+        el.classList.remove('play');
+      });
+      cues.forEach((c, i) => {
+        c.classList.toggle('cue--on', i === current);
+        c.setAttribute('aria-pressed', String(i === current));
+      });
+      plate?.settle(current);
+    };
+    if (plate) document.fonts.load('800 80px Inter').then(startPlate, startPlate);
+
+    await yieldMain();
+
+    /* ---------- the bowl as a thing to handle, and its crew ---------- */
+    const pvWho = document.querySelector<HTMLElement>('[data-pv-who]');
+    const pvWith = document.querySelector<HTMLElement>('[data-pv-with]');
+    const pvCast = pvWho ? createCast(pvWho, { reduced }) : null;
+    const castFor = (row?: HTMLElement) => {
+      const who = row?.dataset.who;
+      const actor = who ? pvCast?.get(who) : undefined;
+      if (!pvWho || !actor || !row) return;
+      for (const id of ['tsugi', 'oops', 'kiki', 'fude', 'uso']) if (id !== who) pvCast?.get(id)?.hide();
+      actor.mood(row.dataset.mood ?? 'idle');
+      actor.show();
+      if (pvWith) pvWith.textContent = `With ${actor.el.dataset.name}, who ${JOB[who as keyof typeof JOB]}.`;
+      pvWho.hidden = false;
+    };
+
+    function setupBowl() {
+      if (!bowl) return null;
+      const api = createBowl({
+        root: bowl,
+        reduced,
+        isDark,
+        info(slug) {
+          const row = rowOf.get(slug);
+          if (!row) return null;
+          return {
+            ask: row.querySelector('.q__ask')?.textContent ?? '',
+            title: row.querySelector('.q__title')?.textContent ?? '',
+            track: row.dataset.track ?? '',
+            meta: row.dataset.meta ?? '',
+            href: `/blog/${slug}/`,
+            read: finished.includes(slug),
+            who: row.dataset.who,
+          };
+        },
+        preview: (slug) => {
+          preview(slug, true);
+          for (const r of rows) r.classList.toggle('q--on', r.dataset.q === slug);
+        },
+        order: () => rows.filter((r) => !shardOf.get(r.dataset.q ?? '')?.classList.contains('off')).map((r) => r.dataset.q!),
+      });
+      const how = bowl.querySelector('[data-bowl-how]');
+      if (how) how.textContent = touch
+        ? ' Drag it to turn it. Tap a piece to see it, and tap its card to read it.'
+        : ' Drag it to turn it, rest on a piece to see it, and click to read it. The arrow keys work too.';
+      const bar = bowl.querySelector<HTMLElement>('[data-bowl-bar]');
+      if (bar) bar.hidden = false;
+      return api;
+    }
+    const bowlApi = setupBowl();
+
+    const talk = bowl?.querySelector<HTMLElement>('[data-bowl-talk]');
+    const rimEl = bowl?.querySelector<HTMLElement>('[data-bowl-stage]');
+    const rimCast = rimEl ? createCast(rimEl, { reduced, bubble: talk?.querySelector('[data-say]'), voice: talk }) : null;
+    const rim = bowlApi && rimCast
+      ? createBowlScenes({
+          bowl: bowlApi,
+          cast: rimCast,
+          reduced,
+          speak(moment, who, vars = {}) {
+            const a = rimCast.get(who);
+            const options = linesFor(moment, who as never);
+            if (!a || !options.length || !director.take(moment, performance.now())) return false;
+            rimCast.say(a, fill(choose(options, `${moment}:${Math.floor(Date.now() / 6e4)}`), vars), 4800);
+            return true;
+          },
+        })
+      : null;
+
+    let listHoverSlug: string | null = null;
+    let listHoverTimer = 0;
+    let listOpenedByHover = false;
+    const focusPieceFromList = (slug?: string) => {
+      if (!slug) return;
+      preview(slug, true);
+      if (!bowlApi || bowlApi.dragging || touch) return;
+      if (listHoverSlug === slug) return;
+      listHoverSlug = slug;
+      for (const r of rows) r.classList.toggle('q--on', r.dataset.q === slug);
+      clearTimeout(listHoverTimer);
+      listHoverTimer = window.setTimeout(() => {
+        if (listHoverSlug !== slug || bowlApi.dragging) return;
+        listOpenedByHover = true;
+        bowlApi.turnTo(slug, { at: 110, ms: 420 });
+        bowlApi.open(slug, { mode: 'hover' });
+      }, 85);
+    };
+    const leaveListHover = () => {
+      listHoverSlug = null;
+      clearTimeout(listHoverTimer);
+      rows.forEach((r) => r.classList.remove('q--on'));
+    };
+
+    const choosePiece = (not?: string) => {
+      const live = rows.filter((r) => !shardOf.get(r.dataset.q ?? '')?.classList.contains('off')).map((r) => r.dataset.q!);
+      const pool = live.length ? live : rows.map((r) => r.dataset.q!);
+      const unread = pool.filter((s) => s !== not && !finished.includes(s));
+      const track = not ? rowOf.get(not)?.dataset.track : undefined;
+      const sameTrack = track ? unread.filter((s) => rowOf.get(s)?.dataset.track === track) : [];
+      const from = sameTrack.length ? sameTrack : unread.length ? unread : pool.filter((s) => s !== not);
+      return from[Math.floor(Math.random() * from.length)];
+    };
+
+    if (bowlApi) {
+      bowlApi.on('open', (slug) => {
+        listOpenedByHover = false;
+        preview(slug, true);
+        for (const r of rows) r.classList.toggle('q--on', r.dataset.q === slug);
+        if (finished.includes(slug)) rim?.reread();
+      });
+      bowlApi.on('close', () => {
+        listOpenedByHover = false;
+        rows.forEach((r) => r.classList.remove('q--on'));
+      });
+      bowlApi.on('pick', () => {
+        const slug = choosePiece(bowlApi.opened ?? undefined);
+        if (!slug) return;
+        bowlApi.close();
+        if (rim) rim.pick(slug);
+        else bowlApi.turnTo(slug, { spins: 1, ms: 1400 }).then(() => bowlApi.open(slug));
+      });
+      bowlApi.on('another', (from) => {
+        const slug = choosePiece(from);
+        if (!slug) return;
+        bowlApi.close();
+        window.setTimeout(() => (rim ? rim.pick(slug) : bowlApi.open(slug)), reduced ? 0 : 220);
+      });
+      bowlApi.on('flick', (v) => rim?.flung(v));
+      bowlApi.on('grab', () => store.set('waibi:turned', true));
+      bowlApi.on('ghost', () => {
+        if (bowlNow) bowlNow.textContent = 'Unwritten. The next article goes in this ring.';
+        rim?.unwritten();
+      });
+      for (const g of bowl?.querySelectorAll<SVGElement>('[data-ghost]') ?? []) {
+        g.addEventListener('pointerenter', () => {
+          if (bowlApi.dragging) return;
+          g.classList.add('on');
+          if (bowlNow) bowlNow.textContent = 'Unwritten. The next article goes in this ring.';
+        });
+        g.addEventListener('pointerleave', () => g.classList.remove('on'));
+      }
+
+      const MILESTONES = [1, 3, 5, 10, 20, 35, 50, 75, 100];
+      new IntersectionObserver(
+        (entries, io) => {
+          if (!entries[0].isIntersecting) return;
+          io.disconnect();
+          window.setTimeout(async () => {
+            if (askedFor && rowOf.has(askedFor)) {
+              await bowlApi.turnTo(askedFor, { at: -90, ms: 900 });
+              bowlApi.open(askedFor);
+            }
+            if (!askedFor && !toGild.length && !store.get('waibi:turned', false)) await bowlApi.nudge();
+            const gilded = toGild.length && rim ? await rim.gild(toGild) : false;
+            if (!gilded) for (const s of toGild) shardOf.get(s)?.classList.add('read');
+            store.set('waibi:gilded', finished);
+            const told = store.get<number>('waibi:tally', 0);
+            const reached = MILESTONES.filter((m) => m <= finished.length).pop() ?? 0;
+            if (reached > told) {
+              store.set('waibi:tally', reached);
+              if (!toGild.length) rim?.tally(finished.length);
+            }
+          }, reduced ? 0 : Math.min(2600, shards.length * 26 + 400));
+        },
+        { threshold: 0.55 }
+      ).observe(bowl!);
+    }
+
+    artCtrl = {
+      abandon,
+      onShow,
+      onPreview(slug) {
+        if (bowlApi) bowlApi.selected = slug;
+        castFor(rowOf.get(slug));
+      },
+      isDragging: () => Boolean(bowlApi?.dragging),
+      getBowl: () => bowlApi,
+      focusRow: (slug) => focusPieceFromList(slug),
+      leaveHover: leaveListHover,
+      onShelfLeave() {
+        leaveListHover();
+        if (listOpenedByHover && bowlApi?.opened) {
+          listOpenedByHover = false;
+          bowlApi.close();
+        }
+      },
+    };
+    if (lastPreviewSlug) artCtrl.onPreview(lastPreviewSlug);
+  }
+
+  if (!skipArt) {
+    const scheduleArt = () => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => void initArt(), { timeout: 1200 });
+      } else {
+        window.setTimeout(() => void initArt(), 1200);
+      }
+    };
+    requestAnimationFrame(() => window.setTimeout(scheduleArt, 0));
+  }
 </script>
 
 <style is:global>
@@ -1300,6 +1344,9 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   /* ---------- the crew's seat, at the end of the cue row ---------- */
   .seat { --seat: 3.25rem; display: flex; align-items: center; gap: .65rem; margin-left: auto; min-height: 2.75rem; color: var(--tldr-dim); }
   .seat[hidden] { display: none; }
+  html.art-on .seat[hidden],
+  html.art-on .pv__who[hidden],
+  html.art-on .bowl__bar[hidden] { display: flex; visibility: hidden; }
   .seat__who { margin-block: -.5rem -.35rem; }
   .seat__text { max-width: 24rem; font-size: .875rem; line-height: 1.35; }
   .seat .crew-line { color: var(--tldr-ink); font-size: 1rem; }

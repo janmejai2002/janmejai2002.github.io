@@ -62,11 +62,73 @@ const year = new Date().getFullYear();
 <!doctype html>
 <html lang="en">
   <head>
+    <script is:inline>
+      (() => {
+        var orig = document.head.insertBefore;
+        var deferClarity = function (fn) {
+          var run = function () {
+            if (typeof requestIdleCallback === 'function') {
+              requestIdleCallback(fn, { timeout: 1200 });
+            } else {
+              setTimeout(fn, 1200);
+            }
+          };
+          if (document.readyState === 'loading') {
+            document.addEventListener(
+              'DOMContentLoaded',
+              function () {
+                requestAnimationFrame(function () {
+                  setTimeout(run, 0);
+                });
+              },
+              { once: true }
+            );
+          } else {
+            requestAnimationFrame(function () {
+              setTimeout(run, 0);
+            });
+          }
+        };
+        document.head.insertBefore = function (node, ref) {
+          if (
+            node &&
+            node.tagName === 'SCRIPT' &&
+            typeof node.src === 'string' &&
+            node.src.indexOf('https://www.clarity.ms/') === 0
+          ) {
+            var parent = this;
+            var args = [node, ref];
+            deferClarity(function () {
+              if (!navigator.connection || !navigator.connection.saveData) {
+                orig.apply(parent, args);
+              }
+            });
+            return node;
+          }
+          return orig.apply(this, arguments);
+        };
+        window.__waibiRestoreHead = function () {
+          document.head.insertBefore = orig;
+          delete window.__waibiRestoreHead;
+        };
+      })();
+    </script>
     <SEO {...seo} />
     <script is:inline>
+      if (window.__waibiRestoreHead) window.__waibiRestoreHead();
       // Mark that JS is running, so CSS can hold back scroll-reveal transforms
       // for no-JS readers (and screenshots/print) instead of leaving blank bands.
       document.documentElement.classList.add('js');
+      // Mark when full interactive art is enabled so late-revealed crew/bar slots
+      // can reserve space without leaving empty gaps on reduced-motion, Save-Data,
+      // or narrow (<768px) viewports.
+      try {
+        var skipArt =
+          matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          Boolean(navigator.connection && navigator.connection.saveData) ||
+          innerWidth < 768;
+        if (!skipArt) document.documentElement.classList.add('art-on');
+      } catch {}
       // Set the theme before first paint so there is no flash.
       (() => {
         try {
@@ -175,8 +237,8 @@ const year = new Date().getFullYear();
             `${Math.round(navEl.getBoundingClientRect().height)}px`
           );
         };
-        setNavH();
         if ('ResizeObserver' in window) new ResizeObserver(setNavH).observe(navEl);
+        else requestAnimationFrame(setNavH);
         addEventListener('resize', setNavH, { passive: true });
       }
 
