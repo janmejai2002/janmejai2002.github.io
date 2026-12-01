@@ -1,0 +1,25 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Task Formulation vs. Evaluation Protocol in Agent Benchmarks</title>
+  <desc>Minimal geometric diagram of a three-block Task Formulation frame on the left and a three-bar Evaluation Protocol frame on the right, connected by a vermilion hanko calibration gate.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="180" y="210" width="430" height="480" fill="none" stroke="{{ink}}" stroke-width="4"/>
+  <rect x="230" y="265" width="330" height="92" fill="{{ink}}"/>
+  <rect x="230" y="395" width="330" height="92" fill="none" stroke="{{border}}" stroke-width="3" stroke-dasharray="12 8"/>
+  <rect x="230" y="525" width="330" height="92" fill="{{ink}}"/>
+  <line x1="610" y1="450" x2="735" y2="450" stroke="{{ink}}" stroke-width="3"/>
+  <rect x="735" y="385" width="130" height="130" fill="{{hanko}}"/>
+  <line x1="865" y1="450" x2="990" y2="450" stroke="{{ink}}" stroke-width="3"/>
+  <rect x="990" y="210" width="430" height="480" fill="none" stroke="{{ink}}" stroke-width="4"/>
+  <rect x="1040" y="265" width="220" height="56" fill="{{ink}}"/>
+  <rect x="1285" y="265" width="85" height="56" fill="{{hanko}}"/>
+  <rect x="1040" y="370" width="330" height="56" fill="{{ink}}"/>
+  <rect x="1040" y="475" width="270" height="56" fill="{{ink}}"/>
+  <rect x="1040" y="580" width="330" height="56" fill="none" stroke="{{border}}" stroke-width="3"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
