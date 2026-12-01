@@ -28,6 +28,8 @@ notionId: '3ceced67-050a-81bd-a31a-f83afc2265b4'
 
 </div>
 
+Temperature is a dial that scales randomness at the token level. Higher values flatten the probability distribution so less likely words can be chosen; lower values sharpen it. At temperature 0 the model is greedy, always taking the likeliest next token, yet identical inputs can still return different outputs across API calls.
+
 ## What does the temperature dial actually do?
 
 Ask two people what "temperature" means in AI and you'll get two shrugs and a "something to do with randomness." Fair enough — that's basically right, but the mechanism underneath is worth actually looking at, because it explains a lot of weird behavior people blame on the AI being "buggy" when it's really just doing what it was told.

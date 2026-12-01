@@ -30,6 +30,8 @@ notionId: '3c9ced67-050a-8131-a173-f662a3a1394d'
 
 </div>
 
+Uber's QueryGPT turns plain-English questions into SQL by narrowing the problem first: an intent agent routes each question to a curated workspace of seven core tables and twenty sample queries, not Uber's whole warehouse. Uber reports query authoring dropping from about ten minutes to three, and publishes no accuracy rate.
+
 ## What problem was Uber trying to solve?
 
 At Uber, an analyst asking "how many completed trips in São Paulo last week" does not struggle with SQL syntax. The struggle is knowing which of hundreds of thousands of tables holds that answer, and how Uber's internal data models encode a concept like "completed trip." That knowledge lives in a few people's heads and in tribal Slack threads.

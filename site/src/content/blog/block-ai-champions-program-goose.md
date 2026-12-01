@@ -29,6 +29,8 @@ notionId: '3c8ced67-050a-81dc-a451-d9810ff0adab'
 
 </div>
 
+In August 2025 Block picked 50 engineers whose repos covered about 60% of its codebase and gave each 30% of their week to make that code legible to AI agents. Three months later AI-authored code was up 69%, self-reported time savings 37%, and automated pull requests 21x across those repos.
+
 ## What problem was Block trying to solve?
 
 Block — the company behind Square, Cash App, Afterpay and Tidal — had been sitting on an internal AI agent called Goose since 2024. ML engineer Brad Axen built it as a side bet that agents, not chat windows, would end up doing the real work; by the time Dhanji Prasanna took over as Block's head of technology, Goose was one of seven or eight experimental projects competing for attention. It worked. The problem was everything around it.

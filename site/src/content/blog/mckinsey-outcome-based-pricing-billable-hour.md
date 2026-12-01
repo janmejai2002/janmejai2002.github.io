@@ -30,6 +30,8 @@ notionId: '3c9ced67-050a-81a0-8f82-d6e32e3d873a'
 
 </div>
 
+McKinsey has not ended the billable hour, but roughly a quarter of its global fees now come from outcome-based pricing, where the fee is tied to a measured result instead of hours worked. Straight strategy advice is under 20% of the firm's work. The shift predates AI, and AI is speeding it up.
+
 You watched a model draft in an hour what used to take a junior analyst most of a week. So why was the invoice the same?
 
 McKinsey's answer is to stop charging for the week and start charging for the result. On its face that is a better deal for the buyer. Then you read the measurement clause.

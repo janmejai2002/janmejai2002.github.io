@@ -30,6 +30,8 @@ notionId: '3c7ced67-050a-81d6-bf44-efd702510d15'
 
 </div>
 
+The 2026-07-28 MCP spec removes protocol-level sessions and the initialize handshake. There is no Mcp-Session-Id header; every request carries its own protocol version and capabilities in _meta. Stateless describes the protocol core, not your server, so any cross-call state becomes a handle you mint and pass back yourself.
+
 On July 28, 2026, the Model Context Protocol deleted the one thing every production MCP server was built around: the session.
 
 No `initialize` handshake. No `notifications/initialized`. No `Mcp-Session-Id` header. If you run an MCP server behind sticky routing, or you built a session store because a tutorial told you to, the ground moved under you and most of the coverage since has been too busy explaining the changelog to tell you what to do about it.

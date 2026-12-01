@@ -29,6 +29,8 @@ heroAlt: 'A hairline rule splits the frame. To its left, dozens of small circles
 
 </div>
 
+LongMemEval-V2, a UCLA benchmark from May 2026, asked memory systems 451 questions about web environments an agent had already worked in. Pure retrieval averaged 48.5%. A coding agent handed the same trajectories as plain files averaged 69.3%; with workflow docs, a manifest and helper scripts, 72.5%.
+
 Most agent builds hit the same wall. The agent is eight tool calls deep, it contradicts a constraint the user gave it at the start, and re-fetches something it already has. The reflex is to go shopping. You add a memory layer, you get embeddings and a vector store and a hot/warm/cold tier diagram, and it helps, somewhat, and you never really find out how much.
 
 There is now a benchmark that tried to find out. Its answer is not the one the category is selling.

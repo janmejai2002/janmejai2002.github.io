@@ -28,6 +28,8 @@ notionId: '3ceced67-050a-81c8-8273-f675890db674'
 
 </div>
 
+A prompt cache belongs to one model. The same prefix sent to Haiku and then to Sonnet is two separate entries, so the second tier starts cold and pays the cache write again. Within a model the entry lasts five minutes, refreshed free on each hit, or one hour at extra cost.
+
 ## The Question Everyone Asks Wrong
 
 Someone on your team opens a Slack thread: "Do we actually need Opus here, or would Sonnet do?" It's the natural question. It's also incomplete, because the same system prompt, the same sprawling tool schema, the same few-shot examples get re-sent on every single call in most agent loops — full price, every time, regardless of which model receives them. Swap Opus for Haiku and you cut the per-token rate. Leave your prefix uncached and you're still paying to reprocess the same block of instructions dozens of turns into a conversation that hasn't actually changed in a while.

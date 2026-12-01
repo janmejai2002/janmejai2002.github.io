@@ -26,6 +26,8 @@ notionId: '3c7ced67-050a-81f5-9284-c435c7a9b6f8'
 
 </div>
 
+Run the Feynman Technique as a prompting loop: ask the model for a plain-language explanation, find the sentence where it goes vague or leans on an undefined term, then prompt again at that exact gap. Two or three passes surface more than one carefully worded prompt.
+
 You already know the failure mode. You type a request into a chatbot, get back three paragraphs of confident, plausible, slightly-wrong output, and you can't tell if the model misunderstood you or if you never actually told it what you meant. That's not a syntax problem. It's a mental-model problem, and there's a fix for it that has nothing to do with AI at all.
 
 ## Why does prompt engineering exist at all?
