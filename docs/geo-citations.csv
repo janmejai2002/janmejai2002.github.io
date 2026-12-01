@@ -2,3 +2,7 @@ date,prompt_id,engine,mode,cited_domain,cited_url,citation_rank,matches_tldr,not
 2026-12-01,p01,gemini-search,grounded,,,,,no grounding chunks returned
 2026-12-01,p02,gemini-search,grounded,,,,,no grounding chunks returned
 2026-12-01,p03,gemini-search,grounded,,,,,top domain: vertexaisearch.cloud.google.com (9/9)
+2026-12-01,p01,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-01,p02,gemini-search,grounded,,,,,"top domain: medium.com (2/11); also: machinelearningmastery.com, arxiv.org, sankalp.bearblog.dev"
+2026-12-01,p03,gemini-search,grounded,,,,,"top domain: arxiv.org (4/19); also: particula.tech, towardsdatascience.com, www.topic-breakdown.com"
+2026-12-01,p04,gemini-search,grounded,,,,,"top domain: github.com (3/16); also: arxiv.org, www.gmicloud.ai, rajatpandit.com"
