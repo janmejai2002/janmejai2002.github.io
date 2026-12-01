@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { DEFAULTS, compute, money } from '../../data/caching';
+import { CACHE_SCENARIOS, formatRate, formatUsd } from '../../data/cache-scenarios';
 
 const r = compute(DEFAULTS);
 const fields = [
@@ -28,10 +29,11 @@ const fields = [
   <section class="hero fade-up d1">
     <span class="hanko">Tool</span>
     <h1>Prompt caching calculator</h1>
+    <p class="direct-answer">
+      Prompt caching saves money once prefix reads outnumber the write premium before the cache TTL expires. With a 1.25x write surcharge and 0.1x cache read rate, two identical calls cost 1.35x versus 2.00x uncached, breaking even on the second call. A cold cache or shifting prefix cancels the saving.
+    </p>
     <p>
-      Does prompt caching save money on your workload? Enter your token counts and prices to see
-      the cost per run, the monthly saving and the break-even point. Prices here are editable
-      starting values, so check them against your provider’s pricing page.
+      Enter your token counts and provider prices below to compute cost per run, monthly savings and break-even calls. Any edit updates the URL query string so a result can be bookmarked or shared directly.
     </p>
   </section>
 
@@ -58,6 +60,53 @@ const fields = [
     <div><span>Calls per run to break even</span><strong id="breakeven">{r.breakEven ?? 'Never'}</strong></div>
   </div>
 
+  <section class="scenarios" aria-labelledby="scenarios-heading">
+    <h2 id="scenarios-heading">Worked prompt caching examples</h2>
+    <p class="scenarios__note">
+      Each row derives prefix cost across one TTL window (1 cache write plus the listed cache-read reuses). When a cache expires before any reuse, the write surcharge produces a net loss.
+    </p>
+    <div class="scenarios__wrap">
+      <table>
+        <caption>
+          Prefix-only caching economics per TTL window across five common LLM workloads (write cost + reuse reads vs. uncached base input).
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Scenario</th>
+            <th scope="col" class="num">Input (tokens)</th>
+            <th scope="col" class="num">Reuses (hits)</th>
+            <th scope="col" class="num">TTL (min)</th>
+            <th scope="col" class="num">Base ($/1M tok)</th>
+            <th scope="col" class="num">Cache write ($/1M tok)</th>
+            <th scope="col" class="num">Cache read ($/1M tok)</th>
+            <th scope="col" class="num">Saving ($/window)</th>
+            <th scope="col" class="num">Saving (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            CACHE_SCENARIOS.map((s) => (
+              <tr>
+                <th scope="row">
+                  {s.label}
+                  <span class="workload">{s.workload}</span>
+                </th>
+                <td class="num">{s.inputTokens.toLocaleString('en-US')}</td>
+                <td class="num">{s.reuseCount.toLocaleString('en-US')}</td>
+                <td class="num">{s.ttlMinutes}</td>
+                <td class="num">{formatRate(s.baseInputPrice)}</td>
+                <td class="num">{formatRate(s.cacheWritePrice)}</td>
+                <td class="num">{formatRate(s.cacheReadPrice)}</td>
+                <td class="num"><strong>{formatUsd(s.saving)}</strong></td>
+                <td class="num">{s.savingPct.toFixed(1)}%</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="how">
     <h2>How is the saving calculated?</h2>
     <p>
@@ -81,6 +130,7 @@ const fields = [
 </Base>
 
 <style>
+  .hero p.direct-answer { color: var(--ink); font-weight: 500; }
   .calc { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin: 2rem 0; }
   .calc label { display: flex; flex-direction: column; gap: .3rem; font-size: .8125rem; font-weight: 600; }
   .calc input {
@@ -98,21 +148,58 @@ const fields = [
   .out div { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
   .out span { display: block; font-size: .75rem; color: var(--ink-soft); margin-bottom: .35rem; }
   .out strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+  .scenarios { margin: 0 0 3rem; }
+  .scenarios h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+  .scenarios__note { color: var(--ink-soft); line-height: 1.65; margin: 0 0 1rem; max-width: var(--measure); }
+  .scenarios__wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+  .scenarios table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.5; min-width: 44rem; font-variant-numeric: tabular-nums; }
+  .scenarios caption { text-align: left; padding: .85rem 1rem .6rem; font-size: .8125rem; color: var(--ink-soft); border-bottom: 1px solid var(--border); }
+  .scenarios th, .scenarios td { text-align: left; padding: .7rem .85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .scenarios thead th { font-size: .78rem; font-weight: 700; color: var(--ink); background: var(--paper-2); white-space: nowrap; }
+  .scenarios tbody th { font-weight: 600; color: var(--ink); }
+  .scenarios tbody td { color: var(--ink-soft); }
+  .scenarios tbody td strong { color: var(--ink); }
+  .scenarios tbody tr:last-child th,
+  .scenarios tbody tr:last-child td { border-bottom: 0; }
+  .scenarios .num { text-align: right; white-space: nowrap; }
+  .scenarios .workload { display: block; font-size: .75rem; font-weight: 400; color: var(--ink-faint); margin-top: .15rem; }
   .how h2 { font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
   .how p { line-height: 1.65; }
 </style>
 
 <script>
-  import { compute, money, type CacheInputs } from '../../data/caching';
+  import { DEFAULTS, compute, money, type CacheInputs } from '../../data/caching';
+  import {
+    CALCULATOR_PARAM_KEYS,
+    clampCalculatorField,
+    parseCalculatorParams,
+    serializeCalculatorParams,
+  } from '../../data/cache-scenarios';
 
   const form = document.getElementById('calc') as HTMLFormElement;
   const set = (id: string, text: string) => {
     document.getElementById(id)!.textContent = text;
   };
-  const recalculate = () => {
-    const values = Object.fromEntries(
-      [...new FormData(form).entries()].map(([k, v]) => [k, Math.max(Number(v) || 0, 0)])
-    ) as unknown as CacheInputs;
+
+  const applyToForm = (values: CacheInputs) => {
+    for (const key of CALCULATOR_PARAM_KEYS) {
+      const input = form.elements.namedItem(key) as HTMLInputElement | null;
+      if (input) input.value = String(values[key]);
+    }
+  };
+
+  const readForm = (): CacheInputs => {
+    const out = { ...DEFAULTS };
+    for (const key of CALCULATOR_PARAM_KEYS) {
+      const input = form.elements.namedItem(key) as HTMLInputElement | null;
+      if (!input) continue;
+      const raw = input.value.trim();
+      out[key] = raw === '' ? 0 : clampCalculatorField(key, Number(raw), DEFAULTS[key]);
+    }
+    return out;
+  };
+
+  const renderResult = (values: CacheInputs) => {
     const r = compute(values);
     set('uncached', money(r.uncachedMonth));
     set('cached', money(r.cachedMonth));
@@ -120,9 +207,28 @@ const fields = [
     set('pct', `${r.pct.toFixed(1)}%`);
     set('breakeven', r.breakEven === null ? 'Never' : String(r.breakEven));
   };
-  form.addEventListener('input', recalculate);
+
+  const syncUrl = (values: CacheInputs) => {
+    const qs = serializeCalculatorParams(values);
+    const nextUrl = `${window.location.pathname}?${qs}${window.location.hash}`;
+    window.history.replaceState(null, '', nextUrl);
+  };
+
+  const { values: initial, hasParams } = parseCalculatorParams(window.location.search, DEFAULTS);
+  if (hasParams) {
+    applyToForm(initial);
+  }
+  renderResult(hasParams ? initial : readForm());
+
+  const onUpdate = () => {
+    const values = readForm();
+    renderResult(values);
+    syncUrl(values);
+  };
+
+  form.addEventListener('input', onUpdate);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    recalculate();
+    onUpdate();
   });
 </script>
