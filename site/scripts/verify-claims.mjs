@@ -15,7 +15,7 @@
 import { existsSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CLAIMS } from '../src/data/agent-tracker.ts';
+import { CLAIMS, CLAIM_STATUSES } from '../src/data/agent-tracker.ts';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = resolve(SCRIPT_DIR, '..');
@@ -27,19 +27,62 @@ export const DEFAULT_DELAY_MS = 4000;
 export const MAX_CLAIMS_WITHOUT_ALLOW_LARGE = 60;
 export const VALID_VERDICTS = ['supported', 'drifted', 'unverifiable', 'source_missing'];
 
+export const STATUS_CRITERIA = {
+  holds: {
+    rowMeaning:
+      'Our tracker marks this row "holds": the primary source supports the circulating claim and its figures as stated.',
+    confirmsTrue:
+      'the primary source explicitly states the figure(s) and claim as we state them.',
+    confirmsFalse:
+      'the primary source contradicts the claim or reports materially different figures.',
+  },
+  partly: {
+    rowMeaning:
+      'Our tracker marks this row "partly": the source supports the direction or core mechanism, but not the full magnitude, scope, or causal attribution.',
+    confirmsTrue:
+      'the source supports the direction or mechanism but not the full magnitude, scope, or unconditional attribution.',
+    confirmsFalse:
+      'the source either fully supports the circulating claim without caveat or fully refutes even the direction.',
+  },
+  'walked back': {
+    rowMeaning:
+      'Our tracker marks this row "walked back": the claimant or primary filing retracted or revised the circulating figure as described in our tracker note.',
+    confirmsTrue:
+      'the primary source shows the retraction, correction, or revision we describe.',
+    confirmsFalse:
+      'the primary source still stands by the original unrevised figure with no retraction/revision, or contradicts the revision we describe.',
+  },
+  unsupported: {
+    rowMeaning:
+      'Our tracker marks this row "unsupported": the primary source does NOT state or substantiate the circulating figure or causal claim.',
+    confirmsTrue:
+      'the primary source indeed does not state the circulating figure or causal claim.',
+    confirmsFalse:
+      'the primary source actually does explicitly state and substantiate the circulating figure or causal claim.',
+  },
+  'mechanism open': {
+    rowMeaning:
+      'Our tracker marks this row "mechanism open": the mechanism is documented publicly, but the headline number or evaluation is not public/verifiable.',
+    confirmsTrue:
+      'the mechanism is documented in retrieved sources while the headline number/evaluation remains non-public or unverified.',
+    confirmsFalse:
+      'the public source now publishes and verifies the full headline number/evaluation, or the mechanism itself is absent/refuted.',
+  },
+};
+
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const GOOGLE_REDIRECT_RE = /^https:\/\/vertexaisearch\.cloud\.google\.com\/grounding-api-redirect\//i;
 
 export const SYSTEM_INSTRUCTION = [
-  'You are auditing an AI deployment claim against primary sources using Google Search.',
+  'You are auditing an AI deployment tracker row against primary sources using Google Search.',
   'Use google_search to retrieve the cited source pages before answering.',
   'Answer ONLY from retrieved pages—never rely on memory or unretrieved knowledge.',
-  'Quote the exact figure(s) and wording you found on the retrieved page.',
-  'If the retrieved pages do not confirm or refute the claim and its numbers, say UNVERIFIABLE rather than guessing.',
-  'If the cited primary source URLs are dead, 404, or unreachable, say SOURCE_MISSING.',
-  'Reply in exactly two lines:',
-  'VERDICT: SUPPORTED | DRIFTED | UNVERIFIABLE | SOURCE_MISSING',
-  'EVIDENCE: <one-line exact quote or figure found on the retrieved source>',
+  'Each tracker row has a status ("holds", "partly", "walked back", "unsupported", or "mechanism open") defining what our row asserts about the primary source.',
+  'Evaluate `confirms` strictly against the status-specific rule in the prompt—do NOT assume every row asserts the circulating headline figure.',
+  'Quote the exact sentence from the retrieved source that you rely on.',
+  'If the retrieved pages do not let you verify the rule, or if the cited primary source URLs are dead, 404, or unreachable, set `confirms` to "unclear" rather than guessing.',
+  'Return ONLY a single JSON object (no markdown fences, no extra prose) matching:',
+  '{"confirms": true | false | "unclear", "quote": "<exact verbatim sentence from the retrieved source>", "reason": "<one-sentence explanation>"}',
 ].join(' ');
 
 export function redactSecrets(text, apiKey = '') {
@@ -140,10 +183,16 @@ export function loadAndValidateClaims(claims = CLAIMS) {
     const id = String(c?.id ?? '').trim();
     const who = String(c?.who ?? '').trim();
     const claimText = String(c?.claim ?? '').trim();
+    const status = String(c?.status ?? '').trim();
     const article = String(c?.article ?? '').trim();
+    const verdict = String(c?.verdict ?? '').trim();
+    const evidence = String(c?.evidence ?? '').trim();
 
-    if (!id || !who || !claimText || !article) {
-      throw new Error(`Claim at index ${i} (${id || 'unknown'}): missing required id, who, claim, or article`);
+    if (!id || !who || !claimText || !status || !article) {
+      throw new Error(`Claim at index ${i} (${id || 'unknown'}): missing required id, who, claim, status, or article`);
+    }
+    if (!CLAIM_STATUSES.includes(status)) {
+      throw new Error(`Claim "${id}": invalid status "${status}" (expected one of: ${CLAIM_STATUSES.join(', ')})`);
     }
     if (seenIds.has(id)) {
       throw new Error(`Duplicate claim id "${id}"`);
@@ -181,6 +230,9 @@ export function loadAndValidateClaims(claims = CLAIMS) {
       id,
       who,
       claim: claimText,
+      status,
+      ...(verdict ? { verdict } : {}),
+      ...(evidence ? { evidence } : {}),
       article,
       sources,
     });
@@ -238,24 +290,45 @@ export function formatSummaryTable(claims) {
 }
 
 export function buildClaimPrompt(claim) {
+  const criteria = STATUS_CRITERIA[claim.status];
+  if (!criteria) {
+    throw new Error(`Unsupported claim status: "${claim.status}"`);
+  }
+
   const sourcesBlock = claim.sources
     .map(([label, url]) => `- ${label}: ${url}`)
     .join('\n');
 
-  return [
+  const lines = [
     `Claim ID: ${claim.id}`,
     `Claimant: ${claim.who}`,
     `Context article slug: ${claim.article}`,
-    `Claim: ${claim.claim}`,
+    `Circulating claim: ${claim.claim}`,
+    `Tracker status: ${claim.status}`,
+  ];
+
+  if (claim.verdict) {
+    lines.push(`Tracker verdict summary: ${claim.verdict}`);
+  }
+  if (claim.evidence) {
+    lines.push(`Tracker evidence note: ${claim.evidence}`);
+  }
+
+  lines.push(
     'Primary / cited sources:',
     sourcesBlock,
     '',
-    'Question: Does the primary source support this exact claim, and does each number in the claim still match what the source says?',
+    `What our row claims: ${criteria.rowMeaning}`,
+    `Question: Given status "${claim.status}", does the retrieved primary source confirm our tracker row?`,
+    `- Set "confirms": true if ${criteria.confirmsTrue}`,
+    `- Set "confirms": false if ${criteria.confirmsFalse}`,
+    '- Set "confirms": "unclear" if the retrieved pages do not contain enough evidence or the cited primary source is unreachable.',
     '',
-    'Respond strictly with:',
-    'VERDICT: SUPPORTED | DRIFTED | UNVERIFIABLE | SOURCE_MISSING',
-    'EVIDENCE: <one-line exact quote and figure from the retrieved source>',
-  ].join('\n');
+    'Respond strictly with a single JSON object (no markdown fences, no extra text):',
+    '{"confirms": true | false | "unclear", "quote": "<exact verbatim sentence from the retrieved source you rely on>", "reason": "<one-sentence explanation>"}',
+  );
+
+  return lines.join('\n');
 }
 
 function cleanSingleLine(text, maxLen = 280) {
@@ -267,7 +340,65 @@ function cleanSingleLine(text, maxLen = 280) {
   return `${normalized.slice(0, maxLen - 3)}...`;
 }
 
-export function parseVerificationReply(answerText) {
+function parseJsonObject(text) {
+  const raw = String(text ?? '').trim();
+  if (!raw) return null;
+
+  const stripped = raw
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  const tryParse = (candidate) => {
+    try {
+      const parsed = JSON.parse(candidate);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const direct = tryParse(stripped);
+  if (direct) return direct;
+
+  const firstBrace = stripped.indexOf('{');
+  const lastBrace = stripped.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    return tryParse(stripped.slice(firstBrace, lastBrace + 1));
+  }
+  return null;
+}
+
+/**
+ * Map a tracker row's `status` and model JSON answer `{ confirms, quote, reason }`
+ * to `'supported' | 'drifted' | 'unverifiable'`.
+ * `'unclear'` or a missing/blank quote yields `'unverifiable'`.
+ */
+export function classifyVerdict(status, modelAnswer) {
+  if (!CLAIM_STATUSES.includes(status)) {
+    return 'unverifiable';
+  }
+
+  const parsed = typeof modelAnswer === 'string' ? parseJsonObject(modelAnswer) : modelAnswer;
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return 'unverifiable';
+  }
+
+  const quote = typeof parsed.quote === 'string' ? parsed.quote.trim() : '';
+  if (!quote) {
+    return 'unverifiable';
+  }
+
+  if (parsed.confirms === true) {
+    return 'supported';
+  }
+  if (parsed.confirms === false) {
+    return 'drifted';
+  }
+  return 'unverifiable';
+}
+
+export function parseVerificationReply(answerText, status = 'holds') {
   const raw = String(answerText ?? '').trim();
   if (!raw) {
     return {
@@ -276,51 +407,35 @@ export function parseVerificationReply(answerText) {
     };
   }
 
-  let verdict = null;
-  const verdictLineMatch = raw.match(/^\s*(?:\*\*|__)?verdict(?:\*\*|__)?\s*[:\-]\s*(?:\*\*|__)?\s*(.+)$/im);
-  if (verdictLineMatch) {
-    const token = verdictLineMatch[1]
-      .replace(/[*_`[\]().,:;!]+/g, ' ')
-      .trim()
-      .toLowerCase()
-      .replace(/[\s-]+/g, '_');
-    const firstWord = token.split(/\s+/)[0];
-    if (token.startsWith('source_missing')) {
-      verdict = 'source_missing';
-    } else if (VALID_VERDICTS.includes(firstWord)) {
-      verdict = firstWord;
-    } else if (VALID_VERDICTS.includes(token)) {
-      verdict = token;
-    }
+  const parsed = parseJsonObject(raw);
+  if (!parsed) {
+    return {
+      verdict: 'unverifiable',
+      evidence: cleanSingleLine(`unparseable non-JSON reply: ${raw}`),
+    };
   }
 
-  if (!verdict) {
-    if (/\bsource[_\s-]+missing\b/i.test(raw)) {
-      verdict = 'source_missing';
-    } else if (/\bunverifiable\b/i.test(raw)) {
-      verdict = 'unverifiable';
-    } else if (/\bdrifted\b/i.test(raw)) {
-      verdict = 'drifted';
-    } else if (/\bsupported\b/i.test(raw) && !/\bnot\s+supported\b/i.test(raw)) {
-      verdict = 'supported';
-    } else {
-      verdict = 'unverifiable';
-    }
+  let confirms = parsed.confirms;
+  if (typeof confirms === 'string') {
+    const normalized = confirms.trim().toLowerCase();
+    if (normalized === 'true') confirms = true;
+    else if (normalized === 'false') confirms = false;
+    else if (normalized === 'unclear') confirms = 'unclear';
   }
+
+  const quote = typeof parsed.quote === 'string' ? parsed.quote.trim() : '';
+  const reason = typeof parsed.reason === 'string' ? parsed.reason.trim() : '';
+  const verdict = classifyVerdict(status, { confirms, quote, reason });
 
   let evidence = '';
-  const evidenceLineMatch = raw.match(/^\s*(?:\*\*|__)?evidence(?:\*\*|__)?\s*[:\-]\s*(?:\*\*|__)?\s*(.+)$/im);
-  if (evidenceLineMatch) {
-    evidence = cleanSingleLine(evidenceLineMatch[1]);
+  if (quote && reason) {
+    evidence = cleanSingleLine(`"${quote}" — ${reason}`);
+  } else if (quote) {
+    evidence = cleanSingleLine(`"${quote}"`);
+  } else if (reason) {
+    evidence = cleanSingleLine(`(missing quote) ${reason}`);
   } else {
-    const withoutVerdictLine = raw
-      .replace(/^\s*(?:\*\*|__)?verdict(?:\*\*|__)?\s*[:\-].*$/im, '')
-      .trim();
-    evidence = cleanSingleLine(withoutVerdictLine || raw);
-  }
-
-  if (!evidence) {
-    evidence = 'no evidence text returned';
+    evidence = 'missing quote and reason in model JSON';
   }
 
   return { verdict, evidence };
@@ -387,7 +502,7 @@ export function extractClaimResult(responseJson, claim, dateStr) {
   const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
   const answerText = parts.map((p) => String(p?.text ?? '')).join('').trim();
 
-  const { verdict, evidence } = parseVerificationReply(answerText);
+  const { verdict, evidence } = parseVerificationReply(answerText, claim.status);
   const groundingHosts = extractGroundingHosts(responseJson);
   const sourcesChecked = claim.sources.map(([, url]) => url);
 

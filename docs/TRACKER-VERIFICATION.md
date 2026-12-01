@@ -12,19 +12,34 @@ The tracker verification pass (`site/scripts/verify-claims.mjs`) re-checks every
 
 For each selected claim:
 
-1. Validates the claim schema (`id`, `who`, `claim`, `article`, and at least one valid `http(s)` source URL).
-2. Sends one bounded question to Gemini with `google_search` grounding, passing the claim text, cited source labels and URLs, and backing article slug, plus a `systemInstruction` requiring the model to answer only from retrieved pages, quote the exact figure found, and return `UNVERIFIABLE` rather than guessing.
-3. Resolves Google `vertexaisearch` grounding redirect URLs where possible to record the real `grounding_hosts`.
-4. Writes `docs/tracker-verification/<YYYY-MM-DD>.json` with `{ generated, model, total, counts, claims }`.
+1. Validates the claim schema (`id`, `who`, `claim`, `status`, `article`, and at least one valid `http(s)` source URL).
+2. Sends one status-aware question to Gemini with `google_search` grounding, passing the circulating claim, the row's `status` (plus `verdict` and `evidence` context), cited source labels and URLs, and backing article slug. The model is instructed to answer only from retrieved pages and return a JSON object `{ "confirms": true | false | "unclear", "quote": "<exact sentence>", "reason": "<one sentence>" }`.
+3. Classifies the verdict purely via `classifyVerdict(status, modelAnswer)`: `confirms: true` with a non-empty verbatim `quote` maps to `supported`; `confirms: false` with a `quote` maps to `drifted`; `"unclear"` or a missing/blank `quote` maps to `unverifiable`.
+4. Resolves Google `vertexaisearch` grounding redirect URLs where possible to record the real `grounding_hosts`.
+5. Writes `docs/tracker-verification/<YYYY-MM-DD>.json` with `{ generated, model, total, counts, claims }`.
 
-## The Four Verdicts and What Each Obliges
+## Verdicts Are Relative to Row Status
+
+Every row in `site/src/data/agent-tracker.ts` carries a `status` (`holds`, `partly`, `walked back`, `unsupported`, or `mechanism open`). **Verification verdicts judge whether the primary source confirms our tracker row's assessment given that status**—not whether the primary source endorses the circulating headline claim.
+
+For example, when a `walked back` row notes that GitLab revised a ~$20M figure down to ~$15M in a Form 8-K, finding that 8-K revision confirms our row (`confirms: true` → `supported`). Likewise, when an `unsupported` row notes that a primary post never states "70% faster" or "140,000 engineer-hours", confirming the absence of those figures in the primary post means `supported`.
+
+| Row `status` | What `supported` (`confirms: true`) means | What `drifted` (`confirms: false`) means |
+|---|---|---|
+| `holds` | Retrieved primary source explicitly states the circulating claim and figure(s) as we state them. | Primary source contradicts the claim or reports materially different figures. |
+| `partly` | Retrieved source supports the direction or core mechanism, but not the full magnitude, scope, or causal attribution. | Source either fully supports the circulating claim without caveat or fully refutes even the direction. |
+| `walked back` | Retrieved primary source shows the retraction, correction, or revision we describe. | Primary source still stands by the original unrevised figure with no retraction/revision, or contradicts our described revision. |
+| `unsupported` | Retrieved primary source indeed does **not** state or substantiate the circulating figure or causal claim. | Primary source actually **does** explicitly state and substantiate the circulating figure or causal claim. |
+| `mechanism open` | Retrieved sources document the mechanism while the headline number or evaluation remains non-public/unverified. | Public source now publishes and verifies the full headline number/evaluation, or the mechanism itself is absent/refuted. |
+
+## The Verdicts and What Each Obliges
 
 | Verdict | Meaning | Required action |
 |---|---|---|
-| `supported` | Retrieved primary source(s) still support the exact claim and every figure matches. | No tracker edit needed (optionally update `reviewed` after human sign-off). |
-| `drifted` | Primary source now reports a different figure, revised guidance, or contradictory wording. | **Fix the tracker row this week** (`claim`, `evidence`, `verdict`, `status`, and `reviewed` in `site/src/data/agent-tracker.ts`, plus the backing post if needed). |
-| `unverifiable` | Grounded search could not confirm or refute the claim/numbers from retrieved pages. | **Either find a checkable primary source or drop the claim.** |
-| `source_missing` | Cited primary source URL(s) are dead (404), unreachable, or missing. | **Drop the claim** (or replace with an authentic live filing/archive URL). |
+| `supported` | Retrieved primary source(s) confirm our tracker row's assessment for its `status` (with an exact verbatim quote). | No tracker edit needed (optionally update `reviewed` after human sign-off). |
+| `drifted` | Retrieved primary source(s) contradict our tracker row's `status` assessment (e.g., a figure changed, a caveat disappeared, or an `unsupported` figure is now directly stated). | **Fix the tracker row this week** (`claim`, `evidence`, `verdict`, `status`, and `reviewed` in `site/src/data/agent-tracker.ts`, plus the backing post if needed). |
+| `unverifiable` | Model returned `"unclear"`, omitted a verbatim `quote`, returned unparseable output, or could not reach/verify the cited pages. | **Either find a checkable primary source or drop/clarify the claim.** |
+| `source_missing` | Legacy count slot retained in the report JSON schema (`counts.source_missing`, currently `0` since unreachable sources classify as `unverifiable`). | **Drop the claim** (or replace with an authentic live filing/archive URL). |
 
 ## How to Run
 
