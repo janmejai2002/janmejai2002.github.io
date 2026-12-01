@@ -28,6 +28,8 @@ notionId: '414ced67-050a-81d3-a6b8-c56d016e1c3c'
 
 </div>
 
+Enforcing strict JSON schemas cuts 8B model throughput by 25% to 45%, raising time per output token on Llama-3.1-8B-Instruct from 6.2 ms to 9.2 ms at batch 16 or 44.2 ms under Outlines. Because an 8B H100 forward pass takes 5.5 to 6.2 ms, 2.0 to 3.5 ms of synchronous CPU parsing across 128,256 tokens and PCIe bitmask transfers stalls GPU tensor cores.
+
 ## The hidden latency tax of guaranteed JSON schemas: structured outputs latency overhead
 
 Why does enforcing strict JSON schemas slow down small model token generation by 40%? Teams deploying tool-calling agents celebrate when syntax errors drop to zero under guided decoding. In the [XGrammar evaluation on Llama-3.1-8B-Instruct](https://arxiv.org/abs/2411.15100), grammar constraints lift function-calling accuracy from 62% to 100% and XML validity from 80% to 100%. Yet production telemetry exposes a steep cost: strict schema enforcement introduces severe structured outputs latency overhead that cuts token throughput by 25% to 45% on small models.

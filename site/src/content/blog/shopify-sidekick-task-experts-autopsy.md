@@ -23,6 +23,8 @@ notionId: '414ced67-050a-8184-88ed-d9dbd1ee5383'
 
 </div>
 
+Self-hosted task experts cut Shopify Sidekick's annual GraphQL inference bill 96%—from a projected $27 million to $1.08 million—and dropped median response latency from 6.50s to 0.87s. Replacing frontier APIs on a 40:1 input-to-output schema workload with a post-trained Nemotron 3.5 Lightning MoE model (3B active parameters) plus 4:1 gisting prompt compression also surpassed the frontier benchmark baseline (74.5 versus 73.0).
+
 ## 1. The Deployment
 
 The technical architecture of Shopify Sidekick relies on a decoupled operational paradigm that Shopify Engineering terms the "Specialist Split." Instead of forcing a single frontier foundation model to execute conversational dialogue, merchant intent classification, API documentation lookup, and query synthesis, Sidekick splits responsibilities across two architectural tiers: a conversational frontier planner and self-hosted open-model task experts.

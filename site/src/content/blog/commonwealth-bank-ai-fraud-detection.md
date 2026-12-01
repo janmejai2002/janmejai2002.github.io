@@ -31,6 +31,8 @@ notionId: '3caced67-050a-8167-b11d-d451f12c7c47'
 
 </div>
 
+Commonwealth Bank reports customer fraud losses fell over 20% in H1 FY26 and its Card Not Present model avoided roughly A$29 million in 2025 by raising alert accuracy over 14% across 20 million daily payments. Still, a A$900M-plus anti-fraud programme confounds pure AI attribution; building one requires layering a shadow-mode risk score atop existing rules using reviewed fraud labels.
+
 ## What problem was Commonwealth Bank trying to solve?
 
 A real-time payment either clears in a few seconds or it does not. That single constraint is most of the reason Commonwealth Bank of Australia now runs machine-learning models in front of more than 20 million payments a day. A review that takes a human analyst two minutes is not a control on a faster-payments rail; whatever catches a scam has to do it before the money moves.

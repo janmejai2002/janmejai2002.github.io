@@ -23,6 +23,8 @@ notionId: '424ced67-050a-81a9-ac34-c52c9b76a02c'
 
 </div>
 
+Wix lifted Base44's non-GAAP gross margin from near-zero in Q1 2026 to 58% in Q3—cutting free-user AI costs over 50%—by defaulting traffic to its RL-tuned Base 1 model and moving over 50% of inference onto Crusoe GPUs with cache-aware routing. Underneath, Wiz uncovered a 2025 manifest auth bypass (patched in 24 hours), CLI eject exports empty databases, and GPU prepayments trimmed 2026 free cash flow margin to 16%.
+
 ## 1. The Deployment
 
 Base44 generates full-stack web applications (frontend UI, backend functions, database schemas, authentication, and hosting) from natural-language prompts. For its first year, every user prompt and debugging loop routed through third-party frontier LLMs, tying unit costs directly to external API pricing.

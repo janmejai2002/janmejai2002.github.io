@@ -23,6 +23,8 @@ notionId: '41bced67-050a-81e6-9d35-c041d7921cb6'
 
 </div>
 
+ServiceNow AI agents trigger runaway bills through tool-tier multipliers—jumping from 25 assists (0 to 4 tools) to 50 (5 to 8 tools) and 150 (9 to 20 tools)—and recursive On Record Updated triggers that re-fire when agents post work notes. Default caps of 5 updates per 15 minutes, a 3-day kill switch (25 records/24 hours), human-group reassignment, and sub-5-tool agents contain the spend.
+
 ## 1. The Deployment
 
 ServiceNow embeds generative AI directly inside its single-data-model workflow engine rather than bolting on an external chatbot. In the Australia release (GA May 2026), the user-facing Now Assist panel was unified into ServiceNow Otto, backed by AI Agent Studio, AI Agent Orchestrator, and AI Control Tower (AICT).

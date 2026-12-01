@@ -30,6 +30,8 @@ notionId: '3c9ced67-050a-811c-816f-c984c9e7b633'
 
 </div>
 
+Check Point Research disclosed 11 vulnerabilities across six major agent frameworks—including LangChain, LangGraph, CrewAI, AutoGen, Microsoft Agent Framework, and Google ADK—where model-controlled strings cross into eval, SQL queries, or deserializers like CVE-2025-68664 (CVSS 9.3). Blocking the chain requires patching past fixed releases such as langchain-core 1.2.5, langgraph 1.0.10, and semantic-kernel 1.39.4, scoping IAM credentials, sandboxing execution, and filtering egress.
+
 ## The bug isn't the injection. It's what the framework does next.
 
 Every team shipping an agent has made peace with prompt injection: a retrieved document can carry instructions, so you keep the model on a short leash and check its tool calls. That defence assumes the worst case is the model being fooled. Check Point Research spent a year proving the worse case is the framework being compromised.

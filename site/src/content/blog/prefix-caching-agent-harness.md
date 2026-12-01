@@ -28,6 +28,8 @@ notionId: '413ced67-050a-81bd-8e4f-d1a7bc9724d2'
 
 </div>
 
+Dynamic tool schemas inflate 30-step Claude Sonnet 4.6 spend from $0.58 to $4.89 (over 8x) and push mean time-to-first-token from 590ms to 2,840ms (nearly 5x) by mutating block 0 of the serialized prompt. Across 100:1 input-to-output agent loops, one changed schema invalidates 100% of downstream KV cache hashes, forfeiting 90% read discounts and triggering full prefill recomputation.
+
 ## The silent token tax inside production agent loops
 
 Why is my agent slower with dynamic tools, running 5x slower and costing 8x more after adding dynamic schemas? The cause is kv cache invalidation agents suffer when volatile state enters the prompt root.

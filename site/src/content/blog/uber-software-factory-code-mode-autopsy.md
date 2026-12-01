@@ -23,6 +23,8 @@ notionId: '422ced67-050a-8117-a1cf-c84873383997'
 
 </div>
 
+Uber scaled AI-attributed pull requests past 70% while cutting session costs 52% by stripping prompt bloat from its harness. Projecting 1,000-plus MCP tools as CLI commands removes 50,000 to 70,000 schema tokens per turn, Code-Mode batching cuts wide SQL runs from 1,431,594 to 900 tokens, a 24M-node Context Graph compresses discovery from 20m 09s to 38s, and 400K compaction plus 1-hour caches stop rebuilds.
+
 ## 1. The Deployment
 
 Uber runs its engineering automation as an internal "Software Factory" spanning interactive coding tools and autonomous managed agents for code review (`uReview`), self-healing CI, visual end-to-end PR validation, and on-call alert triage. According to Distinguished Engineer Uday Kiran Medisetty's [August 27, 2026 engineering post](https://www.uber.com/in/en/blog/efficient-software-factory/), weekly active users grew 7x and weekly agentic requests climbed 9.4x between February and August 2026, pushing AI-attributed pull requests past 70% of total volume.

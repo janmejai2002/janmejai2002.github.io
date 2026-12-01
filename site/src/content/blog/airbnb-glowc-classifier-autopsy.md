@@ -23,6 +23,8 @@ notionId: '418ced67-050a-81cd-b8e1-ee928e458c58'
 
 </div>
 
+Fine-tuned small models beat frontier APIs on both cost and speed once stable classification traffic crosses 30 requests per minute. On a single RTX Pro 6000 GPU, Airbnb's fine-tuned 2B Gemma4-E2B classifier matched frontier quality at 0.902 max F1 with 35ms median latency—versus roughly 900ms for GPT-6.1 Sol and Claude Sonnet 5.5—and about 1% of API cost at thousands of requests per minute.
+
 ## 1. The Deployment
 
 Airbnb runs high-volume classification across user-generated content, review topic extraction, support contact routing, and real-time policy enforcement. On its pricing and payment transparency gate, the classifier screens submissions thousands of times per minute before content goes live, enforcing a hard 200ms server-side latency ceiling.

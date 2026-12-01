@@ -28,6 +28,8 @@ notionId: '413ced67-050a-8174-bdbe-e4dc7032a92a'
 
 </div>
 
+Failed AI deflections double-bill support teams: each unresolved Agentforce ticket still incurs the $2.00 conversation fee plus 42 seconds of human transcript parsing, pushing escalated costs to $5.90 to $7.50 per ticket. With 77% of pilots stalling and deflection plateauing near 40%, blended ticket costs rise 18% from $5.20 to $6.15—before Data Cloud and integration overhead pushes annual budgets past $225,000.
+
 ## How was Agentforce deployed?
 
 In late 2024, Salesforce launched [Agentforce](https://www.salesforce.com/agentforce/), rebranding its foundational AI portfolio from assistive copilot prompts into fully autonomous enterprise agents. Positioned directly against human customer service and sales development representatives, Agentforce promised turnkey operational automation across Service Cloud, Sales Cloud, and external enterprise software systems.

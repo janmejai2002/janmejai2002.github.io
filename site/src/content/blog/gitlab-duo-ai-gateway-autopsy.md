@@ -23,6 +23,8 @@ notionId: '417ced67-050a-8104-9065-d8e412bb4ab6'
 
 </div>
 
+GitLab's $1.00 on-demand credits shift multi-step agent token burn from flat seats onto namespaces—from $0.02 per code suggestion to $4.00 per SAST resolution flow—after a $7.5M third-party hosting surge pushed Q1 FY2027 cost of revenue up 50% and compressed gross margin from 88% to 86%. Meanwhile, Self-Hosted AI Gateway 18.1.6 through 19.4.0 exposed a CVSS 9.9 template-injection RCE, CVE-2026-90970, patched in 19.4.1.
+
 ## 1. The Deployment
 
 GitLab separated its AI inference plane from its core Ruby on Rails application by routing all generative requests through the GitLab AI Gateway, a stateless proxy service that sits between GitLab instances and third-party model providers. This separation allows GitLab.com, GitLab Dedicated, and GitLab Self-Managed deployments to share a common orchestration layer while swapping underlying models across Anthropic, OpenAI, Google Vertex AI, Fireworks AI, and customer-hosted endpoints.

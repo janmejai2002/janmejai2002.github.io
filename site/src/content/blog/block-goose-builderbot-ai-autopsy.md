@@ -23,6 +23,8 @@ notionId: '41aced67-050a-8191-88cf-ff3fe4587293'
 
 </div>
 
+Block's Q2 2026 filings show cloud bills replaced 59% of its engineering payroll cuts: product development personnel spend fell $146.4 million year-over-year after cutting over 4,000 roles, while cloud compute fees in the same line jumped $86.8 million alongside $495.0 million in H1 restructuring charges. Meanwhile, red-teaming exposed shell hijacking via Calendar MCP prompt injections and base64 recipes across 100-plus internal servers.
+
 ## 1. The Deployment
 
 Block built its internal engineering stack around a single architectural bet: foundation models are interchangeable commodities, so all durable value sits in the agent harness, tool connectors, and organizational context. Rather than locking engineering teams into one commercial coding assistant, Block launched `goose` in January 2025 as an open-source, model-agnostic agent framework (later donated to the Agentic AI Foundation alongside Anthropic and OpenAI in December 2025) and layered `Builderbot` on top to coordinate multi-repository software delivery.

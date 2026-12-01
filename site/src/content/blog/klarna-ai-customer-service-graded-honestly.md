@@ -28,6 +28,8 @@ notionId: '3ceced67-050a-8190-874b-e4450bef1cc8'
 
 </div>
 
+Klarna's February 2024 release claimed its OpenAI assistant handled 2.3 million first-month chats—equivalent to 700 agents—cutting resolution time from 11 minutes to under 2 and forecasting $40 million in 2024 profit improvement, though customer satisfaction only matched humans and no figure was audited. Fourteen months later, CEO Sebastian Siemiatkowski cited "lower quality" from over-optimizing on cost and began rehiring humans into a hybrid gig-based model.
+
 ## The Press Release That Ate the Internet
 
 In February 2024, Klarna put out a press release, and it went everywhere. Not because it was well-written — press releases rarely are — but because the numbers were the kind that get screenshotted into a hundred LinkedIn posts before lunch. An AI assistant, [handling 2.3 million conversations in a single month](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/), doing [the work of 700 people](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/). It sounded like the future had arrived early and on budget.

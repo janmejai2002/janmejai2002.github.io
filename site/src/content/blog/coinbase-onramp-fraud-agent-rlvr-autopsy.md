@@ -23,6 +23,8 @@ notionId: '423ced67-050a-8138-ae8a-d014f99a481d'
 
 </div>
 
+Frontier model upgrades quietly shifted Coinbase's fraud boundary toward false negatives on its 16,140-transaction benchmark: Sonnet 5 dropped 22.2 recall points, GPT-5.6 dropped 20.7 points, and Opus 5 regressed across all four metrics. Post-training Qwen3.5-9B with RLVR using LoRA and GRPO against verified fraud outcomes on one 96GB GPU for under $100 beat Claude Opus 4.5 by 9.6 F1 points while cutting P50 latency 55% to 683ms.
+
 ## 1. The Deployment
 
 Coinbase Onramp lets users buy crypto inside third-party partner apps, often through guest checkout with little or no Coinbase account history. Traditional tabular ML models and static rules screen individual transactions cheaply, yet they miss multi-transaction attack sequences unless engineers hand-code new aggregate features for every emerging pattern.
