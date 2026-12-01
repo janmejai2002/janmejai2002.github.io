@@ -28,6 +28,8 @@ notionId: '416ced67-050a-81fe-a1b0-c18aa2a2bf0a'
 
 </div>
 
+Speculative decoding acceptance collapses below 25% during agent tool-calling loops, turning a 2.23x speedup into a 0.87x slowdown (13% slower, 34.1 ms versus 25.2 ms) on Llama 3.3 70B at 8k context in NVIDIA's SPEED-Bench. Short-context EAGLE3 heads suffer RoPE drift, <8% Magpie coding exposure, 32k vocabulary pruning that misses 5.3% to 5.5% of tokens, and 13% zero-token verify stalls; gating drafting inside tool tags recovers latency.
+
 ## The Speculative Speed Myth: When 3x Acceleration Collapses to Zero
 
 Inference guides routinely present speculative decoding as a universal speedup for large language model serving. Because autoregressive decoding at low batch sizes is bottlenecked by High-Bandwidth Memory (HBM) reads instead of arithmetic compute, a small draft model (`M_d`) or attached head (`EAGLE3`, `Medusa`, or native Multi-Token Prediction) can guess `gamma` candidate tokens ahead, and the large target model (`M_t`) verifies all `gamma` tokens in one parallel forward pass ([Leviathan et al., arXiv:2211.17192](https://arxiv.org/pdf/2211.17192)). On single-turn Python completion or summarization benchmarks, that trade delivers `1.90x` to `2.23x` speedups ([NVIDIA SPEED-Bench, arXiv:2604.09557](https://arxiv.org/html/2604.09557v2)).

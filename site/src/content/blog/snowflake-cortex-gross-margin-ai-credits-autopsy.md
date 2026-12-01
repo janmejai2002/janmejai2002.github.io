@@ -23,6 +23,8 @@ notionId: '41dced67-050a-8190-a4c8-f4011e0d1c84'
 
 </div>
 
+Snowflake's AI flywheel pushed Q2 FY2027 non-GAAP product cost of revenue up 47.1% year over year—outpacing 36.8% product revenue growth—and pulled non-GAAP product gross margin down from 76.4% to 74.7% (74.0% full-year guidance). Because SNOWFLAKE.CORTEX_USER defaults to PUBLIC with unlimited (-1) quotas, usage views lag two to five minutes, and un-discounted $2.00 to $2.20 AI Credits stack with per-tool guardrail scans, teams need five-layer quota and pre-flight controls.
+
 ## 1. The Deployment
 
 Snowflake's production AI stack spans four layers: SQL-embedded `Cortex AI Functions` (`AI_COMPLETE`, `AI_EXTRACT`, `AI_CLASSIFY`), agentic orchestration (`Cortex Agents`, `CoWork`, and `Cortex Code` / `CoCo` across CLI, Desktop, and Snowsight), retrieval (`Cortex Search` and `Cortex Analyst` semantic views), and the [Cortex AI Gateway](https://docs.snowflake.com/en/release-notes/2026/other/2026-11-03-cortex-ai-gateway-ga) (generally available November 3, 2026), which exposes a unified OpenAI Chat Completions and Anthropic Messages API endpoint with OpenTelemetry span tracing in `AGENT_TRACE_TABLE`.

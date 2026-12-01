@@ -23,6 +23,8 @@ notionId: '41eced67-050a-8132-a8a4-da0595cdd62f'
 
 </div>
 
+Figma scaled its MCP server to roughly 1 million weekly active users and absorbed pre-GA Figma Agent inference while holding Q3 2026 non-GAAP gross margin at 82% (from 85% in Q2) on $391.4 million revenue. Doubling share on Figma's post-trained design model cut per-message cost and user undos 60%, paired with three-tier credit waterfalls—though 351,378-token overflows break 25,000-token client caps and undos never refund credits.
+
 ## 1. The Deployment
 
 Figma runs a multi-model suite anchored on a shared visual canvas. In Q3 2026, the company moved [Figma Agent](https://www.fool.com/earnings/call-transcripts/2026/11/05/figma-fig-q3-2026-earnings-call-transcript/) to general availability on October 6, launched [Code Layers](https://help.figma.com/hc/en-us/articles/44193259600535-Code-layers-in-Figma-Design) in open beta on October 14-15 before general availability in early November, and expanded its [Model Context Protocol (MCP) server](https://developers.figma.com/docs/figma-mcp-server/) to 20 new partners.

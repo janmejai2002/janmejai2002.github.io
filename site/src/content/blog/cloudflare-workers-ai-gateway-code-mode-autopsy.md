@@ -23,6 +23,8 @@ notionId: '421ced67-050a-8150-9a7a-e0155568d3fd'
 
 </div>
 
+Offloading a 7-billion-token-per-day security agent to Kimi K2.5 on Workers AI cut Cloudflare's inference bill 77% versus a $2.4 million proprietary baseline, while portal Code Mode collapsed 182-plus MCP tools (saving ~15,000 schema tokens from GitLab alone) into two tools. Even so, AI developer mix pulled Q3 2026 non-GAAP gross margin down 290 basis points to 72.4%, and autonomous control-plane bugs withdrew 1,100 BYOIP prefixes for over six hours.
+
 ## 1. The Deployment
 
 Cloudflare runs its internal AI engineering stack on the exact platform it sells to external developers. Built over 11 months by an internal tiger team called iMARS (Internal MCP Agent/Server Rollout Squad), the [internal deployment](https://blog.cloudflare.com/internal-ai-engineering-stack/) reached 3,683 active users (60% of the company and 93% of R&D) across 295 teams by April 2026, processing 47.95 million AI messages between February 5 and April 15, 2026.

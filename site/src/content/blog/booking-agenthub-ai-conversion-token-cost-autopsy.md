@@ -23,6 +23,8 @@ notionId: '427ced67-050a-8122-a6cb-ca2bea259d25'
 
 </div>
 
+Booking Holdings roughly doubled conversion on Priceline's Penny and Agoda's AI Assistant while cutting Agoda's blended token cost over 25% between June and September 2026 and holding Q3 Adjusted EBITDA margin at 47.0% ($4.6 billion), even as external LLM referrals remained under 1% of room nights. Standardizing on AgentHub lifted property Q&A relevance 53% and cut rejections 64% via model price caps, task routing, and split compliance retrievers.
+
 ## 1. The Deployment
 
 Booking Holdings runs AI across four consumer travel brands (Booking.com, Agoda, Priceline, and OpenTable) alongside two greenfield agent testbeds launched in late 2026 (`Lola` for conversational inventory and `Vayo` for proactive inbox-connected trip management). On the engineering side, Booking.com standardized agent development around [AgentHub](https://medium.com/booking-com-data-science/introducing-agenthub-booking-com-platform-for-modular-travel-ai-agents-68bc521a0f50), a modular platform built so teams can ship new travel agents in hours through configuration rather than bespoke service code.

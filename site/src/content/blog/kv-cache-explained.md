@@ -27,6 +27,8 @@ notionId: '413ced67-050a-8162-a772-f9582771ce0d'
 
 </div>
 
+Single-stream LLM token generation achieves roughly 1 FLOP/byte—far below an NVIDIA H100 SXM5's 295.2 FLOPs/byte ridge point (989 TFLOPS FP16 over 3.35 TB/s HBM3)—leaving up to 90% of Tensor Core cycles stalled on memory transfers. While parallel prefill exceeds 2,000 FLOPs/byte, autoregressive decode streams model weights and growing Key-Value caches (85.90 GB for Llama 3.1 70B at 32K) every token until GQA, MLA, or batching raises operational intensity.
+
 ## Why does token generation leave GPU compute cores starving?
 
 Engineers profiling large language model (LLM) serving often expect latency to scale with floating-point compute. When deployments lag, teams shop for higher teraFLOPS ratings. Production telemetry tells a different story: during token generation, GPU Tensor Cores spend up to 90% of their cycles stalled, waiting on High Bandwidth Memory (HBM) transfers.

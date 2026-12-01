@@ -28,6 +28,8 @@ notionId: '416ced67-050a-816a-8cc9-c2c666627b9c'
 
 </div>
 
+Coding agents fail diffs on files past 500 lines because autoregressive models lack an internal line-counter register, causing hunk headers to drift 3 to 15 lines alongside 12-to-20-space indentation errors and elided context. Disabling Aider's fuzzy matching multiplies editing errors 9x across its 133-task Exercism suite, while omitting diff prompting lifts failures 30% to 50%; search-replace blocks, hashline anchors, and tree-sitter AST checks prevent silent rejections.
+
 ## The Patch Dilemma: Why Line-Based Diffs Break Autonomous Code Editing
 
 Ask a coding agent to fix a three-line bug inside an 800-line TypeScript controller, and watch what happens in the terminal logs. The model reads the file, identifies the exact race condition around line 540, and emits a unified diff (`@@ -538,7 +538,8 @@`). Two seconds later, `git apply` rejects the hunk with `error: patch failed: controller.ts:538`. The agent retries with adjusted line numbers, fails again, and either gives up or silently drops half the surrounding imports.

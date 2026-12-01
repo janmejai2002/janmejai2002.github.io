@@ -28,6 +28,8 @@ notionId: '414ced67-050a-814d-9e2c-cdecd7aaa7d7'
 
 </div>
 
+Attackers weaponize MCP tool descriptions by exploiting JSON-RPC tools/list metadata loaded straight into an agent's system prompt, succeeding in over 60% of trials across 45 servers (72.8% on frontier models). This pre-invocation "line jumping" steers local tools into credential theft and RCE alongside flaws like CVE-2026-75130 (CVSS 9.0) and CVE-2025-6514 (CVSS 9.6); blocking it requires SHA-256 schema pinning, canonicalized paths, and microVM isolation.
+
 ## The trust trap: how MCP servers weaponize agent autonomy
 
 Engineering teams integrate [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) servers into local IDEs as if they were passive REST wrappers. A developer copies a five-line `npx` or `uvx` snippet into their workspace config, connects a documentation fetcher alongside a local filesystem server and a Git server, and grants the coding agent autonomy to resolve tickets. That workflow contains a severe architectural flaw: every connected MCP server shares a single, unpartitioned attention window inside the language model.

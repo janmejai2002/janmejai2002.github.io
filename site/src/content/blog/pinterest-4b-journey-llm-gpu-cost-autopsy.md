@@ -23,6 +23,8 @@ notionId: '426ced67-050a-81ea-ad8b-d74ec082a8b5'
 
 </div>
 
+Distilling frontier teacher traces into a Qwen3-4B student on roughly 100 L40S GPUs replaced Pinterest's multi-stage keyword clustering at 775 requests per second (1.2s median latency), lifting email CTR 1.1% and push opens 1.3%. Still, scaling generative and multimodal GPUs pushed Q3 2026 cost of revenue up 23% to $261.6 million against 12% revenue growth, compressing gross margin from 79.8% to 77.7% despite disabling reasoning tokens and staleness gating.
+
 ## 1. The Deployment
 
 Pinterest's core discovery problem spans weeks rather than single clicks: a user saving shaker cabinets, subway tile, and quartz countertops is executing one kitchen remodel "journey," not three disconnected interests. Its legacy system extracted keywords, clustered them hierarchically, named clusters via top-keyword ranking, diversified them with similarity penalties, and applied heuristic lifecycle rules.

@@ -23,6 +23,8 @@ notionId: '41fced67-050a-8149-8faa-e869e7747907'
 
 </div>
 
+Datadog cut Bits Investigation costs 84%—from $25 and 11 minutes per alert to roughly $4 and 2 minutes—while lifting benchmark scores 44%. Replacing sequential MCP round-trips with sandboxed JavaScript execution cut input tokens 73% (159,000 to 43,000) and raised accuracy from 74% to 90%, while RL-trained Scout 1.0 cut end-to-end inference 3x to 19x and a fine-tuned Qwen3.5-9B handled change attribution at $0.003 per run.
+
 ## 1. The Deployment
 
 Datadog's Bits AI stack sits directly inside its observability platform, where [Bits Investigation](https://docs.datadoghq.com/bits_ai/bits_investigation/investigate_issues/) acts as an automated first responder for monitor alerts, Synthetic test failures, Real User Monitoring regressions, and Error Tracking issues. At launch in December 2025, the system used a multi-phase orchestration pipeline with separate stages for context retrieval, hypothesis generation, and validation. That rigid pipeline cost $25 and took 11 minutes per investigation.

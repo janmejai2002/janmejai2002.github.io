@@ -23,6 +23,8 @@ notionId: '428ced67-050a-8177-bf2f-c353a02fbdfb'
 
 </div>
 
+Running vLLM inside Triton at Netflix scale broke three assumptions across hundreds of thousands of weekly explanations: Triton's OpenAI frontend silently dropped response_format, its Prometheus bridge hid 31-plus of 40-plus vLLM metrics, and vLLM V1 KV-cache preemption shrank token histories mid-decode, crashing stateful C++ constraints. On evaluation, label-only judges drifted on reasoning until Netflix added a Meta-Judge, a 3-retry drop gate, and 300 weekly human audits.
+
 ## 1. The Deployment
 
 Most enterprises call hosted LLM APIs or spin up a separate ML serving silo. Netflix embedded LLM inference directly inside its member-scale serving path so XGBoost ensembles, ranking transformers, and autoregressive LLMs share one deployment, health-check, and A/B testing plane.

@@ -23,6 +23,8 @@ notionId: '41cced67-050a-815f-ace4-e02293c26443'
 
 </div>
 
+Cutting Breeze Customer Agent pricing 50% to $0.50 per resolved conversation scaled volume past 2 million Q3 issues, yet quarterly net customer additions halved from 10,800 in Q1 to 5,300 in Q3, net revenue retention slipped from 103% to 101%, and full-year net new ARR fell. Buyer budget scrutiny met subscription COGS rising 28.2% and rigid 72-hour billing rules where manual workflow reassignments still incur 50-credit resolution charges.
+
 ## 1. The Deployment
 
 HubSpot spent 2026 converting a multi-hub SaaS CRM into what CEO Yamini Rangan called an "agentic customer platform" on the [Q3 2026 earnings call](https://ir.hubspot.com/static-files/29c2f046-2284-4440-a56c-157bb935a34b). The architecture rests on four pieces: first-party Breeze agents (Customer Agent, Prospecting Agent, Data Agent, plus campaign, content, and nurture agents), a conversational gateway in Breeze Assistant, a custom-build layer in Agent Builder and Agent Hub, and a "headless" API and Model Context Protocol (MCP) layer connecting external models like ChatGPT and Claude into HubSpot's Smart CRM.

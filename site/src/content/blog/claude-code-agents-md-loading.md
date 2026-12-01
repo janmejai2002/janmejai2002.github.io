@@ -28,6 +28,8 @@ notionId: '419ced67-050a-8121-8d77-d22650ea1cc9'
 
 </div>
 
+Harbor's audit of 3,905 GitHub files found Claude Code ignores AGENTS.md in 16% (1 in 6) of dual-file repositories because whenever CLAUDE.md exists, Claude Code loads only the CLAUDE.md hierarchy. Across 745 dual-file repos, another 15% rely on non-deterministic plain-text pointers and 7% drift after copying; placing @AGENTS.md on its own line in CLAUDE.md (used by 25%) forces deterministic startup loading.
+
 ## The Silent Skip: Why 1 in 6 Dual-File Repos Never Reach Claude Code
 
 Engineering teams adopting multiple AI coding tools (`Claude Code`, `OpenAI Codex`, `Cursor`, and `Windsurf`) routinely place both `AGENTS.md` and `CLAUDE.md` at the root of their repository. The assumption is straightforward: `Codex` and `Cursor` will read `AGENTS.md`, and `Claude Code` will read both.

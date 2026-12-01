@@ -23,6 +23,8 @@ notionId: '425ced67-050a-81f9-88d8-d8a0d7adbc01'
 
 </div>
 
+Spotify cut Qwen3-1.7B beam search inference costs by up to 54% (and candidate scoring by 7%) while expanding Q3 2026 gross margin 136 basis points to 33.0% on €5.0 billion revenue. Instead of serializing listening histories as verbose text, an Embedding-to-Prefix projection maps each user vector into one soft token, while NVIDIA-co-built TensorRT-LLM plugins and PyTorch-backed overlap beam search eliminated vLLM's CPU bottlenecks and partial KV-block recomputation.
+
 ## 1. The Deployment
 
 Traditional recommendation stacks at Spotify rely on multi-stage pipelines per surface: separate candidate generation, ranking, and dense user embeddings for Home, Next Song, and Podcasts. Starting in January 2026, Spotify moved toward generative recommendation using a Large Personalized Language Model grounded in semantic IDs rather than raw item IDs.

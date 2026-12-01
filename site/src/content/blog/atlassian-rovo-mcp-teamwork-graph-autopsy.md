@@ -23,6 +23,8 @@ notionId: '420ced67-050a-8126-9728-d5017aa7aee6'
 
 </div>
 
+Pre-stitched context from Atlassian's 250-billion-object Teamwork Graph raised answer quality 44% using 48% fewer tokens, while Rovo MCP v2 cut Claude token overhead up to 25% across 15 million daily calls at an 85% Q1 FY2027 GAAP gross margin. Underneath, no single credential reaches all five products, broad API tokens drop Jira and Confluence tools, 20-call bursts hit 429 throttles, and $0.01 credits meter graph calls.
+
 ## 1. The Deployment
 
 Atlassian built its enterprise AI stack around a context graph rather than a standalone chatbot. In its [Q1 FY2027 earnings call](https://www.fool.com/earnings/call-transcripts/2026/11/06/atlassian-team-q1-2027-earnings-call-transcript/), CEO Mike Cannon-Brookes reported that more than 87% of enterprise Cloud customers now use Rovo, driving 10 million monthly human-agent collaborations (double the level six months earlier) and 9x year-over-year growth in agentic automation.
