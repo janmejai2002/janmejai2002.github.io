@@ -55,6 +55,7 @@ Search and answer discovery on a static technical journal now spans three overla
 
 ### `llms.txt`
 - **Implemented in:** `site/src/pages/llms.txt.ts:1-54`.
+- **Honest status (corrected 2026-12-01):** Google Search **does not use `llms.txt`** — its own AI-features documentation says the file is ignored and will neither help nor harm ranking, including in AI Overviews and AI Mode. It is still worth serving for coding agents and some third-party tools, but it is **not a Google lever** and no further effort should go into expanding it. Verify before quoting anything else as an AI-search requirement: Google's position is that optimising for generative AI search is still SEO.
 - **Already good:** Dynamically generated at build time (`text/plain; charset=utf-8`) from non-draft `blog` posts (newest first) and `inference` units on `janmejai.in`, so it never drifts out of date.
 - **Missing:** Hardcodes `SITE = 'https://janmejai.in'` instead of reading `context.site`; omits `/[track]/`, `/topics/*`, `/tracker/`, `/tools/prompt-caching-calculator/`, `/news/`, and `/work/`; no `/llms-full.txt` endpoint exists for coding agents wanting full markdown/TL;DRs in one fetch.
 
