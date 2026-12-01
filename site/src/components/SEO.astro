@@ -1,6 +1,7 @@
 ---
 import { GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, UMAMI_WEBSITE_ID, CLARITY_PROJECT_ID } from '../seo';
 import { cardFor, findCard } from '../data/share';
+import type { EntityRef } from '../data/entities';
 
 export interface Props {
   title: string;
@@ -29,6 +30,8 @@ export interface Props {
   faq?: { question: string; answer: string }[];
   track?: string;
   sources?: string[];
+  about?: EntityRef;
+  mentions?: EntityRef[];
 }
 const {
   title,
@@ -52,6 +55,8 @@ const {
   faq = [],
   track,
   sources = [],
+  about,
+  mentions = [],
 } = Astro.props;
 
 const shareCard = card ? await findCard(card) : undefined;
@@ -205,6 +210,29 @@ const citations = [
 ].slice(0, 20);
 const articleType = track === 'technical' ? ['BlogPosting', 'TechArticle'] : 'BlogPosting';
 
+const toEntityNode = (entity: EntityRef | undefined) => {
+  const id = entity?.url?.trim();
+  const name = entity?.label?.trim();
+  if (!id || !name) return null;
+  const officialSite = entity?.officialSite?.trim();
+  return {
+    '@type': entity?.type ?? 'Organization',
+    '@id': id,
+    name,
+    ...(officialSite ? { sameAs: officialSite } : {}),
+  };
+};
+const aboutNode = toEntityNode(about);
+const seenMentionIds = new Set<string>(aboutNode ? [aboutNode['@id']] : []);
+const mentionNodes = mentions
+  .map(toEntityNode)
+  .filter((node): node is NonNullable<typeof node> => {
+    if (!node || seenMentionIds.has(node['@id'])) return false;
+    seenMentionIds.add(node['@id']);
+    return true;
+  })
+  .slice(0, 3);
+
 const graph =
   type === 'article'
     ? [
@@ -231,6 +259,8 @@ const graph =
           mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
           ...(keywords.length ? { keywords: keywords.join(', ') } : {}),
           ...(citations.length ? { citation: citations } : {}),
+          ...(aboutNode ? { about: aboutNode } : {}),
+          ...(mentionNodes.length ? { mentions: mentionNodes } : {}),
         },
       ]
     : isHome

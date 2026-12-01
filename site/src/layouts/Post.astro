@@ -5,6 +5,7 @@ import Base from './Base.astro';
 import MiniBowl from '../components/MiniBowl.astro';
 import { trackById } from '../data/tracks';
 import { topicsFor } from '../data/topics';
+import { entitiesFor } from '../data/entities';
 import { plateEdge, EDGE_DEPTH } from '../lib/bowl';
 import { liveArt } from '../lib/art';
 import Crew from '../components/Crew.astro';
@@ -158,8 +159,8 @@ const social = ogImage
 const suffixed = `${title} — wAIbi-sabi`;
 const pageTitle = suffixed.length <= 60 ? suffixed : title;
 
-const wordCount = (post.body ?? '')
-  .replace(/<!--[\s\S]*?-->|<svg[\s\S]*?<\/svg>/g, ' ')
+const cleanBody = (post.body ?? '').replace(/<!--[\s\S]*?-->|<svg[\s\S]*?<\/svg>/g, ' ');
+const wordCount = cleanBody
   .trim()
   .split(/\s+/).length;
 
@@ -229,6 +230,7 @@ const extractSources = (body: string | undefined): string[] => {
 };
 
 const sources = extractSources(post.body);
+const [aboutEntity, ...mentionEntities] = entitiesFor(`${title}\n${description}\n${cleanBody}`);
 
 const topics = topicsFor(post.id);
 const candidates = [
@@ -263,6 +265,8 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
   faq={faq}
   track={track}
   sources={sources}
+  about={aboutEntity}
+  mentions={mentionEntities}
   progress={true}
   immersive
   grain={false}
