@@ -28,6 +28,8 @@ notionId: '415ced67-050a-8121-931a-dab8ecbb8ede'
 
 </div>
 
+Agent CI suites flake across identical commits because multi-step tool trajectories compound step drift—collapsing a 61.2% single-run pass^1 score below 25% by pass^8—while ungrounded LLM judges add a 28.4% five-run flake rate and 31% false positives. Replacing prompt rubrics with VCR stubs, tree-sitter AST invariants, and clean-room fail-to-pass container grading cuts flake rates to 4.1% and drops 200-task runs from 41.2 to 14.5 minutes and $38.40 to $6.15.
+
 ## Flaky CI Runs: Why Agent Suites Pass at 10 AM and Break at 10:05 AM
 
 Run a 50-task coding agent suite twice on the same git commit SHA, and 9 tests flip from green to red with zero code changes. At 10:00 AM, the agent inspects a FastAPI router, calls `ripgrep` across `app/api/`, edits two Pydantic schemas, and passes the rubric. At 10:05 AM, the same prompt triggers a different initial tool call, enters a four-turn retry loop over a missing import, hits a mock API timeout, and fails the pull request check.

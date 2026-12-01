@@ -30,6 +30,8 @@ Nobody tells you the meter is running on every word the model writes back to you
 
 </div>
 
+AI bills run per token—roughly 3.5 English characters each—because output length varies wildly and response tokens cost five times input tokens ($10 versus $2 per million on Sonnet 5). Auditing vendor quotes requires checking three numbers: the production model tier ($5 Haiku, $10 Sonnet, or $25 Opus per million output, shifting a 1,000-interaction batch from $4.50 to $14.50), average output tokens, and repeated cached input.
+
 ## The meter you didn't know was running
 
 You ask a model a question. It writes back a paragraph. Somewhere in that exchange, two separate meters started ticking — one for what you sent in, one for what came back out — and they don't tick at the same rate. On Sonnet 5, every million tokens of output costs $10, while every million tokens of input costs $2 [input vs output rates](https://platform.claude.com/docs/en/build-with-claude/prompt-caching). Five times the price, same model, same conversation.

@@ -27,6 +27,8 @@ notionId: '41eced67-050a-8132-9be1-eb7c22d76f92'
 
 </div>
 
+Role-based AI budgets curb runaway spend without stalling builders by pairing monthly allowances—such as Salesforce's USD 1,000 for technical sales, USD 500 for delivery, and USD 100 for sellers—with a 20% manager overflow pool and 90-day outcome gates. Jellyfish telemetry shows top-decile spenders burn 10x the tokens for 2x the merged PRs (lifting PR cost from USD 0.26 to USD 25), explaining why 43% of leaders exceed budgets.
+
 ## From adoption to impact: inside Salesforce's 1,000-to-100 USD token memo
 
 For three years, enterprise software leaders subsidized unlimited AI token usage to drive employee experimentation. That blank-check phase ended this month at Salesforce. In an internal memo from Chief Operating Officer Miguel Milano published by Business Insider and analyzed by [FourWeekMBA](https://fourweekmba.com/ai-salesforce-memo-caps-ai-tokens-at-1000-month-10x-sellers/), Salesforce introduced monthly role-based AI token budgets after some individuals spent thousands of dollars per month on tokens in the prior quarter.

@@ -28,6 +28,8 @@ notionId: '3ceced67-050a-8128-bdf2-d86865c84cfb'
 
 </div>
 
+You still need RAG for production querying because pasting documents into 1M-to-2M-token windows incurs quadratic O(n²) attention latency (over 3 seconds time-to-first-token) and triggers Lost in the Middle recall drops of 10 to 20-plus percentage points. Standard and hybrid RAG across 100k-plus documents keep prompts flat at 2,000 to 4,000 targeted tokens per turn, preserving verifiable attribution and fresh knowledge without retraining weights.
+
 ## What is RAG, and how does it differ from model memory?
 
 Retrieval-Augmented Generation (RAG) was formally introduced by [Lewis et al. (2020)](https://arxiv.org/abs/2005.11401) as a general-purpose architecture combining pre-trained parametric memory (the sequence-to-sequence model weights) with explicit non-parametric memory (a dense vector or keyword index over external documentation). While pre-trained LLMs store vast factual knowledge in their weights, their ability to precisely manipulate and update that knowledge remains fundamentally constrained without an external index.

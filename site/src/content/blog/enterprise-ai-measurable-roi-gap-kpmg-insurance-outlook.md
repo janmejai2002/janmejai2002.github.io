@@ -27,6 +27,8 @@ notionId: '41fced67-050a-8181-81b6-c3b39d0a5361'
 
 </div>
 
+Only 1% of 100 major insurers in KPMG's 2026 survey see measurable AI returns despite 82% prioritizing AI and 64% committing 11% to 20% of budgets because isolated tools cannot move fragmented legacy cores. While 77% report modernization progress, just 3% are fully modernized end to end, leaving workflow gains stuck in manual handoffs as implementation cost barriers jumped from 37% to 48% alongside 52% skills shortages.
+
 ## The 1 percent paradox: why massive AI budgets outpace measurable returns
 
 Boardrooms across global financial services are writing double-digit technology checks on faith. Released on November 19, 2026, KPMG's 12th annual [Global Insurance CEO Outlook](https://kpmg.com/xx/en/our-insights/value-creation/global-ceo-outlook-survey/insurance.html) surveyed 100 insurance CEOs across 12 markets leading carriers, reinsurers, and brokers with annual revenues above USD 500 million. The gap between capital commitment and realized profit is stark: 82 percent of CEOs call AI a top investment priority over the next three years, and 64 percent plan to direct 11 to 20 percent of total budgets toward AI over the coming 12 months, yet only 1 percent report achieving a measurable return on that spending to date ([Reinsurance News](https://www.reinsurancene.ws/insurance-ceos-forecast-stronger-earnings-as-ai-investment-returns-remain-limited-kpmg-reports/)).

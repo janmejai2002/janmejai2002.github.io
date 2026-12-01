@@ -27,6 +27,8 @@ notionId: '41dced67-050a-816a-82a5-d6f10fd9f5e5'
 
 </div>
 
+Anthropic's USD 895.4 billion Form S-1/A compute obligation through 2045 (USD 900.9 billion at IPO)—including USD 451.6 billion due before 2030 against roughly USD 250 billion in post-IPO liquidity—creates renewal lock-in risk because pure-play labs absorb leases strictly as fixed costs, consuming 58% of Q3 revenue. Buyers should keep direct contracts to 12-month terms, route Claude through AWS Bedrock or Google Cloud commits, and require 12-month deprecation notices.
+
 ## Inside the USD 895.4 billion S-1 number: mapping Anthropic's compute obligations
 
 Anthropic's November 19, 2026 Nasdaq debut (ticker `ANT`) was the largest initial public offering in history, closing its first day at USD 97.17 after pricing at USD 83 per share for USD 81.34 billion in gross proceeds, per [Morningstar](https://www.morningstar.com/stocks/anthropic-stock-pops-34-after-record-breaking-ipo). Yet the numbers that matter most to enterprise CIOs and CFOs sit inside the contractual-obligations table of its SEC prospectus, not the stock ticker.

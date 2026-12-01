@@ -28,6 +28,8 @@ notionId: '3ceced67-050a-81dd-9b51-c0775482d320'
 
 </div>
 
+When software supports Anthropic's open Model Context Protocol, it runs a JSON-RPC 2.0 server exposing three primitives—read-only Resources, interactive Prompts, and permission-gated Tools—over local stdio or Streamable HTTP. That standard turns an N x M custom connector bottleneck, such as wiring 5 AI interfaces to 10 enterprise data sources across 50 brittle pipelines, into an N + M integration where any compliant host discovers capabilities dynamically.
+
 ## What problem does MCP solve?
 
 Before the [Model Context Protocol (MCP)](https://www.anthropic.com/news/model-context-protocol), connecting an AI agent to an external system required custom, bespoke glue code for every combination of client and tool. If you had 5 AI interfaces (Claude Desktop, Cursor, Zed, LangChain, custom CLI) and 10 enterprise data sources (GitHub, Postgres, Slack, Jira, Google Drive), engineering teams had to build and maintain 50 separate integration pipelines (an N × M integration bottleneck).
