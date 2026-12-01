@@ -1,0 +1,171 @@
+name: Distribution reminder
+
+# Opens one GitHub issue per newly added blog post on main, carrying the
+# per-post launch checklist from docs/DISTRIBUTION-PLAYBOOK.md.
+# Skips posts that already have an open `Distribute: <slug>` issue, handles
+# missing/first-push before-SHAs without crashing, and exits 0 when nothing
+# new was added.
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: distribution-reminder
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    name: Open distribution checklists for new posts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect added blog posts and open checklist issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          before="${{ github.event.before }}"
+          sha="${{ github.sha }}"
+          changed=""
+          use_fallback=false
+
+          # Match deploy.yml's IndexNow guard: an empty, all-zero, or unreachable
+          # before-SHA must not crash the workflow; fall back to HEAD~1..HEAD,
+          # and exit cleanly if there is no parent commit yet.
+          if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${before}^{commit}" 2>/dev/null; then
+            use_fallback=true
+          elif ! changed=$(git diff --name-only --diff-filter=A "$before" "$sha" -- 'site/src/content/blog/' 2>/dev/null); then
+            use_fallback=true
+          fi
+
+          if [ "$use_fallback" = true ]; then
+            if git rev-parse --verify HEAD~1 >/dev/null 2>&1 && changed=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'site/src/content/blog/' 2>/dev/null); then
+              echo "No usable before-SHA — using HEAD~1..HEAD fallback."
+            else
+              echo "No usable before-SHA and HEAD~1 unavailable — nothing to do."
+              exit 0
+            fi
+          fi
+
+          new_posts=$(printf '%s\n' "$changed" | grep -E '^site/src/content/blog/.+\.md$' || true)
+          if [ -z "$new_posts" ]; then
+            echo "No new blog posts added in this push — nothing to do."
+            exit 0
+          fi
+
+          open_titles_json=$(gh issue list \
+            --repo "$GITHUB_REPOSITORY" \
+            --state open \
+            --limit 1000 \
+            --json title)
+
+          extract_field() {
+            local key="$1"
+            local file="$2"
+            awk -v k="$key" '
+              { gsub(/\r$/, "") }
+              /^---[[:space:]]*$/ { fm++; next }
+              fm == 1 && $0 ~ ("^" k ":[[:space:]]*") {
+                sub("^" k ":[[:space:]]*", "")
+                gsub(/^[[:space:]]+|[[:space:]]+$/, "")
+                gsub(/^[\047"]|[\047"]$/, "")
+                print
+                exit
+              }
+            ' "$file"
+          }
+
+          while IFS= read -r file; do
+            [ -n "$file" ] || continue
+            slug="${file#site/src/content/blog/}"
+            slug="${slug%.md}"
+            issue_title="Distribute: $slug"
+
+            if printf '%s' "$open_titles_json" | jq -e --arg t "$issue_title" 'any(.[]; .title == $t)' >/dev/null; then
+              echo "Issue already open for '$issue_title' — skipping."
+              continue
+            fi
+
+            track="technical"
+            post_title="$slug"
+            question=""
+            if [ -f "$file" ]; then
+              parsed_track=$(extract_field "track" "$file")
+              if [ -n "$parsed_track" ]; then
+                track="$parsed_track"
+              fi
+              parsed_title=$(extract_field "title" "$file")
+              if [ -n "$parsed_title" ]; then
+                post_title="$parsed_title"
+              fi
+              question=$(extract_field "question" "$file")
+            fi
+
+            case "$track" in
+              technical)
+                community_target="Hacker News (\`news.ycombinator.com/submit\`) — **only** if this post contains a novel measurement, benchmark, or failure reproduction; otherwise skip HN"
+                ;;
+              case-studies)
+                community_target="LinkedIn — post from your personal account leading with the verified numbers and mechanism"
+                ;;
+              basics)
+                community_target="Reddit (\`r/LocalLLaMA\` or \`r/MachineLearning\`) — **only** if this post directly answers a recurring practitioner question"
+                ;;
+              business)
+                community_target="LinkedIn — lead with the unit-economics or decision-maker framing and primary source check"
+                ;;
+              talks)
+                community_target="X (single-post distillation) or LinkedIn (for enterprise/org deployment talks)"
+                ;;
+              *)
+                community_target="Choose one community matching track \`$track\` (max 1 community this week)"
+                ;;
+            esac
+
+            canonical_url="https://janmejai.in/blog/$slug/"
+            body_file=$(mktemp)
+            {
+              echo "New post landed on \`main\`. Work through [\`docs/DISTRIBUTION-PLAYBOOK.md\`](docs/DISTRIBUTION-PLAYBOOK.md) — remember: posts are the credibility layer beneath \`/tracker/\` and \`/tools/prompt-caching-calculator/\`."
+              echo ""
+              echo "| | |"
+              echo "|---|---|"
+              echo "| Title | $post_title |"
+              echo "| Slug | \`$slug\` |"
+              echo "| Track | \`$track\` |"
+              echo "| Canonical URL | $canonical_url |"
+              if [ -n "$question" ]; then
+                echo "| Reader question | $question |"
+              fi
+              echo ""
+              echo "## Launch checklist"
+              echo ""
+              echo "- [ ] **1. Live & source check:** Confirm \`$canonical_url\` returns HTTP 200, spot-check numbers against primary sources, and check \`/og/$slug.png\`."
+              echo "- [ ] **2. Internal links:** Add \`$slug\` to any matching hub in \`site/src/data/topics.ts\` and link from 1–2 related existing posts."
+              echo "- [ ] **3. Asset cross-link:** Link this post to/from [\`/tracker/\`](https://janmejai.in/tracker/) (claim audit) or [\`/tools/prompt-caching-calculator/\`](https://janmejai.in/tools/prompt-caching-calculator/) where relevant."
+              echo "- [ ] **4. Daily cap check:** Confirm no other post has been syndicated today (**max 1 post/day**)."
+              echo "- [ ] **5. Canonical syndication — dev.to:** Cross-post with **Post options → Canonical URL** (or \`canonical_url\`) set to \`$canonical_url\`."
+              echo "- [ ] **6. Canonical syndication — Hashnode:** Cross-post with **Post Settings → Original Article URL** set to \`$canonical_url\`."
+              echo "- [ ] **7. Community placement (1 only this week):** $community_target"
+              echo "- [ ] **8. Comment window:** Stay active in the thread for the first 2 hours (human-written replies only)."
+              echo "- [ ] **9. AI-engine manual pass:** Test the reader question in ChatGPT, Perplexity, Gemini, and Claude; log tracked prompts in \`docs/geo-citations.csv\`."
+              echo "- [ ] **10. 7-day telemetry check:** Review Umami referrers (\`outbound_source_click\`, \`share_click\`), \`docs/telemetry/YYYY-MM-DD.md\`, and \`docs/geo-citations.csv\` before closing."
+            } > "$body_file"
+
+            gh issue create \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$issue_title" \
+              --body-file "$body_file"
+            rm -f "$body_file"
+          done <<< "$new_posts"
