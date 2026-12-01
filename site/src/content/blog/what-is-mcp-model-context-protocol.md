@@ -113,7 +113,7 @@ Because resources are read-only, hosts can safely stream them into model context
 MCP supports two standard transport protocols under JSON-RPC 2.0:
 
 - **Standard I/O (`stdio`)**: The client spawns the server as a local child process and communicates over `stdin` and `stdout`. This provides zero-network-latency local execution and avoids open network ports.
-- **Streamable HTTP / Server-Sent Events (SSE)**: For remote servers, microservices, or shared enterprise infrastructure. The client sends JSON-RPC commands via HTTP POST, and the server streams progress updates and responses over SSE connections.
+- **Streamable HTTP / Server-Sent Events (SSE)**: For remote servers, microservices, or shared enterprise infrastructure. The client sends JSON-RPC commands via HTTP POST, and the server streams progress updates and responses over SSE connections (for the session-removal changes in Streamable HTTP, see the [2026-07-28 stateless MCP migration guide](/blog/mcp-stateless-spec-2026-migration-guide/)).
 
 ## Decision Matrix: Direct Tool Calling vs MCP
 

@@ -62,7 +62,7 @@ While self-hosting costs stayed rigid, managed API economics dropped by an order
 
 ## The Fully Loaded TCO Ledger: 50M vs. 300M vs. 1.5B Tokens per Day
 
-Let us run the exact monthly ledger for a company running a 70B-class workload (75% input tokens, 25% output tokens, 50% prompt-cache hit rate on input) across three daily traffic tiers: **50M tokens/day** (1.5B/month), **300M tokens/day** (9B/month), and **1.5B tokens/day** (45B/month).
+Let us run the exact monthly ledger for a company running a 70B-class workload (75% input tokens, 25% output tokens, 50% prompt-cache hit rate on input; model custom hit rates in our [prompt caching savings calculator](/tools/prompt-caching-calculator/)) across three daily traffic tiers: **50M tokens/day** (1.5B/month), **300M tokens/day** (9B/month), and **1.5B tokens/day** (45B/month).
 
 We compare three real-world procurement options:
 

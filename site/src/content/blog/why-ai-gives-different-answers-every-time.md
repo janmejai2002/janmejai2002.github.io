@@ -41,7 +41,7 @@ A quick worked version. You type "The capital of France is". The model's ranked 
 
 ## Temperature, in one paragraph
 
-Temperature is the dial that sets how strictly the model sticks to its top-ranked candidate. Turn it up and the model is more willing to pick a lower-ranked option, which reads as more varied. Turn it down and it leans harder on the favourite. Set it to zero and, in most setups, the model is told to always take the single highest-scoring candidate — no sampling, no draw. This is often called "greedy" decoding.
+Temperature is the dial that sets how strictly the model sticks to its top-ranked candidate (see [how AI temperature works at zero](/blog/what-is-temperature-in-ai/)). Turn it up and the model is more willing to pick a lower-ranked option, which reads as more varied. Turn it down and it leans harder on the favourite. Set it to zero and, in most setups, the model is told to always take the single highest-scoring candidate — no sampling, no draw. This is often called "greedy" decoding.
 
 If the ranked list were the same every time, greedy decoding would give you the same answer every time. That is the assumption that breaks.
 

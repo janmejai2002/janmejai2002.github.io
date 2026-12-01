@@ -32,7 +32,7 @@ Dynamic tool schemas inflate 30-step Claude Sonnet 4.6 spend from $0.58 to $4.89
 
 ## The silent token tax inside production agent loops
 
-Why is my agent slower with dynamic tools, running 5x slower and costing 8x more after adding dynamic schemas? The cause is kv cache invalidation agents suffer when volatile state enters the prompt root.
+Why is my agent slower with dynamic tools, running 5x slower and costing 8x more after adding dynamic schemas? The cause is kv cache invalidation agents suffer when volatile state enters the prompt root (model the hit-rate impact in the [prompt caching break-even calculator](/tools/prompt-caching-calculator/)).
 
 Autonomous agents execute [20 to 50 sequential tool calls](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) per task, appending shell, database, or browser observations every turn while emitting 50 to 150 JSON tokens.
 

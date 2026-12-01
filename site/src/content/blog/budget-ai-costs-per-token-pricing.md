@@ -42,7 +42,7 @@ A token isn't a word. It's a chunk of text the model processes, and the rough co
 
 ## The worked example: 1,000 interactions, two ways
 
-Say you're running a support bot. Each interaction averages 1,000 input tokens (a system prompt, some context, the user's message) and 500 output tokens (the reply). Run 1,000 of these through Sonnet 5.
+Say you're running a support bot. Each interaction averages 1,000 input tokens (a system prompt, some context, the user's message) and 500 output tokens (the reply). Run 1,000 of these through Sonnet 5 (or model your own prefix split in the [prompt caching calculator](/tools/prompt-caching-calculator/)).
 
 **No caching.** Input: 1,000 interactions × 1,000 tokens = 1 million tokens × $2/MTok = $2. Output: 1,000 interactions × 500 tokens = 0.5 million tokens × $10/MTok = $5. Total: **$7** [uncached total calculation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
 

@@ -29,7 +29,7 @@ Across live demonstrations of Prime Agent, OpenJarvis, and YC's internal QM syst
 
 ## 1. The Core Argument in Three Sentences
 
-The AI industry treated model weights and pre-training perplexity as the primary drivers of benchmark performance, dismissing agent scaffolding as thin prompt engineering. Speakers at Y Combinator's Paper Club challenge this view by showing that giving a fixed model weight file a persistent IPython kernel, subagent messaging, and self-modifying state pushes ARC-AGI-3 accuracy from 30% to 95.5%. If this architectural pattern holds, applied AI teams will stop waiting for the next base model release and instead engineer Von Neumann agent harnesses with explicit memory tiers, hard token budgets, and centralized state stores.
+The AI industry treated model weights and pre-training perplexity as the primary drivers of benchmark performance, dismissing agent scaffolding as thin prompt engineering. Speakers at Y Combinator's Paper Club challenge this view by showing that giving a fixed model weight file a persistent IPython kernel, subagent messaging, and self-modifying state pushes ARC-AGI-3 accuracy from 30% to 95.5% (see the [ARC-AGI-3 harness claim audit](/tracker/claim/yc-arc-agi-3-harness-95-percent/)). If this architectural pattern holds, applied AI teams will stop waiting for the next base model release and instead engineer Von Neumann agent harnesses with explicit memory tiers, hard token budgets, and centralized state stores.
 
 ## 2. Five Timestamped Inflection Points
 

@@ -101,7 +101,7 @@ One number establishes that the questions are fair. A reader model with no memor
 <figcaption>LongMemEval-V2, Small tier. Purple is retrieval, teal is a coding agent over files. The paper's headline averages fold in the Medium tier, where every method loses a little ground.</figcaption>
 </figure>
 
-The Medium tier moves the numbers but not the ordering: retrieval-to-slice falls to 38.1%, AgentRunbook-R holds at 57.0%, and AgentRunbook-C lands at 70.1%. Average the tiers and you get the figures in the abstract: 48.5% for the strongest pure-retrieval baseline, 69.3% for the stock coding agent, 72.5% for the paper's own system.
+The Medium tier moves the numbers but not the ordering: retrieval-to-slice falls to 38.1%, AgentRunbook-R holds at 57.0%, and AgentRunbook-C lands at 70.1% (see the [LongMemEval-V2 tracker entry](/tracker/claim/agent-memory-filesystem/)). Average the tiers and you get the figures in the abstract: 48.5% for the strongest pure-retrieval baseline, 69.3% for the stock coding agent, 72.5% for the paper's own system.
 
 Twenty points does not come back from prompt tuning. Both systems are reading the same 25 million tokens and doing something structurally different with them.
 
