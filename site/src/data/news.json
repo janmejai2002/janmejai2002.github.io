@@ -1,5 +1,45 @@
 [
   {
+    "headline": "78% of Firms Trace Wrong AI Agent Answers to Missing Business Context",
+    "date": "2026-12-01",
+    "category": "Product Management",
+    "summary": "VentureBeat's survey of 97 organizations running AI agents on company data found 78% traced confident-but-wrong answers in the past six months to missing or inconsistent business context. Meanwhile, only 26% of 156 firms track measured financial ROI, 57% run GPUs at half capacity or less, and 40% saw annual software bills rise at least 10% from vendor AI surcharges.",
+    "angle": "A PM panel will ask how to build an enterprise context layer—authoritative data definitions, exception rules, and approval boundaries—before deploying autonomous agents. You should also explain why 40% of buyers face 10%+ software bill hikes and how hybrid model routing protects unit economics.",
+    "source": "https://venturebeat.com/infrastructure/ai-agents-make-the-strongest-case-yet-for-hybrid-cloud"
+  },
+  {
+    "headline": "Gartner: 54% of Firms Fund 2027 AI Spend via SG&A Headcount Cuts",
+    "date": "2026-12-01",
+    "category": "Consulting",
+    "summary": "Gartner's survey of 150 finance executives at $250 million-plus firms shows 54% plan to fund 2027 AI budget increases through SG&A headcount and cost cuts, while 46% use net-new funds. Although 92% are expanding AI spending and 70% expect SG&A reductions, Gartner warns premature cuts before workflows mature risk eroding returns as 51% forecast 2% to 5% top-line growth.",
+    "angle": "A consulting panel will ask how to advise a CFO who demands a 12-month AI payback by cutting SG&A headcount upfront when top-line growth sits at 2% to 5%. Be ready to sequence workforce transitions after workflow maturity so institutional knowledge is not lost mid-rollout.",
+    "source": "https://www.gartner.com/en/newsroom/press-releases/2026-11-30-gartner-says-enterprises-risk-undermining"
+  },
+  {
+    "headline": "India October Industrial Output Jumps 13.2% on 14.3% Factory Growth",
+    "date": "2026-12-01",
+    "category": "Operations",
+    "summary": "India's Index of Industrial Production grew 13.2% year over year in October, up from 6.7% in September, as manufacturing expanded 14.3% and electricity and gas jumped 21%. All 23 manufacturing groups posted gains—led by electrical equipment at 30.8%, motor vehicles at 25.2%, and capital goods at 22.5%—lifting April-October growth to 7.6% from 3.7% a year earlier.",
+    "angle": "An IIM or XLRI operations panel will ask why a 22.5% surge in capital goods and 30.8% jump in electrical equipment signals private capex expansion instead of only festive inventory stocking. Expect questions on how manufacturers manage raw-material bottlenecks when mining output contracts 0.6%.",
+    "source": "https://www.aninews.in/news/business/indias-industrial-output-growth-accelerates-to-132-in-october-manufacturing-expands-14320261130162809/"
+  },
+  {
+    "headline": "SBI Research Predicts 50 bps RBI Rate Hike in December at 6% CPI",
+    "date": "2026-12-01",
+    "category": "Finance",
+    "summary": "SBI Research forecasts a 50-basis-point RBI rate hike at the December policy meeting after inflation reached 6%, calling a 25-basis-point move an outlier despite strong Q2 GDP growth. It assigns a 70% probability to a neutral stance shift in FY28 and warns a jumbo hike could lift bond yields while tightening EBLR credit for retail and MSME borrowers.",
+    "angle": "An IIM finance panel will ask how a 50 bps repo rate hike transmits immediately through External Benchmark Lending Rates (EBLR) to MSME borrowers compared with MCLR-linked corporate loans. Be ready to explain why an unexpected jumbo hike can attract debt FIIs while pressuring equity valuations.",
+    "source": "https://cfo.economictimes.indiatimes.com/news/policy/rbi-likely-to-raise-rates-by-50-bps-in-december-policy-sbi-research/136279931"
+  },
+  {
+    "headline": "US Cyber Monday Online Spend Forecast at $15.7B as AI Guides Deals",
+    "date": "2026-12-01",
+    "category": "Marketing",
+    "summary": "Adobe projects US Cyber Monday online sales will reach $15.2 billion to $15.7 billion, up 7% to 10% year over year, following $7 billion on Thanksgiving and $13.1 billion on Black Friday. Higher prices account for roughly half of total holiday sales growth, while shoppers use AI agents to compare deals and make fewer, higher-value store trips.",
+    "angle": "An IIM marketing panel will ask how consumer brands separate real volume growth from inflation when higher prices drive half of retail sales gains. Expect follow-ups on how AI shopping agents compress brand loyalty by turning gift discovery into automated price comparison.",
+    "source": "https://www.sfgate.com/business/article/cyber-monday-could-set-a-daily-online-spending-22555933.php"
+  },
+  {
     "headline": "70% of India's $15B Urban Freight Stays Offline Over 80% Low Trust",
     "date": "2026-11-30",
     "category": "Operations",
