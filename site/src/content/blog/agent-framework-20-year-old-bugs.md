@@ -54,7 +54,7 @@ LangGraph's checkpointer chain is the server-side version of the same move. An a
 
 ## The CVE table
 
-Every row has a fixed release. Versions shown are the first safe ones.
+Every row has a fixed release. Versions shown are the first safe ones (see the [Check Point agent CVE tracker entry](/tracker/claim/check-point-agent-framework-cves/)).
 
 | Framework | CVE | Class | CVSS | Fixed in |
 | --- | --- | --- | --- | --- |

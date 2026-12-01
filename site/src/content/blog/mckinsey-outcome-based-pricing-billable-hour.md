@@ -38,7 +38,7 @@ McKinsey's answer is to stop charging for the week and start charging for the re
 
 ## What was actually disclosed, and what was just rewritten
 
-The number doing the rounds is that about a quarter of McKinsey's global fees now come from outcome-based pricing. It is real, and the firm has said it on the record. Michael Birshan, a McKinsey managing partner, put it plainly: "We're doing more performance-based arrangements with our clients." A related figure from the same reporting: straight strategy advice is now under 20% of what the firm does.
+The number doing the rounds is that about a quarter of McKinsey's global fees now come from outcome-based pricing (see the [tracked McKinsey pricing claim](/tracker/claim/mckinsey-25-percent-outcome-based-fees/)). It is real, and the firm has said it on the record. Michael Birshan, a McKinsey managing partner, put it plainly: "We're doing more performance-based arrangements with our clients." A related figure from the same reporting: straight strategy advice is now under 20% of what the firm does.
 
 Two things the rewrites tend to skip. First, outcomes pricing did not start with AI. McKinsey has offered it for years; what changed is that AI transformation work suits it, because the client can point to a number that moved. Second, the pricing shift has a payroll consequence the firm is handling internally. Because an outcome fee is paid later and is less certain than a billed scope, revenue got lumpier, and McKinsey is shifting a larger share of partner pay from cash into equity under an overhaul the Financial Times reported under the codename Project Acorn.
 

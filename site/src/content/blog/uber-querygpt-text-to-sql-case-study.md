@@ -65,7 +65,7 @@ The numbers Uber published, in its own words:
 - **Time to author.** "Each query can take around 10 minutes to author." QueryGPT can "generate reliable queries in just about 3 minutes."
 - **Adoption.** "With our limited release to some teams in Operations and Support, we are averaging about 300 daily active users, with about 78% saying that the generated queries have reduced the amount of time they would've spent writing it from scratch."
 
-That is the complete set of outcome metrics in the post. There is no published accuracy rate, no execution-success percentage, no latency figure, and no stated time window for the daily-active-user average. The evaluation framework is described in detail; not one score from it is reported.
+That is the complete set of outcome metrics in the post (see the [audited QueryGPT claim record](/tracker/claim/uber-querygpt-140k-hours-unsupported/)). There is no published accuracy rate, no execution-success percentage, no latency figure, and no stated time window for the daily-active-user average. The evaluation framework is described in detail; not one score from it is reported.
 
 ## How much of Uber's claim should you believe?
 

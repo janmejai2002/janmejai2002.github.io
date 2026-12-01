@@ -34,7 +34,7 @@ It is a real finding from a real study. It also does not say what almost everyon
 
 ## What did the study actually measure?
 
-The source is [*The GenAI Divide: State of AI in Business 2025*](https://www.aigl.blog/state-of-ai-in-business-2025/), from MIT's Project NANDA. The methodology is not exotic: analysis of more than 300 public AI deployments, 52 structured executive interviews, and a survey of 153 leaders.
+The source is [*The GenAI Divide: State of AI in Business 2025*](https://www.aigl.blog/state-of-ai-in-business-2025/), from MIT's Project NANDA (see the [MIT Project NANDA claim record](/tracker/claim/the-95-percent-number/)). The methodology is not exotic: analysis of more than 300 public AI deployments, 52 structured executive interviews, and a survey of 153 leaders.
 
 The headline finding is that 95% of those pilots produced **no measurable profit-and-loss return** within roughly six months of deployment.
 

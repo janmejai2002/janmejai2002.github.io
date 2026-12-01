@@ -49,7 +49,7 @@ For sizing your own prompts: Anthropic's glossary states that [a token is roughl
 
 Here's the math that matters, expressed in multiples of the base input price, using Anthropic's 5-minute cache:
 
-- Call 1 (write): 1.25x
+- Call 1 (write): 1.25x (test your own numbers in the [interactive prompt caching calculator](/tools/prompt-caching-calculator/))
 - Call 2 (read): 0.1x
 - Total for 2 calls: 1.35x
 

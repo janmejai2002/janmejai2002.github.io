@@ -59,7 +59,7 @@ One governance detail is worth flagging. CBA classifies AI as a "material risk" 
 
 As reported, with the wording intact:
 
-- **"Reduce customer fraud losses by over 20% in the first half of 2026 financial year compared to the first half of 2025 financial year"**, meaning July to December 2025 against the same months a year earlier. CBA says the payment screening and daily alerts "played a crucial role."
+- **"Reduce customer fraud losses by over 20% in the first half of 2026 financial year compared to the first half of 2025 financial year"**, meaning July to December 2025 against the same months a year earlier. CBA says the payment screening and daily alerts "played a crucial role" (see the [Commonwealth Bank fraud claim entry](/tracker/claim/commonwealth-bank-fraud-losses-attribution/)).
 - CNP model: **"alert accuracy has increased, on average, by over 14%"** and **"reduce potential financial losses by approximately $29 million"** across calendar 2025.
 - NameCheck: **"preventing scam payments worth more than an estimated $40 million"** and **"stopped over $370 million in mistaken payments in the year to June 2024."** By July 2025, a cumulative **"$650 million in prevented scams and mistaken payments."**
 - **"Over two years, CommBank has seen customer losses from scams drop by 70 per cent"**, stated July 2025.

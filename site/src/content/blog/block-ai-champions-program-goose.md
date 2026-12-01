@@ -49,7 +49,7 @@ Deliberately, Block didn't standardize on one tool early. Champions used Claude 
 
 ## What does Block claim it achieved?
 
-Three months after the champions program launched, Block's engineering blog reported AI-authored code up 69%, self-reported time savings up 37%, and automated PRs up 21x, measured across the champions' repos against their pre-program baseline.
+Three months after the champions program launched, Block's engineering blog reported AI-authored code up 69%, self-reported time savings up 37%, and automated PRs up 21x, measured across the champions' repos against their pre-program baseline (see the [Block Champions evidence entry](/tracker/claim/block-ai-champions-code-69-percent/)).
 
 Separately, on Goose more broadly, Prasanna told Sequoia's Training Data podcast that engaged engineers were saving 8 to 10 hours a week, that Block tracks "manual hours saved by AI" company-wide with a 25% target by year-end, and that in legacy codebases, engineers who'd adopted the tool were generating 30 to 40% of their code through it.
 
