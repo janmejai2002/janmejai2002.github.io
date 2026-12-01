@@ -33,11 +33,20 @@ Derived exports in `site/src/data/agent-tracker.ts`:
 Never ship a tracker claim without a **checkable primary or named source URL**. If a post's `## Sources` section cites a primary filing or survey only via a secondary report, use the exact URL cited in `## Sources` (never invent a URL) and state the citation chain in `evidence`.
 
 1. **Backing post slug (`article`)**: Confirm `site/src/content/blog/<slug>.md` exists and is published (`draft` is not `true`).
-2. **Primary source URL (`sources`)**: Copy one or more checkable `https://` URLs directly from that post's `## Sources` section.
+2. **Primary source URL (`sources`)**: Copy one or more checkable `http(s)://` URLs verbatim directly from that post's `## Sources` section (never invent, guess, shorten, or alter a URL). If `## Sources` is missing or contains only bare domain homepages rather than specific supporting links, skip the claim until the post's `## Sources` section is fixed.
 3. **Stable ID (`id`)**: Choose a unique, descriptive kebab-case identifier (`^[a-z0-9-]+$`) and never rename it once published (it is the permalink).
 4. **Verdict & status (`status`, `verdict`)**: Pick one of the five `ClaimStatus` enum values (`holds`, `partly`, `walked back`, `unsupported`, `mechanism open`) and pair it with a specific human-readable `verdict`.
 5. **Reviewed date (`reviewed`)**: Set today's ISO date (`YYYY-MM-DD`). `LAST_REVIEWED` updates automatically.
 6. **Verify locally**: Run `npm --prefix site run build`, `npm --prefix site run check:html`, and `node site/scripts/check-schema.mjs` from the repository root.
+
+## Coverage Notes (2026-12-01)
+
+`CLAIMS` holds **45** audited entries (`18` baseline + `27` added from `docs/research/2026-12-claim-candidates.md`).
+
+- **Already covered before expansion (11 of 40 candidates):** `#2`, `#5`, `#6`, `#8`, `#9`, `#10`, `#17`, `#19`, `#21`, `#23`, and `#37` (the 10 featured entries plus `block-ai-champions-code-69-percent`).
+- **Skipped pending `## Sources` fixes (2 of 40 candidates):**
+  - `#13` (`salesforce-agentforce-autopsy`): `## Sources` lists only bare domain homepages (`https://investors.salesforce.com/`, `https://www.salesforceben.com`, `https://www.oliv.ai`) for the deflection, pricing, and TCO numbers, alongside architecture links that do not verify the 60% deflection or USD 2/conversation claim.
+  - `#15` (`shopify-sidekick-task-experts-autopsy`): The post has no `## Sources` section (its Shopify Engineering references appear only as inline links in the TL;DR).
 
 ## Citation Format
 
