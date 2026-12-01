@@ -1,0 +1,58 @@
+{
+  "generated": "2026-12-01T06:14:27.604Z",
+  "model": "gemini-3.8-flash",
+  "total": 3,
+  "counts": {
+    "supported": 0,
+    "drifted": 3,
+    "unverifiable": 0,
+    "source_missing": 0
+  },
+  "claims": [
+    {
+      "id": "gitlab-duo-crr-walked-back",
+      "who": "GitLab",
+      "verdict": "drifted",
+      "evidence": "\"...CRR as of the end of Q1 FY27 (for the quarter ended April 30, 2026) would have been closer to $15 million, versus the “nearly $20 million” figure discussed on its Q1 earnings call.\"",
+      "checked_at": "2026-12-01",
+      "sources_checked": [
+        "https://www.stocktitan.net/sec-filings/GTLB/8-k-gitlab-inc-reports-material-event-e7c846f2be54.html",
+        "https://www.saasvaluation.io/company/gitlab/earnings/q1-fy2027",
+        "https://docs.gitlab.com/subscriptions/gitlab_credits/"
+      ],
+      "grounding_hosts": [
+        "www.stocktitan.net"
+      ]
+    },
+    {
+      "id": "uber-querygpt-140k-hours-unsupported",
+      "who": "Uber",
+      "verdict": "drifted",
+      "evidence": "Uber's primary source only states that \"each query can take around 10 minutes to author\" and QueryGPT can \"generate reliable queries in just about 3 minutes,\" never stating 70% or 140,000 engineer-hours.",
+      "checked_at": "2026-12-01",
+      "sources_checked": [
+        "https://www.uber.com/en-CA/blog/query-gpt/",
+        "https://medium.com/wrenai/how-uber-is-saving-140-000-hours-each-month-using-text-to-sql-and-how-you-can-harness-the-same-fb4818ae4ea3"
+      ],
+      "grounding_hosts": [
+        "www.uber.com"
+      ]
+    },
+    {
+      "id": "big-four-graduate-hiring-cuts-ai",
+      "who": "Big Four",
+      "verdict": "drifted",
+      "evidence": "\"EY trimmed its graduate hiring by 11% (1,800 to 1,600), while PwC cut its entry-level scheme by 6% (1,600 to 1,500).\"",
+      "checked_at": "2026-12-01",
+      "sources_checked": [
+        "https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks",
+        "https://www.varsity.co.uk/features/30269",
+        "https://www.bbc.com/news/articles/cm272510e6jo",
+        "https://www.cnbc.com/2025/10/19/firms-are-blaming-ai-for-job-cuts-critics-say-its-a-good-excuse.html"
+      ],
+      "grounding_hosts": [
+        "www.scottishfinancialnews.com"
+      ]
+    }
+  ]
+}
