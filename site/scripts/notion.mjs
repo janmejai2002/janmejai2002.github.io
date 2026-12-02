@@ -11,7 +11,8 @@
  *   node scripts/notion.mjs covered "text to look for"
  *   node scripts/notion.mjs get <page-id> [--json]
  *   node scripts/notion.mjs set-status <page-id> "Draft Ready" [--commit]
- *   node scripts/notion.mjs set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--commit]
+ *   node scripts/notion.mjs set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--regen] [--commit]
+ *   node scripts/notion.mjs regen <page-id> [--commit]
  *   node scripts/notion.mjs file-idea --track Technical --title "..." --question "..." [--pitch-file p.md] [--keywords "a, b, c"] [--commit]
  *   node scripts/notion.mjs promote <radar-idea-id> [--commit]
  *
@@ -22,8 +23,8 @@
  * track. set-status refuses it outright, and set-copy never touches Draft
  * Status (and refuses Approved / approval-state rows).
  */
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   api,
@@ -172,10 +173,10 @@ async function cmdSetStatus() {
   console.log(`Draft Status = "${status}" set on ${id}.`);
 }
 
-const SET_COPY_FLAGS = new Set(['--title', '--meta', '--question', '--commit', '--help', '-h', '--json']);
+const SET_COPY_FLAGS = new Set(['--title', '--meta', '--question', '--commit', '--regen', '--help', '-h', '--json']);
 
 export function parseSetCopyArgs(args) {
-  const usage = 'Usage: notion.mjs set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--commit]';
+  const usage = 'Usage: notion.mjs set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--regen] [--commit]';
   const id = args[0];
   if (!id || id.startsWith('--')) throw new Error(usage);
 
@@ -184,6 +185,10 @@ export function parseSetCopyArgs(args) {
     const arg = args[i];
     if (arg === '--commit') {
       out.commit = true;
+      continue;
+    }
+    if (arg === '--regen') {
+      out.regen = true;
       continue;
     }
     let flag = arg;
@@ -253,9 +258,161 @@ const defaultCopyClient = {
   patchBlock: (id, body) => patchBlock(id, body),
 };
 
-export async function setCopy(input, { client = defaultCopyClient, log = console.log } = {}) {
+const DEFAULT_BLOG_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'content', 'blog');
+const yamlValue = (s) => `'${String(s).replace(/'/g, "''")}'`;
+
+export function updateFrontmatterCopy(markdown, { title, meta, question }) {
+  validateCopyCaps({ title, meta, question });
+  const match = markdown.match(/^(---\r?\n)([\s\S]*?)(\r?\n---(?:\r?\n|$))/);
+  if (!match) {
+    throw new Error('Cannot regenerate markdown: missing YAML frontmatter block.');
+  }
+  const [, open, rawFm, close] = match;
+  const eol = open.includes('\r\n') ? '\r\n' : '\n';
+  const lines = rawFm.split(/\r?\n/);
+  const updatedFields = [];
+
+  const upsertLine = (key, value, afterKey = null) => {
+    const nextLine = `${key}: ${yamlValue(value)}`;
+    const idx = lines.findIndex((l) => new RegExp(`^${key}:\\s*`).test(l));
+    if (idx >= 0) {
+      if (lines[idx] !== nextLine) {
+        lines[idx] = nextLine;
+        updatedFields.push(key);
+      }
+      return;
+    }
+    if (afterKey) {
+      const afterIdx = lines.findIndex((l) => new RegExp(`^${afterKey}:\\s*`).test(l));
+      if (afterIdx >= 0) {
+        lines.splice(afterIdx + 1, 0, nextLine);
+        updatedFields.push(key);
+        return;
+      }
+    }
+    lines.push(nextLine);
+    updatedFields.push(key);
+  };
+
+  if (title !== undefined) upsertLine('title', title);
+  if (meta !== undefined) upsertLine('description', meta, 'title');
+  if (question !== undefined) upsertLine('question', question, 'track');
+
+  const body = markdown.slice(match[0].length);
+  return {
+    content: open + lines.join(eol) + close + body,
+    updatedFields,
+  };
+}
+
+export function findArticleFile(blogDir, id, slug = null) {
+  if (!existsSync(blogDir)) return null;
+  const normalizedId = String(id).replace(/-/g, '').toLowerCase();
+  const entries = readdirSync(blogDir).filter((f) => f.endsWith('.md'));
+  for (const file of entries) {
+    const fullPath = join(blogDir, file);
+    const content = readFileSync(fullPath, 'utf8');
+    const m = content.match(/^notionId:\s*'?([\w-]+)'?/m);
+    if (m && m[1].replace(/-/g, '').toLowerCase() === normalizedId) {
+      return fullPath;
+    }
+  }
+  if (slug) {
+    const cleanSlug = slug.replace(/^\/+|\/+$/g, '').trim();
+    const bySlug = join(blogDir, `${cleanSlug}.md`);
+    if (existsSync(bySlug)) return bySlug;
+  }
+  return null;
+}
+
+export function regenMarkdown({
+  id,
+  slug = null,
+  title,
+  meta,
+  question,
+  blogDir = DEFAULT_BLOG_DIR,
+  commit = false,
+  log = console.log,
+}) {
+  validateCopyCaps({ title, meta, question });
+  const filePath = findArticleFile(blogDir, id, slug);
+  if (!filePath) {
+    throw new Error(
+      `No published markdown found for ${id}${slug ? ` (${slug})` : ''} in ${blogDir}.`
+    );
+  }
+  const current = readFileSync(filePath, 'utf8');
+  const { content, updatedFields } = updateFrontmatterCopy(current, { title, meta, question });
+  if (!commit) {
+    log(
+      updatedFields.length
+        ? `[dry run] would regenerate ${filePath} [${updatedFields.join(', ')}].`
+        : `[dry run] ${filePath} already matches Notion copy.`
+    );
+    return { dryRun: true, filePath, updatedFields, content };
+  }
+  writeFileSync(filePath, content, 'utf8');
+  log(
+    updatedFields.length
+      ? `Regenerated ${filePath} [${updatedFields.join(', ')}].`
+      : `${filePath} already matches Notion copy.`
+  );
+  return { dryRun: false, filePath, updatedFields, content };
+}
+
+export async function regenArticle(
+  input,
+  { client = defaultCopyClient, blogDir = DEFAULT_BLOG_DIR, log = console.log } = {}
+) {
+  let id;
+  let commitFlag = false;
+  if (Array.isArray(input)) {
+    const usage = 'Usage: notion.mjs regen <page-id> [--commit]';
+    id = input[0];
+    if (!id || id.startsWith('--')) throw new Error(usage);
+    for (const arg of input.slice(1)) {
+      if (arg === '--commit') commitFlag = true;
+      else throw new Error(`Unknown argument for regen: ${arg}. ${usage}`);
+    }
+  } else {
+    id = input?.id;
+    commitFlag = Boolean(input?.commit);
+    if (!id) throw new Error('Usage: notion.mjs regen <page-id> [--commit]');
+  }
+
+  const page = await client.getPage(id);
+  const props = page?.properties ?? {};
+  const title = titleOf(page) || undefined;
+  const question = rich(props, 'Reader Question') || undefined;
+
+  const topBlocks = await client.getBlocks(id);
+  const childCache = new Map();
+  const getChildren = async (blockId) => {
+    if (!childCache.has(blockId)) childCache.set(blockId, await client.getBlocks(blockId));
+    return childCache.get(blockId);
+  };
+  const { header } = await parseHeader(topBlocks, getChildren);
+  const slug = header?.slug ? header.slug.replace(/^\/+|\/+$/g, '').trim() : null;
+  const meta = header?.description || undefined;
+
+  const result = regenMarkdown({
+    id,
+    slug,
+    title,
+    meta,
+    question,
+    blogDir,
+    commit: commitFlag,
+    log,
+  });
+  log(`Next: node site/scripts/publish-article.mjs --check ${id}`);
+  return { ...result, id, slug };
+}
+
+export async function setCopy(input, { client = defaultCopyClient, blogDir = DEFAULT_BLOG_DIR, log = console.log } = {}) {
   const opts = Array.isArray(input) ? parseSetCopyArgs(input) : { ...input };
-  const { id, title, meta, question, commit = false } = opts;
+  const { id, title, meta, question, commit = false, regen = false } = opts;
   if (!id) throw new Error('Usage: notion.mjs set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--commit]');
   if (title === undefined && meta === undefined && question === undefined) {
     throw new Error('Provide at least one of --title, --meta, or --question.');
@@ -357,8 +514,21 @@ export async function setCopy(input, { client = defaultCopyClient, log = console
         `  [${prefix}] ${c.field}: ${JSON.stringify(c.current)} (${c.current.length}/${c.cap}) -> ${JSON.stringify(c.proposed)} (${c.proposed.length}/${c.cap})`
       );
     }
+    const regenResult = regen
+      ? regenMarkdown({ id, slug, title, meta, question, blogDir, commit: false, log })
+      : null;
     log('Re-run with --commit to apply.');
-    return { dryRun: true, id, prefix, slug, draftStatus: draftStatus ?? null, changes, propertiesPatch, blockPatch };
+    return {
+      dryRun: true,
+      id,
+      prefix,
+      slug,
+      draftStatus: draftStatus ?? null,
+      changes,
+      propertiesPatch,
+      blockPatch,
+      ...(regenResult ? { regen: regenResult } : {}),
+    };
   }
 
   if (Object.keys(propertiesPatch).length > 0) {
@@ -373,12 +543,38 @@ export async function setCopy(input, { client = defaultCopyClient, log = console
     const where = c.blockId ? ` (block ${c.blockId})` : '';
     log(`  ${c.field}: ${JSON.stringify(c.current)} -> ${JSON.stringify(c.proposed)}${where}`);
   }
-  return { dryRun: false, id, prefix, slug, draftStatus: draftStatus ?? null, changes, propertiesPatch, blockPatch };
+  const regenResult = regen
+    ? regenMarkdown({ id, slug, title, meta, question, blogDir, commit: true, log })
+    : null;
+  log('Next:');
+  log(`  node site/scripts/publish-article.mjs --check ${id}`);
+  if (!regen) {
+    log(`  node site/scripts/notion.mjs regen ${id} --commit`);
+  }
+  return {
+    dryRun: false,
+    id,
+    prefix,
+    slug,
+    draftStatus: draftStatus ?? null,
+    changes,
+    propertiesPatch,
+    blockPatch,
+    ...(regenResult ? { regen: regenResult } : {}),
+  };
 }
 
 async function cmdSetCopy() {
   try {
     await setCopy(argv.slice(1));
+  } catch (err) {
+    die(err.message);
+  }
+}
+
+async function cmdRegen() {
+  try {
+    await regenArticle(argv.slice(1));
   } catch (err) {
     die(err.message);
   }
@@ -468,12 +664,13 @@ async function cmdPromote() {
 export const USAGE = [
   'Usage: node scripts/notion.mjs <verb> [options]',
   '',
-  'Verbs: radar | covered | get | set-status | set-copy | file-idea | promote',
+  'Verbs: radar | covered | get | set-status | set-copy | regen | file-idea | promote',
   '  radar [--unrated] [--track Technical] [--json]',
   '  covered "text to look for"',
   '  get <page-id> [--json]',
   '  set-status <page-id> "Draft Ready" [--commit]',
-  '  set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--commit]',
+  '  set-copy <page-id> --title "..." [--meta "..."] [--question "..."] [--regen] [--commit]',
+  '  regen <page-id> [--commit]',
   '  file-idea --track Technical --title "..." --question "..." [--pitch-file p.md] [--keywords "a, b, c"] [--commit]',
   '  promote <radar-idea-id> [--commit]',
   '',
@@ -486,6 +683,7 @@ const table = {
   get: cmdGet,
   'set-status': cmdSetStatus,
   'set-copy': cmdSetCopy,
+  regen: cmdRegen,
   'file-idea': cmdFileIdea,
   promote: cmdPromote,
 };

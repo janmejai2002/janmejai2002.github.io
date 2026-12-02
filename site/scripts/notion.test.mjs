@@ -8,7 +8,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { dirname, resolve } from 'node:path';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { replaceMetaLineInRichText } from './lib/notion.mjs';
@@ -19,6 +21,8 @@ import {
   validateCopyCaps,
   assertCopyEditableStatus,
   setCopy,
+  updateFrontmatterCopy,
+  regenArticle,
 } from './notion.mjs';
 import { CAPS } from '../harness/registry.mjs';
 
@@ -536,13 +540,157 @@ test('setCopy never logs NOTION_TOKEN in output or errors, and --help lists set-
   }
 
   assert.match(USAGE, /\bset-copy\b/);
+  assert.match(USAGE, /\bregen\b/);
   const helpOut = execFileSync(process.execPath, [resolve(HERE, 'notion.mjs'), '--help'], {
     encoding: 'utf8',
     env: { ...process.env, NOTION_TOKEN: '' },
   });
   assert.match(helpOut, /\bset-copy\b/);
+  assert.match(helpOut, /\bregen\b/);
   assert.match(helpOut, /--title/);
   assert.match(helpOut, /--meta/);
   assert.match(helpOut, /--question/);
+  assert.match(helpOut, /--regen/);
   assert.match(helpOut, /--commit/);
+});
+
+// ── Single-slug markdown regeneration & publish-article --check instructions ──
+
+test('updateFrontmatterCopy: updates copy fields, escapes quotes, inserts question, preserves body', () => {
+  const original = [
+    '---',
+    "title: 'Old Title'",
+    "description: 'Old description.'",
+    'pubDate: 2026-08-28',
+    'track: technical',
+    "readingTime: '5 min read'",
+    "notionId: 'page-123'",
+    '---',
+    '',
+    '## Executive TL;DR',
+    '',
+    'Body stays byte-for-byte identical.',
+    '',
+  ].join('\n');
+
+  const { content, updatedFields } = updateFrontmatterCopy(original, {
+    title: "Builder's Guide to QueryGPT",
+    meta: 'Updated meta description.',
+    question: 'How does QueryGPT pick tables?',
+  });
+
+  assert.deepEqual(updatedFields, ['title', 'description', 'question']);
+  assert.equal(
+    content,
+    [
+      '---',
+      "title: 'Builder''s Guide to QueryGPT'",
+      "description: 'Updated meta description.'",
+      'pubDate: 2026-08-28',
+      'track: technical',
+      "question: 'How does QueryGPT pick tables?'",
+      "readingTime: '5 min read'",
+      "notionId: 'page-123'",
+      '---',
+      '',
+      '## Executive TL;DR',
+      '',
+      'Body stays byte-for-byte identical.',
+      '',
+    ].join('\n')
+  );
+});
+
+test('setCopy --regen and regenArticle: dry-run writes nothing, --commit regenerates single slug and prints --check hook', async () => {
+  const tempBlog = mkdtempSync(join(tmpdir(), 'waibi-regen-'));
+  try {
+    const targetPath = join(tempBlog, 'uber-querygpt.md');
+    const otherPath = join(tempBlog, 'other-post.md');
+    const initialMd = [
+      '---',
+      "title: 'Old Title'",
+      "description: 'Old meta.'",
+      'pubDate: 2026-08-28',
+      'track: technical',
+      "question: 'Old question?'",
+      "notionId: 'page-123'",
+      '---',
+      '',
+      'Article body unchanged.',
+      '',
+    ].join('\n');
+    const otherMd = "---\ntitle: 'Other'\nnotionId: 'page-999'\n---\n\nOther body.\n";
+    writeFileSync(targetPath, initialMd, 'utf8');
+    writeFileSync(otherPath, otherMd, 'utf8');
+
+    const { client, calls } = makeFakeNotion({
+      title: 'Old Title',
+      draftStatus: 'Published',
+      question: 'Old question?',
+      blocksById: standardBlocks({ meta: 'Old meta.', slug: 'uber-querygpt' }),
+    });
+
+    // 1. Dry-run with --regen writes neither Notion nor disk
+    const dryLogs = [];
+    const dryRes = await setCopy(
+      ['page-123', '--title', 'New Crisp Title', '--meta', 'New crisp meta.', '--regen'],
+      { client, blogDir: tempBlog, log: (m) => dryLogs.push(m) }
+    );
+    assert.equal(dryRes.dryRun, true);
+    assert.equal(dryRes.regen.dryRun, true);
+    assert.equal(calls.patchPage.length, 0);
+    assert.equal(calls.patchBlock.length, 0);
+    assert.equal(readFileSync(targetPath, 'utf8'), initialMd);
+
+    // 2. --commit with --regen updates Notion and regenerates only targetPath
+    const commitLogs = [];
+    const commitRes = await setCopy(
+      ['page-123', '--title', 'New Crisp Title', '--meta', 'New crisp meta.', '--regen', '--commit'],
+      { client, blogDir: tempBlog, log: (m) => commitLogs.push(m) }
+    );
+    assert.equal(commitRes.dryRun, false);
+    assert.equal(commitRes.regen.dryRun, false);
+    assert.match(commitLogs.join('\n'), /publish-article\.mjs --check page-123/);
+
+    const afterRegen = readFileSync(targetPath, 'utf8');
+    assert.match(afterRegen, /^title: 'New Crisp Title'$/m);
+    assert.match(afterRegen, /^description: 'New crisp meta\.'$/m);
+    assert.match(afterRegen, /^Article body unchanged\.$/m);
+    assert.equal(readFileSync(otherPath, 'utf8'), otherMd);
+
+    // 3. Standalone regenArticle dry-run and --commit from Notion state
+    const { client: client2 } = makeFakeNotion({
+      title: 'Standalone Regen Title',
+      draftStatus: 'Published',
+      question: 'Standalone question?',
+      blocksById: standardBlocks({ meta: 'Standalone meta.', slug: 'uber-querygpt' }),
+    });
+    const regenDry = await regenArticle(['page-123'], { client: client2, blogDir: tempBlog, log: () => {} });
+    assert.equal(regenDry.dryRun, true);
+    assert.match(readFileSync(targetPath, 'utf8'), /^title: 'New Crisp Title'$/m);
+
+    const regenLogs = [];
+    const regenCommit = await regenArticle(['page-123', '--commit'], {
+      client: client2,
+      blogDir: tempBlog,
+      log: (m) => regenLogs.push(m),
+    });
+    assert.equal(regenCommit.dryRun, false);
+    assert.match(regenLogs.join('\n'), /publish-article\.mjs --check page-123/);
+    assert.match(readFileSync(targetPath, 'utf8'), /^title: 'Standalone Regen Title'$/m);
+    assert.match(readFileSync(targetPath, 'utf8'), /^description: 'Standalone meta\.'$/m);
+    assert.match(readFileSync(targetPath, 'utf8'), /^question: 'Standalone question\?'$/m);
+
+    // 4. Missing markdown throws clearly
+    await assert.rejects(
+      () => regenArticle(['page-missing', '--commit'], {
+        client: makeFakeNotion({ pageId: 'page-missing', blocksById: standardBlocks({ pageId: 'page-missing', slug: 'missing-slug' }) }).client,
+        blogDir: tempBlog,
+        log: () => {},
+      }),
+      /No published markdown found/
+    );
+  } finally {
+    rmSync(tempBlog, { recursive: true, force: true });
+  }
 });
