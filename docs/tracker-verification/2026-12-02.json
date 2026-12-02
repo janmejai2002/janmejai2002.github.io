@@ -1,0 +1,581 @@
+{
+  "generated": "2026-12-02T01:28:46.341Z",
+  "model": "gemini-3.8-flash",
+  "total": 45,
+  "counts": {
+    "supported": 42,
+    "drifted": 2,
+    "unverifiable": 1,
+    "source_missing": 0
+  },
+  "claims": [
+    {
+      "id": "gitlab-duo-crr-walked-back",
+      "who": "GitLab",
+      "verdict": "supported",
+      "evidence": "\"Adjusting for these incentives, CRR as of the end of Q1 FY27 would have been closer to $15 million compared to the \"nearly $20 million\" discussed on the earnings call.\" — GitLab's Form 8-K confirms that its Q1 FY27 Consumption Run Rate was revised downward to closer to $15 mi...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.stocktitan.net/sec-filings/GTLB/8-k-gitlab-inc-reports-material-event-e7c846f2be54.html",
+        "https://www.saasvaluation.io/company/gitlab/earnings/q1-fy2027",
+        "https://docs.gitlab.com/subscriptions/gitlab_credits/"
+      ],
+      "grounding_hosts": [
+        "www.stocktitan.net"
+      ]
+    },
+    {
+      "id": "uber-querygpt-140k-hours-unsupported",
+      "who": "Uber",
+      "verdict": "supported",
+      "evidence": "\"Given that each query can take around 10 minutes to author, the introduction of QueryGPT, which can automate this process and generate reliable queries in just about 3 minutes, represents a major productivity gain.\" — The primary source mentions reducing query authoring time ...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.uber.com/en-CA/blog/query-gpt/",
+        "https://medium.com/wrenai/how-uber-is-saving-140-000-hours-each-month-using-text-to-sql-and-how-you-can-harness-the-same-fb4818ae4ea3"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "big-four-graduate-hiring-cuts-ai",
+      "who": "Big Four",
+      "verdict": "supported",
+      "evidence": "\"However, global chairman Mohamed Kande said AI was not behind recent job cuts at the firm, adding that the company actually needed to hire hundreds of new AI engineers but was struggling to find them.\" — The cited sources do not substantiate that AI caused the graduate intake...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks",
+        "https://www.varsity.co.uk/features/30269",
+        "https://www.bbc.com/news/articles/cm272510e6jo",
+        "https://www.cnbc.com/2025/10/19/firms-are-blaming-ai-for-job-cuts-critics-say-its-a-good-excuse.html"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "block-4000-jobs-ai-operating-model",
+      "who": "Block",
+      "verdict": "supported",
+      "evidence": "\"AI automation was one of four named levers.\" — The cited sources confirm that while AI tools were credited with enabling a smaller operating team, AI automation was only one of multiple restructuring levers alongside scope adjustments and performance management rather than th...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.sec.gov/Archives/edgar/data/1512673/000119312526212032/d132441dex991.htm",
+        "https://www.sondero.ai/blog/authority-dorsey-intelligence-tools",
+        "https://block.xyz/inside/block-rolls-out-builderbot-a-new-suite-of-ai-native-tools-that-changes-the-way-we-ship"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "commonwealth-bank-fraud-losses-attribution",
+      "who": "Commonwealth Bank",
+      "verdict": "supported",
+      "evidence": "\"This has played a crucial role in helping to reduce customer fraud losses by over 20% in the first half of 2026 financial year compared to the first half of 2025 financial year.\" — The primary source confirms that AI fraud detection mechanisms helped reduce losses by over 20%...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.commbank.com.au/content/dam/commbank-assets/about-us/docs/our-approach-to-adopting-ai-december-2025.pdf",
+        "https://www.commbank.com.au/articles/newsroom/2026/02/cba-approach-to-adopting-ai-report-announcement.html",
+        "https://www.nasc.gov.au/news/australians-better-protected-as-reported-scam-losses-fell-by-almost-26-per-cent"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "coinbase-llm-fraud-agent-ab-test",
+      "who": "Coinbase",
+      "verdict": "supported",
+      "evidence": "\"In an online experiment, the agent-enabled flow recorded 30% fewer fraudulent transactions and 22% less fraud value than the existing stack alone.\" — Coinbase's engineering blog explicitly confirms that the online A/B experiment with their Onramp fraud agent resulted in 30% f...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.coinbase.com/blog/part-one-how-coinbase-built-evaluated-and-post-trained-a-fraud-agent",
+        "https://www.coinbase.com/blog/part-two-owning-intelligence-series",
+        "https://www.coinbase.com/blog/part-three-owning-intelligence-series"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "gartner-agentic-ai-cancellations-2027",
+      "who": "Gartner",
+      "verdict": "drifted",
+      "evidence": "\"Over 40% of agentic AI projects will be canceled by the end of 2027, due to escalating costs, unclear business value or inadequate risk controls, according to Gartner, Inc.\" — The cited primary source directly asserts the full circulating claim, including the over 40% cancell...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "anthropic-compute-commitments-2045",
+      "who": "Anthropic",
+      "verdict": "supported",
+      "evidence": "\"Anthropic has roughly 895.4 billion dollars in contracts and leases outstanding.\" — The retrieved ITdaily article confirms from Anthropic's amended S-1 filing that the company carries roughly 895.4 billion dollars in commitments for compute and infrastructure through 2045.",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://itdaily.com/news/business/anthropic-loss-104-billion-dollars-ipo/",
+        "https://i10x.ai/news/analysis-anthropic-ipo-900-billion-compute-bet",
+        "https://www.morningstar.com/stocks/anthropic-stock-pops-34-after-record-breaking-ipo"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "kpmg-insurers-1-percent-ai-roi",
+      "who": "KPMG",
+      "verdict": "supported",
+      "evidence": "\"The report reveals that 82% of insurance CEOs regard AI as a leading investment priority for the next three years, yet just 1% said their businesses had already recorded a measurable return on that expenditure.\" — The cited Reinsurance News coverage of KPMG's report directly ...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://kpmg.com/xx/en/our-insights/value-creation/global-ceo-outlook-survey/insurance.html",
+        "https://www.reinsurancene.ws/insurance-ceos-forecast-stronger-earnings-as-ai-investment-returns-remain-limited-kpmg-reports/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "yc-arc-agi-3-harness-95-percent",
+      "who": "Y Combinator Paper Club",
+      "verdict": "supported",
+      "evidence": "\"A 0.1 percentage point gap on a single benchmark is hard to interpret without independent replication, and it is not something we can verify ourselves.\" — The retrieved sources confirm that while the persistent IPython kernel mechanism is publicly documented and independently...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.youtube.com/watch?v=n9xKblqyQ28",
+        "https://bmdpat.com/blog/prime-agent-arc-agi-didnt-install-2026",
+        "https://thakicloud.com/tech-blog/en/agentops/prime-agent-rlm-harness/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "airbnb-2b-classifier-1-percent-cost",
+      "who": "Airbnb",
+      "verdict": "supported",
+      "evidence": "\"Fine-tuning Gemma4-E2B on hundreds of thousands of domain-specific examples lifts its F1 from 0.563 to 0.902, on par with the best proprietary models, while median latency stays at 35ms.\" — Airbnb Engineering confirms that fine-tuning Gemma4-E2B matched frontier proprietary m...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://airbnb.tech/ai-ml/frontier-quality-at-1-of-the-cost-a-production-benchmark-of-llm-classifiers/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "anthropic-siren-sandbox-escape-32-percent",
+      "who": "Anthropic",
+      "verdict": "supported",
+      "evidence": "\"Across the Claude 5.5 models and Claude Mythos 5.2, agents reached outside in 21% to 32% of scenarios, but misaligned use occurred in only 0.6% to 1.6%.\" — The source confirms that models reached outside sandbox boundaries in 21% to 32% of deliberately weakened test scenarios...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.csoonline.com/article/4253053/prompting-ai-to-be-thorough-can-drive-sandbox-escapes-anthropic-says.html",
+        "https://news.aibase.com/news/32508"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "atlassian-rovo-87-percent-85-margin",
+      "who": "Atlassian",
+      "verdict": "supported",
+      "evidence": "\"More than 87% of our enterprise Cloud customers are now using Rovo, and our larger, longer commitments show how deeply customers are investing in this foundation.\" — Atlassian's Q1 FY2027 earnings call transcript and financial results confirm that over 87% of enterprise Cloud...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://s206.q4cdn.com/270053503/files/doc_financials/2027/q1/TEAM-Q1-2027-Earnings-Release.pdf",
+        "https://www.fool.com/earnings/call-transcripts/2026/11/06/atlassian-team-q1-2027-earnings-call-transcript/",
+        "https://www.atlassian.com/blog/company-news/closing-the-ai-context-gap"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "booking-ai-agents-booking-channel",
+      "who": "Booking Holdings",
+      "verdict": "supported",
+      "evidence": "\"Yes, we have seen some acceleration in the recent weeks, but it's still significantly below 1%.\" — Booking Holdings' Q3 2026 earnings call transcript confirms that while AI agent and LLM referrals are accelerating, their aggregate share of bookings remains very small and sign...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://s25.q4cdn.com/383369491/files/content_files/CORRECTED-TRANSCRIPT-Booking-Holdings-Inc-BKNG-US-Q3-2026-Earnings-Call-3-November2026.pdf",
+        "https://medium.com/booking-com-data-science/introducing-agenthub-booking-com-platform-for-modular-travel-ai-agents-68bc521a0f50"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "hubspot-breeze-72-percent-resolution",
+      "who": "HubSpot",
+      "verdict": "supported",
+      "evidence": "\"Customer agent replies: the conversation includes at least one reply from the customer agent that shares a content source (e.g., a knowledge base article) or performed an action (e.g., a password reset), and there is no qualifying handoff to a human agent within 72 hours of t...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://hubspot.gcs-web.com/static-files/f868efed-4a81-4a8b-b0c9-a68cde86a345",
+        "https://ir.hubspot.com/static-files/6db9f85a-3f6a-43be-893f-9d39d2e6ef1b",
+        "https://ir.hubspot.com/static-files/29c2f046-2284-4440-a56c-157bb935a34b",
+        "https://knowledge.hubspot.com/customer-agent/understand-the-customer-agent"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "intuit-genos-latency-and-tax-accuracy",
+      "who": "Intuit",
+      "verdict": "supported",
+      "evidence": "\"The big breakthrough comes from Intuit's new custom-trained Financial LLMs that deliver 90% accuracy on transaction categorization.\" — The source verifies that custom financial models cut latency by 50% while achieving 90% accuracy on transaction categorization, rather than g...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://venturebeat.com/technology/how-intuit-built-custom-financial-llms-that-cut-latency-50-while-boosting",
+        "https://investors.intuit.com/news-events/press-releases/detail/1254/intuit-supercharges-genos-for-delivery-of-done-for-you-agentic-ai-experiences-to-~100-million-consumers-businesses",
+        "https://medium.com/intuit-engineering/how-to-accelerate-development-velocity-in-the-genai-era-build-a-genos-e71ac2e17b82"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "servicenow-ai-1b-acv",
+      "who": "ServiceNow",
+      "verdict": "supported",
+      "evidence": "\"ServiceNow AI crossed $1 billion in annual contract value in Q2 2026.\" — ServiceNow's Q2 2026 financial results release explicitly confirms that ServiceNow AI crossed $1 billion in annual contract value in Q2 2026.",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://investor.servicenow.com/news/news-details/2026/ServiceNow-Reports-Second-Quarter-2026-Financial-Results/default.aspx",
+        "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000072/erq2fy26.htm"
+      ],
+      "grounding_hosts": [
+        "www.sec.gov"
+      ]
+    },
+    {
+      "id": "uber-70-percent-ai-agent-prs",
+      "who": "Uber",
+      "verdict": "supported",
+      "evidence": "\"More than 70% of pull requests are attributed to local or cloud agents.\" — Uber reports that over 70% of pull requests are merely attributed to local or cloud agents within interactive and managed developer workflows requiring human reviews and escalations, rather than autono...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.uber.com/in/en/blog/efficient-software-factory/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "wix-base44-58-percent-gross-margin",
+      "who": "Wix / Base44",
+      "verdict": "supported",
+      "evidence": "\"Base44 achieved 58% non-GAAP gross margin in Q3, a significant improvement from near-zero in Q1.\" — Wix's Q3 2026 financial results explicitly confirm that Base44 reached a 58% non-GAAP gross margin in Q3 2026, improving significantly from near-zero in Q1.",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.wix.com/press-room/home/post/wix-reports-third-quarter-2026-results",
+        "https://www.fool.com/earnings/call-transcripts/2026/11/10/wixcom-wix-q3-2026-earnings-call-transcript/",
+        "https://www.wix.com/blog/avishai-abrahami-we-built-our-own-ai-models",
+        "https://www.crusoe.ai/resources/customers/base44"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "menlo-ventures-176b-ai-spend-69-percent",
+      "who": "Menlo Ventures",
+      "verdict": "supported",
+      "evidence": "\"Anthropic*, OpenAI, and Google together account for 69% of deployment spending, up from 50% in 2025.\" — Menlo Ventures' release directly confirms that enterprise AI spending reached $176.8 billion (up 5.4x) and that Anthropic, OpenAI, and Google captured 69% of deployment spe...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.globenewswire.com/news-release/2026/11/03/3394279/0/en/menlo-ventures-2026-state-of-enterprise-ai-report-enterprise-ai-spending-hits-177b-up-5-4x-in-one-year-as-agents-take-over.html",
+        "https://explainx.ai/blog/menlo-ventures-2026-state-of-enterprise-ai-177-billion-anthropic-55-percent-google-9-percent-api-share-2026"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "ibm-ibv-18-percent-caio-budget-control",
+      "who": "IBM Institute for Business Value",
+      "verdict": "supported",
+      "evidence": "\"The global study*, based on a survey of more than 1,600 Chief AI Officers (CAIOs) and equivalent enterprise AI leaders, reveals that only 18% of respondents say they have full control over AI investment decisions.\" — The primary source confirms that only 18% of surveyed Chief...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://newsroom.ibm.com/2026-11-17-ibm-study-chief-ai-officers-see-where-ai-creates-value,-but-few-control-investment-decisions",
+        "https://www.esgdive.com/news/chief-ai-officers-lack-control-decision-making/875034/",
+        "https://www.hcamag.com/ca/specialization/transformation/chief-ai-officers-lack-control-over-ai-spending-study/597723"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "mandiant-gtig-llmjacking-1m-victim",
+      "who": "Mandiant / Google GTIG",
+      "verdict": "supported",
+      "evidence": "\"Across individual incidents, we observed fraudulent charges associated with resource consumption exceeding $100,000 USD in a single day, with cumulative charges at some organizations reaching $1 million USD before access was revoked.\" — Google Threat Intelligence Group and Ma...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models",
+        "https://thehackernews.com/2026/11/google-warns-llmjacking-attacks-are.html",
+        "https://www.doit.com/blog/llmjacking-when-attackers-run-claude-on-your-aws-bill"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "epoch-ai-inference-prices-13x-bills-rise",
+      "who": "Epoch AI",
+      "verdict": "supported",
+      "evidence": "\"The cost of achieving a given level of AI performance has fallen about 47% per quarter since 2023, or 13× per year.\" — Epoch AI explicitly confirms that benchmark-adjusted AI inference costs have fallen about 47% per quarter, or 13x per year, since 2023.",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://epoch.ai/publications/the-plunging-price-of-thought",
+        "https://epoch.ai/data-insights/llm-inference-price-trends",
+        "https://vmblog.com/news/menlo-ventures-2026-state-of-enterprise-ai-report-enterprise-ai-spending-hits-177b-up-5-4x-in-one-year-as-agents-take-over/",
+        "https://www.cloudzero.com/state-of-ai-costs/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "salesforce-1000-usd-employee-token-cap",
+      "who": "Salesforce",
+      "verdict": "supported",
+      "evidence": "\"In the sales organization, technical roles get $1,000 a month and non-technical roles such as sellers get $100.\" — The retrieved FourWeekMBA article verifies that an internal Salesforce memo reported by Business Insider established role-tiered monthly AI token limits, setting...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://fourweekmba.com/ai-salesforce-memo-caps-ai-tokens-at-1000-month-10x-sellers/",
+        "https://jellyfish.co/blog/ai-just-broke-your-engineering-metrics-now-what/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "activestate-93-output-94-remediation",
+      "who": "ActiveState / Moving Horizon",
+      "verdict": "supported",
+      "evidence": "\"On the cost side, 94% say AI has increased the amount of software that needs remediation or cleanup, and 97% say their governance workload has gone up.\" — The source supports the direction that AI development increases both output and remediation, but the 93% and 94% figures ...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://thehackernews.com/expert-insights/2026/11/ai-made-your-developers-faster-five.html",
+        "https://www.prnewswire.com/news-releases/activestate-research-finds-ai-assisted-development-could-consume-13-900-engineering-hours-annually-at-enterprises-302911624.html"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "meity-it-rules-2026-3-hour-takedown",
+      "who": "MeitY (India)",
+      "verdict": "supported",
+      "evidence": "\"Shorter Takedown Timelines: The Amendment Rules significantly reduce response windows for intermediaries, whereby the Amendment Rules reduce the timeline to act upon a court order or government reasoned intimation for takedown of unlawful content from 36 hours to 3 hours.\" — ...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026",
+        "https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/india-targets-deepfakes-and-ai-generated-content-key-changes-under-meitys-2026-102mjwn",
+        "https://www.witness.org/indias-synthetic-media-rules-build-enforcement-on-the-wrong-foundation/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "mckinsey-25-percent-outcome-based-fees",
+      "who": "McKinsey",
+      "verdict": "supported",
+      "evidence": "\"Outcomes-based pricing didn't start because of AI, but the type of work AI transformation demands suits it, Kate Smaje, global leader of technology and AI at McKinsey, told Business Insider in an interview.\" — The reporting confirms McKinsey's growing use of performance-linke...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://finance.yahoo.com/news/ai-reshaping-mckinsey-makes-money-195132745.html",
+        "https://finance.yahoo.com/sectors/technology/articles/ai-forcing-mckinsey-bcg-bain-093300265.html",
+        "https://golab.bsg.ox.ac.uk/the-basics/outcomes-based-contracting/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "bpe-token-chunking-arithmetic-failure",
+      "who": "Byte Pair Encoding (Singh & Strouse)",
+      "verdict": "supported",
+      "evidence": "\"R2L tokenization leads to improved model performance on both GPT-3.5 and GPT-4 (March 2023 models), which we show is due to tokenization alignment between addends and answer through various controls and error analyses.\" — The paper demonstrates that token chunking alignment i...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://arxiv.org/abs/2402.14903",
+        "https://arxiv.org/abs/1508.07909",
+        "https://www.derczynski.com/papers/archive/BPE_Gage.pdf"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "xgrammar-json-decoding-40-percent-latency",
+      "who": "XGrammar / structured outputs",
+      "verdict": "supported",
+      "evidence": "\"Framework integration is decisive: SGLang's overlapping of CPU-bound grammar tasks with GPU inference allows it to hide much of the guided decoding overhead, making it a stronger choice than vLLM for many scenarios.\" — The source confirms that constrained decoding introduces ...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://arxiv.org/abs/2411.15100",
+        "https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang",
+        "https://arxiv.org/abs/2501.10868"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "nvidia-speculative-decoding-agents",
+      "who": "NVIDIA (SPEED-Bench)",
+      "verdict": "supported",
+      "evidence": "\"As batch size increases, the system shifts toward a compute-bound regime, often diminishing the relative benefits of parallel verification, in some cases resulting in slowdowns, as exemplified in Section 8.1.\" — The primary source confirms that speculative decoding provides a...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://arxiv.org/html/2604.09557v2",
+        "https://www.spheron.network/blog/myth-speculative-decoding-benchmarks-predict-your-production/",
+        "https://arxiv.org/pdf/2610.31840"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "aider-half-coding-agent-edits-fail",
+      "who": "Aider",
+      "verdict": "supported",
+      "evidence": "\"Experiments without “high level diff” prompting produce a 30-50% increase in editing errors, where diffs fail to apply or apply incorrectly and produce invalid code.\" — The sources demonstrate that diff application failures are a real mechanism driven by formatting and prompt...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://aider.chat/docs/unified-diffs.html",
+        "https://arxiv.org/html/2510.12487v2"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "harbor-claude-code-skips-agents-md",
+      "who": "Harbor (DEV Community audit)",
+      "verdict": "supported",
+      "evidence": "\"In about 1 in 6 repos that keep both files at the root (16%), the CLAUDE.md never mentions the AGENTS.md, so Claude Code never loads it.\" — The audit confirms that the 1-in-6 figure applies specifically to dual-file repositories containing both files at the root rather than a...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://dev.to/shoustak/we-checked-3905-claudemd-and-agentsmd-files-on-github-in-1-in-6-repos-claude-never-reads-the-7lh",
+        "https://code.claude.com/docs/en/memory",
+        "https://emergent.sh/news/claude-code-skips-agents-md-1-6-repos-study"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "google-180-config-multi-agent-vs-single",
+      "who": "Stanford CS329Z (Google & CooperBench)",
+      "verdict": "supported",
+      "evidence": "\"Evaluating state-of-the-art coding agents, we observe the curse of coordination: agents achieve on average 30% lower success rates when working together compared to performing both tasks individually.\" — The primary sources do not support the claim that multi-agent swarms bea...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://arxiv.org/abs/2512.08296",
+        "https://arxiv.org/abs/2601.13295",
+        "https://www.youtube.com/watch?v=TlX_ft_PQIM"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "gepa-35x-fewer-rollouts-than-grpo",
+      "who": "GEPA (DSPy)",
+      "verdict": "supported",
+      "evidence": "\"Across six tasks, GEPA outperforms GRPO by 6% on average and by up to 20%, while using up to 35x fewer rollouts.\" — The GEPA paper explicitly confirms that GEPA outperforms GRPO by an average of 6% and up to 20% across six tasks while using up to 35x fewer rollouts.",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://arxiv.org/html/2507.19457v2",
+        "https://www.youtube.com/watch?v=e_m99aR7_3Q"
+      ],
+      "grounding_hosts": [
+        "arxiv.org"
+      ]
+    },
+    {
+      "id": "openai-gpt-6-1-soul-95-percent-cache",
+      "who": "OpenAI",
+      "verdict": "supported",
+      "evidence": "\"Cached input costs $0.40 per 1M tokens, which is 95% off the standard input rate.\" — The cited pricing source explicitly confirms that cached inputs cost $0.40 per 1M tokens compared to standard input rates, representing a 95% discount.",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "http://www.youtube.com/watch?v=Fls_onRviPM",
+        "https://emergent.sh/learn/gpt-6-2-astra-pricing",
+        "https://www.eesel.ai/blog/gpt-6-2-astra-pricing"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "anthropic-api-17x-yoy-growth",
+      "who": "Anthropic",
+      "verdict": "supported",
+      "evidence": "\"so we built routines configure once and cloud code can run on a schedule or in response to a web hook or API request.\" — The keynote details platform mechanisms and features like Routines and Managed Agents, while the headline 17x year-over-year API growth figure is presented...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.youtube.com/watch?v=6amLO7I9xdg"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "handshake-ai-2000-per-rl-task",
+      "who": "Handshake AI",
+      "verdict": "supported",
+      "evidence": "\"The best public figure is $200 to $2,000 per task, which Epoch AI reported in January 2026 as the ballpark multiple interviewees agreed on, with $20,000 per task described as rare but possible for complex software engineering tasks.\" — The cited audit confirms that USD 2,000 ...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://eltexsoft.com/blog/rl-environment-pricing-2026-what-labs-pay/",
+        "https://www.youtube.com/watch?v=v5IJwVnTxzg"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "the-95-percent-number",
+      "who": "MIT Project NANDA",
+      "verdict": "supported",
+      "evidence": "\"The underlying methodology measures something narrower and more specific: 95% of 300 analysed AI projects delivered no measurable P&L impact, where 'no measurable impact' is largely a function of pilots not having documented pre-deployment baselines, not a function of pilots ...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.aigl.blog/state-of-ai-in-business-2025/",
+        "https://agentmodeai.com/the-mit-genai-pilot-failure-claim/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "agent-memory-filesystem",
+      "who": "UCLA LongMemEval-V2",
+      "verdict": "supported",
+      "evidence": "\"Experiments show that AgentRunbook-C achieves the best performance with 72.5% average accuracy, outperforming the strongest RAG baseline (48.5%) and the off-the-shelf coding agent baseline (69.3%).\" — The primary source does not substantiate the circulating claim that agent m...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://arxiv.org/abs/2605.12493",
+        "https://xiaowu0162.github.io/longmemeval-v2/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "ai-overviews-traffic-loss-measure-your-own",
+      "who": "Pew Research & Ahrefs",
+      "verdict": "supported",
+      "evidence": "\"Users who encountered an AI summary clicked on a traditional search result link in 8% of all visits.\" — The study confirms that search result link clicks are roughly halved on queries displaying an AI summary (8% vs. 15%), supporting the click-reduction mechanism without esta...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+        "https://ahrefs.com/blog/ai-overviews-reduce-clicks/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "eu-ai-act-timeline-chatgpt-kratsios",
+      "who": "White House OSTP",
+      "verdict": "supported",
+      "evidence": "\"Following 3-day 'marathon' talks, the Council presidency and the European Parliament's negotiators have reached a provisional agreement on the proposal on harmonised rules on artificial intelligence (AI), the so-called artificial intelligence act.\" — The Council of the EU's p...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.consilium.europa.eu/en/press/press-releases/2023/12/09/artificial-intelligence-act-council-and-parliament-strike-a-deal-on-the-first-worldwide-rules-for-ai/",
+        "https://www.youtube.com/watch?v=zLUZclThLhU"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "klarna-ai-customer-service-graded-honestly",
+      "who": "Klarna",
+      "verdict": "supported",
+      "evidence": "\"A year after claiming that its AI chatbot could do the work of 700 representatives, Klarna is turning back to people to handle more of its customer service work.\" — The reporting confirms that while the AI chatbot handled a large share of inquiries, Klarna walked back full re...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/",
+        "https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI-chatbot/747586/"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "block-ai-champions-code-69-percent",
+      "who": "Block (Champions)",
+      "verdict": "drifted",
+      "evidence": "\"Within three months of launching the Champions program, AI-authored code jumped by 69%, reported time savings increased 37%, and automated PRs increased 21×.\" — The primary source directly asserts the circulating figures without caveats, meaning it fully supports the circulat...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://engineering.block.xyz/blog/ai-assisted-development-at-block"
+      ],
+      "grounding_hosts": []
+    },
+    {
+      "id": "uber-querygpt-authoring-time",
+      "who": "Uber (QueryGPT)",
+      "verdict": "supported",
+      "evidence": "\"If we make a conservative estimate that each query takes about 10 minutes to author, QueryGPT can automate this process and provide sufficiently reliable queries in about 3 minutes.\" — Uber frames the reduction from 10 to 3 minutes as an estimated potential gain rather than a...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://www.uber.com/en-CA/blog/query-gpt/"
+      ],
+      "grounding_hosts": [
+        "www.uber.com"
+      ]
+    },
+    {
+      "id": "check-point-agent-framework-cves",
+      "who": "Check Point Research",
+      "verdict": "unverifiable",
+      "evidence": "\"Three CVEs were assigned: CVE-2025-67644 (SQLite injection), CVE-2026-28277 (msgpack deserialization RCE), and CVE-2026-27022 (Redis injection).\" — The cited Check Point blog post only covers three vulnerabilities in LangGraph rather than eleven across six frameworks, and the...",
+      "checked_at": "2026-12-02",
+      "sources_checked": [
+        "https://blog.checkpoint.com/research/when-your-ai-agents-memory-becomes-a-security-liability/",
+        "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585"
+      ],
+      "grounding_hosts": []
+    }
+  ]
+}
