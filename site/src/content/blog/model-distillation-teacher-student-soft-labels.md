@@ -27,6 +27,8 @@ notionId: '421ced67-050a-81b5-9ecf-daa4311d8df9'
 
 </div>
 
+Model distillation trains a separate compact student network to imitate a massive teacher's temperature-softened probability spread and step-by-step reasoning traces rather than binary right-or-wrong labels. Those runner-up scores—Hinton's 2015 dark knowledge, like 0.30 dog and 0.20 cat versus 0.005 car—teach similarity structure rapidly, allowing 7B students to match much of a 70B teacher's skills while inheriting its biases and subliminal traits.
+
 ## The tiny giant mystery: why small laptop models punch above their weight
 
 Anyone who has run a seven-billion-parameter model on a laptop alongside a massive cloud system ten times its size quickly wonders how the smaller model learned so much. A common misconception is that engineers simply compressed the giant model into a smaller file, the way you zip a folder of photos.

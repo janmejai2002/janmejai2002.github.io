@@ -28,6 +28,8 @@ notionId: '418ced67-050a-81bc-93b6-ca38afb71d21'
 
 </div>
 
+Quantization shrinks models roughly 70% by replacing 16-bit decimals (65,536 values) with 4-bit integers (16 buckets) scaled across 32-weight blocks so outliers do not crush normal weights, while K-quants promote sensitive layers to 6-bit. On Llama-3.1-8B, 4-bit medium compression cuts size from 14.96 GiB to 4.58 GiB (I-quants reach 4.17 GiB), adds just 0.1754 perplexity, and speeds generation 41% over 8-bit to 71.93 tokens per second.
+
 ## The Memory Squeeze: Why Giant AI Models Refuse to Fit on Normal Computers
 
 Open Hugging Face or Ollama to download an open-weight model onto a 16 GB MacBook Air or gaming laptop, and you immediately hit a wall of alphabet soup: `F16`, `Q8_0`, `Q5_K_M`, `Q4_K_M`, `IQ4_XS`. One file for the exact same 8-billion-parameter model (`Llama-3.1-8B`) weighs **`14.96 GiB`**, while another weighs **`4.58 GiB`** ([Outlier](https://outlier.host/vs/4-bit-vs-8-bit-quantization/)).

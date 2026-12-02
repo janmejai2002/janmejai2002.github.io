@@ -30,6 +30,8 @@ You spend forty minutes telling a chatbot about your job, your dog's name, the p
 
 </div>
 
+A context window is the strict limit on how much active text a language model can hold in view per turn, functioning as temporary notepad memory rather than permanent training. Because neither pretraining nor fine-tuning records new chat facts into model weights, once a conversation outgrows that boundary, the earliest messages fall off the front edge and vanish from the model's active view.
+
 ## The Chat That Forgot You Existed
 
 Here's the scene. You open a chatbot to help plan a trip. You mention you're vegetarian, allergic to shellfish, traveling with a toddler, and trying to avoid flights with layovers. Forty messages later, deep into hotel options, it suggests a seafood restaurant. You didn't misremember telling it. It just doesn't have that sentence anymore.

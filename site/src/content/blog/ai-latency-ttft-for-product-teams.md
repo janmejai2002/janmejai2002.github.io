@@ -28,6 +28,8 @@ notionId: '3cfced67-050a-818a-a851-e01985015285'
 
 </div>
 
+Your AI feature feels slow because users stare at a blank screen before the first word arrives, so teams should measure Time to First Token (TTFT) alongside total generation time rather than a single average response metric. Across conversational products, four levers—model size, hardware capabilities, network conditions, and prompt complexity (at roughly 3.5 English characters per token)—drive that wait, and even temperature zero remains non-deterministic across runs.
+
 ## The screen your user is actually staring at
 
 Nobody complains that your AI feature is slow. They complain that it feels slow. Those are different diseases, and most product teams are treating the wrong one.

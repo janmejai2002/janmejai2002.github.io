@@ -27,6 +27,8 @@ Walking through OPRO, MIPROv2, TextGrad, GEPA, GRPO, and on-policy distillation,
 
 </div>
 
+Use GEPA first whenever you call closed APIs or pay steep rollout costs, since reflective Pareto prompt evolution beats GRPO by 6% on average (and up to 20%) with up to 35x fewer rollouts than a 24,000-rollout RL baseline. Switch to weight tuning only when open-weight small models ignore expanded prefixes: white-box on-policy distillation reaches 74.4% on AIME'24 in 1,800 GPU hours versus 67.6% for RL in 17,920 hours.
+
 ## 1. The Core Argument in Three Sentences
 
 The AI industry often assumes that prompt optimization is obsolete phrasing guesswork while reinforcement learning on weights is the only path to high-reliability agents. Stanford CS329Z Lecture 9 challenges that assumption by showing that reflective Pareto prompt evolution (GEPA) extracts richer learning signals from natural-language trajectories than scalar GRPO rewards, outperforming RL with up to 35x fewer environment rollouts. If this optimization hierarchy holds, applied AI teams will reserve GPU-heavy GRPO and on-policy distillation for small open-weight deployments and run reflective context optimization first on every API-backed agent.

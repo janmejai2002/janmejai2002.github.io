@@ -27,6 +27,8 @@ Beneath the product demos, the keynote exposed a sharp tension: as model task ho
 
 </div>
 
+Anthropic's advisor tool beats single-model loops on long mechanical coding or research sessions—cutting Eve Legal's inference costs 5x by pairing a cheaper executor with Opus at hard forks—while private MCP tunnels securely bridge firewalled data into self-hosted sandboxes and webhook-driven routines automate PR fixes. Yet those patterns still require append-only prefixes and benchmarked effort tuning to avoid 40-turn quadratic scaling, 30% tokenizer inflation, and 20x to 25x cache-break penalties.
+
 ## 1. The Core Argument in Three Sentences
 
 Enterprise software teams assumed that making AI agents reliable required wrapping models in rigid prompt graphs and running every step on the single largest frontier model. Anthropic's London 2026 keynote challenges that assumption by showing that smarter models perform better with minimal filesystem and sandbox primitives, delegating routine execution to smaller models via the Advisor tool while running autonomous routines on webhooks and schedules. If this pattern holds, engineering organizations will stop hand-prompting individual coding sessions and instead maintain thin, verifiable infrastructures where smaller executors, private MCP tunnels, and automated CI loops ship code continuously.

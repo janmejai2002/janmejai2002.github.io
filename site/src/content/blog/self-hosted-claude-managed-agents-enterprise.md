@@ -28,6 +28,8 @@ notionId: '417ced67-050a-81f6-85f5-debbcb5fb88b'
 
 </div>
 
+Self-hosting Claude Managed Agents enables Zero Data Retention by keeping session state inside your PostgreSQL 16-plus database, yet it neither removes vendor lock-in nor covers HIPAA. Prompts still leave your VPC with three mandatory Claude API attribution headers, seven hosted features disappear, the license enforces an 8-hour rollback mandate and US$100,000 liability cap while restricting models to Anthropic, and three trust-isolated zones cost $146,600 to $218,400 yearly before tokens.
+
 ## The ZDR Catch: Why Regulated Enterprises Are Forced Toward Self-Hosted Agents
 
 Enterprise security officers spent the past year assuming that signing an enterprise Zero Data Retention (ZDR) addendum with a frontier AI lab automatically covers every API endpoint on that vendor's platform. For Anthropic's **Claude Managed Agents** (`managed-agents-2026-04-01`), [Anthropic's official platform documentation](https://platform.claude.com/docs/en/managed-agents/overview) states the exact opposite:

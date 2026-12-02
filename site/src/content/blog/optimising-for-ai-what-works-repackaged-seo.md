@@ -30,6 +30,8 @@ notionId: '3caced67-050a-814a-93a3-de6c612fdd1f'
 
 </div>
 
+Optimising for AI is mostly standard SEO plus $29-to-$500 monthly prompt surveys, with three content edits backed by evidence. Princeton's 10,000-query KDD 2024 study showed adding citations, quotes, and statistics raised AI visibility 30% to 40% (115.1% at rank five), while keyword stuffing failed and Google ignores llms.txt. Ahrefs' 23x conversion claim (0.5% of visits, 12.1% of signups) is single-site, and Google still holds over 90% search share.
+
 ## What are the vendors selling, and what do the words mean?
 
 Three acronyms, one idea. Generative Engine Optimisation (GEO), Answer Engine Optimisation (AEO) and Large Language Model Optimisation (LLMO) all describe the same goal: getting your brand named, quoted or linked when someone asks ChatGPT, Perplexity, Gemini or Google's AI Overviews a question your business could answer.

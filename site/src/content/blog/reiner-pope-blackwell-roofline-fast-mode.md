@@ -27,6 +27,8 @@ By modeling inference latency through two terms (weight fetches and KV cache fet
 
 </div>
 
+Paying 6x more for fast mode only yields 2x to 2.5x streaming speed because slashing batch sizes to 1 hits silicon's fixed weight-read floor instead of skipping a software queue. Single-request decode operates near 0.5 FLOPs per byte against a Blackwell B200 ridge point of 625 FLOPs per byte (5 PFLOPS FP8 over 8 TB/s HBM3e), leaving tensor cores under 30% utilized while passing lost amortization directly to callers.
+
 ## 1. The Core Argument in Three Sentences
 
 The AI industry often treats API speed tiers and context-window limits as arbitrary product pricing levers detached from silicon physics. Reiner Pope challenges that view by proving that fast-mode pricing, optimal batch sizes, and Model FLOPs Utilization collapse follow directly from a two-factor roofline model balancing compute throughput against weight and KV cache memory fetches. If this hardware reality holds, inference labs cannot deliver 10x faster single-user streaming without shrinking batch sizes to 1, forcing teams toward sparse attention, multi-token prediction, and memory-rich chips to protect margins.

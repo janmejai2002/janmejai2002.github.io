@@ -23,6 +23,8 @@ notionId: '427ced67-050a-8154-ba2f-c41ed3149068'
 
 </div>
 
+Machine learning automates faster than pure math because labs optimize empirical proxies—perplexity, Coobench suites, and 160x-smaller muP ablations at 7% cost—letting agents already lead 26% of Anthropic R&D at a 2x scoped speedup while top OpenAI researchers spend over USD 7,000 daily. Yet experiment compute caps recursive takeoff: if ideas grow scarcer faster than agents improve, progress condenses into a 3-to-6-year spark before stalling on new chip fabs.
+
 ## 1. The Core Argument in Three Sentences
 
 Because machine learning R&D runs inside data centers against measurable perplexity, benchmark, and GPU-utilization proxies, automated coding agents can iterate on pre-training, post-training, and inference efficiency faster than human teams. Already, internal coding agents have roughly doubled Anthropic's R&D pace on scoped tasks and pushed top OpenAI researchers past USD 7,000 a day in token spend. Whether recursive self-improvement triggers a rapid software-only singularity or a temporary 3-to-6-year spark depends on whether algorithmic ideas become harder to discover faster than agent swarms scale small-experiment science.

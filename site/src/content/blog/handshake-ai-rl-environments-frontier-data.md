@@ -27,6 +27,8 @@ Today, labs buy full simulated workplaces complete with multi-file financial spr
 
 </div>
 
+Labs pay USD 200 to USD 2,000 per expert RL environment because templatized synthetic data triggers model collapse and GPU rollouts burn roughly USD 2,400 per task, making sub-USD 500 tasks with weak graders costlier overall. Knowledge work lacks binary tests across 20-file sandboxes where 95% right equals 100% wrong, driving a USD 10B market toward USD 100B alongside Goldilocks filtering and 89% to 93% cache hit rates.
+
 ## 1. The Core Argument in Three Sentences
 
 The AI industry assumed that once foundation models mastered fluent prose, cheap crowd-sourced RLHF and synthetic data generation would carry them through complex knowledge work. Handshake AI challenges that assumption by showing that enterprise tasks require realistic multi-tool environments, internally consistent 20-file workspaces, and calibrated grading rubrics that prevent models from gaming ambiguous criteria. If this trajectory holds, both frontier labs and enterprise AI buyers will shift budgets away from static datasets toward domain-expert RL environments that sit directly above GPU rollout clusters.

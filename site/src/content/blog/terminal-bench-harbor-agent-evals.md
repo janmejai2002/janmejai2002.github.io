@@ -23,6 +23,8 @@ notionId: '41eced67-050a-818c-a5cd-eba521f92c8c'
 
 </div>
 
+Single-container benchmarks fail because agents can leave background daemons, edit test binaries, or hijack ports before grading. Informed by over 7 million trials across 89 Terminal-Bench 2.0 tasks, Harbor tears down the execution container completely and ships only its artifact to a fresh verifier—booting Firecracker microVMs in 125 milliseconds under 5 MiB—while semantic versioning lets teams regrade saved trajectories without re-running inference.
+
 ## 1. The Core Argument in Three Sentences
 
 Software engineering is transitioning from deductive rule-writing to inductive evaluation, where an agent's terminal outputs serve as the empirical source of truth. Because language models interact with computers most efficiently through plain text in bash, rigorous agent evaluation requires realistic containerized tasks that align instructions with tamper-proof verifiers. The Harbor framework solves the hardest infrastructure bottlenecks in this workflow by isolating agent execution from grading containers and applying semantic versioning to benchmark tasks so old trajectories can be regraded cheaply.

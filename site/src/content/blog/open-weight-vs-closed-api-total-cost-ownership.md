@@ -28,6 +28,8 @@ notionId: '415ced67-050a-8188-9a26-c3aed93e7a85'
 
 </div>
 
+Self-hosting an open-weight 70B model loses money below roughly 1 billion daily tokens: at 300 million tokens/day, a cached managed API ($0.48 per million tokens) costs $4,320 monthly versus $14,838 for a 4x H100 HA cluster or $46,885 on an 8x H100 AWS node. With 18% to 28% diurnal GPU utilization, N+1 redundancy, and $4,000 to $8,000 monthly MLOps payroll, only compliance or sub-180ms latency justifies self-hosting earlier.
+
 ## The Back-of-the-Napkin Illusion That Traps Series B CTOs
 
 Every Monday morning, a finance team looks at a rising $8,500 monthly invoice from OpenAI, Anthropic, or AWS Bedrock and asks the VP of Engineering when the company will migrate to self-hosted open-weight models. The engineering lead opens a spreadsheet, checks spot GPU pricing on a specialized GPU cloud ($2.49 to $2.99 per hour for a single NVIDIA H100 80GB card per [Spheron 2026 H100 Pricing](https://www.spheron.network/blog/aws-h100-pricing-2026/)), multiplies by 730 hours, and announces that two H100 GPUs running `Llama-3.3-70B-Instruct` will cost just $4,365 a month while generating over 150 million tokens a day.

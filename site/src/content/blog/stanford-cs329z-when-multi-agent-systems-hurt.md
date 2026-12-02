@@ -27,6 +27,8 @@ The empirical verdict is blunt: unless work decomposes cleanly without shared st
 
 </div>
 
+Multi-agent swarms only win when work parallelizes cleanly—such as centralized orchestration gaining +80.9% on Finance Agent—yet across Google's 180-configuration study they averaged -3.5% overall and dropped 39% to 70% on sequential PlanCraft tasks once solo accuracy passed 45%. On 600+ overlapping CooperBench coding tasks, paired agents scored 30% lower (with 32% commitment failures), amplified errors up to 17.2x versus 4.4x centralized, and burned up to 15x more tokens.
+
 ## 1. The Core Argument in Three Sentences
 
 The AI industry assumed that splitting complex workflows across specialized multi-agent teams consistently improves reliability and throughput over a single model loop. Stanford CS329Z Lecture 8 challenges that assumption by showing that multi-agent coordination degrades accuracy by 30% on overlapping coding tasks and by 39% to 70% on sequential planning while multiplying token spend across duplicated system prompts. If these scaling laws hold, engineering teams will default to single-agent baselines with strong verification gates and deploy multi-agent topologies strictly on decomposable, parallelizable workloads backed by isolated git worktrees and centralized state ledgers.

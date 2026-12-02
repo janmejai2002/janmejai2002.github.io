@@ -23,6 +23,8 @@ notionId: '426ced67-050a-818e-925b-de8629ae2e42'
 
 </div>
 
+Deterministic workflows, executable CodeAct scripts (boosting success rates up to 20 percent across 17 LLMs), and minimalist four-tool harnesses like Terminal-Bench runner-up Pi improve reliability, whereas unverified self-reflection degrades GSM8K and CommonsenseQA accuracy. Trimming old observations halves raw token costs, yet masking on every turn breaks prefix caches and costs 2.6x more over 40 turns; teams must mask in 5-to-10-turn blocks to keep 90 percent cache discounts.
+
 ## 1. The Core Argument in Three Sentences
 
 Production agent engineering is a sequence of control-flow, action-format, and context-management trade-offs where added complexity often hurts both latency and accuracy. Workflows keep orchestration in deterministic code for predictable tasks, while true agents hand control to the model using ReAct reasoning, executable `CodeAct` programs, and external verifiers. Once histories grow long, simple block-wise observation masking, immutable event logs, and minimalist four-tool harnesses like `Pi` outperform heavy summarization and bloated scaffolding on capable models.

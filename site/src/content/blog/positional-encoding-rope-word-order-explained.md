@@ -27,6 +27,8 @@ notionId: '420ced67-050a-8170-8d09-ed780f8c4016'
 
 </div>
 
+Transformers read every token in parallel, so modern models stamp order using Rotary Positional Embeddings (RoPE) instead of raw counting numbers that would overwhelm -1.0 to +1.0 meaning vectors. RoPE rotates 2D vector pairs like multi-speed clock hands by position angle, preserving vector magnitude so attention dot products track only relative spacing (m - n), cutting 1.5B Pile perplexity from 9.393 to 8.784 with 1 to 3% overhead.
+
 ## The Scrabble bag problem: why reading all words at once breaks grammar
 
 When you read a sentence, your eyes move left to right, one word after another. Early AI language models called **Recurrent Neural Networks (RNNs)** worked the same way: they processed word 1, passed a summary note to word 2, and crept forward one step at a time. That sequential habit made training painfully slow on modern GPUs because word 500 had to wait for word 499 to finish.

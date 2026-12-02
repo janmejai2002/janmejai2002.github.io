@@ -25,6 +25,8 @@ The early narrative around AI coding software promised that autonomous agents wo
 
 </div>
 
+Garry Tan dropped browser MCP tools because DOM bloat added 2,000ms to 3,000ms lag per click, whereas a local Playwright CLI cuts action latency below 100ms. Pairing modular skills with 10 to 15 parallel git worktrees lets solo builders ship up to 50 PRs daily, though 15 Chromium sessions consume 12 to 18 gigabytes RAM, exhaust 400,000 TPM limits, and cost USD 500 to USD 1,000 monthly.
+
 ## 1. The Core Argument in Three Sentences
 
 The software industry assumed that making AI agents reliable required complex scaffolding frameworks and heavyweight protocol layers like Model Context Protocol servers. Garry Tan challenges this belief by showing that foundation models are already intelligent enough to build complex codebases if developers pair a thin execution harness with specialized, file-based procedural skills. If this engineering pattern holds true, software teams will dismantle bloated agent wrapper frameworks and instead orchestrate parallel git worktrees where models execute local command-line tools under strict adversarial review gates.

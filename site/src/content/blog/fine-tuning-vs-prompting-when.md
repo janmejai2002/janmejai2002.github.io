@@ -27,6 +27,8 @@ notionId: '3ceced67-050a-8188-b579-f05b4182936d'
 
 </div>
 
+Write better prompts first, because prompting plus retrieval handles 80% to 90% of business workflows at zero upfront cost ($300 per 100,000 Sonnet 3.5 queries) and survives 6-to-18-month base-model retirements. Fine-tuning demands $10,000 to $40,000 for 1,000 to 5,000 curated pairs plus $1,000 to $5,000 monthly hosting, breaking even within 60 days only when compressing 2,000-token prompts to 50 tokens across 5 million or more monthly calls.
+
 ## What is the difference between fine-tuning and prompting?
 
 The debate between fine-tuning and prompting is fundamentally a choice between **modifying parametric memory** (the static mathematical weights inside neural layers) and **steering in-context attention** (the working memory processed during a single inference pass).

@@ -30,6 +30,8 @@ notionId: '3c9ced67-050a-8120-903a-d3cc4b2ecfd9'
 
 </div>
 
+Today's LLMs lack an explicit, stable estimate of what they know versus inherent randomness, causing them to stay overconfident on adversarial inputs or reverse answers under mild pushback. That gap breaks Ghahramani's 70% calibration yardstick—being right seventy times out of a hundred—unlike DeepMind's GenCast weather model, which builds uncertainty in via 50-plus-member 15-day ensembles generated in about 8 minutes on a single TPU.
+
 ## Who is speaking, and where?
 
 The talk is an episode of *Google DeepMind: The Podcast*, hosted by Hannah Fry, titled ["The mathematics of AI uncertainty"](https://www.youtube.com/watch?v=tBjgCj_dGZM) and published on 26 August 2026. It runs about 45 minutes. The guest, Zoubin Ghahramani, has worked in machine learning since the late 1980s, spent years collaborating with Geoffrey Hinton, and wrote a 2015 *Nature* review making the case for probabilistic methods. He is introduced here as a Cambridge professor and co-lead of frontier AI at Google DeepMind. The conversation is a two-hander: Fry is herself a mathematician sympathetic to the Bayesian view, so this is an argument being reinforced, not tested.

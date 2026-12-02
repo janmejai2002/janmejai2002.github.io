@@ -23,6 +23,8 @@ notionId: '422ced67-050a-81a4-a6e7-eba78bf93103'
 
 </div>
 
+Paying 6x for 300 tokens per second (8x speed) only pays off in live user-facing loops, since HBM bandwidth limits low-batch decode and Max reasoning still delays first tokens to 206.68 seconds versus 3.87 seconds at Medium. Meanwhile, 95% cache discounts cut Astra inputs from USD 8.00 to USD 0.40 per million, while losing cache hits inflates 8,000-ticket bills nearly 5x from USD 222.40 to USD 1,134.40.
+
 ## 1. The Core Argument in Three Sentences
 
 OpenAI's DevDay 2026 keynote frames the transition from reactive chat assistants to persistent cloud agents (`Dots` and cloud `Codex`) that share tools, memory, and browser sandboxes across teams. To make multi-hour agent loops economically viable, OpenAI pairs a 95 percent cached-input discount on `GPT-6.1 Soul` with specialized inference tiers spanning sub-second `Decisions API` routing and 300-token-per-second `Ultrafast` decoding. Yet hardware memory-bandwidth limits and reasoning-token latency mean engineers must still separate high-cache background work from expensive low-batch speed tiers.

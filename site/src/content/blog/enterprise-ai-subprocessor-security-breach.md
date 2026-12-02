@@ -28,6 +28,8 @@ notionId: '416ced67-050a-815c-a97e-e78a9700d27a'
 
 </div>
 
+A breach at a SaaS AI subprocessor exposes private chats when prompts leave stateless Zero Data Retention inference for persistent analytics or evaluation storage. In November 2026's Fireworks AI breach affecting under 1% of Notion workspaces, attackers compromised October 6 evaluation environment variables and an October 23-24 fifth-party R&D host to reach Notion Insights transcripts—exposing raw text containing live API keys that Notion revoked November 11.
+
 ## The Subprocessor Trap: How Notion Customer Transcripts Leaked at Fireworks AI
 
 When an enterprise signs a SaaS agreement with a workspace provider like Notion, the security review typically centers on the primary vendor's SOC 2 report and its headline partnerships with frontier model providers like OpenAI and Anthropic ([Notion Trust Center Subprocessors](https://trust.notion.com/subprocessors)). What rarely gets scrutinized is the secondary infrastructure layer: the specialized GPU inference clouds hired behind the scenes to run open-weight models and usage-classification jobs.

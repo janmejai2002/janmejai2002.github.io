@@ -28,6 +28,8 @@ notionId: '3ceced67-050a-81b4-bdeb-f26fbb7434b0'
 
 </div>
 
+At YC's June 2025 Startup School, Elon Musk predicted digital superintelligence "this year" or "next year for sure," putting human annihilation odds at 10 to 20%—reframed as an 80 to 90% chance of a great outcome. Calling truth-seeking his core safety mechanism, he linked that race to standing up 100,000 H100s in six months instead of 18 to 24 months without independent verification.
+
 ## When does Musk expect superintelligence?
 
 Elon Musk doesn't hedge much when he sets a date. Onstage at Y Combinator's AI Startup School in June 2025, he told the room that digital superintelligence — his term for an AI "smarter than any human at anything" — is close enough to touch. "It may happen this year," he said, "and if it doesn't happen this year, next year for sure," according to the [full exchange](https://www.youtube.com/watch?v=cFIlta1GkiE). No caveats about compute bottlenecks, no asterisk about regulation. Just a countdown.

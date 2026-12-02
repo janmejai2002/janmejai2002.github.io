@@ -27,6 +27,8 @@ notionId: '41eced67-050a-8157-805f-e1ee0323fe3d'
 
 </div>
 
+System and developer prompts are hidden rules written before chat starts, while user prompts are visible requests inside those guardrails. Because LLMs read system rules, user messages, and webpages in one continuous token stream rather than separate memory, urgent or hidden text can hijack instructions. OpenAI's instruction-hierarchy training raised System-User conflict resistance from 0.84 to 0.95, yet Anthropic notes even 1% attack risk requires delimiters and least-privilege tools.
+
 ## The invisible rulebook: what happens before you type your first word
 
 When you open a customer support widget or an AI coding assistant and type "Summarize this contract," your message is rarely the first text the model sees. Sitting invisibly above your chat box is a hidden setup block called a **system prompt** (and in newer APIs, a **developer message**) written by the company or engineer who built the app ([OpenAI](https://openai.com/index/instruction-hierarchy-challenge/)).

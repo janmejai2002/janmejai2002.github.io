@@ -27,6 +27,8 @@ notionId: '422ced67-050a-812d-8f01-f431df96538f'
 
 </div>
 
+Enterprises avoid the 40% concealment penalty among staff aged 21 to 24—driven by a 10x laziness stigma (30% versus 3%) and a 24-point recommendation drop—by keeping monthly spending caps while treating overruns as discovery leads rather than violations. Snowflake interviews cap-breakers to turn 5% to 10% of its 2,500 engineers into skill-building pioneers, and Atlassian saw single-superuser teams gain 18 points across 870 hackathon teams.
+
 ## The laziness penalty: why 40 percent of young tech workers hide AI use
 
 Throughout 2026, enterprise leaders assumed that buying AI coding licenses and telling staff to "move faster with AI" was enough. Research from Atlassian's Teamwork Lab, reported by [VentureBeat](https://venturebeat.com/orchestration/after-token-leaderboards-and-spending-caps-snowflake-has-a-third-idea-keep-the-cap-then-learn-from-whoever-breaks-it) on November 24, 2026, exposes why top-down mandates often stall in silence: employees face a steep social penalty for admitting they use AI.

@@ -27,6 +27,8 @@ notionId: '41dced67-050a-81f1-b83e-c391a3f39545'
 
 </div>
 
+Chatbots are stateless between replies and re-send the entire conversation inside one shared context window alongside hidden system prompts, files, tool schemas (roughly 77,000 tokens for 50-plus MCP tools), and reasoning output. Even a 128,000-token window (roughly 96,000 words) eventually fills up or hits compaction, forcing the app to drop or summarize oldest turns at the top—erasing your opening instructions first—while long histories blur attention.
+
 ## The amnesia mystery: why chatbots forget rules you gave twenty minutes ago
 
 You start a chat with clear rules: "Keep every answer under 150 words, use plain English, and never use bullet points." For the first five messages, the assistant follows every rule. Twenty minutes and twenty messages later, it suddenly writes a 500-word bulleted essay as if you never set any rules at all.

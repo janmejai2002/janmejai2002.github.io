@@ -28,6 +28,8 @@ notionId: '3ceced67-050a-8189-995e-da905c2e3873'
 
 </div>
 
+On Claude 3.5 Sonnet, generating text costs five times more than reading it—$15 per million output tokens versus $3 per million input tokens—because producing new tokens sequentially demands more computation per step than absorbing your prompt. At roughly 3.5 English characters per token, a 1,000-token prompt and reply cost about $0.018 total, with 83% ($0.015) coming from output even as prompt caching discounts reread inputs 90%.
+
 ## Nobody Told You It Was Metered
 
 Paste a résumé into an AI chatbot and ask for edits, and something happens before a single word of advice comes back. The résumé gets chopped up. Not into sentences, not into words exactly, into something smaller and stranger called tokens. Then the model reads those pieces, thinks in them, and hands you back more of the same kind of pieces. Every one of those pieces has a price tag, and almost nobody explains that up front.

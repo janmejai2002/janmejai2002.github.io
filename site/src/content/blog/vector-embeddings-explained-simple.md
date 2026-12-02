@@ -27,6 +27,8 @@ notionId: '414ced67-050a-810f-9e5b-e3b4c8e02393'
 
 </div>
 
+Vector embeddings encode meaning by training neural networks on how words co-occur across sentences, mapping text into 1,536- to 3,072-float spatial coordinates where related ideas cluster and align by direction rather than exact keyword overlap. Cosine similarity measures the angle between rays (-1.0 to 1.0) so length differences vanish over sub-2ms HNSW graphs, though exact SKUs and negations (>0.94 false similarity) still require hybrid BM25 fusion.
+
 ## The keyword trap: why computers historically failed at understanding meaning
 
 Type `"laptop screen flickering after sleep"` into an older help desk portal, and watch the search bar return nothing because the engineering team titled their troubleshooting article `"display refresh failure on wake"`. To a human reader, those two phrases describe the exact same hardware bug. To a classical database, they share zero words.

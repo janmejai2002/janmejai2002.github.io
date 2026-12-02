@@ -28,6 +28,8 @@ notionId: '416ced67-050a-81f0-8b29-d41d86951375'
 
 </div>
 
+Apple's $49.99 Intelligence Usage Pack buys an undisclosed amount of cloud AI overage capacity inside Logic Pro once a $12.99-per-month ($129-per-year) Apple Creator Studio base quota runs out. Unlike Keynote and Pages—which list 50 images, 250 shapes, 50 presentations, and 700 presenter-note slides—neither Logic Pro nor the $49.99 pack discloses a token or query count, and non-refundable credits bind to one iCloud account with zero team pooling and 12-month expiration.
+
 ## The End of Free On-Device Intelligence: Anatomy of Apple's $49.99 Move
 
 For two years, Apple marketed Apple Intelligence as an included hardware perk bundled into the price of a MacBook Pro or iPad. That free-tier assumption ended on November 5, 2026, when Apple quietly published [Support Document 127888](https://support.apple.com/en-us/127888) alongside a Logic Pro update and began selling **$49.99 one-time "Intelligence Usage Packs"** ([9to5Mac](https://9to5mac.com/2026/11/09/apple-launches-50-intelligence-usage-packs-for-select-ai-features/); [AI Weekly](https://aiweekly.co/alerts/apple-launches-4999-intelligence-usage-packs-first-paid-ai-tier)).

@@ -27,6 +27,8 @@ notionId: '413ced67-050a-811d-981f-cf69819a379e'
 
 </div>
 
+Gartner expects over 40% of enterprise AI agent projects to be canceled by 2027 because rising metered costs and dirty data erase returns—leaving 23% capturing measurable ROI despite 59% spending over $1M yearly, while 56% of 4,454 CEOs saw zero gains. Agent washing across all but roughly 130 vendors, 85% data-quality failures requiring 5x re-tooling spend, and retry loops under per-action billing drive the cull.
+
 ## What does the data show about the 2027 agent cancellations?
 
 Software vendors are shifting contracts to per-agent licensing tiers, yet buyers face operational gridlock. In [WRITER's 2026 AI Adoption Survey](https://writer.com/blog/enterprise-ai-adoption-2026/) of 2,400 leaders and employees, 97% deployed AI agents and 59% spend over $1M annually, yet 79% struggle to scale, 75% report performative strategies, and only 23% capture significant enterprise AI agent ROI.

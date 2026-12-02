@@ -27,6 +27,8 @@ notionId: '421ced67-050a-81f0-b79d-ce3a4c7bd764'
 
 </div>
 
+AI-assisted attackers drain multi-crore (INR 10 million-plus) sums by compromising exposed support or IT apps to silently rewrite vendor master records and approval hierarchies, letting legitimate IMPS and NEFT rails pay criminal mule accounts without touching payment APIs. Offensive agent frameworks like ARTEX compress intrusions from days to under 3 hours, forcing banks into dual-control master-record sign-offs, 48-hour payout holds, and mandatory 6-hour CERT-In and RBI DAKSH reporting.
+
 ## The silent route: why attackers bypassed payment APIs to hijack approvals
 
 Financial institutions spent the past decade hardening perimeter payment gateways with rate limits, mutual TLS, and real-time fraud scoring. In November 2026, CERT-In and I4C disclosed that AI-assisted adversaries are walking straight past those perimeter walls by targeting internal business records instead of payment APIs ([The Hacker News](https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html)).

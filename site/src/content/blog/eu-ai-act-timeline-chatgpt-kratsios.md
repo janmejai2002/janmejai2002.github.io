@@ -30,6 +30,8 @@ notionId: '3c8ced67-050a-8198-8e3b-d244c0939c27'
 
 </div>
 
+No: ChatGPT launched on November 30, 2022, whereas EU negotiators did not reach political agreement on the AI Act until December 8, 2023—more than a year later—before it entered into force in mid-2024. While the initial 2021 Commission draft predated ChatGPT, the final law was rewritten specifically to cover general-purpose AI models, and Kratsios's 70%-to-30% federal R&D shift also misses NSF's 67%-to-21% record by nearly 10 points.
+
 ## Who spoke, where and when?
 
 Kratsios spoke on August 18, 2026, at Y Combinator's Startup School, in a sit-down interview with Luther Lowe, YC's Washington-based head of public policy (previously the same role at Yelp — a detail he brings up himself late in the conversation). Kratsios is a Senate-confirmed "assistant to the president," runs OSTP, and served as the country's first CTO in Trump's first term before a stint as Scale AI's COO. The full 40-minute conversation, [Michael Kratsios: Inside the White House's AI Strategy](https://www.youtube.com/watch?v=zLUZclThLhU), is on YC's channel.

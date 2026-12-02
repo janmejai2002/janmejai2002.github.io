@@ -23,6 +23,8 @@ notionId: '41fced67-050a-8158-8d6b-c76188aa1bd4'
 
 </div>
 
+External agent memory only beats a long context window once multi-session trajectories overflow effective limits; on Deep Memory Retrieval, a full-conversation GPT-4 Turbo baseline scored 94.4 percent against MemGPT's 93.4 percent, and memory agents scored worse than raw long context on MemoryArena. Meanwhile, mutating working-context prefixes invalidates KV caches on every edit, forfeiting 80 to 90 percent prompt-caching discounts and up to 85 percent latency cuts.
+
 ## 1. The Core Argument in Three Sentences
 
 Long-running agents routinely accumulate tens or hundreds of millions of tokens across sessions, so relying on raw context windows alone eventually breaks down on both needle-in-a-haystack recall and cost. However, most external memory architectures trade one bottleneck for another by mutating prompt prefixes that invalidate KV caches or performing lossy abstractions that drop critical state. Until memory systems match the reliability of full-context reasoning on interdependent tasks, engineers should default to simple file-system layouts and reserve complex graphs or sleep-time compute for predictable, high-frequency workloads.

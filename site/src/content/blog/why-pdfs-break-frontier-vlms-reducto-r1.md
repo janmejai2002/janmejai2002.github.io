@@ -23,6 +23,8 @@ notionId: '421ced67-050a-8189-8743-f5249f9e5ebd'
 
 </div>
 
+Frontier VLMs fail silently on PDFs because printer-oriented drawing instructions lack a semantic tree, causing models to omit table rows without raising errors. On 225 LongExtractionBench documents averaging 88,700+ fields, GPT-5.5 reached 52.7% recall and Gemini 3.1 Pro 48.6% versus 99.6% for Reducto Deep Extract, while Reducto's R1 stack avoids 1,500-to-2,000-token page bloat and halves all-in extraction from 4.5 cents to USD 0.02 with bounding-box traceability.
+
 ## 1. The Core Argument in Three Sentences
 
 Because the PDF format was designed to preserve exact visual layout for printers, frontier vision-language models struggle to extract dense enterprise tables without silently omitting rows or context. Reducto found that post-training an end-to-end in-house model (R1) on document primitives outperforms general foundation models across accuracy, cost, and latency simultaneously while cutting structured extraction prices in half. For applied teams in regulated industries, solving document intelligence depends on bounding-box traceability, confidence calibration for human escalation, and continuous evaluation of long-tail failure modes.

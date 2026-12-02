@@ -30,6 +30,8 @@ notionId: '3caced67-050a-810a-99d7-e28ec5567c9e'
 
 </div>
 
+Under frozen-backbone, few-label, and channel-drop tests, 5-to-9-million-parameter EEG foundation models beat supervised baselines of 4,000 to a million parameters only on long-context clinical tasks, reaching sample-efficiency ratios of 2.9 to 3.1 at 240 labels. On four short-window tasks and stripped channels, they match or trail small CNNs, while linear probes decode subject identity from aperiodic 1/f features better than the task on five of six datasets.
+
 ## Who is speaking, and where?
 
 The talk is an invited research seminar at Microsoft Research, [posted 27 August 2026](https://www.youtube.com/watch?v=zl_RxpwPsIY), given by Aditya Kommineni, a fourth-year PhD student at the University of Southern California advised by Shrikanth Narayanan in the Signal Analysis and Interpretation Laboratory (SAIL). It runs about 57 minutes, much of it Q&A with a room of biosignal researchers. The framework and headline results were published in May 2026 as ["A Multi-dimensional Framework for Evaluating Generalization in EEG Foundation Models"](https://arxiv.org/abs/2605.28563) (Kommineni, Zhou, Avramidis, Feng, Narayanan). The interpretability analysis near the end is not in that preprint.

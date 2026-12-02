@@ -28,6 +28,8 @@ notionId: '419ced67-050a-81db-b0e5-eb5de5e49993'
 
 </div>
 
+ChatGPT Wallet works on existing checkout forms with 0% initial OpenAI transaction fees and single-use Visa, Mastercard, and American Express tokens, yet 22% of shopping agents still fail at store firewalls. Retail and SaaS leaders must whitelist RFC 9421 Web Bot Auth signatures (such as Cloudflare ID 129220581) at their CDN, pass the seven-parameter RFC 7239 Forwarded shopper header to fraud engines, and sync exact catalog feeds.
+
 ## From Instant Checkout to Merchant Sites: Why OpenAI Changed Its Commerce Model
 
 On November 13, 2026, OpenAI made its biggest move into agentic commerce by launching **ChatGPT Wallet** in partnership with **American Express, Mastercard, and Visa**, accompanied by a six-part **Commerce Partner Playbook** for online businesses ([Relevant Audience](https://www.relevantaudience.com/ai/chatgpt-wallet-commerce-partner-playbook-merchants); [Veliu](https://veliu.com/en/blog/accept-chatgpt-wallet-payments)).

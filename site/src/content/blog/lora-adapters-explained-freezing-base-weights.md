@@ -27,6 +27,8 @@ notionId: '422ced67-050a-81fe-8f4e-ff1ab688aa75'
 
 </div>
 
+LoRA keeps a pre-trained model's base weights frozen in read-only memory and trains only two thin low-rank matrices (A and B) whose product supplies the update. Replacing a 1,000-by-1,000 grid of 1,000,000 weights with rank-4 strips trains only 8,000 weights (cutting parameters 99.2%) and slashed GPT-3 175B trainable parameters 10,000x and GPU memory 3x while merging back afterward with zero extra inference latency.
+
 ## The memory wall: why rewriting a whole AI brain breaks normal GPUs
 
 Imagine buying a 7-billion-parameter open-weight language model and wanting to teach it your company's legal contract style or medical terminology. In traditional **full fine-tuning**, the training software unlocks every single number inside the model and adjusts all 7 billion parameters at once.

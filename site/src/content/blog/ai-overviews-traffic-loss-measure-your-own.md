@@ -30,6 +30,8 @@ notionId: '3c9ced67-050a-81b2-8486-e5139d367bdc'
 
 </div>
 
+AI Overviews roughly halve clicks on pages where summaries appear—Pew Research observed clicks in 8% of visits versus 15% without, while Ahrefs measured 34.5% to 58% lower top-position CTR on informational queries—rather than cutting sitewide traffic uniformly. Because Search Console hides AI Overview impressions, estimate loss by segmenting 10-plus-word and question queries (53% to 60% summary exposure) against branded controls using current impressions times prior CTR minus current clicks.
+
 ## Where the number comes from
 
 You have seen the number. AI Overviews cut clicks by 35%. Or 34.5%. Or 58%. Or pick a figure between a fifth and two-thirds; some agency newsletter has published it, and almost none of them tell you where it came from.

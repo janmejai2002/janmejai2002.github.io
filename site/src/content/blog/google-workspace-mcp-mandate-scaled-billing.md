@@ -27,6 +27,8 @@ notionId: '423ced67-050a-8128-91b3-e94d17228947'
 
 </div>
 
+Starting February 1, 2027, Google throttles AI agents calling Workspace REST APIs directly to 5,000 requests per day per project—forcing multi-tenant SaaS bots serving thousands of workers onto hosted MCP servers—and bans post-disconnect data retention, 30-day-plus metadata storage, and model training. Then on April 1, 2027, Scaled Tier Gmail, Calendar, and Drive MCP calls lose their free daily cushion and bill from the first 2xx request, threatening renewal pass-throughs.
+
 ## The ten-week countdown: why Google cut off direct REST access for agents
 
 For years, enterprise SaaS vendors and internal automation teams built AI email assistants, meeting schedulers, and Drive search bots on top of standard Google Workspace REST APIs at zero marginal API cost. On November 24, 2026, Google closed that open-ended era with a two-stage platform shift ([Google Workspace Updates](https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html); [Google Developers](https://developers.google.com/workspace/guides/quota-usage-tiers)).

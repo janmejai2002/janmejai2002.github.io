@@ -27,6 +27,8 @@ notionId: '424ced67-050a-8135-85e4-c761fa3780b8'
 
 </div>
 
+Corporate AI bills climb despite 20% flagship cuts because idle seats and pricing cliffs dominate spend: in Licenseware's 300-person model, 290 USD 19-to-20 monthly seats cost USD 5,760 (88% of spend) versus USD 800 for a 60M-token API workload. Meanwhile, Google doubles Gemini 4 Argon and Carbon rates December 1, list prices span 80x, newer Claude tokenizers add 30% more tokens, and power users spend 280x the median.
+
 ## Both directions at once: why flagships dropped 20 percent while Gemini doubles
 
 Finance teams budgeting for 2027 often assume AI token prices only move downward. A November 25, 2026 audit of published Anthropic, OpenAI, Google, GitHub, and Microsoft price lists by [Licenseware](https://licenseware.io/enterprise-ai-tokenomics-november-2026/) shows both deflation and steep inflation hitting corporate invoices simultaneously.

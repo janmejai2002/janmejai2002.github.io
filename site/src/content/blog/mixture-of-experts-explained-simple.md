@@ -28,6 +28,8 @@ notionId: '417ced67-050a-8171-9ae2-e57604683ede'
 
 </div>
 
+Mixture of Experts models outrun smaller dense models because a lightweight router activates only 2 to 8 specialist subnetworks—often 3% to 11% of total weights—for each token instead of multiplying every parameter on every word. LongCat-2.5 stores 1.6 trillion weights yet computes roughly 48B (3.0%) per token, and Qwen3-30B-A3B activates 3.3B of 30.5B (9.7x less math than 32B dense), though all weights must stay in VRAM.
+
 ## The Parameter Paradox: How Bigger AI Models Learned to Run Faster
 
 Look at the spec sheets for the newest wave of open-weight AI models in late 2026, and the numbers look like a typo. `LongCat-2.5` lists **1.6 trillion parameters**, yet generates text at the speed of a mid-sized 48-billion-parameter model ([LLM Releases](https://www.llm-releases.com/)). Coding model `Flint` lists **40 billion parameters**, yet runs with the low latency of a tiny **2.5-billion-parameter** model ([OpenRouter](https://openrouter.ai/models)). Meanwhile, `Qwen3-30B-A3B` packs **30.5 billion parameters** and responds noticeably faster than a traditional 14-billion-parameter model ([arXiv:2605.17598](https://arxiv.org/html/2605.17598v1)).

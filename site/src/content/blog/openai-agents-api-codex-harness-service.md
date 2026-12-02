@@ -23,6 +23,8 @@ notionId: '420ced67-050a-81dd-ac8b-c10c78ea5b91'
 
 </div>
 
+Moving Codex into a multi-hour cloud service breaks three local assumptions: mid-edit network drops make file patches ambiguous, raw tool logs cannot group turns for UIs, and uncheckpointed five-step dependencies at 99, 98, 97, 99, and 96 percent drop to 89.5 percent instead of 99.9 percent durability. Parallel subagents also burn roughly 15x more tokens than chat (4x for solo agents), requiring idempotency and concurrency caps.
+
 ## 1. The Core Argument in Three Sentences
 
 As frontier models shift from second-long tool calls to autonomous workflows spanning hours or days, most product teams want to define tools and data without operating distributed agent infrastructure themselves. OpenAI built the Agents API to expose the Codex harness as a managed service, decoupling cloud orchestration, turn-level observability, and context compaction from arbitrary local or hosted sandboxes. However, moving a local terminal loop into the cloud exposes hard distributed-systems constraints around 99.9 percent dependency reliability, mid-command network drops, and multi-agent token compounding.

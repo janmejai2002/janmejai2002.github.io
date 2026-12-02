@@ -28,6 +28,8 @@ notionId: '41bced67-050a-8143-a8aa-f0f4ae3eeba8'
 
 </div>
 
+AI coding tools lift output at 93% of 307 surveyed enterprises while inflating costs because assistants import open-source dependencies at machine speed, forcing 94% into heavier remediation as 50% ship unreviewed packages. Cleanup splits across five budgets: 139 annual rework hours per engineer, release delays at 76% of Operations teams, audit findings at 58% of Compliance, incidents at 32% of Security, and rising costs at 83% of Finance.
+
 ## The Velocity Mirage: Why 93 Percent Higher Output Triggers 94 Percent More Cleanup
 
 When software vendors pitch AI coding assistants to the board, the return-on-investment slide is seductively simple: multiply developer headcount by a 30% increase in pull-request merge velocity. What that slide leaves out is what happens to your vulnerability scanner queue, your release calendar, and your audit team two weeks after those AI-generated pull requests merge.

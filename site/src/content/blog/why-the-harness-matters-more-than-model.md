@@ -27,6 +27,8 @@ Across live demonstrations of Prime Agent, OpenJarvis, and YC's internal QM syst
 
 </div>
 
+Yes: wrapping the exact same Claude Opus weights in a recursive IPython harness jumped private ARC-AGI-3 holdout scores from 30% to 95.5% without touching parameters, cutting structured query history from 321,458 to 149 tokens in an independent reproduction. Yet unguarded harnesses trigger extreme token burn—Kepler's public ARC-AGI-3 run consumed 858.0 million tokens (USD 777.72) with a 7x cost spread—forcing hard caps like Prime Agent's 12-turn, 80,000-token, 30-minute defaults.
+
 ## 1. The Core Argument in Three Sentences
 
 The AI industry treated model weights and pre-training perplexity as the primary drivers of benchmark performance, dismissing agent scaffolding as thin prompt engineering. Speakers at Y Combinator's Paper Club challenge this view by showing that giving a fixed model weight file a persistent IPython kernel, subagent messaging, and self-modifying state pushes ARC-AGI-3 accuracy from 30% to 95.5% (see the [ARC-AGI-3 harness claim audit](/tracker/claim/yc-arc-agi-3-harness-95-percent/)). If this architectural pattern holds, applied AI teams will stop waiting for the next base model release and instead engineer Von Neumann agent harnesses with explicit memory tiers, hard token budgets, and centralized state stores.

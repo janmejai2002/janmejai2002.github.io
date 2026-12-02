@@ -27,6 +27,8 @@ To overcome this plateau, Google DeepMind and frontier research teams pivoted to
 
 </div>
 
+Labs shifted to test-time reasoning traces because scaling pre-training from 10,000 to 100,000 GPUs hits exhausted web text, whereas multi-step forward passes trained via verifiable-reward RL unlock self-correction where Best-of-N voting plateaus. Yet that second curve shifts costs to memory-bound decode near 1 FLOP per byte on H100s: generating 8,000 hidden tokens lifts a USD 0.001 query 40x to USD 0.04-0.08, while over 80% of enterprise tasks lack binary tests.
+
 ## 1. The Core Argument in Three Sentences
 
 The AI industry long operated under the assumption that model intelligence is primarily determined by pre-training cluster scale, parameter count, and total training token volume. Google DeepMind challenges this paradigm by demonstrating that giving models extra inference compute to generate intermediate reasoning chains produces larger accuracy gains on complex tasks than expanding base pre-training weights. If this architectural direction holds true, frontier engineering investments will permanently migrate from multi-month pre-training runs to test-time search algorithms and reinforcement learning with verifiable reward environments.

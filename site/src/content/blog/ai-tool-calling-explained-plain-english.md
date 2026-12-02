@@ -27,6 +27,8 @@ notionId: '41cced67-050a-818b-8dc4-d12f233bedc7'
 
 </div>
 
+Language models never touch external software directly; instead, they halt generation to emit a structured JSON function request, letting your host app check permissions, query live APIs or databases, and return the result for a second pass. Because one lookup requires at least two model round-trips and 50-plus upfront MCP schemas consume roughly 72,000 tokens, on-demand search and strict enums boost accuracy.
+
 ## The text-only brain: why language models cannot touch the internet directly
 
 Ask an AI assistant for today's weather in Delhi or the latest sales total in your company database, and it answers in seconds. That speed creates a misleading mental picture: many newcomers assume the neural network itself opens a browser tab, clicks a button, or logs into your inbox.

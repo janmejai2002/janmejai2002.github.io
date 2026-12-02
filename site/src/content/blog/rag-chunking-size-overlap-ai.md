@@ -28,6 +28,8 @@ notionId: '41aced67-050a-814b-ade2-f9c2e711795d'
 
 </div>
 
+RAG assistants miss obvious PDF facts when naive splitting severs rules from exceptions, strips parent headings, or packs 2,500-plus tokens into diluted topic soup—while tiny 43-token fragments hit 91.9% recall yet drop to 54% answer accuracy from missing context. Across 50 papers (905,746 tokens), recursive 512-token chunks led at 69% accuracy, and 10 to 20% overlap keeps boundary sentences whole without 50%-overlap's 1.4% token-efficiency bloat.
+
 ## The Scissors Problem: Why Smart AI Models Miss Obvious Facts in Your PDFs
 
 Suppose you upload a 100-page employee handbook PDF into a Retrieval-Augmented Generation (RAG) chatbot and ask: *"How many days of paternity leave do Bengaluru employees get if they joined four months ago?"* Page 42 states: *"Employees receive 15 days of paid paternity leave. However, employees with under 180 days of tenure receive 5 days."* Yet the bot confidently answers *"15 days,"* because **your chunking pipeline cut that paragraph in half before the search engine ever indexed it**.

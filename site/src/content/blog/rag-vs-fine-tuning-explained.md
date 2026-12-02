@@ -28,6 +28,8 @@ notionId: '419ced67-050a-816a-ba6f-ff9cc0562fdf'
 
 </div>
 
+Use RAG whenever your assistant needs changing, private, or citable document facts—updating a policy takes five seconds in a search index, whereas weights are lossy compression that cannot link sources or enforce permissions. Ovadia et al. proved RAG beats unsupervised fine-tuning across 7B knowledge-injection tests; reserve fine-tuning (500 to 2,000 examples) for tone, schema, or domain reasoning, where adding RAG adds 5 points over fine-tuning's 6-point gain.
+
 ## The 50,000 USD Mistake: Why Retraining AI on Your PDFs Still Fails
 
 Every week, a company decides to build an internal AI assistant that knows its product manuals, HR policies, and client contracts. A well-meaning team exports 2,000 PDFs, spends weeks formatting training data and renting GPUs to **fine-tune** an open-weight or commercial language model, and launches the bot.

@@ -28,6 +28,8 @@ notionId: '418ced67-050a-81eb-bf8f-de47547efcb1'
 
 </div>
 
+Licensing Copilot, ChatGPT, and Claude bought zero redundancy during the 20-plus-hour November 12-13 Microsoft 365 outage across 74 countries because all three query Microsoft Graph and Exchange Online synchronously on every turn. When Exchange health checks triggered handshake exhaustion at 16:17 UTC, Anthropic's connector failed within 22 minutes of user reports—showing why resilient architectures replicate approved knowledge into a $1,200-to-$2,500 monthly VPC mirror.
+
 ## The Multi-Vendor Illusion: How One Cloud Failure Silenced Three Competing AI Platforms
 
 Walk into almost any Fortune 500 IT steering committee in 2026, and the CIO will proudly present a "multi-vendor AI strategy." To avoid lock-in and protect against outages, the enterprise licenses **Microsoft 365 Copilot** for office productivity, **OpenAI ChatGPT Enterprise** for commercial analysis, and **Anthropic Claude** for engineering and executive workflows. On paper, the company has three independent AI suppliers running on separate GPU clouds.

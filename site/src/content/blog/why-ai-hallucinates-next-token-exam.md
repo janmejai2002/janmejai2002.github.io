@@ -28,6 +28,8 @@ notionId: '41bced67-050a-8185-a37c-f3dd3fe61f99'
 
 </div>
 
+Next-token pretraining without true-or-false labels teaches language models exact citation grammar while forcing them to guess rare, arbitrary facts, and binary benchmark grading (1 point for right, 0 for abstaining) actively punishes saying I don't know. On OpenAI's SimpleQA test, o4-mini abstained just 1% of the time and posted a 75% hallucination rate, whereas abstaining 52% of the time let gpt-5-thinking-mini slash errors to 26%.
+
 ## The Fluent Liar Paradox: Why Grammar Looks Like Expertise
 
 Almost everyone who uses an AI assistant has lived through this exact moment: you ask a chatbot for three court cases, academic papers, or Python library functions to support a project. Within two seconds, the chatbot replies in crisp, authoritative prose, complete with author names, publication years, journal volume numbers, and page ranges.

@@ -22,6 +22,8 @@ notionId: '414ced67-050a-810b-98b4-cac480b52f53'
 
 </div>
 
+Screenshot loops burn 1,600 vision tokens per frame and compound roundtrip latency across single-click turns, whereas pairing OS accessibility trees with multi-action JavaScript runs up to eight times faster than humans and cuts token ingestion costs up to 70%. Bi-directional websockets enable mid-turn steering and 12-hour KV-cache guarantees cut input fees up to 80%, though full enterprise trees still emit 25,000 to 40,000 tokens and push TTFT past 500ms.
+
 ## What is the core argument?
 
 The AI industry treats computer use as an iterative visual loop where models repeatedly capture screen pixels, predict mouse coordinates, and click individual interface elements. OpenAI challenges this approach by proving that direct accessibility tree extraction combined with programmatic code execution operates up to eight times faster than human execution. If this architectural direction holds true, developer teams will abandon screenshot-only vision agents and instead interface directly with operating system accessibility layers and browser runtime runtimes.

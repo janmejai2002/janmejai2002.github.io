@@ -28,6 +28,8 @@ notionId: '41aced67-050a-8197-a777-cfb3917fb612'
 
 </div>
 
+Two-thirds (66%) of enterprises enter 2027 renewals blind to API consumption—despite 65% spending 25M to 75M USD and 19% over 75M USD—because autonomous agents (80% of OpenRouter tokens) shifted spend from seats to metered cloud bills, driving 4.7x growth against 1.9x budgets. Because 60% bring procurement in post-shortlist (47%) or at contracting (13%), all 23 rated vendors score 0.2 to 1.0 point lower on value than execution.
+
 ## The 2.5x Budget Blind Spot: Why Agents Broke 2026 Corporate Forecasts
 
 Going into 2026, corporate CFOs and CIOs thought they had budgeted generously for artificial intelligence. According to [Menlo Ventures' 2026 State of Enterprise AI report](https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/) (surveying nearly 400 US enterprise decision-makers responsible for over `4 billion USD` in AI spend), the average enterprise planned to grow its 2026 AI budget by **1.9x** (`1.8x` at the median).

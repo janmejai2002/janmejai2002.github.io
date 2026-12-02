@@ -28,6 +28,8 @@ notionId: '413ced67-050a-8115-ae51-ca1cc1669719'
 
 </div>
 
+Anthropic is replacing custom agent scaffolding with file-based skills because static JSON schemas consume 15% to 30% of context budgets upfront and sit idle across 95% of steps. Progressive disclosure over bash and a filesystem loads under 50 metadata tokens initially (cutting baseline prompts up to 80%), provided teams pin cache breakpoints so runtime reads do not spike TTFT from 350ms to 2,400ms.
+
 ## What is the core argument?
 
 The AI industry assumes that deploying agents across distinct enterprise domains requires bespoke runtime scaffolding, custom prompt graphs, and domain-specific tool definitions. Anthropic challenges this paradigm by showing that a general-purpose model coupled with a bash shell and a file system replaces specialized agent frameworks entirely. If this thesis holds true, engineering teams will stop building standalone agent wrappers and instead package domain expertise into version-controlled directory trees containing procedural markdown and reusable scripts.

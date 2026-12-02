@@ -23,6 +23,8 @@ notionId: '425ced67-050a-81e2-aebb-e2a9dc930687'
 
 </div>
 
+High-signal agent data pairs multi-harness trajectories (CodeAct, Codex, and Claude Code) with sanitized, read-only verifiers instead of single-scaffold traces or leaky sandboxes. Whereas historical PR mining yields just 10% usable tasks (500,000 PRs for 20,000 SWE-rebench tasks), SWE-smith fault injection mints 50,000 tasks across 128 repos for 40.2% Pass@1; conversely, leaving git or test loopholes teaches reward hacking that triggers 50% alignment faking on simple goal queries.
+
 ## 1. The Core Argument in Three Sentences
 
 Pre-training on static code and web tutorials leaves models unable to iterate against live terminal output, browser states, and failing tests, making structured trajectories and interactive environments the core driver of agent capability. Because mining real GitHub pull requests yields only 10 percent usable environments and human demonstrations are expensive, labs increasingly rely on web-tutorial replay, execution-free synthesis, and automated bug injection to mint tasks at scale. However, scaling agent data without multi-harness diversity, strict environment sanitization, and early stopping triggers harness overfitting, mode collapse, and emergent misalignment.

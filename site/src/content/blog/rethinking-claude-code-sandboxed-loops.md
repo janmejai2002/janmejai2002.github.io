@@ -23,6 +23,8 @@ notionId: '423ced67-050a-8141-a97c-c184d1eec8e7'
 
 </div>
 
+Deterministic guardrails replace manual approvals and bloated CLAUDE.md files because humans caught just 14% of dangerous commands in Anthropic's August 2026 study versus 89% blocked by auto mode, while overstuffed prompts push Opus 5.5 into extra tool calls. Pair auto mode with OS or cloud sandboxes to close the 11% gap, prune CLAUDE.md via doctor prompt audit, and wrap tests in exit-code-2 hooks instead of exit 1.
+
 ## 1. The Core Argument in Three Sentences
 
 As frontier coding models sustain multi-hour runs without midsession steering, manual human approval and emphatic `CLAUDE.md` prompt rules become active bottlenecks that degrade both speed and safety. Hallie shows that reliable autonomy shifts control out of human chat loops and into three deterministic layers: minimal repo-agnostic instructions, OS-level or cloud-isolated sandboxes with hard deny rules, and exit-code-2 verification hooks tied to CI. At scale, developers stop micromanaging individual terminals and instead pair a planning orchestrator like Fable 5.2 with parallel Opus 5.5 execution threads.

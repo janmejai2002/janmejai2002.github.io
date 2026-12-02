@@ -35,6 +35,8 @@ The usual explanation is "it just predicts the next word." That's true, and it t
 
 </div>
 
+Models invent confident specifics because 9 of 10 major benchmarks score raw accuracy alone—giving zero credit for admitting doubt—and a model's error floor on rare facts matches the share seen only once during training. Although GPT-5 reasoning cut no-web biography errors from GPT-4o's 37.7% to 3.7%, it still carries a 0.40 SimpleQA hallucination rate, meaning general assistants can reduce guessing through confidence-bar scoring and retrieval, yet never reach zero.
+
 ## What a hallucination actually is
 
 A hallucination is fluent, confident output that isn't anchored to anything real. The key word is *anchored*. When a chatbot gives you a fake citation, it wasn't looking up a database and misreading a row. It was never looking anything up. It was producing text that reads like a citation because it has read millions of real ones.

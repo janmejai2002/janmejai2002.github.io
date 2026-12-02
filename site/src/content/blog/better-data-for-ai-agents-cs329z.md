@@ -23,6 +23,8 @@ notionId: '424ced67-050a-8167-9144-ccc5c6fcdcc0'
 
 </div>
 
+Only tasks solved 1 to 7 times across 8 rollouts produce active GRPO learning signal, leaving just 13.9 percent of unscreened pools usable because 72.7 percent always fail and 13.4 percent always pass. Screening out broken specs, masking noisy SFT steps, and monitoring rollouts let 5,000 filtered CodeMidas tasks beat 8,000 unfiltered ones while slashing reward hacking from 28.57 percent to 0.56 percent without wasting 3 to 4.5 million Docker-hours.
+
 ## 1. The Core Argument in Three Sentences
 
 Generating synthetic agent environments and rollouts is no longer the binding constraint in post-training; deciding which tasks and trajectory segments carry clean gradient signal is. Naive scaling wastes Docker compute on underspecified specs, flaky tests, and zero-gradient RL tasks while allowing reward hacks and success-biased sampling to skew model behavior. Teams get higher downstream performance from smaller, audited pools by filtering tasks for learnability, masking noisy actions during fine-tuning, and keeping strict air gaps between synthetic task generators and held-out test repositories.

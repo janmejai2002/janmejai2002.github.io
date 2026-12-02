@@ -28,6 +28,8 @@ notionId: '414ced67-050a-8167-aca9-c3d953235ee7'
 
 </div>
 
+Cybercriminals drain over $100,000 daily—and up to $1,000,000 per victim—by harvesting AWS keys, GCP Service Accounts, or GitHub PATs, wiping Bedrock logs, and pooling quotas behind reverse proxies for $60-monthly underground storefronts at 1,100 requests per second. Because native AWS billing alarms lag 6 to 24 hours (Cost Anomaly Detection 24 to 72 hours) and Marketplace SKUs bypass Bedrock budgets, attackers burn multi-region quotas before alerts fire.
+
 ## The rise of LLMjacking: how stolen AI keys cause million-dollar disasters
 
 When the [Sysdig Threat Research Team](https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack) coined "LLMjacking" in May 2024 after catching attackers exploiting Laravel (`CVE-2021-3129`) to steal AWS keys, maxing out Anthropic Claude 2 quotas across four regions exposed victims to $46,080/day in inference charges.

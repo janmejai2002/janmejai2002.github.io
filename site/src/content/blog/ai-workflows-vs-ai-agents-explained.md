@@ -27,6 +27,8 @@ notionId: '424ced67-050a-8180-87c9-eea57e077fa8'
 
 </div>
 
+AI workflows execute developer-defined code paths like prompt chaining and routing with fixed model calls, whereas AI agents let the model choose its own next tool inside an open loop. Even at 99% per-step accuracy, compounding errors drop 10-step agents to 90.4% reliability and 25-step loops to 77.8% while costing 10x to 20x more—so use workflows whenever steps are predictable, reserving bounded agents for test-verified coding or research.
+
 ## Agent-washing: why most "AI agents" are actually fixed workflows
 
 Open almost any SaaS product announcement in late 2026 and you will see every automation feature marketed as an "AI agent." Yet when teams deploy those tools in production, they often discover that one tool runs like clockwork in 1.2 seconds while another wanders for two minutes and burns ten times the tokens.

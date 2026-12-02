@@ -27,6 +27,8 @@ notionId: '414ced67-050a-8156-8454-d2453acfbc77'
 
 </div>
 
+Adjusting temperature divides every raw vocabulary logit by T inside softmax before sampling: dropping T to 0.2 sharpens a 64.11% top token to 99.33%, whereas T=2.0 flattens it to 43.87% and boosts an off-topic tail word eightfold from 0.43% to 3.60%. Top-p then sorts probabilities descending and truncates the tail once cumulative mass hits threshold p, pruning noisy words while providers advise adjusting only one dial.
+
 ## The creativity slider myth: what large language models are actually doing
 
 Open any AI playground and you see `temperature` next to `top_p`. Most guides call these `llm creativity settings`, hiding how do language models pick the next word under the hood. A neural network has no imagination dial; raising temperature simply changes the odds of a weighted lottery at the final millisecond of inference ([Hugging Face Decoding Blog](https://huggingface.co/blog/how-to-generate)).

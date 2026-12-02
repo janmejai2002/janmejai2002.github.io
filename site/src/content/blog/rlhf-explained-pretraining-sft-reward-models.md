@@ -27,6 +27,8 @@ notionId: '41fced67-050a-813e-956f-ef9598207427'
 
 </div>
 
+Raw pre-trained models act like autocomplete because next-token training on trillions of words never teaches assistant manners. Two post-training stages fix that: Supervised Fine-Tuning drills Q&A format on human demonstrations, and RLHF trains a reward model on pairwise human rankings so the assistant optimizes for helpfulness. In OpenAI's InstructGPT study, under 2% extra compute let a 1.3B aligned model beat 175B base GPT-3, though reward optimization introduces sycophancy.
+
 ## The autocomplete surprise: why raw AI models refuse to answer questions
 
 Anyone who has typed a question into an unaligned base language model for the first time runs into a strange surprise. Ask "Explain gravity to a 10-year-old," and instead of giving a friendly explanation, the model might reply with "Explain magnetism to a 10-year-old. Explain electricity to a 10-year-old." It treats your question as the start of a worksheet, not a request from a person.

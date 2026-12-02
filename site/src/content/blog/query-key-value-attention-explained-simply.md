@@ -28,6 +28,8 @@ notionId: '416ced67-050a-8140-92fd-fc5caef72b08'
 
 </div>
 
+Inside self-attention, every token splits into three vectors to break dot-product symmetry: a Query searches for context, a Key advertises what each token offers, and a Value supplies the payload copied forward. Dividing Query-Key dot products by sqrt(64) = 8 before softmax prevents gradients from collapsing 70x (from 0.245 to 0.0035), while splitting 512 dimensions into 8 parallel 64-number heads lifts translation BLEU from 24.9 to 25.8.
+
 ## The Three-Vector Puzzle: Why One Representation Per Word Is Not Enough
 
 Read this twelve-word sentence from [Jay Alammar's *The Illustrated Transformer*](https://jalammar.github.io/illustrated-transformer/):

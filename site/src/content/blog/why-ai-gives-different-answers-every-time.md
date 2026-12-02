@@ -31,6 +31,8 @@ notionId: '3caced67-050a-8135-9641-f248f1169fc2'
 
 </div>
 
+Setting temperature to zero disables random sampling, yet hosted AI servers still bundle concurrent users into variable-sized batches that change floating-point addition order and flip near-tied next tokens. When Thinking Machines Lab ran 1,000 zero-temperature trials of Qwen3-235B, runs stayed identical for 102 tokens before splitting at token 103 into 80 distinct completions—while silent backend model updates add a second source of drift.
+
 ## How does a model choose the next word?
 
 A language model reads what you have written and produces a ranked list of candidates for the next chunk of text — a "token", usually a word or a piece of one. Each candidate gets a score. The model picks one, appends it, and repeats, one token at a time, until the answer is done.

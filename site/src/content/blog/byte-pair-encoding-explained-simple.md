@@ -28,6 +28,8 @@ notionId: '415ced67-050a-81ae-aaa8-d13addfe3048'
 
 </div>
 
+Language models never see raw letters or digits because Byte Pair Encoding compresses text into integer subword tokens, shrinking sequences 4x to cut quadratic attention compute 16x. In OpenAI's 200,000-token GPT-4o vocabulary, a space-prefixed strawberry collapses into single integer 101830 with zero r-letter tokens exposed, while left-to-right 3-digit slicing misaligns place values and drops multi-digit addition to 8.25% before comma formatting restores accuracy above 90%.
+
 ## The Barcode Scanner Blindfold: How AI Actually Reads Your Screen
 
 Ask a frontier language model to write a graduate-level legal brief or debug a concurrency bug in Rust, and it succeeds in three seconds. Ask that exact same model how many times the letter `"r"` appears in `"strawberry"`, or ask it to multiply two 5-digit numbers in a single pass, and it frequently confidently blurs out the wrong answer (`"There are two r's in strawberry"`).

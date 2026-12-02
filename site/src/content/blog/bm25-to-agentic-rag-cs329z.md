@@ -23,6 +23,8 @@ notionId: '428ced67-050a-819b-a98b-e5e0608291ef'
 
 </div>
 
+Pairing prompt-cached contextual embeddings with sparse BM25 via Reciprocal Rank Fusion cuts top-20 retrieval failures by 49 percent (from 5.7% to 2.9%) at roughly USD 1.02 per million document tokens while preserving exact numbers and SKUs. Keeping first-stage retrieval in single-vector bi-encoders avoids ColBERT's 6x to 10x storage bloat (or cuts vectors 66.7 percent via pooling), while RL-trained Search-R1 loops lift multi-hop QA by 20 to 24 percent.
+
 ## 1. The Core Argument in Three Sentences
 
 Retrieval-augmented generation endures even as frontier context windows expand because updating an external index is cheaper than updating model weights and citations make enterprise outputs auditable. Achieving reliable retrieval requires preserving document context through contextual embeddings, late chunking, or hierarchical structures, while pairing dense semantic search with sparse BM25 lexical matching via reciprocal rank fusion. When single-shot retrieval still fails on multi-hop queries or conflicting evidence, engineers must move from static retrieve-then-read pipelines to evaluator-gated (`CRAG`) and RL-trained (`Search-R1`) agentic search loops.

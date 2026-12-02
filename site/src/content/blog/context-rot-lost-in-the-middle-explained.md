@@ -28,6 +28,8 @@ notionId: '416ced67-050a-8157-84cd-ed72d9008c8b'
 
 </div>
 
+Softmax attention splits a fixed 100% weight budget across every input token, so long prompts dilute middle facts while anchoring focus on opening instructions and recent text. Across 18 frontier models and 194,480 calls, Chroma found accuracy fell steadily with length—beating 113,000-token histories with 300-token snippets—matching Liu et al.'s 22-point drop from 75.8% at position 1 to 53.8% at position 10, below the 56.1% closed-book baseline.
+
 ## The Infinite Window Illusion: Why More Tokens Do Not Mean Better Answers
 
 Paste a 60-page employee handbook into an AI chat window with a one-million-token limit, ask a specific policy question, and you might assume the model reads page 32 with the same sharp focus as page 1. After all, the prompt fit easily inside the advertised window without triggering an error.
