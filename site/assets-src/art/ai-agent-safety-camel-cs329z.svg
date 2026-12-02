@@ -1,0 +1,30 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>CaMeL Dual-LLM Isolation: Privileged vs. Quarantined</title>
+  <desc>Minimal geometric diagram of a Privileged Planner connected to tool bars on the left, separated by a vermilion hanko firewall and symbolic variable bridge from a tool-less Quarantined Reader on the right.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="190" y="180" width="420" height="320" fill="none" stroke="{{ink}}" stroke-width="4"/>
+  <rect x="240" y="235" width="320" height="64" fill="{{ink}}"/>
+  <rect x="240" y="330" width="220" height="64" fill="{{ink}}"/>
+  <line x1="300" y1="500" x2="300" y2="610" stroke="{{ink}}" stroke-width="3"/>
+  <line x1="400" y1="500" x2="400" y2="610" stroke="{{ink}}" stroke-width="3"/>
+  <line x1="500" y1="500" x2="500" y2="610" stroke="{{ink}}" stroke-width="3"/>
+  <rect x="240" y="610" width="320" height="80" fill="none" stroke="{{ink}}" stroke-width="3.5"/>
+  <rect x="268" y="630" width="64" height="40" fill="{{ink}}"/>
+  <rect x="368" y="630" width="64" height="40" fill="{{ink}}"/>
+  <rect x="468" y="630" width="64" height="40" fill="{{ink}}"/>
+  <rect x="786" y="140" width="28" height="620" fill="{{hanko}}"/>
+  <line x1="610" y1="340" x2="990" y2="340" stroke="{{ink}}" stroke-width="3"/>
+  <rect x="760" y="300" width="80" height="80" fill="{{paper}}" stroke="{{hanko}}" stroke-width="4"/>
+  <rect x="782" y="322" width="36" height="36" fill="{{hanko}}"/>
+  <rect x="990" y="180" width="420" height="320" fill="none" stroke="{{border}}" stroke-width="3" stroke-dasharray="12 8"/>
+  <rect x="1040" y="235" width="320" height="64" fill="none" stroke="{{border}}" stroke-width="3"/>
+  <rect x="1040" y="330" width="320" height="110" fill="{{ink}}" opacity="0.2"/>
+  <rect x="1040" y="610" width="320" height="80" fill="none" stroke="{{border}}" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
