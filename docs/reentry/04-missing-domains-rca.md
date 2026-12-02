@@ -41,3 +41,16 @@ The checked-in prompt, importer, publisher query and registry agree with one ano
 - `gemini/TASK-PROMPTS.md:107–117`
 - `.github/workflows/sync-news.yml:78–90`
 - Runs: [sync 46981397957](https://github.com/janmejai2002/janmejai2002.github.io/actions/runs/46981397957), [publish 46981488808](https://github.com/janmejai2002/janmejai2002.github.io/actions/runs/46981488808), [sweep 46802680026](https://github.com/janmejai2002/janmejai2002.github.io/actions/runs/46802680026).
+
+## Update (2026-12-03 — Live Sheet & Gemini Task Inspection)
+
+Live browser inspection of `gemini.google.com/scheduled` and `wAIbi-sabi News Feed` (`Drafts` tab, `gid=1864505634`) pinpointed the exact mechanism behind the `Status = "Draft"` skips:
+
+- **Gemini Scheduled Task (`Draft daily wAIbi sabi articles`, Daily 4:00 AM):** The Plan prompt already explicitly specifies `DocUrl (empty) | Draft (full markdown) | Status "Ready" | Radar Title`.
+- **Google Sheet `Drafts` tab (`1-UcD-C4My_Zp4aH3n-5dB3JQNtDN_MSAK6vTCPt8LY0`):** Starting **`2026-11-28` through `2026-12-03` (18 rows total: 15 from Nov 28–Dec 2 + 3 from Dec 3)**, columns **D–H are shifted**:
+  - **Col D (`DocUrl`):** Contains the full article markdown + Sources + Artwork brief + SVG (instead of empty).
+  - **Col E (`Draft`):** Empty (`""`).
+  - **Col F (`Status`):** `"Draft"`.
+  - **Col G (`Radar Title`):** `"Ready"`.
+  - **Col H (unlabeled):** Contains the actual Radar Title.
+- **Next recovery action:** Shift columns D–H back into E–G (`Col D = ""`, `Col E = markdown+SVG`, `Col F = "Ready"`, `Col G = Radar Title`, `Col H = ""`) for those 18 rows in `Drafts`, tighten the Gemini Scheduled Task prompt to forbid omitting `DocUrl` (`""`), and trigger `sync-news.yml` followed by `publish-from-notion.yml`.
