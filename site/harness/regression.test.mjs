@@ -17,7 +17,7 @@ import { checkArticle, formatFindings, RULES_VERSION, RULES_STAMP_RE } from './r
 import { routeFailure, REPAIR } from './registry.mjs';
 import { normalizeProse, liftArtworkSvg } from '../scripts/lib/prose.mjs';
 import { gateSheetDraft } from '../scripts/lib/gate.mjs';
-import { verifyRepair, rejectedAttempts } from '../scripts/lib/repair.mjs';
+import { verifyRepair, rejectedAttempts, detectAndRepairRowShift, detectStarvedTracks } from '../scripts/lib/repair.mjs';
 import { parseHeader } from '../scripts/lib/header.mjs';
 import {
   cadenceStatus,
@@ -39,6 +39,30 @@ const explain = (findings) => findings.map((f) => `${f.code}: ${f.message}`).joi
 
 /** The repair the harness should have asked for: swap the one diagram for a list. */
 const SURGICAL = ORIGINAL.replace(/```[^\n]*\n\[Git PR \/ Agent Prompt\][\s\S]*?```/, '1. The pull request triggers the agent run.\n2. The gate replays recorded tool calls and runs the tests.\n3. The merge is blocked on any regression.');
+
+test('Sheet shift detection recovers markdown and reports Draft status without promoting it', () => {
+  const recovered = detectAndRepairRowShift('Drafts', { _row: 4, DocUrl: '# Draft\n\n' + 'body '.repeat(40), Draft: '', Status: 'Draft', 'Radar Title': 'Ready' });
+  assert.equal(recovered.row.Draft.startsWith('# Draft'), true);
+  assert.equal(recovered.row.DocUrl, '');
+  assert.equal(recovered.row.Status, 'Draft');
+  assert.ok(recovered.anomalies.some((a) => a.type === 'column-shift-recovered'));
+  assert.ok(recovered.anomalies.some((a) => a.type === 'status-mismatch'));
+});
+
+test('repair truncation guard refuses removal of more than half the draft', () => {
+  const prev = `## Opening\n\n${'substantive sentence '.repeat(120)}\n\n## Architecture\n\n${'more content '.repeat(120)}`;
+  const next = `## Opening\n\n${'substantive sentence '.repeat(15)}\n\n## Architecture\n\n${'more content '.repeat(15)}`;
+  const verdict = verifyRepair(prev, next, DEFAULTS, ['G-ASCII']);
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.why, /more than half the words/);
+});
+
+test('per-track starvation is detected even when other tracks publish recently', () => {
+  const now = Date.parse('2026-12-03T00:00:00Z');
+  const published = [{ properties: { Track: { select: { name: 'Talks' } }, 'Published At': { date: { start: '2026-12-02T00:00:00Z' } } } },
+    { properties: { Track: { select: { name: 'Technical' } }, 'Published At': { date: { start: '2026-11-30T00:00:00Z' } } } }];
+  assert.deepEqual(detectStarvedTracks(['Talks', 'Technical'], published, [], now, 48), [{ track: 'Technical', readyCount: 0, hoursSincePublish: 72 }]);
+});
 
 // ── Phase 1 ──────────────────────────────────────────────────────────────────
 

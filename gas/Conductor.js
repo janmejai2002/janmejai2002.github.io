@@ -52,6 +52,7 @@ function tick() {
     var log = [];
     safe_(log, 'tabs', function () { ensureTabs_(); return 'ok'; });
     safe_(log, 'mirror', mirrorNotion_);
+    safe_(log, 'repair stalls', checkRepairStalls_);
     safe_(log, 'dispatch', dispatchIfNew_);
     safe_(log, 'runs', checkRunsDaily_);
     PROPS.setProperty('LAST_TICK', new Date().toISOString() + ' ' + log.join(' · '));
@@ -89,6 +90,10 @@ function mirrorNotion_() {
     var reason = plain_(pr['Blocked Reason']);
     var url = (pr['Post URL'] && pr['Post URL'].url) || '';
     status.push([key, title, track, draftStatus, codes.join(', '), reason, attempts, url, p.last_edited_time]);
+    if (attempts > 0) {
+      var event = reason.indexOf(REGISTRY.REPAIR.rejectedPrefix) === 0 ? 'ATTEMPT_REFUSED' : 'ATTEMPT_RECORDED';
+      appendRepairLog_([new Date().toISOString(), key, attempts, event, codes.join(', '), draftStatus, '', reason.slice(0, 1800)]);
+    }
 
     // Same rule as routeFailure() in site/harness/registry.mjs. Warning codes
     // alone never queue a repair; they ride along on a row queued for a block code.
@@ -113,13 +118,21 @@ function mirrorNotion_() {
       // Send only the flagged sections when every code is tied to sections
       // and they are all in the draft; otherwise the whole draft, as before.
       var plan = sectionPlan_(codes, parseFindings_(pr.Findings), draft);
+      var hints = codes.map(function (c) {
+        var f = REGISTRY.FAILURES[c] || {};
+        var cap = c === 'G-TITLE' ? REGISTRY.CAPS.title : (c === 'G-META' ? REGISTRY.CAPS.description : null);
+        return c + ': scope=' + (f.scope || 'article') + (cap ? ', max=' + cap : '');
+      }).join('\n');
+      if (latest && rejected.indexOf(Number(latest.Attempt)) !== -1) hints += '\nPrevious attempt refused: ' + reason;
       if (plan) {
         plan.forEach(function (s) { sections.push([key, attempts + 1, s.id, s.heading, s.findings, s.text.slice(0, 49000)]); });
-        queue.push([key, title, track, attempts + 1, 'sections', codes.join(', '), reason, playbook, notes,
+        queue.push([key, title, track, attempts + 1, 'sections', codes.join(', '), reason, playbook, notes, hints,
           '(sections mode: the ' + plan.length + ' section(s) to fix are in the Repair Sections tab)']);
       } else {
-        queue.push([key, title, track, attempts + 1, 'full', codes.join(', '), reason, playbook, notes, draft.slice(0, 49000)]);
+        if (draft.length > 49000) hints += '\nWARNING: full draft exceeds Sheet cell limit; source was truncated.';
+        queue.push([key, title, track, attempts + 1, 'full', codes.join(', '), reason, playbook, notes, hints, draft.slice(0, 49000)]);
       }
+      appendRepairLog_([new Date().toISOString(), key, attempts + 1, 'QUEUED', codes.join(', '), '', '', 'Repair Queue refreshed']);
     }
   });
 
@@ -128,6 +141,38 @@ function mirrorNotion_() {
   writeTab_(ss, 'Repair Queue', queue);
   writeTab_(ss, 'Repair Sections', sections);
   return status.length + ' status, ' + queue.length + ' queued, ' + sections.length + ' section(s)';
+}
+
+function appendRepairLog_(row) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('Repair Log');
+  if (!sh) return;
+  var values = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 4).getDisplayValues() : [];
+  var signature = row[1] + '|' + row[2] + '|' + row[3];
+  if (values.some(function (r) { return r[1] + '|' + r[2] + '|' + r[3] === signature; })) return;
+  sh.appendRow(row);
+}
+
+function checkRepairStalls_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var queue = readTab_(ss, 'Repair Queue');
+  if (!queue.length) return 'no queued repairs';
+  var outbox = readTab_(ss, 'Repair Outbox');
+  var now = Date.now(), stalled = [];
+  queue.forEach(function (r) {
+    var key = 'REPAIR_WAIT_' + r.Key + '_' + r['Next Attempt'];
+    var since = Number(PROPS.getProperty(key) || 0);
+    if (!since) { PROPS.setProperty(key, String(now)); return; }
+    var received = outbox.filter(function (o) { return o.Key === r.Key && Number(o.Attempt) === Number(r['Next Attempt']); })[0];
+    if (!received && now - since > 6 * 60 * 60 * 1000) stalled.push(r.Key + ' attempt ' + r['Next Attempt'] + ' (no Outbox response)');
+    if (received && Date.parse(received.Date) && now - Date.parse(received.Date) > 2 * 60 * 60 * 1000) stalled.push(r.Key + ' attempt ' + r['Next Attempt'] + ' (Outbox not reconciled)');
+  });
+  var last = Number(PROPS.getProperty('REPAIR_STALL_ALERT') || 0);
+  if (stalled.length && now - last > 6 * 60 * 60 * 1000) {
+    notify_('Repair loop stalled', 'No Repair Outbox response after 6 hours: ' + stalled.join(', '));
+    PROPS.setProperty('REPAIR_STALL_ALERT', String(now));
+  }
+  return stalled.length + ' stalled';
 }
 
 /* ───────────── section patches (SECTIONS in site/harness/registry.mjs) ───────────── */

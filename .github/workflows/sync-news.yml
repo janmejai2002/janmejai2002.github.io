@@ -80,7 +80,7 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
-        run: node scripts/sync-drafts.mjs --commit || true
+        run: node scripts/sync-drafts.mjs --commit
 
       # The /status/ page reads this.
       - name: Refresh status.json from Notion

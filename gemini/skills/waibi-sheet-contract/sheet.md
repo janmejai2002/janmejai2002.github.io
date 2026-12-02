@@ -19,7 +19,8 @@ https://docs.google.com/spreadsheets/d/1-UcD-C4My_Zp4aH3n-5dB3JQNtDN_MSAK6vTCPt8
 | Repair Patches | agent | repairer | Date · Key · Attempt · Section ID · Text |
 | Runs | agent | all | Date · Time · Task · Result · Note |
 | Status | code | Conductor | Key · Title · Track · Draft Status · Failure Codes · Blocked Reason · Repair Attempts · Live URL · Updated |
-| Repair Queue | code | Conductor | Key · Title · Track · Next Attempt · Mode · Failure Codes · Blocked Reason · Playbook · Previous Notes · Current Draft |
+| Repair Queue | code | Conductor | Key · Title · Track · Next Attempt · Mode · Failure Codes · Blocked Reason · Playbook · Previous Notes · Hints · Current Draft |
+| Repair Log | code | Conductor | Timestamp · Key · Attempt · Event · Codes · Verdict · Churn · Detail |
 | Repair Sections | code | Conductor | Key · Attempt · Section ID · Heading · Findings · Text |
 | Repair Tests | code | Conductor | Date · Track · Title · DocUrl · Draft · Status |
 
@@ -37,5 +38,5 @@ Every task appends exactly one row when it finishes: Date | Time | Task | Result
 | SEO Radar | radar | 03:35 |
 | Article Writer | writer | 04:15 |
 | News | news | 06:00 |
-| Repairer | repairer | 09:00, 19:00 |
+| Repairer | repairer | 06:00, 11:00, 16:00, 21:00 |
 | Talks | talks | 13:00 |

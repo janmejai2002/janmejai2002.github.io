@@ -32,6 +32,52 @@ export function patchCount(draftCell = '') {
   return Number(t.slice(SECTIONS.patchMarker.length).trim()) || 0;
 }
 
+/** Recover the two known Sheet column shifts without promoting parked rows. */
+export function detectAndRepairRowShift(tab, row) {
+  const repaired = { ...row };
+  const anomalies = [];
+  const markdown = /^(---|#|>|\s*\*\*Meta description)/m.test(repaired.DocUrl || '') ||
+    ((repaired.DocUrl || '').length > 300 && !/^https?:\/\//i.test(repaired.DocUrl));
+  if (!repaired.Draft && markdown) {
+    repaired.Draft = repaired.DocUrl;
+    repaired.DocUrl = '';
+    if (/^ready$/i.test(repaired['Radar Title'] || '') && repaired.Status && !/^(ready|draft|hold|test)$/i.test(repaired.Status)) {
+      repaired['Radar Title'] = repaired.Status;
+      repaired.Status = 'Ready';
+    }
+    anomalies.push({ tab, row: row._row, key: row.Key || '', type: 'column-shift-recovered', detail: 'Markdown in DocUrl moved into Draft' });
+  }
+  if (/^ready$/i.test(repaired['Radar Title'] || '') && (repaired.Status || '').length > 15) {
+    repaired['Radar Title'] = repaired.Status;
+    repaired.Status = 'Ready';
+    anomalies.push({ tab, row: row._row, key: row.Key || '', type: 'column-shift-recovered', detail: 'Radar Title and Status restored' });
+  } else if (/^draft$/i.test(repaired.Status || '')) {
+    anomalies.push({ tab, row: row._row, key: row.Key || '', title: row.Title, status: row.Status, type: 'status-mismatch', detail: 'Status Draft is reported and never auto-promoted' });
+  }
+  return { row: repaired, anomalies };
+}
+
+export function preFlightSheetSchema(row, tab, defaults, tracks) {
+  const errors = [];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(row.Date || '') || Number.isNaN(Date.parse(row.Date))) errors.push('Date must be YYYY-MM-DD');
+  if (!tracks.includes(defaults.track)) errors.push(`invalid Track: ${defaults.track || '(empty)'}`);
+  try {
+    const parsed = parseDraft(row.Draft, defaults);
+    if (parsed.body.trim().length <= 100) errors.push('Draft body must exceed 100 characters');
+  } catch (error) { errors.push(`Draft parse failed: ${error.message}`); }
+  return { ok: errors.length === 0, errors, tab };
+}
+
+export function detectStarvedTracks(tracks, published, readyPages, now = Date.now(), thresholdHours = 48) {
+  return tracks.flatMap((track) => {
+    const readyCount = readyPages.filter((p) => p.properties.Track?.select?.name === track).length;
+    const latest = published.filter((p) => p.properties.Track?.select?.name === track)
+      .map((p) => Date.parse(p.properties['Published At']?.date?.start || p.last_edited_time)).filter(Number.isFinite).sort((a, b) => b - a)[0];
+    const elapsed = latest == null ? Infinity : (now - latest) / 3.6e6;
+    return readyCount === 0 && elapsed > thresholdHours ? [{ track, readyCount, hoursSincePublish: Number.isFinite(elapsed) ? Math.round(elapsed) : null }] : [];
+  });
+}
+
 /**
  * Swap patched sections into a draft by Section ID. A patch without its
  * "## " heading line gets the original one back. Same rule as applyPatches_ in
@@ -108,9 +154,16 @@ export function verifyRepair(prevDraft, nextDraft, defaults, rowCodes = [], next
     wordsRemoved: Math.max(0, words(prevDraft) - words(nextDraft)),
   };
 
+  if (churn.wordsRemoved > words(prevDraft) * 0.5) {
+    // G-LENGTH may explicitly require a shorter article; all other repairs must
+    // not silently replace a full draft with a truncated Sheet cell.
+    if (!before.has('G-LENGTH')) added.push('REPAIR-TRUNCATED');
+  }
+
   const why = [
     added.length && `it adds blocking code(s) ${added.join(', ')}`,
     offLimits.length && `it changed section(s) no finding named: ${offLimits.map((h) => `"${h}"`).join(', ')}`,
+    added.includes('REPAIR-TRUNCATED') && `it removed more than half the words (${churn.wordsRemoved})`,
   ].filter(Boolean);
   return { ok: !why.length, why: why.join('; '), prev, next, churn };
 }

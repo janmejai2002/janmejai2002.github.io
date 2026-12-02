@@ -88,8 +88,9 @@ export const SHEET = {
     },
     'Repair Queue': {
       owner: 'code',
-      columns: ['Key', 'Title', 'Track', 'Next Attempt', 'Mode', 'Failure Codes', 'Blocked Reason', 'Playbook', 'Previous Notes', 'Current Draft'],
+      columns: ['Key', 'Title', 'Track', 'Next Attempt', 'Mode', 'Failure Codes', 'Blocked Reason', 'Playbook', 'Previous Notes', 'Hints', 'Current Draft'],
     },
+    'Repair Log': { owner: 'code', columns: ['Timestamp', 'Key', 'Attempt', 'Event', 'Codes', 'Verdict', 'Churn', 'Detail'] },
     // Only the sections a "sections" mode repair may change, one per row.
     'Repair Sections': { owner: 'code', columns: ['Key', 'Attempt', 'Section ID', 'Heading', 'Findings', 'Text'] },
     // Repair-loop test rows, added by the Sheet menu "wAIbi → Start a repair test"
@@ -167,7 +168,7 @@ export const TASKS = [
   { name: 'radar', label: 'SEO Radar', at: '03:35', model: 'Flash', expectBy: '05:00' },
   { name: 'writer', label: 'Article Writer', at: '04:15', model: 'Argon', expectBy: '07:00' },
   { name: 'news', label: 'News', at: '06:00', model: 'Flash', expectBy: '08:00' },
-  { name: 'repairer', label: 'Repairer', at: '09:00, 19:00', model: 'Argon', expectBy: null },
+  { name: 'repairer', label: 'Repairer', at: '06:00, 11:00, 16:00, 21:00', model: 'Argon', expectBy: '23:00' },
   { name: 'talks', label: 'Talks', at: '13:00', model: 'Flash', expectBy: '15:00' },
 ];
 

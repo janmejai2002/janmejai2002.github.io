@@ -33,7 +33,8 @@ import { importDraft } from './import-draft.mjs';
 import { SHEET, TRACKS, REPAIR, FAILURES } from '../harness/registry.mjs';
 import { sheetKey, formatFindings, findingsJson, RULES_VERSION, RULES_STAMP_RE } from '../harness/rules.mjs';
 import { gateSheetDraft } from './lib/gate.mjs';
-import { verifyRepair, rejectedFor, churnLine, patchCount, applyPatches, draftAt } from './lib/repair.mjs';
+import { verifyRepair, rejectedFor, churnLine, patchCount, applyPatches, draftAt, detectAndRepairRowShift, preFlightSheetSchema } from './lib/repair.mjs';
+import { notify } from './notify.mjs';
 import { rich } from '../harness/md-to-notion.mjs';
 
 const sheetId = process.env.GOOGLE_SHEET_ID || SHEET.id;
@@ -68,7 +69,10 @@ export async function readTab(tab) {
   // gviz returns the first tab when a tab name is unknown; refuse a tab whose
   // headers don't match what the registry says it should hold.
   const want = SHEET.tabs[tab]?.columns ?? [];
-  if (want.length && !want.slice(0, 3).every((c) => headers.includes(c))) return [];
+  if (want.length && !want.every((c) => headers.includes(c))) {
+    console.error(`::error::Sheet schema mismatch in ${tab}; expected columns: ${want.join(', ')}; received: ${headers.join(', ')}`);
+    throw new Error(`Sheet schema mismatch in ${tab}`);
+  }
   return rows.slice(1).map((r, i) => Object.fromEntries([['_row', i + 2], ...headers.map((h, j) => [h, (r[j] ?? '').trim()])]));
 }
 
@@ -110,8 +114,15 @@ const testKeys = new Set(); // Status = REPAIR.testStatus: repair loop dry runs,
 let imported = 0;
 let seeded = 0;
 const testTabKeys = new Set();
+const sheetAnomalies = [];
 for (const tab of ['Drafts', 'Case Studies', 'Talks', REPAIR.testTab]) {
-  for (const r of await readTab(tab)) {
+  for (const sourceRow of await readTab(tab)) {
+    const detected = detectAndRepairRowShift(tab, sourceRow);
+    const r = detected.row;
+    for (const anomaly of detected.anomalies) {
+      sheetAnomalies.push(anomaly);
+      console.error(`::warning::Sheet anomaly ${anomaly.type}: ${tab} row ${anomaly.row} (${anomaly.key || r.Title}) — ${anomaly.detail}`);
+    }
     if (!r.Title || !r.Date) continue;
     const key = sheetKey(tab, r.Date, r.Title);
     if (r.Draft) sources.set(key, r.Draft);
@@ -150,6 +161,13 @@ for (const tab of ['Drafts', 'Case Studies', 'Talks', REPAIR.testTab]) {
     }
     const rr = radarFor(r.Title, r['Radar Title']);
     const track = TRACKS.find((t) => t.notion.toLowerCase() === (r.Track || '').toLowerCase())?.notion ?? TRACKS.find((t) => t.tab === tab)?.notion;
+    const preflight = preFlightSheetSchema(r, tab, { title: r.Title, track, question: rr?.['Reader Question'] ?? '' }, TRACKS.map((t) => t.notion));
+    if (!preflight.ok) {
+      const anomaly = { tab, row: r._row, key, type: 'preflight-failed', detail: preflight.errors.join('; ') };
+      sheetAnomalies.push(anomaly);
+      console.error(`::error::Sheet pre-flight failed ${tab} row ${r._row} (${key}): ${anomaly.detail}`);
+      continue;
+    }
     await importDraft(r.Draft, {
       key,
       commit,
@@ -157,6 +175,12 @@ for (const tab of ['Drafts', 'Case Studies', 'Talks', REPAIR.testTab]) {
     });
     imported++;
   }
+}
+
+if (sheetAnomalies.length) {
+  const report = sheetAnomalies.map((a) => `${a.tab} row ${a.row} ${a.key || ''}: ${a.type} — ${a.detail}`).join('\n').slice(0, 3500);
+  console.error(`::warning::${sheetAnomalies.length} Sheet anomaly/anomalies detected; review rows before retrying.`);
+  if (commit) await notify('Sheet ingestion anomalies', report);
 }
 
 const outbox = await readTab('Repair Outbox');
@@ -171,12 +195,18 @@ let refused = 0;
 const handled = new Set(); // byKey is a snapshot; never act twice on one key in a run
 for (const r of outbox) {
   const attempt = Number(r.Attempt);
-  if (!r.Key || !attempt || !r.Draft || handled.has(r.Key)) continue;
+  if (!r.Key && !attempt && !r.Draft) continue;
+  if (!/^(DR|CS|TK|RT)-\d{8}-[0-9a-f]{6}$/i.test(r.Key || '') || !Number.isInteger(attempt) || attempt < 1 || !r.Title?.trim() || !r.Draft?.trim()) {
+    console.error(`::error::Invalid Repair Outbox row ${r._row ?? '?'}: Key, positive integer Attempt, Title and Draft are required; ignored.`);
+    continue;
+  }
+  if (handled.has(r.Key)) continue;
   const page = byKey.get(r.Key);
   if (!page) { console.log(`· repair ${r.Key} — no Notion row with that key (already published, or never imported)`); continue; }
   const status = page.properties['Draft Status']?.select?.name;
   const done = page.properties['Repair Attempts']?.number ?? 0;
   if (attempt <= done) continue; // already applied
+  if (attempt !== done + 1) { console.error(`::error::Out-of-order repair ${r.Key}: got attempt ${attempt}, expected ${done + 1}.`); continue; }
   if (status !== 'Needs Revision') { console.log(`· repair ${r.Key} — row is "${status}", not Needs Revision; ignoring`); continue; }
   if (attempt > REPAIR.maxAttempts) { console.log(`· repair ${r.Key} — attempt ${attempt} exceeds the limit of ${REPAIR.maxAttempts}; ignoring`); continue; }
   handled.add(r.Key);
@@ -207,6 +237,11 @@ for (const r of outbox) {
   if (expected !== null) {
     const mine = patches.filter((x) => x.Key === r.Key && Number(x.Attempt) === attempt);
     if (mine.length < expected) { console.log(`· repair ${r.Key} attempt ${attempt} — ${mine.length}/${expected} patch rows so far; waiting`); handled.delete(r.Key); continue; }
+    const badPatch = mine.find((x) => !/^S\d+-[0-9a-f]{6}$/i.test(x['Section ID'] || '') || !x.Text?.trim());
+    if (mine.length !== expected || badPatch) {
+      console.error(`::error::Invalid Repair Patches schema for ${r.Key} attempt ${attempt}; expected ${expected} valid rows, found ${mine.length}.`);
+      continue;
+    }
     if (!prevDraft) { console.log(`· repair ${r.Key} attempt ${attempt} — patches, but no earlier draft to apply them to; leaving it`); continue; }
     const merged = applyPatches(prevDraft, mine);
     if (merged.unknown.length) {
@@ -242,7 +277,14 @@ for (const r of outbox) {
       continue;
     }
   } else {
-    console.log(`  repair ${r.Key} attempt ${attempt}: no earlier draft in the Sheet to compare against; applying unverified`);
+    const after = gateSheetDraft(nextDraft, { ...gateDefaults(p), title: r.Title || gateDefaults(p).title });
+    const beforeCodes = new Set(rowCodes);
+    const newBlocks = after.findings.filter((f) => f.class === 'block' && !beforeCodes.has(f.code));
+    if (newBlocks.length || !nextDraft.trim()) {
+      await refuse(`no source draft is available and pre-flight found ${newBlocks.length ? `new blocking code(s) ${newBlocks.map((f) => f.code).join(', ')}` : 'an empty draft'}`, after.findings);
+      continue;
+    }
+    console.log(`  repair ${r.Key} attempt ${attempt}: source draft unavailable; gated replacement and found no new blocking codes`);
   }
 
   const carry = {};

@@ -136,7 +136,21 @@ var REGISTRY = {
           "Blocked Reason",
           "Playbook",
           "Previous Notes",
+          "Hints",
           "Current Draft"
+        ]
+      },
+      "Repair Log": {
+        "owner": "code",
+        "columns": [
+          "Timestamp",
+          "Key",
+          "Attempt",
+          "Event",
+          "Codes",
+          "Verdict",
+          "Churn",
+          "Detail"
         ]
       },
       "Repair Sections": {
@@ -215,9 +229,9 @@ var REGISTRY = {
     {
       "name": "repairer",
       "label": "Repairer",
-      "at": "09:00, 19:00",
+      "at": "06:00, 11:00, 16:00, 21:00",
       "model": "Argon",
-      "expectBy": null
+      "expectBy": "23:00"
     },
     {
       "name": "talks",
