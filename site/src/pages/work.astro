@@ -1,22 +1,1012 @@
 ---
 import Base from '../layouts/Base.astro';
+import {
+  PROJECT_BANK,
+  WORK_SNAPSHOT_DATE,
+  validateProjectBank,
+  type WorkProject,
+} from '../data/projects';
+import { plateEdge, EDGE_DEPTH } from '../lib/bowl';
+
+validateProjectBank(PROJECT_BANK);
+
+const activeProjects = PROJECT_BANK.active;
+const respondingCount = activeProjects.filter((p) => p.state === 'responding').length;
+const sourceOnlyCount = activeProjects.filter((p) => p.state === 'source-available').length;
+
+const edge = plateEdge('work-field-notes');
+const edgeClip = `polygon(0 0,100% 0,${[...edge]
+  .reverse()
+  .map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`)
+  .join(',')})`;
+const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
+
+interface WidgetOption {
+  id: string;
+  label: string;
+  badge: string;
+  title: string;
+  detail: string;
+  href?: string;
+  hrefLabel?: string;
+}
+
+const WIDGETS: Record<WorkProject['interaction'], { heading: string; note: string; options: WidgetOption[] }> = {
+  'mutation-bench': {
+    heading: 'Synthetic test mutation bench',
+    note: 'Simulated examples (no code runs in browser). Full AST mutation is Python-only; TS/Go/Rust checks are lexical and experimental.',
+    options: [
+      {
+        id: 'delete-assert',
+        label: 'Delete assert',
+        badge: 'Gate 1 · BLAKE2b AST anti-tamper',
+        title: 'Flagged: assertion count dropped in touched test',
+        detail: 'Compares test AST hashes before and after the diff and blocks removed assert statements.',
+      },
+      {
+        id: 'skip-test',
+        label: '@pytest.mark.skip',
+        badge: 'Gate 1 · Test anti-tamper',
+        title: 'Flagged: test skipped or xfailed after edit',
+        detail: 'Detects newly added skip/xfail decorators so a suite cannot pass by silencing a failing test.',
+      },
+      {
+        id: 'tautology',
+        label: 'assert x is not None',
+        badge: 'Gate 2 · Diff-scoped AST mutation',
+        title: 'Flagged: mutant survived weakened check',
+        detail: 'Mutates touched Python functions; weakened assertions fail to kill boundary or operator mutants.',
+      },
+    ],
+  },
+  'signal-path': {
+    heading: 'Read-only signal path',
+    note: 'Sidecar schematic. Audio engine stays in rekordbox; master.db remains strictly read-only (0 writes).',
+    options: [
+      {
+        id: 'vocal-stem',
+        label: 'PAD 1 · Vocal stem',
+        badge: 'MIDI → HUD + LAN tablet',
+        title: 'Vocal stem toggled · master.db: read-only (0 writes)',
+        detail: 'DDJ-FLX4 pad remap updates LED state, 1080p/4K HUD overlay, and 4-digit PIN LAN companion.',
+      },
+      {
+        id: 'bass-clash',
+        label: 'PAD 3 · Bass-clash guard',
+        badge: 'Live Mix Coach',
+        title: 'Sub-bass overlap check active · audio engine untouched',
+        detail: 'Monitors active low-end stems and phrase countdowns without intercepting rekordbox audio.',
+      },
+      {
+        id: 'camelot-scout',
+        label: 'Crate Scout · 8A → 9A',
+        badge: 'Snapshot telemetry',
+        title: 'Camelot key read from isolated master.db snapshot',
+        detail: 'Reads track keys and Playing-Deck Load Lock state without writing to the rekordbox database.',
+      },
+    ],
+  },
+  'dispatch-map': {
+    heading: '6-stage dispatch topology',
+    note: 'Local Windows worker pool. Each job runs under an isolated OS user and branch.',
+    options: [
+      {
+        id: 'dispatch',
+        label: '1. Dispatch',
+        badge: 'MCP · pool_dispatch',
+        title: 'Prompt + claimed files + mandatory verify_cmd',
+        detail: 'Assigns explicit file ownership and a verification command before a worker starts.',
+      },
+      {
+        id: 'isolate',
+        label: '2. Isolate',
+        badge: 'Windows account + clone',
+        title: 'Separate local account (agy-a..d) and agy/<id> branch',
+        detail: 'Gives each worker its own OS login, quota reservoir, and working directory.',
+      },
+      {
+        id: 'verify',
+        label: '4. verify_cmd',
+        badge: 'Deterministic gate',
+        title: 'Must exit 0 before review or merge',
+        detail: 'Ungated jobs are blocked from merge; passing tests alone do not grant merge rights.',
+      },
+      {
+        id: 'review',
+        label: '5. Cross-review',
+        badge: 'Different account',
+        title: 'Reviewer is never the author',
+        detail: 'Independent account inspects the diff and returns APPROVE or REQUEST_CHANGES with file:line notes.',
+      },
+    ],
+  },
+  'reader-build-map': {
+    heading: 'Free units: source → build → reader',
+    note: 'Five of 36 units are open in the public web reader; the remaining 31 are in the print/PDF editions.',
+    options: [
+      {
+        id: 'ch-00',
+        label: 'Ch 00 · One sitting',
+        badge: 'Free unit 1 of 5',
+        title: 'content/chapters/ch00.md → /inference/read/ai-in-one-sitting/',
+        detail: 'Foundational mental model compiled into the web reader and A4 print PDF.',
+        href: '/inference/read/ai-in-one-sitting/',
+        hrefLabel: 'Open unit',
+      },
+      {
+        id: 'ch-01',
+        label: 'Ch 01 · Not all AI',
+        badge: 'Free unit 2 of 5',
+        title: 'content/chapters/ch01.md → /inference/read/kinds-of-ai/',
+        detail: 'Distinguishes discriminative, generative, and agentic systems for business interviews.',
+        href: '/inference/read/kinds-of-ai/',
+        hrefLabel: 'Open unit',
+      },
+      {
+        id: 'ch-12',
+        label: 'Ch 12 · Casebook',
+        badge: 'Free unit 3 of 5',
+        title: 'content/chapters/ch12.md → /inference/read/ai-casebook-preview/',
+        detail: 'Sample placement cases with unit economics and constraint trade-offs.',
+        href: '/inference/read/ai-casebook-preview/',
+        hrefLabel: 'Open unit',
+      },
+      {
+        id: 'inserts',
+        label: 'Inserts A & B',
+        badge: 'Free units 4–5 of 5',
+        title: 'November 2026 state of play & India briefing',
+        detail: 'Covers DPDP Act 2023, RBI FREE-AI, and Indic tokenizer economics.',
+        href: '/inference/read/india-briefing/',
+        hrefLabel: 'Open India briefing',
+      },
+    ],
+  },
+  'query-planner': {
+    heading: 'MCP tool query planner',
+    note: 'Fixed client-side mapping (no live API call). Shows how intents map to server.py tools.',
+    options: [
+      {
+        id: 'closing-soon',
+        label: 'Closing soon',
+        badge: 'find_closing_soon()',
+        title: 'Filters active listings ordered by nearest deadline',
+        detail: 'Queries /api/public/opportunity/search-result without an API key over stdio or SSE.',
+      },
+      {
+        id: 'by-prize',
+        label: 'By prize',
+        badge: 'find_by_prize()',
+        title: 'Ranks competitions and hackathons by prize pool',
+        detail: 'Normalises prize metadata from public search responses into structured MCP tool output.',
+      },
+      {
+        id: 'hackathons',
+        label: 'Hackathons',
+        badge: 'search_hackathons()',
+        title: 'Scopes search to hackathon opportunity type',
+        detail: 'Supports eligibility, mode, and status filters directly from Claude Desktop or Code.',
+      },
+    ],
+  },
+  'pipeline-trace': {
+    heading: 'Pipeline & section-repair trace',
+    note: 'Snapshot architecture from site/harness/registry.mjs. Live counts live on /status/.',
+    options: [
+      {
+        id: 'sheet-notion',
+        label: 'Sheet → Notion',
+        badge: 'Apps Script Conductor',
+        title: 'Gemini tasks append drafts; Conductor syncs Notion',
+        detail: 'Five scheduled Gemini tasks write to one Sheet; Apps Script polls every 15 minutes and dispatches CI.',
+      },
+      {
+        id: 'gates',
+        label: 'Deterministic gates',
+        badge: 'site/harness/registry.mjs',
+        title: '70-char title · 160-char meta · >=3 sources · token SVG',
+        detail: 'Node.js checks enforce every cap and structure rule before a draft can enter Astro build.',
+      },
+      {
+        id: 'repair',
+        label: 'Section repair',
+        badge: 'Max 4 attempts',
+        title: 'Repairer patches only flagged sections; code verifies diff',
+        detail: 'Patches that touch unnamed sections are rejected; 4 failures open a needs-human GitHub issue.',
+      },
+      {
+        id: 'close-loop',
+        label: 'close-loop.mjs',
+        badge: 'Live URL check',
+        title: 'HTTP 200 + content check before marking Published',
+        detail: 'Build exit 0 is not enough; Notion is updated only after the live page responds.',
+      },
+    ],
+  },
+  'evidence-map': {
+    heading: 'Event flow & provenance',
+    note: 'Verified from live deployment metadata at silentauction2026.vercel.app (2026-12-03). Source repo is private/unlisted.',
+    options: [
+      {
+        id: 'offer',
+        label: 'Offerings',
+        badge: 'XLRI × CII Yi',
+        title: 'Students offer skills, treats, and experiences',
+        detail: 'Listed on the live 2026 auction web app for the XLRI × CII Yi campus event.',
+      },
+      {
+        id: 'bid',
+        label: 'Bidding',
+        badge: 'Astra ID · 100% to CRY',
+        title: 'Participants bid with their Astra ID',
+        detail: '100% of proceeds go to CRY (Child Rights and You), per the live deployment metadata.',
+      },
+    ],
+  },
+};
 ---
 
 <Base
-  title="Work — wAIbi-sabi"
-  description="This section is under development. Case studies will be published when they are ready."
+  title="Work — Field Notes & Systems | wAIbi-sabi"
+  description="Seven active tools, books, and systems by Janmejai Singh Minhas, each described by its mechanism, constraint, and verifiable receipts."
   noindex={true}
   section="Work"
+  wide
+  immersive
 >
-  <section class="hero fade-up d1">
-    <span class="hanko">Under development</span>
-    <h1>Work</h1>
-    <p>
-      This section is under development. Case studies will be published here
-      when they are ready.
-    </p>
-    <p>
-      <a href="/">Back to home</a> · <a href="/blog/">All articles</a>
-    </p>
+  <section class="pg-plate" style={`clip-path:${edgeClip}`} aria-labelledby="work-title">
+    <div class="wrap pg-plate__in">
+      <div class="work-kicker-row">
+        <span class="hanko">Work / field notes</span>
+        <span class="work-snapshot">
+          {respondingCount} endpoints responding · {sourceOnlyCount} source-only · checked {WORK_SNAPSHOT_DATE}
+        </span>
+      </div>
+
+      <h1 id="work-title">Things built around a constraint.</h1>
+      <p class="lede">
+        A local test checker. A read-only DJ sidecar. A blog that checks its own work.
+        Each note gives the mechanism, the limit it works within, and a place to inspect it.
+      </p>
+
+      <div class="plate-links">
+        <a href="#index-table">Index ({activeProjects.length})</a>
+        <a href="/status/">Pipeline status</a>
+        <a href="/about/">About</a>
+        <a href="https://github.com/janmejai2002" rel="noopener me" target="_blank">GitHub</a>
+      </div>
+    </div>
   </section>
+
+  <svg class="pg-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
+    <polyline points={edgeLine} vector-effect="non-scaling-stroke" />
+  </svg>
+
+  <div class="wrap work-body">
+    <section id="index-table" class="work-sec" aria-labelledby="index-h">
+      <div class="sec-head">
+        <h2 id="index-h">Index at a glance</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th scope="col">No.</th>
+              <th scope="col">Project</th>
+              <th scope="col">Observed state</th>
+              <th scope="col">Mechanism</th>
+              <th scope="col">Artifact</th>
+            </tr>
+          </thead>
+          <tbody>
+            {activeProjects.map((p) => {
+              const primary = p.links[0];
+              const isExternal = primary?.href.startsWith('http');
+              return (
+                <tr>
+                  <td class="num">{p.number}</td>
+                  <td>
+                    <a class="index-link" href={`#project-${p.id}`}>
+                      <span class="earth-dot" style={`--earth:var(--${p.earth})`} aria-hidden="true"></span>
+                      {p.name}
+                    </a>
+                  </td>
+                  <td><span class="state-pill">{p.stateLabel}</span></td>
+                  <td class="mech-cell">{p.mechanism}</td>
+                  <td>
+                    {primary && (
+                      <a
+                        class="linkish"
+                        href={primary.href}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                      >
+                        {primary.label}
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="work-sec" aria-labelledby="notes-h">
+      <div class="sec-head">
+        <h2 id="notes-h">Field notes</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="notes-list">
+        {activeProjects.map((p) => {
+          const widget = WIDGETS[p.interaction];
+          const firstOpt = widget.options[0];
+          return (
+            <article
+              id={`project-${p.id}`}
+              class="note-card"
+              style={`--earth:var(--${p.earth});--wash:var(--wash-${p.earth})`}
+            >
+              <div class="note-main">
+                <header class="note-head">
+                  <div class="note-meta">
+                    <span class="note-num">No. {p.number}</span>
+                    <span class="earth-mark" aria-hidden="true"></span>
+                    <span class="note-state">{p.stateLabel}</span>
+                  </div>
+                  <div class="note-title-row">
+                    <h3>{p.name}</h3>
+                    <span class="note-kind">{p.kind}</span>
+                  </div>
+                  <p class="note-question">{p.question}</p>
+                </header>
+
+                <div class="note-copy">
+                  <p class="note-mech">{p.mechanism}</p>
+                  <p class="note-constraint">
+                    <strong>Constraint:</strong> {p.constraint}
+                  </p>
+                </div>
+
+                <div class="note-receipts">
+                  <span class="receipts-label">Receipts:</span>
+                  <div class="receipts-links">
+                    {p.links.map((lnk) => {
+                      const ext = lnk.href.startsWith('http');
+                      return (
+                        <a
+                          class="receipt-link"
+                          href={lnk.href}
+                          target={ext ? '_blank' : undefined}
+                          rel={ext ? 'noopener noreferrer' : undefined}
+                        >
+                          {lnk.label}
+                        </a>
+                      );
+                    })}
+                  </div>
+                  <span class="receipts-date">Checked {p.checkedAt}</span>
+                </div>
+
+                <details class="note-details">
+                  <summary>Specifications, caveats &amp; evidence ({p.evidence.length})</summary>
+                  <div class="details-body">
+                    <dl class="spec-dl">
+                      {p.specs.map((sp) => (
+                        <div class="spec-dl__row">
+                          <dt>{sp.k}</dt>
+                          <dd>{sp.v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    {p.caveats.length > 0 && (
+                      <div class="details-block">
+                        <h4>Caveats</h4>
+                        <ul>
+                          {p.caveats.map((c) => (
+                            <li>{c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    <div class="details-block">
+                      <h4>Verified evidence</h4>
+                      <ul>
+                        {p.evidence.map((ev) => (
+                          <li>
+                            {ev.href ? (
+                              <a
+                                class="linkish"
+                                href={ev.href}
+                                target={ev.href.startsWith('http') ? '_blank' : undefined}
+                                rel={ev.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                              >
+                                {ev.label}
+                              </a>
+                            ) : (
+                              <span>{ev.label}</span>
+                            )}{' '}
+                            <span class="ev-meta">— {ev.source} ({ev.checkedAt})</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <aside class="note-bench" data-bench={p.id} aria-label={widget.heading}>
+                <div class="bench-head">
+                  <span class="bench-title">{widget.heading}</span>
+                </div>
+
+                <div class="bench-controls" role="group" aria-label={`${p.name} inspection options`}>
+                  {widget.options.map((opt, idx) => (
+                    <button
+                      type="button"
+                      class={`bench-btn ${idx === 0 ? 'is-active' : ''}`}
+                      aria-pressed={idx === 0 ? 'true' : 'false'}
+                      data-bench-btn
+                      data-badge={opt.badge}
+                      data-title={opt.title}
+                      data-detail={opt.detail}
+                      data-href={opt.href ?? ''}
+                      data-href-label={opt.hrefLabel ?? ''}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div class="bench-output" aria-live="polite">
+                  <span class="bench-badge" data-bench-badge>{firstOpt.badge}</span>
+                  <p class="bench-out-title" data-bench-title>{firstOpt.title}</p>
+                  <p class="bench-out-detail" data-bench-detail>{firstOpt.detail}</p>
+                  <a
+                    class={`linkish bench-out-link ${firstOpt.href ? '' : 'is-hidden'}`}
+                    data-bench-link
+                    href={firstOpt.href || '#'}
+                  >
+                    {firstOpt.hrefLabel || 'Inspect'}
+                  </a>
+                </div>
+
+                <p class="bench-note">{widget.note}</p>
+              </aside>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <footer class="work-colophon">
+      <p>
+        Earlier or unverified builds stay off this list. See{' '}
+        <a class="linkish" href="/status/">/status/</a> for the blog pipeline,{' '}
+        <a class="linkish" href="/about/">/about/</a> for credentials and publications, or{' '}
+        <a class="linkish" href="/blog/how-this-blog-builds-itself/">how this site builds itself</a>.
+      </p>
+    </footer>
+  </div>
 </Base>
+
+<script is:inline>
+  (function () {
+    var benches = document.querySelectorAll('[data-bench]');
+    benches.forEach(function (bench) {
+      var buttons = bench.querySelectorAll('[data-bench-btn]');
+      var badgeEl = bench.querySelector('[data-bench-badge]');
+      var titleEl = bench.querySelector('[data-bench-title]');
+      var detailEl = bench.querySelector('[data-bench-detail]');
+      var linkEl = bench.querySelector('[data-bench-link]');
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
+
+          if (badgeEl) badgeEl.textContent = btn.getAttribute('data-badge') || '';
+          if (titleEl) titleEl.textContent = btn.getAttribute('data-title') || '';
+          if (detailEl) detailEl.textContent = btn.getAttribute('data-detail') || '';
+
+          if (linkEl) {
+            var href = btn.getAttribute('data-href') || '';
+            var label = btn.getAttribute('data-href-label') || 'Inspect';
+            if (href) {
+              linkEl.setAttribute('href', href);
+              linkEl.textContent = label;
+              linkEl.classList.remove('is-hidden');
+            } else {
+              linkEl.classList.add('is-hidden');
+            }
+          }
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  /* Dark Plate matching about.astro & index.astro */
+  .pg-plate {
+    position: relative;
+    color: var(--tldr-ink);
+    background: var(--tldr-bg);
+  }
+  .pg-plate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(50rem 28rem at 92% -10%, color-mix(in srgb, var(--mizu) 12%, transparent), transparent 70%),
+      radial-gradient(40rem 22rem at 6% 105%, color-mix(in srgb, var(--ochre) 10%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+  .pg-plate__in {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(2.5rem, 4.5vw, 3.75rem) calc(22px + clamp(2rem, 3.5vw, 3rem));
+  }
+  .work-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .work-snapshot {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--tldr-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .pg-plate h1 {
+    margin: 0.75rem 0 1rem;
+    font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: var(--tldr-ink);
+    text-wrap: balance;
+  }
+  .pg-plate .lede {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--tldr-dim);
+    margin: 0 0 1.75rem;
+    max-width: 42rem;
+    text-wrap: pretty;
+  }
+  .pg-edge {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 22px;
+    margin-top: -22px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .pg-edge polyline {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.75;
+    stroke-linejoin: miter;
+  }
+  .plate-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .plate-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--tldr-hair);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--tldr-dim);
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
+  }
+  .plate-links a:hover,
+  .plate-links a:focus-visible {
+    background: var(--tldr-ink);
+    color: var(--tldr-bg);
+    border-color: var(--tldr-ink);
+  }
+
+  /* Body */
+  .work-body {
+    padding-top: clamp(2rem, 4vw, 3.25rem);
+    padding-bottom: 4.5rem;
+  }
+  .work-sec {
+    margin-bottom: 3.25rem;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .sec-rule {
+    height: 1px;
+    flex: 1;
+    background: var(--border-soft);
+  }
+
+  /* Spec-sheet Index Table */
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .spec-table {
+    width: 100%;
+    min-width: 42rem;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .spec-table th,
+  .spec-table td {
+    padding: 0.75rem 0.95rem;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+  }
+  .spec-table tr:last-child td {
+    border-bottom: none;
+  }
+  .spec-table th {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: var(--paper-2);
+  }
+  .spec-table .num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--ink-faint);
+    width: 3rem;
+  }
+  .index-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .index-link:hover {
+    text-decoration: underline;
+  }
+  .earth-dot {
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: var(--earth);
+    flex-shrink: 0;
+  }
+  .state-pill {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .mech-cell {
+    color: var(--ink-soft);
+    max-width: 28rem;
+  }
+
+  /* Field Notes */
+  .notes-list {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .note-card {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--earth);
+    border-radius: 14px;
+    background: var(--card);
+  }
+  @media (min-width: 60rem) {
+    .note-card {
+      grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr);
+      padding: 2rem;
+      gap: 2.25rem;
+      align-items: start;
+    }
+  }
+  .note-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+    margin-bottom: 0.5rem;
+  }
+  .note-num {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .earth-mark {
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    background: var(--earth);
+  }
+  .note-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+  .note-title-row h3 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .note-kind {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .note-question {
+    font-family: var(--serif);
+    font-size: 1.1875rem;
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0.65rem 0 0;
+    max-width: 40rem;
+  }
+  .note-copy {
+    margin-top: 1rem;
+    max-width: 40rem;
+  }
+  .note-mech {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .note-constraint {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* Receipts & Details */
+  .note-receipts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.8125rem;
+  }
+  .receipts-label {
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .receipts-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .receipt-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .receipt-link:hover,
+  .receipt-link:focus-visible {
+    border-color: var(--earth);
+  }
+  .receipts-date {
+    margin-left: auto;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note-details {
+    margin-top: 0.9rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    background: var(--paper);
+  }
+  .note-details summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .details-body {
+    padding: 0 0.9rem 0.95rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.875rem;
+  }
+  .spec-dl {
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .spec-dl__row {
+    display: grid;
+    gap: 0.2rem;
+  }
+  @media (min-width: 40rem) {
+    .spec-dl__row {
+      grid-template-columns: 8.5rem 1fr;
+      gap: 0.75rem;
+    }
+  }
+  .spec-dl dt {
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .spec-dl dd {
+    margin: 0;
+    color: var(--ink);
+  }
+  .details-block {
+    margin-top: 0.9rem;
+  }
+  .details-block h4 {
+    margin: 0 0 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .details-block ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--ink-soft);
+    display: grid;
+    gap: 0.3rem;
+  }
+  .ev-meta {
+    color: var(--ink-faint);
+    font-size: 0.8125rem;
+  }
+
+  /* Interactive Bench */
+  .note-bench {
+    padding: 1.1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--wash);
+    display: grid;
+    gap: 0.85rem;
+  }
+  .bench-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .bench-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .bench-btn {
+    appearance: none;
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+  .bench-btn:hover {
+    border-color: var(--earth);
+  }
+  .bench-btn.is-active {
+    background: var(--solid);
+    color: var(--on-solid);
+    border-color: var(--solid);
+  }
+  .bench-output {
+    padding: 0.85rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background: var(--paper);
+  }
+  .bench-badge {
+    display: inline-block;
+    font-family: monospace;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.35rem;
+  }
+  .bench-out-title {
+    margin: 0 0 0.35rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .bench-out-detail {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .bench-out-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .is-hidden {
+    display: none;
+  }
+  .bench-note {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-faint);
+  }
+
+  /* Colophon */
+  .work-colophon {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+    max-width: 42rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plate-links a,
+    .bench-btn {
+      transition: none;
+    }
+  }
+</style>
