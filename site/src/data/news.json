@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Gartner: Readiness Explains 65% of Procurement AI Value Gap",
+    "date": "2026-12-02",
+    "category": "Consulting",
+    "summary": "Gartner's survey of 213 procurement executives at $500 million-plus firms shows only 23% see very high AI value in purchasing costs, compared with 34% in staff productivity and speed. Organisational readiness accounts for 65% of the value gap—making prepared teams nearly three times as likely to capture high returns (36% versus 13%)—yet only 18% have defined autonomous-versus-human approval rules.",
+    "angle": "A consulting panel will ask why AI delivers more value in procurement speed (34%) than hard cost savings (23%) when firms skip workflow redesign. Expect follow-ups on how an advisory team documents buyer trade-offs, exception rules, and human approval thresholds before scaling autonomous sourcing agents.",
+    "source": "https://www.gartner.com/en/newsroom/press-releases/2026-12-01-gartner-survey-finds-cost-is-where-ai-delivers-the-least-value-for-chief-procurement-officers"
+  },
+  {
+    "headline": "Indian Retail Credit Grows 19% to Rs 185.2T on Gold Loan Surge",
+    "date": "2026-12-02",
+    "category": "Finance",
+    "summary": "JM Financial's analysis of Q2 FY27 credit bureau data shows Indian retail credit outstanding rose 19% year over year to Rs 185.2 lakh crore, led by 61% growth in gold loans (now 12.6% of retail credit) and 44% growth in consumer durable loans. Meanwhile, credit card balances fell 4% to Rs 3.4 lakh crore despite 58 lakh new cards, while 31-90 day delinquencies rose in gold loans and sub-Rs 50,000 durable loans.",
+    "angle": "An IIM finance panel will ask why households are shifting toward gold-backed loans (+61%) and small consumer durable credit (+44%) while revolving credit card balances shrink 4%. Be ready to discuss how NBFCs gained 31.4% of gold loan originations and what rising 31-90 dpd delinquencies signal for credit costs.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/retail-credit-grows-19-in-q2-but-borrowing-patterns-shift-towards-gold-consumer-durable-loans/136311441"
+  },
+  {
+    "headline": "KERNEL Raises $60M at $600M Valuation for AI Agent Cloud Browsers",
+    "date": "2026-12-02",
+    "category": "Product Management",
+    "summary": "Agent browser infrastructure startup KERNEL raised a $60 million Series B led by Lightspeed at a $600 million valuation, bringing total funding to $82 million with a 26-person team. Since launching in 2025, KERNEL has spun up 200 million browsers for more than 4,000 customers and grown ARR 50% month over month since January 2026 via Stripe, Adyen, Visa, and Shopify integrations.",
+    "angle": "A PM panel will ask why AI agent builders outsource browser runtimes, login persistence, and payment rails to specialised infrastructure like KERNEL instead of managing headless browser fleets in-house. You should explain how observability and delegated payment authentication unlock production conversion for agentic workflows.",
+    "source": "https://venturebeat.com/business/kernel-raises-60m-series-b-led-by-lightspeed-to-build-the-best-infrastructure-layer-for-ai-agents-to-use-the-internet"
+  },
+  {
+    "headline": "Microdrama Reaches 76M Indians as Gen AI Apps Cross 172M",
+    "date": "2026-12-02",
+    "category": "Marketing",
+    "summary": "Kantar's Q3 2026 Media Compass survey of 87,000 consumers shows short-form microdrama reached 76 million Indians aged 15 and above, or roughly 6% of that population. Over the same year, generative AI apps more than tripled from 52 million to 172 million users, and 39% of microdrama viewers (29 million) use Gen AI apps versus 21% of active internet users.",
+    "angle": "An IIM marketing panel will ask how a consumer brand allocates media spend to emerging formats like microdrama when adults aged 25-34 make up 29% of its audience and over-index at 116. Expect follow-ups on designing native episodic storytelling instead of repurposing standard 30-second TV spots.",
+    "source": "https://www.medianews4u.com/microdrama-reaches-76-million-indians-gen-ai-apps-cross-172-million-kantar-media-compass/"
+  },
+  {
+    "headline": "Vantrock Buys 38 Acres in NCR for Rs 300 Cr Grade-A Warehouses",
+    "date": "2026-12-02",
+    "category": "Operations",
+    "summary": "Vantrock Real Assets acquired two NCR land parcels spanning 38 acres in Hailey Mandi and Palwal for Rs 300 crore to build 1 million sq ft of Grade-A industrial and warehousing space. The fast-track sites target first rentals in 18 to 24 months and launch Vantrock's broader Rs 3,100 crore, 11.5 million sq ft development pipeline.",
+    "angle": "An IIM or XLRI operations panel will ask why occupiers pay for smaller, in-corridor warehousing parks near Manesar and Bawal instead of cheaper mega-campuses an hour outside demand centres. Expect follow-ups on how co-located workforce housing and 18-24 month build cycles improve 3PL and cold-chain SLA reliability.",
+    "source": "https://supplychain.economictimes.indiatimes.com/amp/news/sourcing-and-warehousing/vantrock-buys-38-acres-in-ncr-for-industrial-and-warehousing-parks/136324845"
+  },
+  {
     "headline": "78% of Firms Trace Wrong AI Agent Answers to Missing Business Context",
     "date": "2026-12-01",
     "category": "Product Management",
