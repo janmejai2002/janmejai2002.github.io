@@ -63,6 +63,11 @@ const KPMG = org('Q493751', 'KPMG');
 const ELASTIC = org('Q22074922', 'Elastic');
 const RED_HAT = org('Q485593', 'Red Hat');
 const DATABRICKS = org('Q18350420', 'Databricks');
+const SAP = org('Q552581', 'SAP', 'https://www.sap.com/');
+const CITIGROUP = org('Q219508', 'Citigroup', 'http://www.citigroup.com/');
+const ALLEN_AI = org('Q16002567', 'Allen Institute for Artificial Intelligence', 'http://allenai.org/');
+const KU_LEUVEN = org('Q833670', 'Katholieke Universiteit Leuven', 'https://www.kuleuven.be/');
+const COHERE = org('Q110363143', 'Cohere', 'https://cohere.com/');
 
 const GEOFFREY_HINTON = person('Q92894', 'Geoffrey Hinton', 'https://www.cs.toronto.edu/~hinton');
 const ZOUBIN_GHAHRAMANI = person('Q8074621', 'Zoubin Ghahramani', 'http://mlg.eng.cam.ac.uk/zoubin/');
@@ -71,6 +76,7 @@ const DWARKESH_PATEL = person('Q137008739', 'Dwarkesh Patel', 'https://www.dwark
 const JACK_DORSEY = person('Q335552', 'Jack Dorsey');
 const MICHAEL_KRATSIOS = person('Q50754818', 'Michael Kratsios', 'https://www.michaelkratsios.com/');
 const ELON_MUSK = person('Q317521', 'Elon Musk');
+const JANE_FRASER = person('Q21997525', 'Jane Fraser');
 
 export const ENTITIES: Record<string, EntityRef> = {
   Anthropic: ANTHROPIC,
@@ -109,6 +115,14 @@ export const ENTITIES: Record<string, EntityRef> = {
   Elastic: ELASTIC,
   'Red Hat': RED_HAT,
   Databricks: DATABRICKS,
+  SAP: SAP,
+  Citigroup: CITIGROUP,
+  Citi: CITIGROUP,
+  'Allen Institute for AI': ALLEN_AI,
+  'Allen AI': ALLEN_AI,
+  Ai2: ALLEN_AI,
+  'KU Leuven': KU_LEUVEN,
+  Cohere: COHERE,
   'Geoffrey Hinton': GEOFFREY_HINTON,
   'Zoubin Ghahramani': ZOUBIN_GHAHRAMANI,
   'Richard Feynman': RICHARD_FEYNMAN,
@@ -116,9 +130,11 @@ export const ENTITIES: Record<string, EntityRef> = {
   'Jack Dorsey': JACK_DORSEY,
   'Michael Kratsios': MICHAEL_KRATSIOS,
   'Elon Musk': ELON_MUSK,
+  'Jane Fraser': JANE_FRASER,
 };
 
 const MAX_ENTITIES = 4;
+const CASE_SENSITIVE_ALIASES = new Set(['SEC']);
 
 const ENTITY_BY_LOWER = new Map<string, EntityRef>(
   Object.entries(ENTITIES).map(([name, ref]) => [name.toLowerCase(), ref])
@@ -145,7 +161,9 @@ export function entitiesFor(text: string): EntityRef[] {
 
   let match: RegExpExecArray | null;
   while ((match = ENTITY_RE.exec(text)) !== null) {
-    const ref = ENTITY_BY_LOWER.get(match[1].toLowerCase());
+    const raw = match[1];
+    if (CASE_SENSITIVE_ALIASES.has(raw.toUpperCase()) && raw !== raw.toUpperCase()) continue;
+    const ref = ENTITY_BY_LOWER.get(raw.toLowerCase());
     if (!ref || seenQids.has(ref.qid)) continue;
     seenQids.add(ref.qid);
     matched.push(ref);
