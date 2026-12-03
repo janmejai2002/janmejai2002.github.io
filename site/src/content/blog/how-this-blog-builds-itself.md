@@ -1,8 +1,8 @@
 ---
 title: 'How This Blog Builds Itself'
-description: 'Five Gemini assistants write it, code checks every rule, and a repair loop fixes only the broken section. How this blog runs itself, in plain English.'
+description: 'Five AI assistants write overnight, code checks every rule, and a repair loop fixes only what broke. How this blog runs itself, in plain English.'
 pubDate: 2026-08-24
-updatedDate: 2026-11-11
+updatedDate: 2026-12-03
 track: technical
 question: 'How does a blog write, check and repair its own articles while nobody is watching?'
 keywords:
@@ -14,7 +14,7 @@ keywords:
   - LLM repair loop
   - section patches
   - Astro static site
-readingTime: '8 min read'
+readingTime: '7 min read'
 heroImage: '../../assets/art/how-this-blog-builds-itself-light.webp'
 heroImageDark: '../../assets/art/how-this-blog-builds-itself-dark.webp'
 heroAlt: 'A ring of sixty evenly spaced tick marks enclosed by a single heavy arc that runs almost the whole way round. The arc breaks at the lower left, and a short, slightly crooked red stroke sits in the gap.'
@@ -26,17 +26,15 @@ notionId: 'local-only'
 
 ## Executive TL;DR
 
-- Five Gemini assistants research and write overnight. They drop every draft into one Google Sheet, which is the only thing they are allowed to touch.
-- Code, not AI, does everything that has a right answer: copying, counting characters, fixing maths formatting, checking rules, confirming the live page loads.
-- A draft that breaks a rule is held back alone. A repair assistant fixes it, and code checks the repair before it is used.
-- The first real repair rewrote 8 of 11 sections to fix one diagram. The cause: an AI cannot paste, so it retyped the whole article and drifted. Now it only ever sees and returns the broken section.
-- On the same test article the new loop changed 1 section of 10, removed 0 words, and filed in about 7 minutes.
+- Five scheduled AI assistants research and write overnight. They drop every draft into one Google Sheet, which is the only place they are allowed to write.
+- Ordinary code, not AI, handles everything with a single right answer: copying text, counting characters, tidying formatting, checking rules, and confirming the live page loads.
+- When a draft breaks a rule, only that article is held back. A repair assistant fixes the broken part, and code checks the repair before using it.
+- The first real repair rewrote 8 of 11 sections to fix one diagram. The reason: an AI cannot copy and paste, so it retyped the whole article and drifted. Now it only ever sees and returns the broken section.
+- On the same test article, the new loop changed 1 section of 10, removed 0 words, and finished in about 7 minutes.
 
 </div>
 
-Every article on this site is researched, written, checked and published without me at a keyboard. I read the live pieces afterwards. This post is the plain-English tour of how that works, what broke the first time it had to fix its own mistakes, and the one design rule that fixed it.
-
-It replaces an earlier, much longer version of this post that described the system before it moved to Gemini. Almost all of that machinery is gone.
+Every article on this site is researched, written, checked and published without me at a keyboard. I read the finished pieces after they go live, the same way you do. This is the plain-English tour of how that system works, what broke the first time it had to fix its own mistake, and the one rule that fixed it.
 
 ## The picture
 
@@ -87,66 +85,66 @@ It replaces an earlier, much longer version of this post that described the syst
 <figcaption>The whole pipeline, top to bottom. Only step 1 is AI; steps 2 to 5 are ordinary code. A blocked article takes the red detour and comes back.</figcaption>
 </figure>
 
-Three things in that picture matter more than the rest.
+Three design choices hold this together:
 
-**The AI only writes into a spreadsheet.** None of the assistants can touch Notion, the website or the code. They append rows to one Google Sheet, and they are told never to edit an existing row. Everything after that is ordinary code.
+**The AI only writes into a spreadsheet.** None of the assistants can touch the website, the status board or the code. They add new rows to one Google Sheet, and they are told never to edit an existing row. Everything after that is ordinary code.
 
-**Code wakes up the rest.** A small script inside the Sheet runs every 15 minutes. When it sees new rows it starts the publishing robots on GitHub, which then copy the draft into Notion, check it and build the site. Left alone, GitHub's own timer ran two to four times a day instead of the ninety-odd times it was set to, so the Sheet does the waking.
+**Code wakes up the rest.** A small script inside the Sheet checks for new rows every 15 minutes. When it sees one, it triggers the publishing steps that copy the draft to Notion, check every rule and rebuild the site. Relying on a scheduled timer alone only ran two to four times a day instead of every fifteen minutes, so the Sheet now does the waking.
 
-**Notion is where I look, not where work happens.** Every article is a row with a status: Draft Ready, Needs Revision, Published. When something is stuck, the reason is written on the row in plain words.
+**Notion is where I look, not where work happens.** Every article is a row with a status: Draft Ready, Needs Revision, or Published. When something is held back, the reason is written on that row in plain words.
 
 ## Who does what
 
 | Who | What it does | When |
 |---|---|---|
-| Case Studies writer | Picks a company's real AI rollout and writes an autopsy of it | 1:00 AM |
+| Case Studies writer | Picks a company's real AI rollout and breaks down what happened | 1:00 AM |
 | Radar | Finds three fresh topics, each with a reader question and a research brief | 3:35 AM |
-| Article Writer | Writes the three radar topics into full articles | 4:15 AM |
+| Article Writer | Turns the three radar topics into full articles | 4:15 AM |
 | News curator | Picks five business stories for MBA interview prep | 6:00 AM |
 | Repairer | Fixes the parts of articles the checks rejected | 9:00 AM and 7:00 PM |
-| Talks writer | Breaks down one recent tech talk or keynote | 1:00 PM |
+| Talks writer | Summarizes and unpacks one recent tech talk or keynote | 1:00 PM |
 
-All times are India time. Gemini's daily allowance resets at 3:30 AM, which is why most of the writing happens just after.
+All times are India time. Gemini's daily usage limit resets at 3:30 AM, so most of the heavy writing happens right after.
 
 ## What code does, and why AI doesn't
 
-The rule I keep coming back to: if a task has a right answer, code does it. AI is for the parts that need judgement, like choosing a topic, reading sources and writing.
+The rule I keep coming back to: if a task has one right answer, code does it. AI is for the parts that need judgement, like picking a topic, reading sources and writing clearly.
 
-So code does all of this:
+So code handles all of this:
 
-- **Tidying.** Gemini likes to write maths in LaTeX and draw tables with keyboard characters. Neither displays on this site. Code converts them itself rather than asking anyone to fix them.
-- **Counting.** Titles must be 70 characters or fewer, search descriptions 160, reader questions 120. A model guesses at counts. Code counts.
-- **Checking.** Every draft must open with a summary, every diagram must be a real drawing, and the artwork must use the site's colour tokens so it works in dark mode. After the page is built, code checks again that nothing came out broken.
-- **Confirming.** An article is only marked Published after a robot has opened the live page over the internet and found the headline on it.
+- **Tidying.** AI models like to write maths in special typesetting code and draw tables with keyboard characters. Neither displays cleanly on this site. Code converts them automatically instead of asking anyone to fix them by hand.
+- **Counting.** Headlines must be 70 characters or fewer, search summaries 160, and reader questions 120. A language model only guesses at character counts. Code counts them exactly.
+- **Checking.** Every draft must open with a quick summary, every diagram must be a real drawing, and the cover art must use the site's colour palette so it works in both light and dark themes. After the web page is built, code checks again that nothing came out broken.
+- **Confirming.** An article is only marked Published after a robot opens the live web page over the internet and finds the headline on it.
 
-Problems come in two kinds. **Blocking** ones hold the article back: a title that is too long, no summary, a diagram drawn with keyboard characters, leftover maths code. **Warnings** do not: an article over 2,200 words, a banned buzzword, fewer than three sources. Those go live with the warning written on the row, and I deal with them by reading.
+Problems come in two kinds. **Blocking** ones hold the article back: a headline that is too long, a missing summary, a diagram drawn with keyboard characters, or leftover typesetting code. **Warnings** do not stop publishing: an article over 2,200 words, a banned buzzword, or fewer than three sources. Those still go live with a note attached so I can review them later.
 
-Only the broken article is ever held. The rest of the night's batch still goes live.
+Only the broken article is ever held back. The rest of the night's batch still goes live.
 
 ## The first repair, and what went wrong
 
-When an article is blocked, a sixth assistant, the Repairer, is meant to fix it. The first time it ran for real, on 11 November, the article was "Flaky Agent Evals Force CI Shift from LLM Judges to Trajectory Gates". It had exactly one real problem: one diagram drawn with keyboard characters.
+When an article is blocked, a sixth assistant, the Repairer, is supposed to fix it. The first time it ran for real, on 11 November, the article was a technical piece on testing AI agents (*"Flaky Agent Evals Force CI Shift from LLM Judges to Trajectory Gates"*). It had one real problem: a diagram drawn with keyboard characters.
 
-The repair passed every check and went live. Then I compared it with the original. **It had rewritten 8 of the article's 11 sections, deleted a whole section on the method's limitations, and removed 718 words.** All to fix one diagram.
+The repaired draft passed every check and went live. Then I compared it with the original. **It had rewritten 8 of the article's 11 sections, deleted a whole section on the method's limitations, and removed 718 words.** All to fix one diagram.
 
-The causes were mostly in my code, not in Gemini:
+The causes were mostly in my own setup, not in Gemini:
 
-- **Two of the four problems it was given were almost certainly stale.** They had been recorded before the current rules existed, and today's checks do not find them in that article at all.
-- **One was a gap in my own code.** Some maths formatting should have been converted automatically, and was not.
-- **One rule told it to cut.** The length guidance said "cut to 1,400 to 1,800 words", stricter than the actual limit, so it cut a thousand words.
-- **It was told what was wrong, but not where.** So it searched the whole article, and compared it with sixteen other drafts.
+- **Two of the four problems it was given were out of date.** They had been recorded under older rules, and the current checks did not find them in that article at all.
+- **One was a gap in my tidying step.** Some maths formatting should have been fixed automatically by code before anyone saw it.
+- **One rule told it to trim.** The length guidance suggested cutting to 1,400–1,800 words, stricter than the actual limit, so it deleted a thousand words.
+- **It was told what was wrong, but not where.** So it scanned the whole article and compared it against sixteen other drafts.
 
-I fixed those first. Problems now say exactly where they are, for example *"a diagram in the section Architecture of a Deterministic Trajectory Gate, starting with [Git PR / Agent Prompt]"*. Old verdicts are re-checked against today's rules. Warnings never trigger a repair. And code now checks each repair before using it: if anything outside the named sections changed, the repair is refused.
+I fixed those first. Every problem report now points to the exact heading and opening words of the broken block. Old problem lists are re-checked against today's rules before anyone acts on them. Warnings never trigger a repair. And code now checks every repair before using it: if anything outside the named sections changed, the repair is thrown away.
 
-Then I ran a controlled test: a copy of that article with one diagram and one em dash planted in one section. The Repairer understood the job perfectly. Its own notes said it had changed exactly those two things. **The article it handed back had still changed 9 of 11 sections.** The new check caught it and refused it, but the question was why.
+Then I ran a controlled test: a copy of that same article with one broken diagram and one banned long dash planted in a single section. The Repairer understood the job perfectly. Its own notes said it had changed only those two things. **Yet the article it handed back had still changed 9 of 11 sections.** The new check caught it and refused it, which raised the real question: why did it happen at all?
 
 ## Why an AI cannot copy
 
-Gemini's log answered it. Its fix, made in its own workspace, was correct. But to put the article back into the Sheet it had to write the whole thing out again, all 25,000 characters.
+The Repairer's notes answered it. Inside its own workspace, the fix was exact. But to put the article back into the Google Sheet, it had to output the whole piece again, all 25,000 characters.
 
-A language model cannot paste. It produces text one word at a time, so "copying" an article means retyping it from memory. Over a few hundred words that works. Over 25,000 characters it drifts: sentences get reworded, paragraphs go missing, new em dashes appear. It even noticed, writing in its log that "an outdated text was used".
+A language model cannot copy and paste. It writes text one word at a time, so "copying" an article means retyping it from start to finish. Over a few hundred words that works fine. Over 25,000 characters it drifts: sentences get reworded, paragraphs go missing, new punctuation slips in.
 
-No instruction fixes that, because the model is not ignoring the instruction. It is simply not a copying machine. So the fix was to stop asking it to copy.
+No instruction fixes that, because the model is not ignoring the instruction. It simply is not a copying machine. So the fix was to stop asking it to copy.
 
 ## The fix: send only the broken part
 
@@ -214,11 +212,11 @@ No instruction fixes that, because the model is not ignoring the instruction. It
 <figcaption>A repair now. Gemini only sees and returns the broken section; code does all the copying.</figcaption>
 </figure>
 
-Every article is cut into sections at its headings. When a check fails, it records which section the problem is in. The script in the Sheet sends Gemini **only that section**, with the problem written next to it. Gemini sends back only the fixed section. Code then puts the article back together: it takes the original, swaps in the fixed section, and copies the other nine sections exactly, character for character.
+Every article is split into sections at its headings. When a check fails, it records which section has the problem. The Sheet script sends Gemini **only that section**, along with what needs fixing. Gemini returns only the fixed section. Code then puts the article back together: it takes the original, swaps in the fixed section, and copies the other nine sections word for word.
 
-The check from before still runs on the result. Because the other sections were never in Gemini's hands, there is nothing for it to drift on.
+Because the other sections never pass through Gemini, there is nothing for it to drift on.
 
-A few problems have no single place, like an article with too few sources, which might need a sentence removed anywhere. For those the whole article still goes to Gemini, and the same check guards the result.
+A few problems have no single home, like an article with too few sources, which might need a claim trimmed anywhere. For those rare cases the whole article still goes to Gemini, and the same safety check guards the result.
 
 ## What changed
 
@@ -232,26 +230,26 @@ The same planted test, run once with the old method and once with the new one:
 | Words removed | 718 | 329 | 0 |
 | Outcome | went live, damaged | refused | accepted |
 
-Inside the one section it was given, 14 of its 16 paragraphs and blocks came back word for word. The two that changed were the two it was asked to fix: the diagram became a numbered list, and the em dash became a colon. It also filed the repair in about seven minutes, because reading and writing a few thousand characters is far less work than twenty-five thousand.
+Inside the one section it received, 14 of 16 blocks came back word for word. The two that changed were the exact two it was asked to fix: the text diagram became a numbered list, and the long dash became a colon. It also finished in about seven minutes, because reading and writing a few thousand characters is far less work than twenty-five thousand.
 
-The section that the first repair deleted has been put back in the live article.
+The section that the first repair deleted has been restored to the live article.
 
 ## What I actually do
 
 Very little, on purpose.
 
 - I read what goes live, the same way you do.
-- When the repair loop gives up after four attempts, my phone gets a notification and a task is opened on GitHub with everything needed to fix the article. I hand that to a coding assistant.
-- When I change the system, I press one button in the Sheet, **Start a repair test**, which files a known-broken article and lets the whole loop run on it. A test article is never published.
+- If the repair loop gives up after four tries, my phone gets an alert and a task opens with everything needed to fix the article by hand.
+- Whenever I change a rule, I press one button in the Sheet, **Start a repair test**, which files a known-broken test article and lets the whole loop run on it without ever publishing it.
 
-Every rule lives in one file in the code: the character limits, the tracks, which problems block and which only warn, and how articles are cut into sections. Both the publishing robots and the script inside the Sheet read from it, so they cannot disagree. Before every build, a set of automatic tests replays that first real repair and checks the whole loop still behaves as described here.
+Every rule lives in one shared file: the character limits, the tracks, which problems block and which only warn, and how articles are split into sections. Both the publishing scripts and the Sheet read from that same file, so they cannot disagree. Before every site build, automatic tests replay that first real repair to verify the loop still behaves as described here.
 
 ## What I would tell anyone building one
 
-1. **Give the AI the judgement, and give code everything with a right answer.** Copying, counting and checking are not judgement.
-2. **Never ask a model to return more than it changed.** It cannot copy. Send it the smallest piece that contains the problem, and put the rest back in code.
-3. **Say where, not just what.** "There is a diagram problem" sends a model searching. "The diagram in this section, starting with these words" gets it fixed.
-4. **Check the repair, not just the result.** A repair can pass every rule and still have damaged the article. Compare it with what you sent.
-5. **Rules go stale.** Stamp every verdict with the version of the rules that made it, and re-check old ones before acting on them.
+1. **Give the AI the judgement, and give code everything with one right answer.** Copying, counting and checking are not judgement.
+2. **Never ask a model to return more than it changed.** It cannot copy and paste. Send it the smallest piece that holds the problem, and stitch the rest back in code.
+3. **Say where, not just what.** "There is a diagram problem" sends a model hunting. "The diagram in this section, starting with these words" gets it fixed.
+4. **Check the repair, not just the rules.** A repair can pass every formatting rule and still have damaged the article. Compare it against what you sent.
+5. **Rules go stale.** Stamp every problem list with the version of the rules that made it, and re-check old ones before acting on them.
 
-*Revised 11 November 2026, after the repair loop was rebuilt around section patches. Every number above comes from the runs described, on that date.*
+*Updated 3 December 2026. Every run number above comes from the 11 November 2026 repair-loop rebuild.*
