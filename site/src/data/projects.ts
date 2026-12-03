@@ -84,14 +84,14 @@ export const projects: WorkProject[] = [
     tier: 'active',
     number: '01',
     name: 'Cordis',
-    kind: 'Deterministic test-suite verifier',
+    kind: 'AI test integrity guard',
     state: 'responding',
     stateLabel: 'Live · PyPI v0.4.1',
     earth: 'mizu',
-    question: 'How do you know a passing test suite still tests the behaviour it claims to test?',
+    question: 'Can an AI change code without quietly weakening the tests that are meant to protect it?',
     mechanism:
-      'Checks Python test diffs for deleted assertions, skipped tests, target mocks, and surviving AST mutants.',
-    constraint: 'Runs pure Python standard-library checks locally without sending code to an LLM.',
+      'Catches shortcuts like deleting a failing test, skipping a check, or changing code just to fake a pass.',
+    constraint: 'Checks run locally; your code is never sent to an AI service for inspection.',
     interaction: 'mutation-bench',
     links: [
       { label: 'Live site', href: 'https://cordis.janmejai.in', kind: 'live' },
@@ -135,16 +135,15 @@ export const projects: WorkProject[] = [
     tier: 'active',
     number: '02',
     name: 'DeckPilot',
-    kind: 'Read-only DJ sidecar for rekordbox 7',
+    kind: 'A hands-on companion for rekordbox DJs',
     state: 'responding',
     stateLabel: 'Live · v1.0.1 win64',
     earth: 'ochre',
     question:
-      'Can a $299 controller gain stem pads and harmonic coaching without touching rekordbox’s audio engine?',
+      'What if a DJ controller had smarter pads and coaching without changing how rekordbox plays music?',
     mechanism:
-      'Adds a Windows HUD, MIDI pad remapping, and a LAN tablet view beside rekordbox while leaving its audio engine in charge.',
-    constraint:
-      'Reads rekordbox master.db strictly read-only (zero writes); desktop source repository is private.',
+      'Turns controller pads into stem controls and adds a clear on-screen coach and phone or tablet companion.',
+    constraint: 'Runs beside rekordbox, which remains in charge of the audio and music library.',
     interaction: 'signal-path',
     links: [
       { label: 'Live site & simulator', href: 'https://deckpilot.janmejai.in', kind: 'live' },
@@ -181,15 +180,15 @@ export const projects: WorkProject[] = [
     tier: 'active',
     number: '03',
     name: '3harness',
-    kind: 'Local Windows parallel worker pool',
+    kind: 'A coding team running on one laptop',
     state: 'responding',
     stateLabel: 'Live · site + telemetry',
     earth: 'hanko',
     question:
-      'How do multiple coding agents work in parallel without sharing a branch or grading their own work?',
+      'How can several AI coding assistants work at once without stepping on each other’s changes?',
     mechanism:
-      'Dispatches coding jobs into separate local Windows user accounts and git clones, then gates merge on verification and a different reviewer.',
-    constraint: 'A passing worker cannot merge its own branch; ungated jobs are blocked from merge.',
+      'Splits a project into parallel jobs for Claude, Codex, or Gemini, gives each worker its own workspace, runs tests, and asks another agent to review before merge.',
+    constraint: 'A change needs passing checks and an independent review before it can be merged.',
     interaction: 'dispatch-map',
     links: [
       { label: 'Live site', href: 'https://3harness.janmejai.in', kind: 'live' },
@@ -226,16 +225,16 @@ export const projects: WorkProject[] = [
     tier: 'active',
     number: '04',
     name: 'INFERENCE (2027 Edition)',
-    kind: 'Manuscript-as-code & web reader',
+    kind: 'AI cost and speed preview',
     state: 'responding',
     stateLabel: 'Live · 5 free units',
     earth: 'plum',
     question:
-      'What happens when a placement compendium is built like software, with sources and glossary checked on every build?',
+      'How much time and money will an AI choice cost before you build it into a product?',
     mechanism:
-      'Compiles a versioned Markdown and YAML manuscript into print A4 PDFs and an Astro web reader.',
+      'Compares short and long context, plus fast and reasoning models, to make cost and response-time trade-offs visible.',
     constraint:
-      'Only the five designated free units appear in the public web reader; checkout currently routes via mailto.',
+      'A planning preview; actual costs and latency depend on the model and request you ship.',
     interaction: 'reader-build-map',
     links: [
       { label: 'Storefront', href: '/inference/', kind: 'live' },
@@ -276,15 +275,14 @@ export const projects: WorkProject[] = [
     tier: 'active',
     number: '05',
     name: 'Unstop MCP',
-    kind: 'Python MCP server (stdio / SSE)',
+    kind: 'Live competition search for AI assistants',
     state: 'source-available',
     stateLabel: 'Source available · 12 tools',
     earth: 'mizu',
     question:
-      'Can an AI assistant search live competitions, hackathons, and jobs without an API key or browser scraping?',
-    mechanism: 'Maps 12 MCP tools to Unstop’s public unauthenticated search endpoint over stdio or SSE.',
-    constraint:
-      'Depends on an unauthenticated third-party endpoint; the former landing route redirects, so it is listed source-only.',
+      'Can an AI assistant find live hackathons and competitions without you hunting through tabs?',
+    mechanism: 'Lets an AI assistant search public Unstop listings and bring back matching competitions, hackathons, jobs, and scholarships.',
+    constraint: 'Search availability depends on Unstop’s public listings, which may change.',
     interaction: 'query-planner',
     links: [
       { label: 'GitHub (server.py)', href: 'https://github.com/janmejai2002/unstop-mcp', kind: 'source' },
@@ -314,15 +312,15 @@ export const projects: WorkProject[] = [
     tier: 'active',
     number: '06',
     name: 'The Blog Itself (wAIbi-sabi)',
-    kind: 'Self-verifying Astro publishing pipeline',
+    kind: 'A self-healing publication that runs itself',
     state: 'responding',
     stateLabel: 'Live · Astro 5',
     earth: 'moss',
-    question: 'Can a personal journal publish on a schedule without drifting into unverified text?',
+    question: 'Can a publication find stories, make its own art, check its work, and publish without a server?',
     mechanism:
-      'Routes Gemini drafts through a Google Sheet, Notion databases, deterministic Node.js gates, and a live URL check.',
+      'It discovers topics, writes drafts, creates geometric artwork, checks facts and quality, repairs failed drafts overnight, and publishes itself at zero server cost.',
     constraint:
-      'A passing build is not enough: close-loop.mjs verifies HTTP 200 with content before marking Notion Published.',
+      'Every article must pass its quality checks and load as a real page before it is marked published.',
     interaction: 'pipeline-trace',
     links: [
       { label: 'Pipeline status', href: '/status/', kind: 'status' },
@@ -359,15 +357,15 @@ export const projects: WorkProject[] = [
     tier: 'active',
     number: '07',
     name: 'Silent Auction 2026',
-    kind: 'XLRI × CII Yi campus auction app',
+    kind: 'A live charity auction for XLRI × CII Yi',
     state: 'responding',
     stateLabel: 'Live · source private',
     earth: 'ochre',
     question:
-      'How do you run a campus charity auction where students offer skills and treats and bid with their Astra ID?',
+      'How can a campus auction raise money for children’s rights without making bidding a hassle?',
     mechanism:
-      'Web app for the XLRI × CII Yi Silent Auction 2026 where participants offer skills, treats, and experiences and bid with their Astra ID; 100% of proceeds go to CRY.',
-    constraint: 'Live deployment is public at silentauction2026.vercel.app; source repository is private/unlisted.',
+      'A live, zero-drama auction for XLRI × CII Yi: browse student offerings, bid with an Astra ID, and send 100% of proceeds to CRY.',
+    constraint: '100% of proceeds go to CRY; bidding uses the campus Astra ID.',
     interaction: 'evidence-map',
     links: [{ label: 'Live app', href: 'https://silentauction2026.vercel.app', kind: 'live' }],
     specs: [
