@@ -10,6 +10,14 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'site/src/content/blog/*.md'
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Optional blog post slug (without .md) to open a checklist for; leave blank to diff HEAD~1..HEAD'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -36,33 +44,52 @@ jobs:
         run: |
           set -euo pipefail
 
+          event_name="${{ github.event_name }}"
+          dispatch_slug="${{ github.event.inputs.slug }}"
           before="${{ github.event.before }}"
           sha="${{ github.sha }}"
           changed=""
           use_fallback=false
 
-          # Match deploy.yml's IndexNow guard: an empty, all-zero, or unreachable
-          # before-SHA must not crash the workflow; fall back to HEAD~1..HEAD,
-          # and exit cleanly if there is no parent commit yet.
-          if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${before}^{commit}" 2>/dev/null; then
-            use_fallback=true
-          elif ! changed=$(git diff --name-only --diff-filter=A "$before" "$sha" -- 'site/src/content/blog/' 2>/dev/null); then
-            use_fallback=true
-          fi
-
-          if [ "$use_fallback" = true ]; then
-            if git rev-parse --verify HEAD~1 >/dev/null 2>&1 && changed=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'site/src/content/blog/' 2>/dev/null); then
-              echo "No usable before-SHA — using HEAD~1..HEAD fallback."
-            else
-              echo "No usable before-SHA and HEAD~1 unavailable — nothing to do."
-              exit 0
+          if [ "$event_name" = "workflow_dispatch" ] && [ -n "$dispatch_slug" ]; then
+            target_file="site/src/content/blog/${dispatch_slug%.md}.md"
+            if [ ! -f "$target_file" ]; then
+              echo "Post not found: $target_file" >&2
+              exit 1
             fi
+            new_posts="$target_file"
+          else
+            # Match deploy.yml's IndexNow guard: an empty, all-zero, or unreachable
+            # before-SHA must not crash the workflow; fall back to HEAD~1..HEAD,
+            # and exit cleanly if there is no parent commit yet.
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${before}^{commit}" 2>/dev/null; then
+              use_fallback=true
+            elif ! changed=$(git diff --name-only --diff-filter=A "$before" "$sha" -- 'site/src/content/blog/' 2>/dev/null); then
+              use_fallback=true
+            fi
+
+            if [ "$use_fallback" = true ]; then
+              if git rev-parse --verify HEAD~1 >/dev/null 2>&1 && changed=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'site/src/content/blog/' 2>/dev/null); then
+                echo "No usable before-SHA — using HEAD~1..HEAD fallback."
+              else
+                echo "No usable before-SHA and HEAD~1 unavailable — nothing to do."
+                exit 0
+              fi
+            fi
+
+            new_posts=$(printf '%s\n' "$changed" | grep -E '^site/src/content/blog/.+\.md$' || true)
           fi
 
-          new_posts=$(printf '%s\n' "$changed" | grep -E '^site/src/content/blog/.+\.md$' || true)
           if [ -z "$new_posts" ]; then
             echo "No new blog posts added in this push — nothing to do."
             exit 0
+          fi
+
+          if ! gh label list --repo "$GITHUB_REPOSITORY" --search "distribution" --json name | jq -e 'any(.[]; .name == "distribution")' >/dev/null; then
+            gh label create "distribution" \
+              --repo "$GITHUB_REPOSITORY" \
+              --color "0e8a16" \
+              --description "W6 post-publish distribution checklist" || true
           fi
 
           open_titles_json=$(gh issue list \
@@ -154,7 +181,7 @@ jobs:
               echo "- [ ] **1. Live & source check:** Confirm \`$canonical_url\` returns HTTP 200, spot-check numbers against primary sources, and check \`/og/$slug.png\`."
               echo "- [ ] **2. Internal links:** Add \`$slug\` to any matching hub in \`site/src/data/topics.ts\` and link from 1–2 related existing posts."
               echo "- [ ] **3. Asset cross-link:** Link this post to/from [\`/tracker/\`](https://janmejai.in/tracker/) (claim audit) or [\`/tools/prompt-caching-calculator/\`](https://janmejai.in/tools/prompt-caching-calculator/) where relevant."
-              echo "- [ ] **4. Daily cap check:** Confirm no other post has been syndicated today (**max 1 post/day**)."
+              echo "- [ ] **4. Daily cap & UTM hygiene:** Confirm no other post was syndicated today (**max 1 post/day**), and keep \`rel=canonical\` / HN / Reddit URLs free of \`utm_*\` parameters."
               echo "- [ ] **5. Canonical syndication — dev.to:** Cross-post with **Post options → Canonical URL** (or \`canonical_url\`) set to \`$canonical_url\`."
               echo "- [ ] **6. Canonical syndication — Hashnode:** Cross-post with **Post Settings → Original Article URL** set to \`$canonical_url\`."
               echo "- [ ] **7. Community placement (1 only this week):** $community_target"
@@ -166,6 +193,7 @@ jobs:
             gh issue create \
               --repo "$GITHUB_REPOSITORY" \
               --title "$issue_title" \
+              --label "distribution" \
               --body-file "$body_file"
             rm -f "$body_file"
           done <<< "$new_posts"

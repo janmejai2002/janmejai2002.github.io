@@ -21,7 +21,7 @@ Links and AI citations accrue to **standalone reference assets**, not to individ
 
 ## 2. Per-post launch checklist
 
-Every new post committed to `site/src/content/blog/` triggers a GitHub issue titled `Distribute: <slug>`. Work through these **10 steps** in order:
+Every new post committed to `site/src/content/blog/` triggers a GitHub issue titled `Distribute: <slug>`. Aim to complete the initial launch pass **within 24 hours** of publish (respecting the 1-post/day syndication cap) by working through these **10 steps** in order:
 
 1. **Verify the live page, primary numbers, and share card**
    - Confirm `https://janmejai.in/blog/<slug>/` returns HTTP 200 after `deploy.yml` finishes.
@@ -36,8 +36,9 @@ Every new post committed to `site/src/content/blog/` triggers a GitHub issue tit
    - If the post audits a named company or vendor AI claim (`case-studies`, `business`, or `talks`), link to `https://janmejai.in/tracker/` (or the specific `/tracker/claim/<id>/` entry; add the claim to `site/src/data/agent-tracker.ts` if missing).
    - If the post covers token pricing, KV/prefix caching, latency, or harness cost, link to `https://janmejai.in/tools/prompt-caching-calculator/`.
 
-4. **Check the daily syndication cap**
+4. **Check the daily syndication cap & UTM hygiene**
    - **Rule: syndicate at most one post per day.** If another post was already syndicated to dev.to or Hashnode today, stop here and run steps 5–6 tomorrow.
+   - **Canonical & UTM hygiene:** Never append `utm_*` query parameters to `rel=canonical` URLs, internal links, or Hacker News/Reddit submissions (keep them clean: `https://janmejai.in/blog/<slug>/`). If you tag outbound LinkedIn or X posts for attribution, use consistent lowercase parameters (`?utm_source=linkedin&utm_medium=social&utm_campaign=<slug>`) so Umami groups them cleanly.
 
 5. **Syndicate to dev.to with `rel=canonical`**
    - Create a new draft on dev.to with the post body (keeping attribution and inline links intact).
