@@ -1,0 +1,67 @@
+{
+  "columnShiftMarkdownInDocUrl": {
+    "tab": "Drafts",
+    "row": {
+      "_row": 4,
+      "Date": "2026-11-30",
+      "Track": "Technical",
+      "Title": "Column Shift Recovery Test",
+      "DocUrl": "> **Meta description:** Deterministic recovery when Sheet markdown lands in DocUrl.\n> **Slug:** column-shift-recovery\n\n## Executive TL;DR\n- Column shifts happen when an agent omits an empty DocUrl cell.\n\n## Recovery Behavior\n\nWhen the Draft cell is empty and DocUrl holds markdown exceeding 100 characters, the parser moves DocUrl into Draft and restores the shifted Radar Title and Status cells without auto-promoting parked rows.\n\n## Sources\n- [First source](https://example.com/one): primary reference.\n- [Second source](https://example.com/two): secondary reference.\n- [Third source](https://example.com/three): benchmark reference.",
+      "Draft": "",
+      "Status": "Shifted Radar Title From Idea Queue",
+      "Radar Title": "Ready"
+    }
+  },
+  "columnShiftLongProseInDocUrl": {
+    "tab": "Drafts",
+    "row": {
+      "_row": 5,
+      "Date": "2026-11-30",
+      "Track": "Technical",
+      "Title": "Long Prose in DocUrl",
+      "DocUrl": "This is a long prose cell accidentally written into DocUrl without any leading markdown heading or blockquote marker. It exceeds three hundred characters so the column-shift detector recognizes it as non-URL draft text and moves it back into the Draft column while clearing DocUrl for downstream pre-flight validation and Notion import.",
+      "Draft": "",
+      "Status": "Ready",
+      "Radar Title": "Original Idea"
+    }
+  },
+  "statusDraftNoPromote": {
+    "tab": "Drafts",
+    "row": {
+      "_row": 6,
+      "Date": "2026-11-30",
+      "Track": "Technical",
+      "Title": "Unpromoted Draft Row",
+      "DocUrl": "",
+      "Draft": "## Executive TL;DR\n- Draft rows stay unpromoted.\n\n## Body\n\nThis row has Status set to Draft and must never be promoted to Ready automatically by the harness.",
+      "Status": "Draft",
+      "Radar Title": "Some Idea"
+    }
+  },
+  "invalidSchemaRow": {
+    "tab": "Drafts",
+    "row": {
+      "_row": 7,
+      "Date": "11/30/2026",
+      "Track": "InvalidTrack",
+      "Title": "Bad Schema Row",
+      "DocUrl": "",
+      "Draft": "Too short",
+      "Status": "Ready",
+      "Radar Title": "Bad Idea"
+    }
+  },
+  "validRow": {
+    "tab": "Drafts",
+    "row": {
+      "_row": 8,
+      "Date": "2026-11-30",
+      "Track": "Technical",
+      "Title": "Valid Sheet Row",
+      "DocUrl": "https://docs.google.com/document/d/example",
+      "Draft": "> **Meta description:** Validated Sheet draft with three distinct sources and clean prose.\n> **Slug:** valid-sheet-row\n\n## Executive TL;DR\n- Clean drafts pass schema pre-flight and the publish gate.\n\n## Verification\n\nA well-formed row has a YYYY-MM-DD date, a valid track, a URL in DocUrl, and a Draft body exceeding one hundred characters with at least three distinct outbound links.\n\n## Sources\n- [Source A](https://example.com/a): first claim.\n- [Source B](https://example.com/b): second claim.\n- [Source C](https://example.com/c): third claim.",
+      "Status": "Ready",
+      "Radar Title": "Valid Idea"
+    }
+  }
+}

@@ -14,10 +14,10 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkArticle, formatFindings, RULES_VERSION, RULES_STAMP_RE } from './rules.mjs';
-import { routeFailure, REPAIR } from './registry.mjs';
+import { routeFailure, REPAIR, TRACKS } from './registry.mjs';
 import { normalizeProse, liftArtworkSvg } from '../scripts/lib/prose.mjs';
 import { gateSheetDraft } from '../scripts/lib/gate.mjs';
-import { verifyRepair, rejectedAttempts, detectAndRepairRowShift, detectStarvedTracks } from '../scripts/lib/repair.mjs';
+import { verifyRepair, rejectedAttempts, detectAndRepairRowShift, detectStarvedTracks, preFlightSheetSchema } from '../scripts/lib/repair.mjs';
 import { parseHeader } from '../scripts/lib/header.mjs';
 import {
   cadenceStatus,
@@ -469,5 +469,120 @@ test('cadenceStatus: enforces 26h warn / 50h fail boundaries and custom threshol
   assert.equal(cadenceStatus(Infinity), 'fail');
   assert.equal(cadenceStatus(29.9, { warnH: 30, failH: 30 }), 'ok');
   assert.equal(cadenceStatus(30, { warnH: 30, failH: 30 }), 'fail');
+});
+
+// ── G-SOURCES (< 3 sources) & P4 harness hardening ──────────────────────────
+
+const baseWithSources = (sourcesSection) =>
+  `<div class="tldr">\n\n## Executive TL;DR\n- Key takeaway.\n\n</div>\n\n## Analysis\n\nSubstantive analysis paragraph.\n\n${sourcesSection}`;
+
+test('G-SOURCES: flags missing ## Sources section or fewer than 3 distinct outbound links', () => {
+  const meta = { title: 'Sources Gate Check', description: 'Check G-SOURCES threshold.' };
+
+  const noSources = checkArticle(baseWithSources(''), meta);
+  const f0 = noSources.find((f) => f.code === 'G-SOURCES');
+  assert.ok(f0, 'expected G-SOURCES when ## Sources is missing');
+  assert.equal(f0.class, 'warn');
+  assert.match(f0.message, /0 distinct outbound link\(s\) and no "## Sources" section; at least 3 expected/);
+
+  const twoLinks = checkArticle(
+    baseWithSources('## Sources\n- [One](https://example.com/1)\n- [Two](https://example.com/2)\n'),
+    meta
+  );
+  const f2 = twoLinks.find((f) => f.code === 'G-SOURCES');
+  assert.ok(f2, 'expected G-SOURCES with only 2 links');
+  assert.match(f2.message, /2 distinct outbound link\(s\); at least 3 expected/);
+
+  const duplicateLinks = checkArticle(
+    baseWithSources('## Sources\n- [A](https://example.com/same)\n- [B](https://example.com/same)\n- [C](https://example.com/same)\n'),
+    meta
+  );
+  const fDup = duplicateLinks.find((f) => f.code === 'G-SOURCES');
+  assert.ok(fDup, 'expected G-SOURCES when 3 links point to the same URL');
+  assert.match(fDup.message, /1 distinct outbound link\(s\)/);
+
+  const threeDistinct = checkArticle(
+    baseWithSources('## Sources\n- [One](https://example.com/1)\n- [Two](https://example.com/2)\n- [Three](https://example.com/3)\n'),
+    meta
+  );
+  assert.equal(threeDistinct.some((f) => f.code === 'G-SOURCES'), false);
+});
+
+test('G-SOURCES: routes as warn-only (publish) and lifts section restriction in verifyRepair', () => {
+  assert.equal(routeFailure({ key: 'DR-1', codes: ['G-SOURCES'] }), 'publish');
+  const v = verifyRepair(ORIGINAL, REPAIRED, DEFAULTS, ['G-ASCII', 'G-SOURCES']);
+  assert.equal(v.churn.unflaggedChanged, null);
+  assert.equal(v.ok, true, v.why);
+});
+
+// ── Sheets read-limit probes & malformed-row fixtures ───────────────────────
+
+test('Sheets read-limit probe fixtures have deterministic lengths and end markers', () => {
+  const a2 = fixture('probe-A2-single-line.txt');
+  assert.equal(a2.length, 30000);
+  assert.equal(a2.includes('\n'), false);
+  assert.equal(a2.slice(93, 100), '[00100]');
+  assert.equal(a2.slice(-7), '[30000]');
+
+  const b2 = fixture('probe-B2-paragraphs.txt');
+  assert.equal(b2.length, 30075);
+  assert.equal(b2.split('\n').length, 76);
+  assert.equal(b2.slice(-7), '[30000]');
+
+  const p49 = fixture('probe-read-limit-49k.txt');
+  assert.equal(p49.length, 49000);
+  assert.equal(p49.slice(93, 100), '[00100]');
+  assert.equal(p49.slice(-7), '[49000]');
+});
+
+test('Sheets read-limit truncation of a draft triggers REPAIR-TRUNCATED in verifyRepair', () => {
+  const truncated = ORIGINAL.slice(0, Math.floor(ORIGINAL.length * 0.25));
+  const v = verifyRepair(ORIGINAL, truncated, DEFAULTS, ['G-ASCII']);
+  assert.equal(v.ok, false);
+  assert.match(v.why, /more than half the words/);
+});
+
+test('Sheet malformed-row fixture: column-shift recovery, Draft status guard, and schema pre-flight', () => {
+  const rows = JSON.parse(fixture('sheet-malformed-rows.json'));
+  const tracks = TRACKS.map((t) => t.notion);
+
+  // 1. Markdown in DocUrl + shifted Radar Title / Status
+  const shiftedMd = detectAndRepairRowShift(rows.columnShiftMarkdownInDocUrl.tab, rows.columnShiftMarkdownInDocUrl.row);
+  assert.equal(shiftedMd.row.DocUrl, '');
+  assert.ok(shiftedMd.row.Draft.startsWith('> **Meta description:**'));
+  assert.equal(shiftedMd.row.Status, 'Ready');
+  assert.equal(shiftedMd.row['Radar Title'], 'Shifted Radar Title From Idea Queue');
+  assert.equal(shiftedMd.anomalies.filter((a) => a.type === 'column-shift-recovered').length, 1);
+  const shiftedPreflight = preFlightSheetSchema(shiftedMd.row, rows.columnShiftMarkdownInDocUrl.tab, { title: shiftedMd.row.Title, track: shiftedMd.row.Track }, tracks);
+  assert.equal(shiftedPreflight.ok, true, shiftedPreflight.errors.join('; '));
+
+  // 2. Non-URL prose > 300 chars in DocUrl
+  const shiftedProse = detectAndRepairRowShift(rows.columnShiftLongProseInDocUrl.tab, rows.columnShiftLongProseInDocUrl.row);
+  assert.equal(shiftedProse.row.DocUrl, '');
+  assert.ok(shiftedProse.row.Draft.includes('long prose cell'));
+  assert.equal(shiftedProse.anomalies.map((a) => a.type).includes('column-shift-recovered'), true);
+
+  // 3. Status = Draft is reported and never promoted
+  const unpromoted = detectAndRepairRowShift(rows.statusDraftNoPromote.tab, rows.statusDraftNoPromote.row);
+  assert.equal(unpromoted.row.Status, 'Draft');
+  assert.deepEqual(unpromoted.anomalies.map((a) => a.type), ['status-mismatch']);
+
+  // 4. Invalid Date, Track, and short Draft body fail preFlightSheetSchema
+  const bad = rows.invalidSchemaRow;
+  const badPreflight = preFlightSheetSchema(bad.row, bad.tab, { title: bad.row.Title, track: bad.row.Track }, tracks);
+  assert.equal(badPreflight.ok, false);
+  assert.deepEqual(badPreflight.errors, [
+    'Date must be YYYY-MM-DD',
+    'invalid Track: InvalidTrack',
+    'Draft body must exceed 100 characters',
+  ]);
+
+  // 5. Well-formed row passes shift detection, schema pre-flight, and the publish gate
+  const valid = detectAndRepairRowShift(rows.validRow.tab, rows.validRow.row);
+  assert.deepEqual(valid.anomalies, []);
+  const validPreflight = preFlightSheetSchema(valid.row, rows.validRow.tab, { title: valid.row.Title, track: valid.row.Track }, tracks);
+  assert.equal(validPreflight.ok, true, validPreflight.errors.join('; '));
+  const gated = gateSheetDraft(valid.row.Draft, { title: valid.row.Title, track: valid.row.Track });
+  assert.deepEqual(codes(gated.findings), [], explain(gated.findings));
 });
 
