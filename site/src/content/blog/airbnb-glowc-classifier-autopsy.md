@@ -57,6 +57,8 @@ On the infrastructure side, Airbnb benchmarked 10,000 weighted production exampl
 
 The core balance-sheet insight is fixed-cost amortization versus linear token metering. A rented GPU costs the same whether idle or saturated, so self-hosting loses money below 15 to 30 RPM, where `Claude Sonnet 5.5` and `GPT-6.1 Sol` are cheaper. Once traffic crosses 30 RPM, a single RTX Pro 6000 handles thousands of RPM at constant cost, making frontier APIs two orders of magnitude more expensive. Meanwhile, Airbnb kept speculative frontier lab burn off its core P&L by selling select IP for $7.1 million in November 2026 to CEO Brian Chesky's new AI lab in exchange for a future investment option and internal license.
 
+The 1%-of-cost figure is graded in the [Airbnb classifier claim record](/tracker/claim/airbnb-2b-classifier-1-percent-cost/) of the AI deployment claims tracker. For the general cost model behind swapping frontier APIs for a small self-hosted model, see the token unit economics in [INFERENCE](/inference/).
+
 ## 3. The Edge Cases and Breakages
 
 Airbnb's production benchmark exposed four concrete failure modes where off-the-shelf foundation models and serving runtimes broke down:

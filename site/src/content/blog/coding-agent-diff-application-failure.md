@@ -123,6 +123,8 @@ def apply_safe_search_replace(original_src: str, search_block: str, replace_bloc
     return PatchOutcome(True, candidate)
 ```
 
+Aider's edit-failure figure is graded in the [coding-agent edit claim record](/tracker/claim/aider-half-coding-agent-edits-fail/) of the AI deployment claims tracker. Silent edit failures are one way an agent looks productive without being so; [git hooks that stop coding agents faking tests](/blog/git-hooks-stop-coding-agents-faking-tests-packages/) covers another, and [the developer token cost analysis](/blog/ai-coding-20-percent-gains-developer-token-costs-10x/) shows what the retries do to the bill.
+
 ## Sources
 
 - [Unified diffs make GPT-4 Turbo 3X less lazy: Aider](https://aider.chat/docs/unified-diffs.html): 89-task Python refactoring benchmark, 20% to 61% score lift, 9x error increase without flexible patching, and 30–50% error rise without high-level diff prompting.

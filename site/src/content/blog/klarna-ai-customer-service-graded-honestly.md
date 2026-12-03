@@ -68,6 +68,8 @@ This case gets cited constantly — in decks, in blog posts, in "AI is already r
 
 Klarna's numbers weren't lies. They were a company's best first-month read on its own system, reported honestly within their limits, then flattened by everyone downstream who wanted a clean AI-wins-or-AI-fails story. The real story was never that clean. It rarely is.
 
+The 2.3 million chats, 700 agents, and $40M profit figures graded here are logged in the [Klarna claim record](/tracker/claim/klarna-ai-customer-service-graded-honestly/).
+
 Further reading: the [AI deployment claims tracker](/tracker/) applies the same checks to other public numbers, including [Commonwealth Bank’s fraud claim](/blog/commonwealth-bank-ai-fraud-detection/) and [Block’s productivity figures](/blog/block-ai-champions-program-goose/).
 
 ## Sources

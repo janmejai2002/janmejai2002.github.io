@@ -98,6 +98,8 @@ Until every benchmark in the AI industry switches from binary grading to **confi
 1. **Never Trust a Citation, URL, or Package Name Without Clicking It:** Because citations, URLs (`https://...`), and software package imports follow predictable grammar templates, they are the #1 place where next-token prediction invents plausible-looking fakes. Always verify the link or package name in the official registry before citing or installing it.
 1. **Separate Brainstorming Prompts from Fact-Checking Prompts:** Use high-creativity chat prompts when you want ideas or outlines; when verifying facts, ask the model: *"List every specific number, date, and named source in the draft above that you cannot verify from the text I provided."*
 
+Apply the same check to vendors. When a product quotes a hallucination or accuracy rate, the [AI deployment claims tracker](/tracker/) shows how to grade such numbers against their primary sources.
+
 ## Sources
 
 - [Why language models hallucinate: OpenAI Research](https://openai.com/index/why-language-models-hallucinate/): Official September 2025 research overview by Adam Kalai, Santosh Vempala, Ofir Nachum, and colleagues documenting the PhD dissertation/birthday hallucination test, the pet-birthday pretraining analogy, the 1-in-365 multiple-choice guessing incentive, and the `SimpleQA` comparison between `OpenAI o4-mini` (1% abstention, 24% accuracy, 75% error rate) and `gpt-5-thinking-mini` (52% abstention, 22% accuracy, 26% error rate).

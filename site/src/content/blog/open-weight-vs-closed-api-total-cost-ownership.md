@@ -102,6 +102,8 @@ Before approving a single GPU lease or hiring an inference engineer, enforce thi
 - **Between 300M and 1.0B tokens/day (9B to 30B/month):** Adopt a **Hybrid Base + Burst** architecture only if your traffic has a flat 24/7 baseline. Reserve a minimal 2x or 4x H100 node sized strictly for your off-peak trough (running at >85% utilization 24/7) and overflow all daytime peaks to a stateless managed API (`LiteLLM` router fallback).
 - **Above 1.1B tokens/day (> 33B/month):** Self-hosting on reserved GPU clusters (`TP=2` FP8 vLLM replicas) becomes a genuine gross-margin moat, saving $8,000 to $28,000/month while giving your team full control over quantization and speculative decoding.
 
+To run your own break-even numbers, the [INFERENCE compendium](/inference/) covers token unit economics, including the 2.4x to 3.1x tokenizer tax that inflates API bills for Indic-language workloads.
+
 ## Sources
 
 - [General Compute - vLLM vs Managed Inference APIs: When to Self-Host vs Pay-As-You-Go (Jul 2026)](https://www.generalcompute.com/blog/vllm-vs-managed-inference-apis-when-to-self-host-vs-pay-as-you-go)

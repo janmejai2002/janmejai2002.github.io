@@ -118,6 +118,8 @@ You do not need to wait for byte-level architectures to get 100% reliability on 
 1. **Always format numbers with thousands commas:** When feeding financial tables or numeric logs into a prompt, format integers as `1,234,567` instead of `1234567`. The commas act as physical barriers that force BPE to split numbers from right to left along true base-1000 place boundaries ([arXiv:2402.14903](https://arxiv.org/abs/2402.14903)).
 1. **Offload exact counting and math to deterministic code:** Modern reasoning models (`o3`, `Claude 3.7 Sonnet`, `Gemini 2.5 Pro`) solve the `"strawberry"` test only by generating dozens of chain-of-thought tokens (`"S-T-R-A-W-B-E-R-R-Y..."`) to manually spell the word out into individual letter tokens inside their scratchpad. In production pipelines, bind a 5-line Python tool call for string lengths and arithmetic instead of paying for 200 reasoning tokens to undo BPE compression.
 
+The arithmetic claim discussed above is graded in the [tokenization claim record](/tracker/claim/bpe-token-chunking-arithmetic-failure/) of the AI deployment claims tracker. Tokenization also has a cost side: non-English text splits into more tokens, and the [INFERENCE compendium](/inference/) puts the tokenizer tax for Indic languages at 2.4x to 3.1x.
+
 ## Sources
 
 - [Philip Gage (Feb 1994) - A New Algorithm for Data Compression (The C Users Journal)](https://www.derczynski.com/papers/archive/BPE_Gage.pdf)

@@ -62,6 +62,8 @@ Every one of those levers interacts with a unit most product people never think 
 
 This is the quiet trap for growing products: every "just add this to the system prompt" request compounds. Nobody notices the token creep because nobody's looking at tokens. They're looking at a text box that still looks small.
 
+If you need to turn these token counts into a cost line for a business case, the [INFERENCE compendium](/inference/) walks through TTFT budgets and token unit economics without assuming an engineering background.
+
 ## The metric that doesn't show up in most dashboards
 
 Ask most product or eng leads what they track for their AI feature, and you'll hear "average response time" or "p95 latency." Both are end-to-end numbers. Both hide the thing that actually shapes how the feature *feels*.

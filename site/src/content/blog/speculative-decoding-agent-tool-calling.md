@@ -110,6 +110,8 @@ def select_next_draft_length(last_token: str, top1_prob: float, accepted: int, b
     return 1 if cfg.rolling_al < cfg.breakeven_al else cfg.default_gamma
 ```
 
+The NVIDIA acceptance and slowdown figures above are graded in the [speculative decoding claim record](/tracker/claim/nvidia-speculative-decoding-agents/) of the AI deployment claims tracker. Grammar constraints add a second, separate tax on the same tool-calling path, and [structured outputs latency overhead](/blog/structured-outputs-latency-overhead/) measures it for XGrammar and Outlines.
+
 ## Sources
 
 - [SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding (arXiv:2604.09557)](https://arxiv.org/html/2604.09557v2): NVIDIA benchmark across vLLM, SGLang, and TensorRT-LLM showing 23% synthetic throughput overestimation, `0.85x` to `0.87x` slowdowns at `8k` ISL when `AL` drops to `1.17` to `1.19` (Table 10), `32k` vocabulary pruning token loss (Table 14), and UltraChat/Magpie training skew (Appendix J).

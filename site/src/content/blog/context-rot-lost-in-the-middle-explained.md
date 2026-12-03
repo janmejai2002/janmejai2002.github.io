@@ -98,6 +98,8 @@ Use this simple rule of thumb:
 - **Under ~15,000 tokens (~25–30 pages) of clean, non-repetitive text:** Paste the document directly, placing your core instructions at the top and repeating the exact question and constraints at the bottom.
 - **Over ~30,000 tokens or filled with similar-looking records (support tickets, product SKUs, chat logs):** Do not dump the archive into the prompt. Use **search-based retrieval (RAG)** to pull only the top 5 to 15 matching snippets into a lean prompt, giving the model a focused 300- to 3,000-token window where its attention stays sharp.
 
+If you take the retrieval route, [RAG chunk size and overlap](/blog/rag-chunking-size-overlap-ai/) covers how to cut documents so the right snippets come back.
+
 ## Sources
 
 - [Context Engineering for AI Agents and Where Memory Lives: Aerospike](https://aerospike.com/blog/context-engineering-ai-agents/): Summary of Chroma Research's July 2025 Context Rot report across 18 models (GPT-4.1, Claude 4, Gemini 2.5, Qwen3), 194,480 calls, and ~300 vs. ~113,000 token conversational accuracy.

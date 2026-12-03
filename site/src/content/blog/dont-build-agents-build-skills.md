@@ -59,6 +59,8 @@ Third, container execution environments impose non-trivial latency floors. Runni
 - **Convert repetitive model generation loops into static scripts:** Identify workflows where your agent repeatedly generates identical data transformation or formatting code. Direct the model or your developers to write that logic into a deterministic Python script inside the skill directory, eliminating generative drift and saving thousands of output tokens per run.
 - **Pin prompt caching breakpoints ahead of file ingestion:** Position dynamic skill file reads and tool outputs strictly after your static system instructions and pinned conversation history. This guarantees that your core instruction prefix remains untouched in the KV cache across multi-turn sessions.
 
+For why the order of static and dynamic context decides your cache hit rate, see [why dynamic tool definitions break prefix caching](/blog/prefix-caching-agent-harness/).
+
 ## Sources
 
 - [Anthropic — Building Effective Agents and Progressive Disclosure Architecture](https://www.anthropic.com/research/building-effective-agents)

@@ -76,6 +76,8 @@ Meanwhile, the sleep-time compute paper confirms both the upside and the amortiz
 1. **Benchmark memory systems against a raw long-context control.** Before shipping a specialized memory agent like Mem0 or Zep, run an ablation that feeds the full raw transcript into a long-context model on multi-session interdependent tasks. Keep the memory layer only if it beats or matches the control at lower total cost.
 1. **Scope sleep-time compute to predictable, multi-query corpora.** Run offline consolidation only over standing assets such as codebases, customer accounts, or legal data rooms where multiple user queries amortize the background token spend. Skip offline reasoning on one-off chats where future questions are unpredictable.
 
+For what a long-context query costs once prefill and KV cache reuse are priced in, see the token unit economics in [INFERENCE](/inference/) and the mechanics in the [KV cache explainer](/blog/kv-cache-explained/).
+
 ## Sources
 
 - [How AI Agent Memory Works: MemGPT & Memory Types | Stanford CS329Z Lecture 7 with Michael Ryan](https://www.youtube.com/watch?v=qh5tP6PBZ6U)

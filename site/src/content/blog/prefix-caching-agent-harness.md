@@ -143,6 +143,8 @@ For vllm prefix cache miss debugging and API cost control, enforce three rules:
 1. **Compact in chunks:** Replace sliding-window truncation with [OpenAI `retention_ratio: 0.7`](https://developers.openai.com/cookbook/examples/prompt_caching_201) or [Claude Code `/compact`](https://code.claude.com/docs/en/prompt-caching) so root offsets stay fixed across 20+ turns.
 1. **Skip one-shot writes:** Omit `cache_control` on single-turn calls (`N = 1`) to avoid 25% to 100% write surcharges.
 
+For what these cache discounts mean on a monthly bill, the [INFERENCE compendium](/inference/) works through prompt caching economics in business terms, and the [KV cache explainer](/blog/kv-cache-explained/) covers the memory mechanics underneath.
+
 ## Sources
 
 - [vLLM APC Design](https://docs.vllm.ai/en/stable/design/prefix_caching/), [vLLM APC Features](https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/), [Claude Prompt Caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [Claude Code Caching](https://code.claude.com/docs/en/prompt-caching), [Manus Context Engineering](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus), [OpenAI Prompt Caching 201](https://developers.openai.com/cookbook/examples/prompt_caching_201), [OpenAI API Caching](https://openai.com/index/api-prompt-caching/), [LMCache Benchmarks](https://docs.lmcache.ai/getting_started/benchmarking.html), [SGLang RadixAttention](https://www.lmsys.org/blog/2024-01-17-sglang/), [SGLang Paper](https://arxiv.org/abs/2312.07104), [PagedAttention Paper](https://arxiv.org/abs/2309.06180).

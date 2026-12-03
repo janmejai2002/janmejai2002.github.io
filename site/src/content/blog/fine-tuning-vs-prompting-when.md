@@ -87,6 +87,8 @@ LoRA (Low-Rank Adaptation) is an efficient fine-tuning technique that freezes th
 ### When should a startup start fine-tuning?
 Only after reaching product-market fit on prompts. If your prompts work consistently and you are processing millions of repetitive queries with high token costs, fine-tune a smaller model to slash inference latency and billings.
 
+Before fine-tuning on cost grounds, price both paths: the [INFERENCE compendium](/inference/) covers token unit economics, and [open-weight vs closed API total cost of ownership](/blog/open-weight-vs-closed-api-total-cost-ownership/) shows the volume where self-hosting breaks even.
+
 ## Sources
 
 - [Anthropic — Model Evaluation and Fine-Tuning Boundaries](https://platform.claude.com/docs/en/about-claude/glossary)

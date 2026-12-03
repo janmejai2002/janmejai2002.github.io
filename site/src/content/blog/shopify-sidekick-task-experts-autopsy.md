@@ -112,6 +112,8 @@ By post-training Nemotron 3.5 Lightning and serving the weights internally on ow
 
 In corporate disclosures, Shopify reported that Merchant Solutions gross margins held at 48.1% despite massive expansions in AI query volume, as CFO Jeff Hoffmeister noted that internal AI optimizations absorbed platform inference growth without compressing software operating margins. The capital investment required to build the Flywheel pipeline (annotation rubrics, human judge calibration, and GPU training clusters) paid back within four months of production traffic cutover.
 
+Self-reported savings like these are what the [AI deployment claims tracker](/tracker/) checks against primary evidence. To rebuild the API-versus-self-hosted comparison for your own workload, see the token unit economics in [INFERENCE](/inference/) and the break-even volumes in [open-weight vs closed API total cost of ownership](/blog/open-weight-vs-closed-api-total-cost-ownership/).
+
 ## 3. The Edge Cases and Breakages
 
 Deploying autonomous query generation over production commerce data revealed critical edge-case failure modes that raw model benchmarks failed to capture:

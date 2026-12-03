@@ -58,6 +58,8 @@ Third, token-serving economics penalize uncoordinated fan-out. As cited in the [
 - **Enforce git worktree isolation and read-only shared contracts:** Never let two coding agents edit the same working directory concurrently. Give each worker an isolated git worktree branch and enforce merge compatibility through deterministic CI test suites instead of relying on natural-language promises.
 - **Cap inter-agent message budgets and share static prefixes:** Put hard turn and token limits on worker-to-worker communication, and keep shared system instructions identical across workers so serving clusters hit prompt prefix caches across spawned subagents.
 
+The "swarms beat a single agent" claim is graded in the [multi-agent claim record](/tracker/claim/google-180-config-multi-agent-vs-single/) of the AI deployment claims tracker. On coding tasks, losses often start at the edit step, which [why coding agents fail to apply diffs](/blog/coding-agent-diff-application-failure/) covers; the companion CS329Z session compares [GEPA with GRPO and distillation](/blog/stanford-cs329z-gepa-vs-grpo-distillation/).
+
 ## Sources
 
 - [Multi-Agent Systems: When More Agents Help or Hurt | Stanford CS329Z Lecture 8](https://www.youtube.com/watch?v=TlX_ft_PQIM) : Primary Stanford lecture by Michael Ryan with timestamps and verbatim quotes

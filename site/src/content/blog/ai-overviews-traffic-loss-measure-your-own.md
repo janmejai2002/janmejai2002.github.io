@@ -132,6 +132,8 @@ Test it directly. In analytics, isolate sessions referred from AI assistants and
 
 **Leave alone:** the fundamentals. Ranking still decides whether you're in the running to be cited at all. A fast, well-structured, genuinely useful page is still the requirement, not a legacy tactic. And don't refactor around a borrowed percentage. Measure your own exposed segment, watch it for a quarter, and act on what your Search Console actually shows.
 
+The "traffic cut in half" figure is graded in the [AI Overviews claim record](/tracker/claim/ai-overviews-traffic-loss-measure-your-own/) of the AI deployment claims tracker, alongside other widely repeated AI numbers checked against their primary sources.
+
 ## Sources
 
 - [Google users are less likely to click on links when an AI summary appears in the results — Pew Research Center, 22 July 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)

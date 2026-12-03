@@ -58,6 +58,8 @@ Third, KV cache capacity constraints hit long-context serving long before rack b
 - **Prioritize sparse attention and MLA models for agentic loops:** When selecting open-weight models for multi-turn coding or deep-research harnesses, favor architectures with compressed KV footprints (such as MLA or sparse attention) so long histories do not push serving clusters past the memory-bandwidth cliff.
 - **Combine prefix caching with session-aware routing:** Enable automatic prefix caching and consistent-hash session routing so multi-turn agents reuse computed KV blocks across turns, avoiding repeated prefill saturation on shared system prompts.
 
+For pricing tiers like fast mode translated into cost per task, see the token unit economics in [INFERENCE](/inference/); the [KV cache explainer](/blog/kv-cache-explained/) covers why decode stays memory-bound.
+
 ## Sources
 
 - [How GPT, Claude, and Gemini are actually trained and served – Reiner Pope](https://www.youtube.com/watch?v=xmkSf5IS-zw) : Primary blackboard lecture with timestamps and verbatim quotes on roofline modeling, batch size, and RevNets

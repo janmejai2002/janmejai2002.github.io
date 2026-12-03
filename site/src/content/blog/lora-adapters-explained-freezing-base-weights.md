@@ -80,6 +80,8 @@ Before spending time training a LoRA adapter, run through three quick questions 
 1. **Does the model simply lack up-to-date facts, product prices, or company PDFs?** If yes, use **Retrieval-Augmented Generation (RAG)** rather than LoRA, because adapters teach *habits and styles* far better than memorizing rapidly changing facts.
 1. **Do you need consistent formatting, domain jargon, or behavior that prompting cannot hold reliably across thousands of requests?** If yes, train a **LoRA** (or 4-bit **QLoRA**) adapter, keeping the base weights frozen and saving a portable checkpoint you can merge or swap anytime ([Hugging Face PEFT](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora)).
 
+If you are still deciding whether to train at all, [fine-tuning vs prompting](/blog/fine-tuning-vs-prompting-when/) covers the decision, and the [INFERENCE compendium](/inference/) covers the token unit economics on both sides.
+
 ## Sources
 
 - [LoRA (Low-Rank Adaptation) - Hugging Face LLM Course](https://huggingface.co/learn/llm-course/en/chapter11/4) : Official guide detailing the ~90% typical trainable-parameter reduction, GPT-3 175B metrics (10,000x fewer trainable parameters, 3x less GPU memory), `r` (`4-32`), `lora_alpha` (`2x` rank), `load_adapter()`, `set_adapter()`, and `merge_and_unload()`.

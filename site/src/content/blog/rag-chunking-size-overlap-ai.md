@@ -91,6 +91,8 @@ You do not need an expensive LLM chunker to fix missing answers in your RAG assi
 1. **Never Slice a Table Across Two Chunks:** A financial table or pricing grid cut at row 12 separates the numbers from their column headers, turning Chunk 2 into unsearchable gibberish. Extract PDF tables as intact Markdown tables, or use `1,024`-token / page-level chunks for financial PDFs (`57.9%` and `0.648` accuracy in NVIDIA's `FinanceBench` test per [Prem AI](https://www.premai.io/blog/rag-chunking-strategies-the-2026-benchmark-guide/)).
 1. **Always Enforce a `200`-Token Minimum Size Floor:** Before indexing, inspect your smallest chunks (`min(chunk_lengths)`). If your splitter produces 15-word orphan chunks or you experiment with semantic chunking, set `min_chunk_size = 200` tokens so tiny fragments are merged into their neighbor rather than starving the AI of context ([Prem AI](https://www.premai.io/blog/rag-chunking-strategies-the-2026-benchmark-guide/)).
 
+Retrieval exists partly because long prompts degrade; [context rot and lost-in-the-middle](/blog/context-rot-lost-in-the-middle-explained/) explains why stuffing more text into the window stops helping.
+
 ## Sources
 
 - [RAG Chunking Strategies: The 2026 Benchmark Guide: Prem AI](https://www.premai.io/blog/rag-chunking-strategies-the-2026-benchmark-guide/): Comprehensive March 2026 synthesis of the FloTorch February 2026 benchmark (50 papers, 905,746 tokens: 69% recursive 512t vs 67% fixed 512t vs 54% semantic 43t fragments), NVIDIA FinanceBench (0.648 page-level, 57.9% 1,024t), Vectara NAACL 2025 (`arXiv:2410.13070`, 25 chunking configs across 48 embedding models), and the 2,500-token context cliff.

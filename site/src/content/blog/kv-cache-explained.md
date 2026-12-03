@@ -145,6 +145,8 @@ for s in (4096, 32768, 131072):
 
 Across two H100 SXM5 GPUs (`6,700GB/s` bandwidth) at `131,072` tokens, MHA streams `343.60GB` of KV cache plus `141.20GB` of weights per step (`13.8 tok/s`), whereas GQA streams `42.95GB` of KV cache to sustain `36.4 tok/s` at `1.22 FLOPs/byte`.
 
+To turn these bandwidth numbers into a per-token bill, the [INFERENCE compendium](/inference/) covers KV cache and prefix-reuse economics for business and product teams, and [prefix caching in agent harnesses](/blog/prefix-caching-agent-harness/) shows how the same KV blocks get reused across agent turns.
+
 ## Sources
 
 - [NVIDIA H100 Datasheet](https://www.nvidia.com/en-us/data-center/h100/)

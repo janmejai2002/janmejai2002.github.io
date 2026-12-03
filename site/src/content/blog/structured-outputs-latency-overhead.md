@@ -153,6 +153,8 @@ def run_agent(prompt: str, strict: bool = False) -> ToolCall:
 
 Placing `reasoning` first and enabling [PagedAttention](https://arxiv.org/abs/2309.06180) prefix caching ensures any Tier 2 retry reuses the prompt KV cache while preserving reasoning quality and 100% structural validity.
 
+Speculative decoding breaks on the same JSON-heavy paths for a related reason: [draft acceptance collapses inside tool calls](/blog/speculative-decoding-agent-tool-calling/). To set a latency budget that absorbs both costs, the [INFERENCE compendium](/inference/) covers TTFT and TPS budgets for product teams.
+
 ## Sources
 
 - [XGrammar (Dong et al., arXiv:2411.15100)](https://arxiv.org/abs/2411.15100), [XGrammar-2 (Li et al., arXiv:2601.04426)](https://arxiv.org/pdf/2601.04426), [JSONSchemaBench (Geng et al., arXiv:2501.10868)](https://arxiv.org/abs/2501.10868), [Outlines (Willard & Louf, arXiv:2307.09702)](https://arxiv.org/abs/2307.09702), [Guided Decoding Benchmark (SqueezeBits, 2025)](https://blog.squeezebits.com/guided-decoding-performance-vllm-sglang), [Structured Decoding in vLLM (vLLM Blog, 2025)](https://vllm.ai/blog/2025-01-14-struct-decode-intro), [Structured Outputs Docs (vLLM)](https://docs.vllm.ai/en/latest/features/structured_outputs/), [Compressed FSM Jump-Forward (LMSYS, 2024)](https://www.lmsys.org/blog/2024-02-05-compressed-fsm/), [SGLang Runtime (Zheng et al., arXiv:2312.07104)](https://arxiv.org/html/2312.07104v2), [llguidance (Guidance AI GitHub)](https://github.com/guidance-ai/llguidance), [PagedAttention (Kwon et al., arXiv:2309.06180)](https://arxiv.org/abs/2309.06180).

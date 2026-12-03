@@ -58,6 +58,8 @@ Third, context optimization hits a serving-cost wall as prompts grow. Every refl
 - **Use on-policy distillation when distilling open weights:** If you have an open-weight teacher (like Qwen3-32B) and want to deploy a fast 8B student, score student rollouts with teacher log-probabilities instead of running blind off-policy SFT.
 - **Pair BetterTogether loops to prevent prompt bloat:** Once GEPA-evolved instructions grow past your latency or token-cost budget, distill successful trajectories into student weights and re-run a light prompt pass on top.
 
+The rollout comparison is graded in the [GEPA claim record](/tracker/claim/gepa-35x-fewer-rollouts-than-grpo/) of the AI deployment claims tracker. For a related result where a small trained model rivals a much larger one, see [offline search simulators and DR Tulu 2](/blog/offline-search-simulators-4b-dr-tulu-2-rival-397b-qwen/); the companion CS329Z session covers [when multi-agent systems hurt](/blog/stanford-cs329z-when-multi-agent-systems-hurt/).
+
 ## Sources
 
 - [Optimizing AI Agents: Prompts vs. Weights (GEPA, GRPO) | Stanford CS329Z Lecture 9](https://www.youtube.com/watch?v=e_m99aR7_3Q) : Primary Stanford lecture by Michael Ryan with timestamps and verbatim quotes
