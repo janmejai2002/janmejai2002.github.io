@@ -89,6 +89,30 @@ test('every line fills with the numbers the pages pass', () => {
   }
 });
 
+test('work page moments are defined and obey director restraint', () => {
+  for (const m of ['work-inspect', 'work-bench', 'work-caveats', 'work-filter']) {
+    assert.ok(LINES[m], `missing work moment: ${m}`);
+  }
+  const d = createDirector({
+    gapMs: 8000,
+    budget: 3,
+    budgets: { bench: 3 },
+    rules: {
+      'work-inspect': { cooldownMs: 12000, channel: 'bench' },
+      'work-bench': { cooldownMs: 12000, channel: 'bench' },
+      'work-caveats': { once: true, channel: 'bench' },
+      'work-filter': { once: true },
+    },
+  });
+  assert.equal(d.take('work-inspect', 0), true);
+  assert.equal(d.take('work-bench', 4000), false); // inside shared quiet gap
+  assert.equal(d.take('work-bench', 8000), true);
+  assert.equal(d.take('work-caveats', 16000), true);
+  assert.equal(d.take('work-caveats', 30000), false); // once only
+  assert.equal(d.take('work-inspect', 30000), false); // bench budget of 3 spent
+  assert.equal(d.take('work-filter', 30000), true); // default page budget still available
+});
+
 if (failed) {
   console.log(`\n${failed} crew test(s) failed`);
   process.exit(1);

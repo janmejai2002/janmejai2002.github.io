@@ -24,7 +24,12 @@ export type Moment =
   | 'spun'          // the reader spun the bowl hard
   | 'reread'        // the reader lifted out a piece they have already read
   | 'tally'         // the reader's read count passed a milestone
-  | 'unwritten';    // the reader tried to lift out a piece nobody has written
+  | 'unwritten'     // the reader tried to lift out a piece nobody has written
+  // The work page (/work/).
+  | 'work-inspect'  // the visitor selected a project to inspect
+  | 'work-bench'    // the visitor toggled an interactive bench control
+  | 'work-caveats'  // the visitor opened the caveats or evidence drawer
+  | 'work-filter';  // the visitor filtered or searched the project list
 
 type Lines = Partial<Record<Who, string[]>> & { any?: string[] };
 
@@ -93,6 +98,28 @@ export const LINES: Record<Moment, Lines> = {
   },
   unwritten: {
     fude: ['Blank. I have not got to that one yet.', 'That piece is still in my head.'],
+  },
+  'work-inspect': {
+    tsugi: ['Every seam here has a constraint holding it together.'],
+    oops: ['I tried poking at that one. It held.'],
+    kiki: ['Quietly running in the background while you read.'],
+    fude: ['Mechanism, limit, receipt. All three in the ledger.'],
+    uso: ['Read the caveats first. I always do.'],
+  },
+  'work-bench': {
+    oops: ['What happens if I pull this pin? Oh. Good, a gate caught it.'],
+    uso: ['Simulated, not live. Still, the gate logic checks out.'],
+    tsugi: ['See the seam? That is where the constraint does the work.'],
+    fude: ['Logged the state change. Nothing caught fire.'],
+    kiki: ['Heard that click from across the page.'],
+  },
+  'work-caveats': {
+    uso: ['Finally. Someone who reads the fine print.'],
+    fude: ['Every receipt is dated. No hand-waving allowed.'],
+  },
+  'work-filter': {
+    kiki: ['Narrowing it down. That leaves {n} of {total}.'],
+    fude: ['{n} of {total} in view. I kept the rest in the margin.'],
   },
 };
 
