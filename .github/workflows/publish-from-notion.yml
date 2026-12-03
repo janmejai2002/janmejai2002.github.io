@@ -29,11 +29,11 @@ name: Publish from Notion
 
 on:
   schedule:
-    # 4:45 AM & 4:55 AM IST (23:15 & 23:25 UTC) — Publishes after 3:00 AM Radar, 3:45 AM Writer, 4:30 AM Case Studies
-    - cron: '15,25 23 * * *'
-    # 1:15 PM & 1:45 PM IST (07:45 & 08:15 UTC) — Publishes after 1:00 PM IST Talks task
-    - cron: '45 7 * * *'
-    - cron: '15,25 8 * * *'
+    # 5:22 AM IST (23:22 UTC) — Publishes after 3:00 AM Radar, 3:45 AM Writer, 4:30 AM Case Studies and sync-news
+    - cron: '22 23 * * *'
+    # 1:22 PM & 1:52 PM IST (07:52 & 08:22 UTC) — Publishes after 1:00 PM IST Talks task and sync-news
+    - cron: '52 7 * * *'
+    - cron: '22 8 * * *'
     # Periodic fallback schedules
     - cron: '17,47 * * * *'
     - cron: '3,33 * * * *'

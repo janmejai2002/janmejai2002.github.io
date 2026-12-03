@@ -399,7 +399,6 @@ const workPayload = activeProjects.map((p) => ({
 <Base
   title="Work — Field Notes & Systems | wAIbi-sabi"
   description="Seven active tools, books, and systems by Janmejai Singh Minhas, each described by its mechanism, constraint, and verifiable receipts."
-  noindex={true}
   section="Work"
   wide
   immersive
@@ -1565,6 +1564,8 @@ const workPayload = activeProjects.map((p) => ({
   }
   .claim__pc {
     grid-area: 1 / 1;
+    position: relative;
+    z-index: 1;
     text-wrap: balance;
     display: block;
   }
@@ -1576,6 +1577,7 @@ const workPayload = activeProjects.map((p) => ({
   }
   .claim__seam {
     position: absolute;
+    z-index: 0;
     inset: 0;
     width: 100%;
     height: 100%;
