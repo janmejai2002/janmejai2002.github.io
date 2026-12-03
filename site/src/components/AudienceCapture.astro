@@ -1,0 +1,215 @@
+---
+/**
+ * AudienceCapture — W7 owned-audience capture component ("one claim audited per week").
+ *
+ * Defaults to `channel="disabled"` so nothing renders prematurely until the
+ * owner selects a destination and supplies a valid https:// `actionUrl`.
+ * Zero client-side JS; uses only wAIbi-sabi design tokens.
+ */
+
+export type AudienceChannel = 'buttondown' | 'whatsapp' | 'telegram' | 'disabled';
+
+interface Props {
+  channel?: AudienceChannel;
+  actionUrl?: string;
+  heading?: string;
+  description?: string;
+  ctaLabel?: string;
+}
+
+const {
+  channel = 'disabled',
+  actionUrl = '',
+  heading = 'One claim audited per week',
+  description = 'Primary-source checks of public AI claims, sent once a week. No filler.',
+  ctaLabel,
+} = Astro.props;
+
+const safeUrl = /^https:\/\/[^\s]+$/.test(actionUrl.trim()) ? actionUrl.trim() : '';
+const isActive = channel !== 'disabled' && safeUrl.length > 0;
+
+const defaultCta: Record<Exclude<AudienceChannel, 'disabled'>, string> = {
+  buttondown: 'Subscribe',
+  whatsapp: 'Join WhatsApp channel',
+  telegram: 'Join Telegram channel',
+};
+
+const buttonLabel =
+  ctaLabel ?? (channel === 'disabled' ? '' : defaultCta[channel]);
+
+const inputId = 'audience-capture-email';
+---
+
+{isActive && (
+  <aside class="audience-capture" aria-label={heading}>
+    <div class="audience-capture__head">
+      <span class="audience-capture__mark" aria-hidden="true"></span>
+      <h2 class="audience-capture__title">{heading}</h2>
+    </div>
+    <p class="audience-capture__desc">{description}</p>
+
+    {channel === 'buttondown' ? (
+      <form
+        class="audience-capture__form"
+        action={safeUrl}
+        method="post"
+        target="popupwindow"
+      >
+        <label class="audience-capture__label" for={inputId}>
+          Email address
+        </label>
+        <div class="audience-capture__row">
+          <input
+            id={inputId}
+            class="audience-capture__input"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="you@domain.com"
+          />
+          <button class="audience-capture__btn" type="submit">
+            {buttonLabel}
+          </button>
+        </div>
+        <p class="audience-capture__note">
+          One email a week. Unsubscribe in one click.
+        </p>
+      </form>
+    ) : (
+      <div class="audience-capture__link-wrap">
+        <a
+          class="audience-capture__btn audience-capture__btn--link"
+          href={safeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {buttonLabel}
+        </a>
+        <p class="audience-capture__note">
+          One post a week. Leave anytime.
+        </p>
+      </div>
+    )}
+  </aside>
+)}
+
+<style>
+  .audience-capture {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.375rem;
+    margin-block: 2rem;
+    max-width: var(--measure);
+  }
+
+  .audience-capture__head {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .audience-capture__mark {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: var(--ochre);
+    transform: rotate(45deg);
+  }
+
+  .audience-capture__title {
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .audience-capture__desc {
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1rem;
+  }
+
+  .audience-capture__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .audience-capture__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  .audience-capture__input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem;
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .audience-capture__input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .audience-capture__input:focus-visible,
+  .audience-capture__btn:focus-visible {
+    outline: 2px solid var(--mizu);
+    outline-offset: 2px;
+  }
+
+  .audience-capture__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.625rem 1.125rem;
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--on-solid);
+    background: var(--solid);
+    border: 1px solid var(--solid);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity var(--dur-fast, 150ms) var(--ease, ease);
+  }
+
+  .audience-capture__btn:hover {
+    opacity: 0.88;
+  }
+
+  .audience-capture__link-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .audience-capture__note {
+    font-family: var(--font);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--ink-faint);
+    margin: 0.625rem 0 0;
+  }
+</style>
