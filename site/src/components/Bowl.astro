@@ -63,7 +63,7 @@ const shards = await Promise.all(
       slug,
       accent: accentOf[post.data.track],
       track: post.data.track,
-      d: toPath(pts),
+      d: toPath(pts, 0),
       cx: cx.toFixed(0),
       cy: cy.toFixed(0),
       // Oversized, because the motif sits mid-frame and pieces are small.
@@ -78,7 +78,7 @@ const shards = await Promise.all(
     };
   })
 );
-const ghosts = Array.from({ length: capacity - n }, (_, k) => toPath(cells[n + k]));
+const ghosts = Array.from({ length: capacity - n }, (_, k) => toPath(cells[n + k], 0));
 // The bowl built from its pieces: its wall, cut into one piece per article.
 const wall = packWall(bowlWall(n));
 // A mended crack down the outside, from the front of the rim to the foot.
@@ -180,7 +180,7 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
           <svg class="bowl__pieces" viewBox={`0 0 ${SIZE} ${SIZE}`} data-bowl-svg aria-hidden="true">
             <defs>
               <clipPath id="bowl-disc"><circle cx={C} cy={C} r={R} /></clipPath>
-              {shards.map((s) => <clipPath id={`shard-${s.i}`}><path d={s.d} /></clipPath>)}
+              {shards.map((s) => <clipPath id={`shard-${s.i}`}><use href={`#sp-${s.i}`} /></clipPath>)}
               {/* The SVG seams' gold: the fallback without WebGL, and the seam
                   of a lifted piece. The live gold is scripts/bowl-gold.ts. */}
               <linearGradient id="bowl-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={SIZE} y2={SIZE} data-bowl-gold>
@@ -209,7 +209,7 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
                     data-live={s.live ? '' : undefined}
                     style={`--accent:var(--${s.accent});--mix-l:${(18 + s.tone * 16).toFixed(0)}%;--mix-d:${(30 + s.tone * 22).toFixed(0)}%;--order:${s.i}`}
                   >
-                    <path class="shard__ground" d={s.d} />
+                    <path id={`sp-${s.i}`} class="shard__ground" d={s.d} />
                     <image
                       class="shard__art"
                       clip-path={`url(#shard-${s.i})`}
@@ -221,8 +221,8 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
                       data-light={s.light}
                       data-dark={s.dark}
                     />
-                    <path class="shard__tint" d={s.d} />
-                    <path class="shard__seam" d={s.d} />
+                    <use class="shard__tint" href={`#sp-${s.i}`} />
+                    <use class="shard__seam" href={`#sp-${s.i}`} />
                   </a>
                 ))}
               </g>
@@ -490,7 +490,7 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
     transition: stroke-width var(--dur-fast) var(--ease);
   }
   .shard { transition: opacity .35s var(--ease), transform .35s var(--ease); }
-  .shard > path, .shard > image { transform-box: view-box; }
+  .shard > path, .shard > use, .shard > image { transform-box: view-box; }
 
   /* The written part of the bowl dims together, so what you picked stands out. */
   .shard.off { opacity: .22; }
