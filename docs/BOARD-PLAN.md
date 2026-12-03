@@ -25,7 +25,7 @@ Depends on: `wave-0-ops-sync`
 
 - [x] **Insert answer-first opener batches 5-8 into blog markdown + verify build (sync-openers-to-notion --commit pending)** (`card-openers-5-8`) — merged · files: `site/src/content/blog/` · job: `j_20261203-042227_1a45`
 - [x] **Build W2b notion.mjs set-copy + unit tests; apply CTR fixes from 2026-12-ctr-fixes.md** (`card-w2b-set-copy`) — merged · files: `site/scripts/notion.mjs`, `site/scripts/notion.test.mjs` · job: `j_20261203-042326_f925`
-- [ ] **Mirror 66 inserted answer-first openers back to Notion (sync-openers-to-notion.mjs --commit)** (`card-sync-openers-notion`) — ready · files: `site/scripts/sync-openers-to-notion.mjs` · after: `card-openers-5-8`
+- [x] **Mirror 66 inserted answer-first openers back to Notion (sync-openers-to-notion.mjs --commit)** (`card-sync-openers-notion`) — merged · files: `site/scripts/sync-openers-to-notion.mjs` · after: `card-openers-5-8`
 - [ ] **Apply vetted CTR title/meta fixes via notion.mjs set-copy + single-slug regen (P2-P4 queries)** (`card-w2b-apply-ctr`) — ready · files: `docs/research/2026-12-ctr-fixes.md` · after: `card-w2b-set-copy`
 - [x] **Re-measure mobile Lighthouse on / and /blog/kv-cache-explained/ (verify TBT < 400ms, LCP < 2.5s post a1d4ae4/f010785)** (`card-lighthouse-recheck`) — merged
 
