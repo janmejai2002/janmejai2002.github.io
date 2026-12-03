@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Accenture, Jio Commit $480M to Autonomous Enterprise JV for US, EU",
+    "date": "2026-12-03",
+    "category": "Consulting",
+    "summary": "Accenture and Jio Platforms committed $240 million each ($480 million total) to launch an equal-participation joint venture by mid-to-late 2027 delivering autonomous enterprise operations to US and European clients. Led by CEO Senthil Ramani, the venture will deploy forward-deployed engineers across telecom, retail, commerce, and energy on top of existing enterprise systems.",
+    "angle": "A consulting panel will ask why Accenture is pairing with Jio Platforms via a $480 million product-and-forward-deployed-engineer JV rather than selling traditional time-and-materials advisory hours. Be ready to explain how productising battle-tested Reliance operations changes consulting gross margins and delivery risk.",
+    "source": "https://telecom.economictimes.indiatimes.com/news/enterprise-services/jio-accenture-to-form-jv-to-drive-enterprise-autonomy-commit-480-million-capital/136371271"
+  },
+  {
+    "headline": "La-Z-Boy Consolidates 15 Warehouses Into 3 Hubs to Cut Sq Ft 30%",
+    "date": "2026-12-03",
+    "category": "Operations",
+    "summary": "La-Z-Boy expects to finish consolidating 15 distribution facilities into three centralized hubs in Arizona, Missouri, and Tennessee by FY2028, backed by $90 million to $110 million in FY2027 capex. Management projects the network overhaul will double its delivery radius, cut mileage traveled by 20%, and shrink warehousing square footage by 30%, while keeping over 95% of upholstered furniture production in the US.",
+    "angle": "An IIM or XLRI operations panel will ask how consolidating 15 regional warehouses into 3 centralized hubs can simultaneously cut mileage by 20% and double delivery radius. Expect questions on the fixed-cost versus lead-time trade-off when reshoring Joybird plants from Mexico to protect a 4-to-6-week custom delivery promise.",
+    "source": "https://www.supplychaindive.com/news/la-z-boy-targets-fiscal-2028-finish-for-distribution-overhaul/876020/"
+  },
+  {
+    "headline": "Ora Raises $75M at $435M Valuation to Cut 45x AI Agent Token Tax",
+    "date": "2026-12-03",
+    "category": "Product Management",
+    "summary": "Ora emerged from stealth with $75 million at a $435 million valuation from Sequoia, Index, and Bessemer after finding AI agents burn 45 times as many tokens on human-designed websites as on agent-optimised ones. More than 160,000 businesses have used Ora's scoring tool, and early customer MongoDB saw a 25% rise in AI agent recommendations and a 270% jump in agent sign-up and product usage conversions.",
+    "angle": "A PM panel will ask why product teams must now optimise onboarding and checkout flows for autonomous agents (with 45x token efficiency) in addition to human UX. You should discuss how MCP standards and agent-readiness telemetry shift growth metrics from pageviews to verified agent-completed sign-ups.",
+    "source": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/"
+  },
+  {
+    "headline": "RBI Proposes Doubling Wilful Defaulter Threshold to Rs 50 Lakh",
+    "date": "2026-12-03",
+    "category": "Finance",
+    "summary": "The RBI proposed doubling the wilful defaulter threshold from Rs 25 lakh—unchanged for over 27 years—to Rs 50 lakh from April 1, 2027, noting cases below Rs 50 lakh represent 30% of volume but only 0.6% of total wilful default liabilities. The draft directions also replace the two-stage Identification and Review Committee process with a single Board-designated Competent Authority, with public feedback open until December 28.",
+    "angle": "An IIM finance panel will ask how raising the wilful defaulter threshold to Rs 50 lakh frees up bank recovery bandwidth when 30% of cases hold just 0.6% of dues. Be ready to discuss how streamlining to a one-stage Competent Authority balances faster NPA resolution against natural-justice safeguards.",
+    "source": "https://legal.economictimes.indiatimes.com/amp/news/regulators/rbi-proposes-to-double-willful-defaulter-threshold-to-rs-50-lakh/136387124"
+  },
+  {
+    "headline": "US Holiday Weekend Draws 220M Shoppers as Half Use AI Tools",
+    "date": "2026-12-03",
+    "category": "Marketing",
+    "summary": "Nearly 220 million US consumers shopped from Thanksgiving through Cyber Monday, beating the National Retail Federation's 182.7 million forecast and topping last year's 203 million, with average holiday spend reaching a seven-year high above $346. More than 100 million visited physical stores on Black Friday versus 87 million online, while over half of weekend shoppers used AI for gift lists, recommendations, and image searches.",
+    "angle": "An IIM marketing panel will ask why physical stores still outpaced online traffic on Black Friday (100M+ vs 87M+) even as over half of shoppers used AI tools to plan purchases. Expect follow-ups on whether early holiday shopping (nearly 90% started before Thanksgiving) pulls forward demand or expands total category spend beyond NRF's 4.2% forecast.",
+    "source": "https://www.retaildive.com/news/nrf-holiday-retail-sales-forecast-record-black-friday-shopping/876006/"
+  },
+  {
     "headline": "Gartner: Readiness Explains 65% of Procurement AI Value Gap",
     "date": "2026-12-02",
     "category": "Consulting",

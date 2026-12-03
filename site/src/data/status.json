@@ -1,35 +1,35 @@
 {
-  "generated": "2026-12-02T00:51:16.827Z",
+  "generated": "2026-12-03T01:21:39.223Z",
   "radar": {
-    "total": 127,
-    "unrated": 91,
+    "total": 130,
+    "unrated": 94,
     "maybeLater": 1,
     "byStatus": {
-      "Radar Idea": 108,
+      "Radar Idea": 111,
       "Published": 15,
       "Drafting": 3
     },
     "byTrack": {
-      "Technical": 56,
-      "Business": 39,
-      "Basics": 31,
+      "Technical": 57,
+      "Business": 40,
+      "Basics": 32,
       "Case Studies": 0,
       "Talks": 0
     },
-    "newestIdea": "2026-12-01T21:51:00.000Z"
+    "newestIdea": "2026-12-02T22:06:00.000Z"
   },
   "production": {
-    "total": 145,
+    "total": 165,
     "inFlight": 0,
-    "draftReady": 0,
+    "draftReady": 18,
     "approved": 0,
     "byTrack": {
-      "Technical": 36,
-      "Business": 29,
-      "Basics": 24,
-      "Case Studies": 29,
-      "Talks": 27
+      "Technical": 42,
+      "Business": 35,
+      "Basics": 30,
+      "Case Studies": 30,
+      "Talks": 28
     },
-    "newestDraft": "2026-12-01"
+    "newestDraft": "2026-12-03"
   }
 }
