@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Bel-0 Encrypted Transformer Inference and Compute Expansion</title>
+  <desc>An encrypted input block enters a wide 32-layer mizu ciphertext lattice representing FHE compute overhead, then exits through a narrow 513-token-capped output channel.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="100" width="1360" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <rect x="180" y="400" width="120" height="100" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <circle cx="240" cy="450" r="12" fill="{{mizu}}"/>
+  <line x1="300" y1="450" x2="380" y2="450" stroke="{{mizu}}" stroke-width="2.5"/>
+  <rect x="380" y="190" width="760" height="520" fill="none" stroke="{{mizu}}" stroke-width="3"/>
+  <path d="M420,220V680M465,220V680M510,220V680M555,220V680M600,220V680M645,220V680M690,220V680M735,220V680M780,220V680M825,220V680M870,220V680M915,220V680M960,220V680M1005,220V680M1050,220V680M1095,220V680" stroke="{{border}}" stroke-width="2"/>
+  <rect x="405" y="340" width="710" height="220" fill="none" stroke="{{ink}}" stroke-width="1.5" stroke-dasharray="8,6"/>
+  <line x1="1140" y1="450" x2="1240" y2="450" stroke="{{mizu}}" stroke-width="2.5"/>
+  <line x1="1220" y1="365" x2="1400" y2="365" stroke="{{mizu}}" stroke-width="3"/>
+  <rect x="1240" y="400" width="120" height="100" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <circle cx="1300" cy="450" r="12" fill="{{ink}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Gradient Descent Step Size in a Loss Valley</title>
+  <desc>A parabolic loss valley with elevation ticks where small ink arcs descend smoothly toward the minimum, contrasted against one oversized plum arc bouncing across the valley walls.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="100" width="1360" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <path d="M220,300H1380M220,420H1380M220,540H1380M220,660H1380" stroke="{{border}}" stroke-width="1"/>
+  <path d="M240,180 Q800,1180 1360,180" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <path d="M310,275 Q370,340 410,390 Q460,445 505,490 Q560,535 615,575 Q680,610 745,632 Q780,640 800,642" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="6,6"/>
+  <circle cx="310" cy="275" r="5" fill="{{ink}}"/>
+  <circle cx="410" cy="390" r="5" fill="{{ink}}"/>
+  <circle cx="505" cy="490" r="5" fill="{{ink}}"/>
+  <circle cx="615" cy="575" r="5" fill="{{ink}}"/>
+  <circle cx="745" cy="632" r="5" fill="{{ink}}"/>
+  <circle cx="800" cy="642" r="8" fill="{{ink}}"/>
+  <path d="M360,335 Q800,480 1290,275" fill="none" stroke="{{plum}}" stroke-width="3"/>
+  <circle cx="360" cy="335" r="7" fill="{{plum}}"/>
+  <circle cx="1290" cy="275" r="8" fill="none" stroke="{{plum}}" stroke-width="3"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

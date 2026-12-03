@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Step-by-Step Denoising From Static to Image</title>
+  <desc>Four square frames left to right showing dense plum static ticks in frame one, partial denoising in frames two and three, and a clean geometric shape in frame four.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="100" width="1360" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <rect x="180" y="310" width="260" height="260" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <path d="M200,340H420M200,370H420M200,400H420M200,430H420M200,460H420M200,490H420M200,520H420M200,550H420M210,330V550M250,330V550M290,330V550M330,330V550M370,330V550M410,330V550" stroke="{{plum}}" stroke-width="2" opacity="0.85"/>
+  <rect x="500" y="310" width="260" height="260" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="630" cy="440" r="76" fill="none" stroke="{{ink}}" stroke-width="1.5" stroke-dasharray="6,6"/>
+  <path d="M520,350H740M520,410H740M520,470H740M520,530H740M550,330V550M630,330V550M710,330V550" stroke="{{plum}}" stroke-width="1.5" opacity="0.6"/>
+  <rect x="820" y="310" width="260" height="260" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="950" cy="440" r="76" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="840" y1="380" x2="1060" y2="510" stroke="{{plum}}" stroke-width="3"/>
+  <rect x="1140" y="310" width="260" height="260" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="1270" cy="440" r="76" fill="{{ink}}"/>
+  <circle cx="1270" cy="440" r="24" fill="{{plum}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

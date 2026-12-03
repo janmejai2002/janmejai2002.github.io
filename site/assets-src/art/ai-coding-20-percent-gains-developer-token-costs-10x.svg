@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>10x Token Cost Surge vs 20 Percent Productivity Ceiling</title>
+  <desc>Five steep ascending bars representing a 5x to 10x token cost surge on the left, contrasted with a flat 20 percent productivity line on the right and one elevated ochre bar representing redesigned SDLC workflows.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="100" width="1360" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <line x1="200" y1="700" x2="1400" y2="700" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="240" y="640" width="58" height="60" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="330" y="570" width="58" height="130" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="420" y="460" width="58" height="240" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="510" y="320" width="58" height="380" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="600" y="170" width="58" height="530" fill="{{ochre}}" opacity="0.85"/>
+  <line x1="760" y1="160" x2="760" y2="740" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="8,8"/>
+  <line x1="820" y1="540" x2="1380" y2="540" stroke="{{ink}}" stroke-width="2.5"/>
+  <rect x="860" y="610" width="90" height="90" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="1020" y="540" width="90" height="160" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="1220" y="420" width="90" height="280" fill="{{ochre}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

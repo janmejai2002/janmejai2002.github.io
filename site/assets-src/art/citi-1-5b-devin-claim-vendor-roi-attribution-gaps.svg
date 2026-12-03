@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Audited Vendor Spend Drop vs Unverified Savings Projection</title>
+  <desc>An audited ledger grid on the left with verified spend-reduction blocks in ink, contrasted against a tall dashed ochre projection block floating outside the audited boundary on the right.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="100" width="1360" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <rect x="200" y="200" width="760" height="500" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <path d="M200,325H960M200,450H960M200,575H960M453,200V700M706,200V700" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="240" y="450" width="173" height="210" fill="{{ink}}"/>
+  <rect x="493" y="510" width="173" height="150" fill="{{ink}}"/>
+  <rect x="746" y="575" width="174" height="85" fill="none" stroke="{{ochre}}" stroke-width="2.5"/>
+  <line x1="960" y1="660" x2="1120" y2="660" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6,6"/>
+  <rect x="1120" y="160" width="240" height="500" fill="none" stroke="{{ochre}}" stroke-width="3" stroke-dasharray="12,8"/>
+  <circle cx="1240" cy="410" r="14" fill="{{ochre}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

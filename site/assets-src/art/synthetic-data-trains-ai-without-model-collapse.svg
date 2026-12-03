@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Model Collapse by Replacement vs Stability by Accumulation</title>
+  <desc>Two distribution diagrams side by side: on the left, nested curves shrink into a pinched spike with broken tails; on the right, a solid human-data curve anchors outer plum synthetic layers.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="100" width="1360" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <line x1="200" y1="680" x2="720" y2="680" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="880" y1="680" x2="1400" y2="680" stroke="{{ink}}" stroke-width="2"/>
+  <path d="M220,680 C310,680 350,360 460,360 C570,360 610,680 700,680" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6,6"/>
+  <path d="M290,680 C360,680 390,320 460,320 C530,320 560,680 630,680" fill="none" stroke="{{ink}}" stroke-width="1.5" stroke-dasharray="6,6"/>
+  <path d="M390,680 C425,680 440,210 460,210 C480,210 495,680 530,680" fill="none" stroke="{{ink}}" stroke-width="3"/>
+  <path d="M900,680 C990,680 1030,360 1140,360 C1250,360 1290,680 1380,680" fill="none" stroke="{{ink}}" stroke-width="3"/>
+  <path d="M895,680 C985,680 1025,290 1140,290 C1255,290 1295,680 1385,680" fill="none" stroke="{{plum}}" stroke-width="2.5"/>
+  <path d="M890,680 C980,680 1020,230 1140,230 C1260,230 1300,680 1390,680" fill="none" stroke="{{plum}}" stroke-width="2" stroke-dasharray="10,6"/>
+  <circle cx="1140" cy="230" r="8" fill="{{plum}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
