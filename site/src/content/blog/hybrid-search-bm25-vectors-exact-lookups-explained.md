@@ -27,6 +27,8 @@ notionId: '42bced67-050a-816e-9ed2-e33b64fd4e82'
 
 </div>
 
+Vector search matches meaning neighborhoods like "car" and "automobile," so arbitrary strings such as INV-4092 or E4021 have no synonym neighborhood and often miss. **Hybrid search** runs classical **BM25** keyword matching alongside dense vectors and merges both ranked lists with **Reciprocal Rank Fusion**, scoring each result 1 / (60 + rank).
+
 ## The Serial Number Blind Spot: Why Smart AI Search Misses Exact Codes
 
 Teams building their first AI document assistant often test it with a conceptual question like "how do I reset a customer's billing?" and marvel when it finds a help page titled "Updating Payment Accounts." Then someone types an exact invoice ID (`INV-4092`), product code (`SKU-4821-A`), or error code (`E4021`), and the bot pulls up three unrelated invoices from last year ([Azure DocumentDB](https://learn.microsoft.com/en-us/azure/documentdb/full-text-search-hybrid)).
@@ -71,6 +73,8 @@ Hybrid search has become the default baseline across production retrieval system
 1. **Can you evaluate weights before tuning them?** Without a labeled evaluation set, leave RRF weights at their equal default (`1.0, 1.0`), because Qdrant's benchmarks note that hand-tuned weights without an eval split rarely beat the default reliably ([Qdrant Hybrid Queries](https://qdrant.tech/documentation/search/hybrid-queries/)).
 
 Pairing a literal keyword index with semantic vectors turns an assistant from a clever guesser into a reliable lookup tool. You keep the synonym magic without losing the exact invoice number.
+
+Further reading: [vector embeddings explained simply](/blog/vector-embeddings-explained-simple/), [what RAG is](/blog/what-is-rag-retrieval-augmented-generation/), and [how rerankers fix AI search](/blog/rerankers-fix-ai-search-reading-candidates-side-by-side/), the stage that runs after hybrid search. More in the [how AI models work hub](/topics/ai-basics/).
 
 ## Sources
 

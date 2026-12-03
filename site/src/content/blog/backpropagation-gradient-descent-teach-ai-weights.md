@@ -27,6 +27,8 @@ notionId: '42bced67-050a-81a1-b500-ee01328209c5'
 
 </div>
 
+AI models learn without hand-written rules by repeating two steps across millions of examples: **backpropagation** uses the chain rule to measure how much each weight contributed to a prediction error, and **gradient descent** nudges those weights slightly downhill. Step size matters: in Google's exercise, a 0.03 learning rate converges, while 1 never settles.
+
 ## No Rules Required: Why AI Starts as Pure Random Guesswork
 
 People often assume engineers teach an AI model grammar, code, or image recognition by writing millions of `if/else` rules by hand. In reality, when a neural network is initialized before training, it knows nothing at all. Inside the network sit millions or billions of adjustable numbers called **weights** and **biases**, and at the start those numbers are effectively random ([PyTorch Autograd Tutorial](https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html)).
@@ -86,6 +88,8 @@ That constraint explains three everyday facts about modern AI:
 1. **Fine-tuning is just the same loop on a smaller budget**: When a team adapts an existing model to a specialized domain, it often freezes early layers (`requires_grad=False`) and runs backpropagation and gradient descent only on the classifier or top layers ([PyTorch Autograd Tutorial](https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html)).
 
 No engineer has to write a single rule for grammar or object recognition. Backpropagation points out which dials caused the miss, and gradient descent turns them one tiny step at a time until the guesses match reality.
+
+Further reading: [why AI hallucinates when it is trained to guess](/blog/why-ai-hallucinates-trained-to-guess/) and [how LoRA adapters freeze base weights](/blog/lora-adapters-explained-freezing-base-weights/) build on the same weight updates. More in the [how AI models work hub](/topics/ai-basics/) and the [Inference](/inference/) track.
 
 ## Sources
 

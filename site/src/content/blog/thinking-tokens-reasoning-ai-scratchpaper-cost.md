@@ -27,6 +27,8 @@ notionId: '42bced67-050a-810c-988d-c80f5dbcee14'
 
 </div>
 
+Reasoning models pause to generate hidden **thinking tokens**, a private scratchpaper for planning steps and checking math before emitting a visible reply. Because hidden thinking tokens are billed at the output token rate, writing 6,000 thinking tokens for a 300-token answer turns your bill into 6,300 tokens (21x higher).
+
 ## The twenty-second pause: what AI actually does while "thinking"
 
 When you ask a standard chat model a question, words begin streaming across your screen almost immediately. When you ask a reasoning model a hard question, the interface often sits silent for ten or twenty seconds before printing a single sentence.
@@ -73,6 +75,8 @@ You do not want a mathematician spending twenty seconds on scratchpaper just to 
 1. **Reserve `high`, `xhigh`, `max`, or explicit `budget_tokens` for irreversible, high-stakes logic**: Complex debugging, legal or financial clause reconciliation, and tricky mathematical derivations justify `10,000`-token thinking budgets because one wrong assumption costs far more than a few cents of extra output ([Claude Extended Thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)).
 
 Once you see reasoning tokens as billed scratchpaper rather than free background magic, the twenty-second pause makes complete sense. You are paying for the model's private rough draft so that its public final draft gets the logic right on the first try.
+
+Further reading: [what a token is and how AI billing counts it](/blog/what-is-a-token-ai-billing/), [test-time compute scaling](/blog/test-time-compute-scaling-frontier/), and the [prompt caching calculator](/tools/prompt-caching-calculator/). More in the [how AI models work](/topics/ai-basics/) and [LLM costs](/topics/llm-costs/) hubs.
 
 ## Sources
 

@@ -27,6 +27,8 @@ notionId: '42bced67-050a-81d2-8b74-c0d4a0fbcf92'
 
 </div>
 
+Diffusion image generators start from pure random noise, like television static, and repeatedly predict and subtract small layers of noise over 15 to 50 steps until a sharp picture emerges. Latent diffusion runs this loop on a compressed 64x64 sketchpad (64x smaller than 512x512 pixels) before decoding the final image.
+
 ## Starting With Static: Why AI Refuses to Sketch Like a Human Artist
 
 When you ask a person to draw an astronaut riding a horse, they sketch a rough outline on paper and fill in details from left to right or top to bottom. When you watch an AI image generator render that same prompt, the preview begins as pure television static and slowly sharpens into focus across the entire frame at once ([Hugging Face Stable Diffusion](https://huggingface.co/blog/stable_diffusion)).
@@ -71,6 +73,8 @@ This iterative cleanup loop also explains why text chatbots and image generators
 | Why Multiple Passes? | Needs one forward pass per output token | Needs `15` to `50` denoising passes (`VAE` decodes once at end) | [Hugging Face Stable Diffusion](https://huggingface.co/blog/stable_diffusion) |
 
 Newer consistency and flow-matching models compress those `50` sculpting passes down to `2` or `4` steps, yet the underlying logic stays the same: start with pure randomness, steer with text embeddings, and erase static until the picture matches your prompt. Knowing what those passes do makes it easy to debug blurry details (raise `num_inference_steps`), reproduce a favorite composition (lock the `seed`), or loosen stiff framing (lower `guidance_scale`). In short, every sharp AI image is simply random static with the noise carefully carved away.
+
+Further reading: [why the same prompt returns different answers](/blog/why-ai-gives-different-answers-every-time/) explains the random seeds behind each new image. More in the [how AI models work hub](/topics/ai-basics/) and the [Inference](/inference/) track.
 
 ## Sources
 

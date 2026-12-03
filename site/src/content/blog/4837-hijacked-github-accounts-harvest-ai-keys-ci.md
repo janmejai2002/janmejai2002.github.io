@@ -28,6 +28,8 @@ notionId: '42bced67-050a-8147-8db4-e275e9492232'
 
 </div>
 
+Starting November 10, 2026, the wfx-loot campaign used 4,837 already-compromised GitHub accounts to open probe pull requests across 61,764+ repositories without exploiting any GitHub flaw. On repos with write access, attackers pushed a 1,500-line CI script, harvested AI and cloud keys in 1,806+ runs, and deleted workflow logs.
+
 ## Zero Exploits Needed: How 4,837 Real Accounts Turned GitHub Automation Into a Harvester
 
 Security teams often expect supply-chain compromises to start with a zero-day flaw in GitHub or a clever parser bug. In `wfx-loot`, no flaw in GitHub was needed. Beginning around `12:45 UTC` on November 10, 2026, attackers used `4,837` already-compromised GitHub accounts, including at least `50` accounts with package-publishing rights on npm, Go, Packagist, PyPI, and crates.io, to turn standard CI automation into a credential harvester ([OX Security](https://www.ox.security/blog/thousands-of-github-accounts-hijacked-with-wfx-loot-ci-secret-stealing-malware-via-github-actions-npm/), [Wizard Cyber](https://wizardcyber.com/wfx-loot-github-ci-stealer-entra-federated-credentials-hunting/)).
@@ -89,6 +91,8 @@ Because `wfx-loot` deletes its own commits and workflow logs, auditing your GitH
 1. **Rotate AI provider and registry tokens on any touched repo**: Revoke and reissue npm, PyPI, Go, Packagist, crates.io, and AI API keys accessible to affected runners, and revoke cached Azure CLI refresh tokens on self-hosted build hosts ([OX Security](https://www.ox.security/blog/thousands-of-github-accounts-hijacked-with-wfx-loot-ci-secret-stealing-malware-via-github-actions-npm/), [Wizard Cyber](https://wizardcyber.com/wfx-loot-github-ci-stealer-entra-federated-credentials-hunting/)).
 
 When a stolen developer token can rewrite CI YAML and wipe its own logs, your defense cannot depend on post-hoc log inspection. Scope secrets behind protected environments, enforce OIDC `sub` claims, and treat any gap in workflow run numbers as a live incident.
+
+Further reading: [how stolen cloud credentials turn into LLMjacking bills](/blog/llmjacking-enterprise-cloud-security/), [the SAP GitHub token breach and what ERP buyers should verify](/blog/sap-github-token-breach-ai-supply-chain-risk-buyers/), and [the Git hooks that stop coding agents from faking tests](/blog/git-hooks-stop-coding-agents-faking-tests-packages/). More in the [agent security topic hub](/topics/agent-security/).
 
 ## Sources
 

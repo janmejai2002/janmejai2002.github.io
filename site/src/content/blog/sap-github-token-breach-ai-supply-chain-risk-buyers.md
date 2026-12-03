@@ -28,6 +28,8 @@ notionId: '42bced67-050a-81a0-8fb0-e9d5177b46b2'
 
 </div>
 
+Even when customer business databases remain untouched, vendor GitHub token and code-signing breaches expose ERP buyers to tampered patches and malicious build artifacts. Following Project Granite's signing-key rotation and April's 500,000-download-a-week SAP npm compromise, buyers must verify rotated certificates, CI/CD token hygiene, and repository-level build provenance before patching.
+
 ## Inside Project Granite: what SAP's signing-key rotation actually signals
 
 When an enterprise software vendor says customer business databases are untouched, procurement and security teams often breathe a sigh of relief. That reassurance misses what actually broke in Project Granite.
@@ -71,6 +73,8 @@ Enterprise CIOs, CISOs, and procurement leads do not need to wait for a final fo
 1. **Stage NetWeaver and ERP updates in isolated sandboxes**: Because CISA added an exploited SAP NetWeaver flaw to its catalog in November 2026, delaying security patches indefinitely carries its own risk ([BigGo Finance](https://finance.biggo.com/news/1d704024-2748-41b2-a224-7bca6cf7f044)). Stage urgent patches in an air-gapped or egress-monitored sandbox first to watch for unexpected outbound DNS or token-exfiltration calls before rolling them to production.
 
 Vendor assurances that customer databases stayed untouched only answer half the question. In modern ERP estates, the build pipeline is part of your perimeter, and verifying signatures and provenance is how buyers keep a vendor's GitHub incident from becoming their own production breach.
+
+Further reading: [4,837 hijacked GitHub accounts harvesting AI keys from CI](/blog/4837-hijacked-github-accounts-harvest-ai-keys-ci/), [what an AI subprocessor breach means for enterprises](/blog/enterprise-ai-subprocessor-security-breach/), and [Java4Shell's SBOM blind spot](/blog/java4shell-cve-2026-114938-sbom-blind-spot/). The [Inference](/inference/) track covers governance and procurement.
 
 ## Sources
 

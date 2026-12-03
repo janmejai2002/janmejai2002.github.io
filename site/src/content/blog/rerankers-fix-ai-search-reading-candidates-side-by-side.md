@@ -27,6 +27,8 @@ notionId: '42bced67-050a-81df-a9c3-ca50798062f2'
 
 </div>
 
+First-stage bi-encoder search compresses your query and each document into separate frozen vectors, losing word-level nuance and burying the exact answer at rank #12. A two-stage **cross-encoder reranker** reads the query and top 20 to 150 candidates side by side, avoiding 65-hour full scans and cutting retrieval failures from 2.9% to 1.9%.
+
 ## The Rank-#12 Problem: Why Fast Vector Search Misses Subtle Nuance
 
 Anyone who has built a document chatbot has seen this happen: you ask a specific policy question, the model gives a vague or wrong answer, and when you inspect the search logs, the exact paragraph you needed was sitting at result `#12` while irrelevant chunks crowded the top three spots.
@@ -76,6 +78,8 @@ Follow three simple rules when building your first search assistant:
 1. **Over-fetch 20 candidates and keep 3 to 5**: Giving the scout a wider net ensures the right passage enters the shortlist without bloating the final LLM prompt ([Chatbotscape](https://chatbotscape.com/glossary/reranking)).
 1. **Fix retrieval ordering before tweaking prompts**: If the true answer is sitting at `#12`, no amount of prompt engineering will make the chatbot read a paragraph it never received.
 1. **Add a reranker when answers sit in top 20 but miss top 3**: Reranking adds a small latency step at query time because every candidate must be scored live, so reserve it for corpora large enough (`>500` pages) that a fast first-stage search alone drops subtle matches ([Anthropic Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval)). Putting a careful recruiter behind a fast scout gives your assistant both speed and accuracy.
+
+Further reading: [hybrid search with BM25 and vectors](/blog/hybrid-search-bm25-vectors-exact-lookups-explained/), [RAG chunk size and overlap](/blog/rag-chunking-size-overlap-ai/), and [what RAG is](/blog/what-is-rag-retrieval-augmented-generation/). More in the [how AI models work hub](/topics/ai-basics/).
 
 ## Sources
 

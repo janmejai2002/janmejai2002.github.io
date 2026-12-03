@@ -27,6 +27,8 @@ notionId: '42bced67-050a-81e4-a9b3-fb621d35e812'
 
 </div>
 
+Belfort Labs' Bel-0 evaluates Meta's Llama 3.1 8B Instruct weights directly on ciphertext using fully homomorphic encryption (FHE), matching plaintext within 0.028% token drift without decrypting prompts. Running encrypted matrix math on eight NVIDIA B200 GPUs slows output to about 1.7 tokens per second, driving 600x hosting costs and a 513-token cap.
+
 ## Beyond TLS: What Bel-0 Actually Computes on Encrypted Llama 3.1 8B Tensors
 
 Standard cloud AI uses transport encryption (TLS) and sometimes customer-managed storage keys, yet the inference server still has to decrypt your prompt into plaintext memory before running matrix multiplications. Once plaintext sits on the GPU, a cloud operator, subpoena, or host-level compromise can read it ([Belfort Labs](https://belfortlabs.com/blog)).
@@ -85,6 +87,8 @@ Choosing a confidential AI stack in late 2026 comes down to your threat model an
 Even when FHE ships per-tenant keys, two limits remain: metadata (request timing, IP address, and packet size) is still visible to the host, and FHE alone does not prove the server ran the exact model weights you expected ([Unite.AI](https://www.unite.ai/belfort-labs-releases-bel-0-an-llm-running-entirely-on-encrypted-data/)). Belfort's roadmap targets `Bel-1` (`27B` parameters, up to `37.6` tok/s) in 2027 and `Bel-2` (`70B` on custom `Fort` FHE silicon) in 2029, both unmeasured targets today ([Unite.AI](https://www.unite.ai/belfort-labs-releases-bel-0-an-llm-running-entirely-on-encrypted-data/)).
 
 For production workloads today, deploy Confidential GPUs or on-premise VPC clusters for sensitive PHI and legal pipelines, and use `Bel-0` as a benchmark sandbox for sanitized test prompts while waiting for per-user keys and encrypted KV caches.
+
+Further reading: [canary tokens and zero-data-retention inference](/blog/canary-tokens-llm-inference-prompt-theft-zdr/) cover the cheaper privacy options, and [open-weight versus closed API total cost of ownership](/blog/open-weight-vs-closed-api-total-cost-ownership/) frames the hosting math. More in the [LLM costs topic hub](/topics/llm-costs/).
 
 ## Sources
 

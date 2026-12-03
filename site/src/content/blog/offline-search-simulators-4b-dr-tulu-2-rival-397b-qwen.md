@@ -27,6 +27,8 @@ notionId: '42bced67-050a-81d2-b810-edd4ae42fc7f'
 
 </div>
 
+Allen AI trained DR-Tulu2-4B using pure reinforcement learning (DPPO) inside its offline DR-Anything search simulator, cutting rollout search wait from 186s to 0.8s and search API bills from USD 4,548 to USD 17.52. Pairing a snippet search tool with a grep/head webterminal let the 4B model score 49.3 against Qwen3.5-397B's 50.2.
+
 ## The 100x Parameter Upside: How 4B DR Tulu 2 Matched 397B Qwen
 
 Large proprietary research agents rely on massive parameter counts or secondary summarizer models to sift through dozens of web pages. On December 1, 2026, Ai2 demonstrated that a four-billion-parameter model (`Qwen3.5-4B` post-trained with direct reinforcement learning) can close nearly the entire gap with a `397B`-parameter flagship ([Ai2 Blog](https://allenai.org/blog/dr-tulu2)).
@@ -80,6 +82,8 @@ To replicate that pattern safely in production:
 1. **Include messy distractor pages**: Ai2 found that training on mined web clutter beat Wikipedia-only or clean supporting-document collections on `BrowseComp` ([Ai2 Blog](https://allenai.org/blog/dr-tulu2)).
 1. **Pair `search` with a sandboxed `webterminal`**: Expose `grep` and `head` over fetched documents inside an isolated container with no host-filesystem or outbound write access ([explainx.ai](https://explainx.ai/blog/allen-ai-dr-tulu-2-open-deep-research-agent-december-2026)).
 1. **Verify transfer on your own enterprise index**: Start with `~100` seed questions over internal filings or tickets, then benchmark live-index recall and citation accuracy before trusting automated outputs ([Ai2 Blog](https://allenai.org/blog/dr-tulu2), [explainx.ai](https://explainx.ai/blog/allen-ai-dr-tulu-2-open-deep-research-agent-december-2026)).
+
+Further reading: [GEPA versus GRPO in Stanford CS329Z](/blog/stanford-cs329z-gepa-vs-grpo-distillation/), [model distillation with soft labels](/blog/model-distillation-teacher-student-soft-labels/), and [from BM25 to agentic RAG](/blog/bm25-to-agentic-rag-cs329z/). More in the [AI agents topic hub](/topics/ai-agents/).
 
 ## Sources
 

@@ -27,6 +27,8 @@ notionId: '42bced67-050a-81d9-a30c-c7c520fa959b'
 
 </div>
 
+Funding 2027 AI budgets with upfront SG&A cuts hollows out the IT, compliance, and workflow capacity needed to capture value. Gartner's survey of 150 USD 250M+ firms shows 54% cutting SG&A early to pay for AI, yet only 23% of CPOs report very high purchasing-cost value from AI.
+
 ## The 54 Percent Swap: Why CFOs Are Cutting Overhead to Pay for 2027 AI
 
 For the past two years, enterprise AI lived inside experimental innovation buckets. Entering 2027 planning, `92%` of finance leaders at `USD 250 million+` organizations say AI budgets are expanding, yet `54%` are financing that growth by cutting `SG&A` headcount and overhead costs rather than approving net-new operating capital ([Gartner Finance Release](https://www.gartner.com/en/newsroom/press-releases/2026-11-30-gartner-says-enterprises-risk-undermining)).
@@ -74,6 +76,8 @@ Replace upfront payroll swaps with a four-step "stabilize before harvesting" bud
 1. **Harvest savings via attrition after stabilization**: Only lock in `SG&A` cost reductions or reallocate freed capacity once a workflow passes 90-day reliability and audit benchmarks, and specify beforehand whether freed hours go to category strategy, supplier development, or headcount attrition ([Gartner CPO Release](https://www.gartner.com/en/newsroom/press-releases/2026-12-01-gartner-survey-finds-cost-is-where-ai-delivers-the-least-value-for-chief-procurement-officers)).
 
 Funding AI by gutting the teams that govern and integrate it is a false economy. Sequence capability building first, and sustainable overhead savings follow without stalling delivery.
+
+Further reading: the [AI deployment claims tracker](/tracker/) checks public ROI numbers against what was verified, [the evidence on enterprise agent ROI](/blog/enterprise-ai-agent-roi/) covers payback, and [Citi's USD 1.5B Devin claim](/blog/citi-1-5b-devin-claim-vendor-roi-attribution-gaps/) shows how savings headlines get attributed. The [Inference](/inference/) track collects the evaluation frameworks.
 
 ## Sources
 

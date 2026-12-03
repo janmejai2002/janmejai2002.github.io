@@ -27,6 +27,8 @@ notionId: '42bced67-050a-81eb-96b7-f71e014c1399'
 
 </div>
 
+Gartner found enterprise AI coding gains average 20%, far below 50% to 60% vendor claims, because teams bolt assistants onto unchanged workflows while consumption pricing charges for every retry loop. Those unchecked agent loops push developer token bills 5x to 10x higher unless teams redesign SDLC workflows and route routine tasks.
+
 ## The 20 Percent Ceiling: Why Reality Trails Vendor Promises by Half
 
 Enterprise engineering leaders bought AI coding assistants expecting a `50%` to `60%` velocity jump. On November 28, 2026, Gartner Senior Director Analyst Akriti Kapoor put the real-world average at `20%` ([TechGig](https://techgig.com/news/ai/gartner-warns-cheaper-ai-tokens-may-not-cut-enterprise-bills/136235521)).
@@ -80,6 +82,8 @@ If the answer to any of those checks is no, pair workflow redesign with FinOps g
 1. **Pilot outcome-based pricing alongside 12-month consumption caps**: As Gartner noted, some vendors are beginning to experiment with outcome-based pricing tied partly to results rather than pure token volume ([TechGig](https://techgig.com/news/ai/gartner-warns-cheaper-ai-tokens-may-not-cut-enterprise-bills/136235521)). Use `12`-month review clauses and automated spend caps to prevent silent `10x` bill surprises while testing outcome-linked tiers ([ANI News](https://www.aninews.in/news/business/companies-tighten-ai-spending-controls-to-improve-returns-amid-rising-costs-mckinsey20261127125033/)).
 
 Cheaper tokens per million will not rescue an engineering budget if agents burn ten times more context inside an unchanged workflow. Pair model routing and hard loop caps with SDLC redesign, and the economics flip back in your favor.
+
+Further reading: [why enterprise AI bills rise while token prices fall](/blog/enterprise-ai-bill-rising-token-price-falling/), [how model routing cuts that bill](/blog/enterprise-ai-model-routing-cost-optimization/), and the [prompt caching calculator](/tools/prompt-caching-calculator/) for your own token math. More in the [LLM costs topic hub](/topics/llm-costs/).
 
 ## Sources
 

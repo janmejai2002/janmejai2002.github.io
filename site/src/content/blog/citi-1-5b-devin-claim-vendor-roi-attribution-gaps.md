@@ -28,6 +28,8 @@ notionId: '42bced67-050a-8139-a010-f2609bce9a01'
 
 </div>
 
+Vendor savings headlines diverge from audited CFO guidance because vendors multiply estimated developer hours saved, while CFOs count net P&L impact after severance, license fees, and insourcing shifts. Citigroup confirmed 14,000 engineers on Devin and a 30% vendor-spend drop, whereas Cognition's USD 1.5 billion 2026 savings claim never appeared in Citi's transcript.
+
 ## Claimed vs. Confirmed: Dissecting the 1.5 Billion Dollar Citi Devin Headline
 
 Headline readers saw a clean number in late November 2026: Citigroup saving `USD 1.5 billion` in 2026 from Devin alone. Comparing what the bank's chief executive actually said on its Q3 2026 earnings call against what Cognition's chief executive said in a public interview tells a much more nuanced story ([explainx.ai](https://explainx.ai/blog/citi-devin-1-5-billion-savings-2026-fraser-earnings-wu-claimed-vs-verified-november-2026)).
@@ -76,6 +78,8 @@ Before citing a vendor's billion-dollar reference case in a 2027 budget approval
 1. **Benchmark against a pre-deployment delivery baseline**: Before expanding from a pilot to thousands of seats, lock in baseline metrics for pull-request merge time, production defect rates, and external vendor spend so renewal ROI is measured against real historical baselines rather than vendor shorthand like `12x` ([explainx.ai](https://explainx.ai/blog/citi-devin-1-5-billion-savings-2026-fraser-earnings-wu-claimed-vs-verified-november-2026)).
 
 Citigroup's Q3 2026 disclosure proves that large-scale coding agent deployments can coincide with real external vendor consolidation. Treating the `30%` vendor-spend drop as the verified signal while auditing the `USD 1.5 billion` headline keeps your 2027 budget grounded in numbers finance can actually defend.
+
+Further reading: the [AI deployment claims tracker](/tracker/) applies the same claimed-versus-confirmed test to other public numbers, including [Klarna's customer service claim](/blog/klarna-ai-customer-service-graded-honestly/). See also [the evidence on enterprise agent ROI](/blog/enterprise-ai-agent-roi/) and [why 54% of enterprises fund 2027 AI by cutting SG&A](/blog/54-percent-enterprises-fund-2027-ai-cutting-sga-staff/).
 
 ## Sources
 

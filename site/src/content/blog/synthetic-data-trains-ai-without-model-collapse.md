@@ -27,6 +27,8 @@ notionId: '42bced67-050a-81ea-8207-fbbb76e2db4e'
 
 </div>
 
+Models degrade like a photocopy only when AI outputs *replace* human training data, erasing rare tail facts in a feedback loop called **model collapse**. Labs avoid collapse by **accumulating** curated synthetic examples alongside original human text and filtering outputs in verifiable domains like math and unit-tested code.
+
 ## The Photocopy Paradox: Why Blindly Copying AI Text Causes Model Collapse
 
 People learning about AI often hit a confusing contradiction: on one hand, AI labs say they are generating billions of synthetic training tokens; on the other hand, headlines warn that training AI on AI outputs causes "model collapse." If the open internet is already massive, why do labs generate artificial training data at all, and why does it not ruin the next model?
@@ -67,6 +69,8 @@ Not every subject works equally well with synthetic data. The dividing line is *
 - **Low verifiability (creative essays, lived experience, and niche history)**: There is no unit test for authentic voice, eyewitness reporting, or rare local context. Filtering creative prose with another AI judge simply rewards whatever style the judge already prefers, flattening originality.
 
 That also explains why major AI companies continue signing licensing agreements with publishers, communities, and forums even while scaling synthetic pipelines: human-written discussions capture fresh events, real mistakes, and unexpected perspectives that synthetic loops cannot invent on their own. As Shumailov and colleagues concluded in *Nature*, data collected about genuine human interactions becomes *more* valuable as LLM-generated text spreads online ([Nature 2024](https://pubmed.ncbi.nlm.nih.gov/39048682/)). Whenever you evaluate a synthetic training dataset or news headline, ask three simple questions: was the original human data retained rather than replaced, did an objective verifier filter the generated examples, and does the task have a clear right-or-wrong check? If all three hold, synthetic data sharpens the model instead of blurring it like a photocopy, whereas skipping any one of them invites gradual drift, turning sharp human knowledge into bland repetition over time.
+
+Further reading: [Handshake AI's RL environments for frontier data](/blog/handshake-ai-rl-environments-frontier-data/) and [better data for AI agents](/blog/better-data-for-ai-agents-cs329z/) show where curated data comes from. More in the [how AI models work hub](/topics/ai-basics/) and the [Inference](/inference/) track.
 
 ## Sources
 

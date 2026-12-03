@@ -27,6 +27,8 @@ notionId: '42bced67-050a-8155-85f4-c58b9c296ce6'
 
 </div>
 
+Enterprises commit 2x larger contracts to Anthropic over OpenAI because production buyers prioritize predictable coding, agentic tool use, and cloud-commit burn-down over consumer chat adoption. Vertice's 250,000-contract index shows Anthropic capturing 72% of dual-lab enterprise spend, up from under 10%, with 5x more USD 250,000+ annual deals.
+
 ## From Under 10 Percent to 72 Percent: Inside Vertice's 250,000-Contract Shift
 
 Consumer AI mindshare still belongs to ChatGPT, which launched in November 2022 before Claude arrived in March 2023. Inside corporate procurement departments, however, committed dollars swung sharply in 2026.
@@ -74,6 +76,8 @@ Before signing a `USD 250,000+` annual frontier-lab commitment for 2027, procure
 1. **Unbundle overlapping SaaS AI add-ons from human seats**: At every SaaS renewal, ask whether AI agent features are priced separately (`23%` of vendors) or bundled into a premium tier (`43%` buyer preference), and strip out redundant AI markups where internal teams already run direct Claude or OpenAI workflows ([Simon-Kucher](https://www.simon-kucher.com/en/insights/ai-creating-customer-value-can-your-business-model-keep), [MarketScale](https://www.marketscale.com/industries/software-and-technology/only-23-of-software-vendors-price-ai-agent-access-apart-from-human-seats)).
 
 Anthropic's surge to `72%` of dual-lab enterprise spend shows how fast coding and agentic workloads are reshaping IT budgets. Treating `USD 250,000+` commits with the same rigor as cloud infrastructure contracts keeps your team from paying twice for the same tokens.
+
+Further reading: [what AWS bundling Claude agents into Bedrock means for buyers](/blog/aws-bundles-claude-agents-1-dollar-ergo-bedrock/), [an audit of seat versus token pricing](/blog/enterprise-ai-pricing-audit-seats-vs-tokens/), and the [AI deployment claims tracker](/tracker/). More in the [LLM costs topic hub](/topics/llm-costs/).
 
 ## Sources
 

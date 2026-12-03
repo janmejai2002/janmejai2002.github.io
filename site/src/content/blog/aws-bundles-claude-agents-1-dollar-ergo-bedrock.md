@@ -27,6 +27,8 @@ notionId: '42bced67-050a-813e-9a9a-f35e743d5baa'
 
 </div>
 
+Buying through AWS Bedrock makes sense when you need existing AWS commit burn-down, Nitro v7 on-premises isolation, or two-tier routing with USD 1/USD 3 Amazon Ergo (65.4% vs. Opus 5.5's 85.3% on FMR-Bench). However, zero-fee Claude Managed Agents still bill for AgentCore Runtime, S3, CloudWatch, and auto permission-check tokens.
+
 ## The Zero-Fee Hook: Why AWS Bundled Claude Managed Agents Into Bedrock
 
 Enterprise buyers who previously had to sign separate direct agreements with Anthropic to get Anthropic's agent harness now have a cloud-native alternative. Announced on December 1 and 2, 2026, `Claude Managed Agents for Amazon Bedrock` runs Anthropic's own agent loop inside Bedrock while executing tools (`bash`, file tools, and custom apps) inside a tool-runner container in the customer's AWS account ([Amazon News](https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents), [AWS Docs](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-account-setup.html)).
@@ -69,6 +71,8 @@ Before choosing Bedrock over a direct Anthropic or OpenAI contract for 2027, app
 1. **Count `AgentCore` and `auto` classifier tokens in TCO**: Explicitly set `always_allow` on safe read-only tools and `always_ask` on destructive writes instead of leaving `auto` enabled everywhere ([AWS API Reference](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-api-reference.html)).
 1. **Use two-tier routing (`Ergo` first, `Opus 5.5` escalation) inside `AgentCore`**: Default routine coding and triage to `USD 1`/`USD 3` `Ergo` (note Bedrock serves `Ergo` via cross-region profiles `us.amazon.ergo-1.0` and `global.amazon.ergo-1.0`, and does not support Knowledge Bases or intelligent prompt routing yet) and escalate failed runs to `Opus 5.5` ([daily.dev](https://daily.dev/posts/amazon-releases-ergo-an-open-weight-model-for-software-engineering-and-agentcore-supports-it-r0glmtaqi), [THE D*AI*LY BRIEF](https://www.beri.net/article/amazon-ergo-open-weight-model-1-1t-moe-bedrock-pricing-license-20m-clause-cross-region-only-benchmarks-vs-kimi-k3-1-opus-5-5)).
 1. **Use Bedrock EDP against direct lab floors**: Apply zero-fee Bedrock orchestration and `Nitro v7` on-premises options as negotiation counterweights against standalone frontier-lab minimum commitments, while waiting for GA before putting production workloads without session-budget caps on preview APIs ([dev.to](https://dev.to/damogallagher/claude-managed-agents-on-bedrock-preview-what-runs-where-whats-missing-ml4)).
+
+Further reading: [why Anthropic takes 72% of dual-lab enterprise spend](/blog/anthropic-takes-72-percent-dual-lab-enterprise-spend/), [running Claude Managed Agents self-hosted](/blog/self-hosted-claude-managed-agents-enterprise/), and the [prompt caching calculator](/tools/prompt-caching-calculator/). More in the [LLM costs topic hub](/topics/llm-costs/).
 
 ## Sources
 
