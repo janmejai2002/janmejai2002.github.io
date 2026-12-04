@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Vercel AI Gateway Fluid Compute CPU ratio and Audited ZDR routing</title>
+  <desc>Two token streams enter a thin moss Active CPU core inside a tall hollow wait frame on the left, feeding three provider lanes on the right where one dashed failover stops at a ZDR wall.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="80" y="80" width="1440" height="740" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="140" y="210" width="380" height="230" fill="{{moss}}" fill-opacity="0.18" stroke="{{moss}}" stroke-width="2.5"/>
+  <rect x="140" y="480" width="380" height="110" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="520" y1="325" x2="660" y2="395" stroke="{{moss}}" stroke-width="3.5"/>
+  <line x1="520" y1="535" x2="660" y2="445" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="660" y="180" width="110" height="520" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="660" y="650" width="110" height="50" fill="{{moss}}" stroke="{{moss}}" stroke-width="2"/>
+  <line x1="770" y1="290" x2="1050" y2="290" stroke="{{moss}}" stroke-width="3.5"/>
+  <line x1="770" y1="430" x2="1050" y2="430" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="770" y1="570" x2="960" y2="570" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8,6"/>
+  <rect x="980" y="190" width="22" height="460" fill="{{ink}}"/>
+  <rect x="1050" y="235" width="370" height="110" fill="{{moss}}" fill-opacity="0.2" stroke="{{moss}}" stroke-width="2.5"/>
+  <rect x="1050" y="375" width="370" height="110" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="1050" y="515" width="370" height="110" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6,6"/>
+  <circle cx="960" cy="570" r="8" fill="{{paper}}" stroke="{{ink}}" stroke-width="2.5"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
