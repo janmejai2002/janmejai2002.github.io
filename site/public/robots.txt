@@ -7,7 +7,7 @@
 # below, not on GPTBot.
 # Google-Extended is allowed on purpose: besides training, Google documents it
 # as covering grounding in Gemini Apps and Vertex AI, which is a citation path.
-# This list needs refreshing roughly quarterly as new agents appear.
+# This list needs refreshing roughly quarterly as new agents appear (refreshed 2026-12-04).
 
 # Retrieval, search and user-triggered fetchers — allowed
 User-agent: OAI-SearchBot
@@ -37,6 +37,15 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 # Training-only crawlers — disallowed
 User-agent: GPTBot
 Disallow: /
@@ -51,6 +60,15 @@ User-agent: CCBot
 Disallow: /
 
 User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+User-agent: Diffbot
 Disallow: /
 
 # Everyone else

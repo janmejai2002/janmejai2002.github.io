@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Destination XL Joins Meta's Muse AI Agent After 4% Q3 Sales Drop",
+    "date": "2026-12-04",
+    "category": "Marketing",
+    "summary": "Men's apparel chain Destination XL integrated its catalog with Meta's Muse shopping agent via Commercetools as Q3 sales fell more than 4% amid weaker store traffic. Launched in September, Muse reached roughly 10 million US and Canada users by October, while McKinsey data shows 48% of US consumers used AI for shopping in the prior three months.",
+    "angle": "An IIM marketing panel will ask why Walmart, Sephora, and Destination XL plug their live pricing into Meta's Muse while Amazon opted out. Expect follow-ups on how specialty retailers protect brand equity and margin when AI agents intermediate product discovery.",
+    "source": "https://www.retaildive.com/news/destination-xl-joins-metas-muse-ai-shopping/875782/"
+  },
+  {
+    "headline": "Gartner: 74% of Sales Chiefs Flag Inconsistent Buyer Messaging",
+    "date": "2026-12-04",
+    "category": "Consulting",
+    "summary": "Gartner's survey of 206 chief sales officers shows 74% say buyers receive inconsistent value propositions across commercial touchpoints, while aligned teams are 2.2 times more likely to post strong pipeline performance. A follow-up survey of 240 CSOs found 62% report conflicting priorities across sales, marketing, and customer success, warning that AI go-to-market tools will scale that inconsistency if unaddressed.",
+    "angle": "A consulting panel will ask how a go-to-market advisor reconciles conflicting KPIs across marketing (MQLs), sales (bookings), and customer success (NRR) before deploying AI outreach agents. Expect questions on why cross-functional alignment lifts pipeline odds 2.2x.",
+    "source": "https://www.gartner.com/en/newsroom/press-releases/2026-12-03-gartner--survey-finds-74-percent-of-chief-sales-officers-say-buyers-receive-inconsistent-value-propositions-across-commercial-touchpoints"
+  },
+  {
+    "headline": "J&J Snack Foods Cuts Truck Counts as Distribution Hits 12.6% of Sales",
+    "date": "2026-12-04",
+    "category": "Operations",
+    "summary": "J&J Snack Foods reported Q4 distribution expenses rose 21.6% ($9.1 million) year over year to $51.3 million—jumping from 10.3% to 12.6% of sales—as diesel climbed above $6 per gallon. To counter freight inflation, the company is reconfiguring pallet sizes, shifting some volume to rail, and targeting $2 million in FY2027 distribution savings on top of $25 million from Project Apollo.",
+    "angle": "An IIM or XLRI operations panel will ask how pallet cube optimisation and modal shifts to rail trade transit speed for freight-cost relief when diesel tops $6 a gallon. Expect follow-ups on balancing plant consolidation savings ($25M) against longer average haul distances.",
+    "source": "https://www.supplychaindive.com/news/jj-snack-foods-tackles-rising-freight-costs-with-leaner-shipping/876202/"
+  },
+  {
+    "headline": "RBI Mandates Board Oversight and Validation for Bank AI Models",
+    "date": "2026-12-04",
+    "category": "Finance",
+    "summary": "The Reserve Bank of India issued a Model Risk Management framework on Thursday covering commercial banks, small finance banks, payments banks, and all NBFC tiers, making lenders accountable for both internal and third-party AI models. Regulated entities must maintain an inventory of active and decommissioned models, run pre- and post-deployment independent validation, and enforce bias and explainability checks.",
+    "angle": "An IIM finance panel will ask how a mid-sized NBFC validates a third-party AI underwriting model when the vendor refuses to disclose its methodology. Be ready to discuss why the RBI prohibits deploying uninventoried models and requires exit and continuity plans for external AI vendors.",
+    "source": "https://bfsi.economictimes.indiatimes.com/amp/articles/rbi-lays-down-model-risk-framework-for-banks-nbfcs-mandates-board-level-oversight/136423366"
+  },
+  {
+    "headline": "Vibe-Coding Startup Emergent Adds Google Ads Agent to Chase SMB Spend",
+    "date": "2026-12-04",
+    "category": "Product Management",
+    "summary": "Bengaluru- and San Francisco-based vibe-coding startup Emergent ($230 million raised, $1.5 billion valuation, $120 million annualized run rate) launched an AI agent to create and optimise Google Ads campaigns for its site builders. Emergent plans to monetise both campaign management and AI token consumption as it expands to external businesses in Q1 2027, though ad-fraud researchers warn automated buying risks scaling spammy sites.",
+    "angle": "A PM panel will ask why a $1.5B vibe-coding platform is bundling Google Ads agents to capture recurring SMB marketing budgets instead of relying solely on app-building tokens. You should explain how to prevent automated ad-spam abuse and distinguish annualized usage spikes from durable net retention.",
+    "source": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/"
+  },
+  {
     "headline": "Accenture, Jio Commit $480M to Autonomous Enterprise JV for US, EU",
     "date": "2026-12-03",
     "category": "Consulting",
