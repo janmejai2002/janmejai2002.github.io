@@ -525,7 +525,7 @@ test('Sheets read-limit probe fixtures have deterministic lengths and end marker
   assert.equal(a2.slice(-7), '[30000]');
 
   const b2 = fixture('probe-B2-paragraphs.txt');
-  assert.equal(b2.length, 30075);
+  assert.equal(b2.length, 30000); // fixture is LF-only (.gitattributes); its end marker is [30000]
   assert.equal(b2.split('\n').length, 76);
   assert.equal(b2.slice(-7), '[30000]');
 
