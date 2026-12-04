@@ -1271,14 +1271,33 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   }
 
   if (!skipArt) {
+    let artStarted = false;
+    let idleId = 0;
+    let timerId = 0;
+    const startArt = () => {
+      if (artStarted) return;
+      artStarted = true;
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (timerId) window.clearTimeout(timerId);
+      window.removeEventListener('load', scheduleArt);
+      for (const ev of ['pointerdown', 'keydown', 'scroll'] as const) {
+        window.removeEventListener(ev, startArt);
+      }
+      void initArt();
+    };
     const scheduleArt = () => {
+      if (artStarted) return;
       if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(() => void initArt(), { timeout: 1200 });
+        idleId = window.requestIdleCallback(startArt, { timeout: 4000 });
       } else {
-        window.setTimeout(() => void initArt(), 1200);
+        timerId = window.setTimeout(startArt, 4000);
       }
     };
-    requestAnimationFrame(() => window.setTimeout(scheduleArt, 0));
+    for (const ev of ['pointerdown', 'keydown', 'scroll'] as const) {
+      window.addEventListener(ev, startArt, { once: true, passive: true });
+    }
+    if (document.readyState === 'complete') scheduleArt();
+    else window.addEventListener('load', scheduleArt, { once: true });
   }
 </script>
 
@@ -1470,7 +1489,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   .cue-pause:hover { color: var(--tldr-ink); }
 
   /* ---------- the reader's side ---------- */
-  .reader { padding-top: clamp(2.75rem, 5vw, 4.5rem); }
+  .reader { padding-top: clamp(2.75rem, 5vw, 4.5rem); content-visibility: auto; contain-intrinsic-size: auto 1490px; }
   /* Only for someone who has already started something here. */
   .again {
     display: block; margin-bottom: 2rem; padding: .25rem 0 .25rem 1.1rem; text-decoration: none;
@@ -1575,7 +1594,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   }
 
   /* ---------- how it gets made ---------- */
-  .working { margin-top: clamp(3.5rem, 6vw, 5.5rem); background: var(--paper-2); border-block: 1px solid var(--border); }
+  .working { margin-top: clamp(3.5rem, 6vw, 5.5rem); background: var(--paper-2); border-block: 1px solid var(--border); content-visibility: auto; contain-intrinsic-size: auto 360px; }
   .working__in {
     display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
     gap: 2.5rem clamp(2rem, 4vw, 4rem); padding-block: clamp(2.5rem, 5vw, 4rem); align-items: start;
@@ -1612,6 +1631,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   .bschool {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
     gap: 1.25rem 3rem; padding-block: clamp(2.5rem, 4vw, 3.5rem) 0;
+    content-visibility: auto; contain-intrinsic-size: auto 80px;
   }
   .bschool h2 { margin: 0; font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
   .bschool p { margin: .4rem 0 0; max-width: 36rem; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
@@ -1644,5 +1664,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     .claim.play .claim__seam, .claim.play .claim__pc--l,
     .claim.play .claim__pc--r, .claim.play .claim__mend, .auto .cue--on .cue__bar { animation: none; }
     .door .ring, .door .arc, .door .stray { transition: none; }
+  }
+  @media print {
+    .reader, .working, .bschool { content-visibility: visible; }
   }
 </style>
