@@ -22,7 +22,7 @@
   );
   const shouldSkip = () => reduced.matches || saveData || window.innerWidth < 768;
 
-  const initGrain = () => {
+  const initGrain = async () => {
     if (shouldSkip()) return;
     const cvs = document.getElementById('grain') as HTMLCanvasElement | null;
     const gl =
@@ -81,10 +81,23 @@
       return s;
     };
 
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
     const prog = gl.createProgram()!;
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+    const vs = compile(gl.VERTEX_SHADER, VERT);
+    if (!parallel) await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    if (!parallel) await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
     gl.linkProgram(prog);
+    if (parallel) {
+      while (!gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) {
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      }
+    } else {
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
+    }
+    if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS) || !gl.getShaderParameter(fs, gl.COMPILE_STATUS) || !gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
     gl.useProgram(prog);
 
     const buf = gl.createBuffer();

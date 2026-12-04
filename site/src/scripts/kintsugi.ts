@@ -314,382 +314,421 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
   const gl = canvas.getContext('webgl2', { antialias: false, depth: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return null;
 
-  const compile = (type: number, src: string) => {
-    const s = gl.createShader(type)!;
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+  let active: Plate | null = null;
+  const pending: ((plate: Plate) => void)[] = [];
+  const call = (fn: (plate: Plate) => void) => {
+    if (active) fn(active);
+    else pending.push(fn);
   };
-  const vs = compile(gl.VERTEX_SHADER, VERT);
-  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) return null;
-  const prog = gl.createProgram()!;
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-  gl.useProgram(prog);
+  const api: Plate = {
+    strike: (n, at, hold) => call((p) => p.strike(n, at, hold)),
+    impactPx: () => active?.impactPx() ?? { x: 0, y: 0 },
+    durationToMend: 2700,
+    getImpact: () => active?.getImpact() ?? { x: 0.5, y: 0.5 },
+    getSeed: () => active?.getSeed() ?? 3.7,
+    getSeamTrajectory: (count) => active?.getSeamTrajectory(count) ?? [],
+    setGoldRadius: (r) => call((p) => p.setGoldRadius(r)),
+    setGoldProgress: (progress) => call((p) => p.setGoldProgress(progress)),
+    triggerGoldLusterWave: () => call((p) => p.triggerGoldLusterWave()),
+    getMaxRadius: () => active?.getMaxRadius() ?? 2,
+    settle: (n) => call((p) => p.settle(n)),
+  };
 
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, 'a');
-  gl.enableVertexAttribArray(loc);
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-  const U = Object.fromEntries(
-    ['uRes', 'uPx', 'uTime', 'uImpact', 'uPointer', 'uSeed', 'uProg', 'uJolt', 'uResid', 'uGold', 'uFade', 'uBand', 'uBg', 'uInk', 'uAu', 'uMizu', 'uPlum'].map(
-      (n) => [n, gl.getUniformLocation(prog, n)]
-    )
-  ) as Record<string, WebGLUniformLocation | null>;
-
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-
-  plate.prepend(canvas);
-
-  const fullDpr = Math.min(window.devicePixelRatio || 1, 1.6);
-  let dpr = fullDpr;
-  let lowDpr = 0; // set once this machine has shown it cannot hold the frame rate
-  let cssW = 1;
-  let cssH = 1;
-  let current = 0;
-  const pointer = { x: 0.72, y: 0.8, tx: 0.72, ty: 0.8 };
-  const impact = { x: 0.5, y: 0.5 };
-  let seed = 3.7;
-  let maxR = 2;
-  let manualGoldRadius = -1;
-  const state = { prog: 0, jolt: 0, resid: 0, gold: 0, fade: 0 };
-
-  const paint = document.createElement('canvas');
-  const paintCtx = paint.getContext('2d')!;
-
-  /** Re-set the DOM headline into the texture, word by word, where layout put it. */
-  const inscribe = (n: number) => {
-    const piece = claims[n].querySelector<HTMLElement>('.claim__pc--l')!;
-    const node = piece.firstChild as Text;
-    const box = plate.getBoundingClientRect();
-    const cs = getComputedStyle(piece);
-    const size = parseFloat(cs.fontSize);
-    paint.width = gl.drawingBufferWidth;
-    paint.height = gl.drawingBufferHeight;
-    const k = paint.width / box.width;
-    paintCtx.setTransform(k, 0, 0, k, 0, 0);
-    paintCtx.fillStyle = '#000';
-    paintCtx.fillRect(0, 0, box.width, box.height);
-    paintCtx.fillStyle = '#fff';
-    paintCtx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
-    paintCtx.textBaseline = 'alphabetic';
-    if ('letterSpacing' in paintCtx) (paintCtx as any).letterSpacing = cs.letterSpacing;
-    const ascent = paintCtx.measureText('H').fontBoundingBoxAscent;
-    const range = document.createRange();
-    const text = node.data;
-    for (const m of text.matchAll(/\S+/g)) {
-      range.setStart(node, m.index!);
-      range.setEnd(node, m.index! + m[0].length);
-      const rect = range.getClientRects()[0];
-      if (rect) paintCtx.fillText(m[0], rect.left - box.left, rect.top - box.top + ascent);
+  const yieldToMainThread = () => new Promise<void>((resolve) => window.setTimeout(resolve, 0));
+  const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  const start = async () => {
+    await nextFrame();
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    const compile = (type: number, src: string) => {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    };
+    const vs = compile(gl.VERTEX_SHADER, VERT);
+    if (!parallel) await yieldToMainThread();
+    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    if (!parallel) await yieldToMainThread();
+    const prog = gl.createProgram()!;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (parallel) {
+      while (!gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) await nextFrame();
+    } else {
+      await yieldToMainThread();
     }
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, paint);
-  };
-
-  const readPalette = () => {
-    const cs = getComputedStyle(document.documentElement);
-    const v = (n: string) => rgb(cs.getPropertyValue(n));
-    gl.uniform3fv(U.uBg, v('--tldr-bg'));
-    gl.uniform3fv(U.uInk, v('--tldr-ink'));
-    const a = v('--gold');
-    gl.uniform3fv(U.uAu, goldBase(a));
-    gl.uniform3fv(U.uMizu, v('--mizu'));
-    gl.uniform3fv(U.uPlum, v('--plum'));
-  };
-
-  const draw = (now: number) => {
-    gl.uniform1f(U.uTime, now / 1000);
-    gl.uniform2f(U.uImpact, impact.x, impact.y);
-    gl.uniform2f(U.uPointer, pointer.x, pointer.y);
-    gl.uniform1f(U.uSeed, seed);
-    gl.uniform1f(U.uProg, state.prog);
-    gl.uniform1f(U.uJolt, state.jolt);
-    gl.uniform1f(U.uResid, state.resid);
-    gl.uniform1f(U.uGold, state.gold);
-    gl.uniform1f(U.uFade, state.fade);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  };
-
-  const size = () => {
-    const box = plate.getBoundingClientRect();
-    cssW = box.width;
-    cssH = box.height;
-    const w = Math.max(1, Math.round(cssW * dpr));
-    const h = Math.max(1, Math.round(cssH * dpr));
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    }
-    gl.viewport(0, 0, w, h);
-    gl.uniform2f(U.uRes, w, h);
-    gl.uniform1f(U.uPx, 1 / cssH);
-    const aspect = cssW / cssH;
-    maxR = Math.hypot(aspect, 1) + 0.25;
-  };
-
-  const settled = () => {
-    state.prog = maxR;
-    state.jolt = 0;
-    state.resid = 1;
-    // A held break keeps whatever gold has been poured so far.
-    state.gold = manualGoldRadius >= 0 ? manualGoldRadius : maxR;
-    state.fade = 1;
-  };
-
-  const placeImpact = (n: number, at?: { x: number; y: number }) => {
-    const box = plate.getBoundingClientRect();
-    if (at) {
-      const band = claims[n].querySelector<HTMLElement>('.claim__said')!.getBoundingClientRect();
-      gl.uniform2f(U.uBand, (box.bottom - band.bottom) / box.height, (box.bottom - band.top) / box.height);
-      impact.x = (at.x - box.left) / box.height;
-      impact.y = (box.bottom - at.y) / box.height;
+    const compiled = gl.getShaderParameter(vs, gl.COMPILE_STATUS) && gl.getShaderParameter(fs, gl.COMPILE_STATUS);
+    if (!compiled || !gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      canvas.remove();
       return;
     }
-    const said = claims[n].querySelector<HTMLElement>('.claim__said')!.getBoundingClientRect();
-    gl.uniform2f(U.uBand, (box.bottom - said.bottom) / box.height, (box.bottom - said.top) / box.height);
-    // Struck to the right of the words, so the hub of the break never sits on a
-    // letter and the longest cracks run back through the sentence.
-    const seam = parseFloat(claims[n].dataset.seam ?? '45') / 100;
-    const narrow = said.width < 620;
-    impact.x = (said.left - box.left + said.width * (narrow ? 0.62 + seam * 0.5 : 0.56 + seam * 0.5)) / box.height;
-    impact.y = (box.bottom - (said.top + said.height * (0.34 + seam * 0.5))) / box.height;
-  };
+    gl.useProgram(prog);
 
-  /** On a slow machine motion runs small, but the frame people read is full size. */
-  const sharpen = () => {
-    if (dpr === fullDpr) return;
-    dpr = fullDpr;
-    size();
-    inscribe(current);
-  };
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-  // ---- timeline
-  type Phase = 'idle' | 'out' | 'break';
-  let phase: Phase = 'idle';
-  let t0 = 0;
-  let raf = 0;
-  let visible = true;
-  let queued: { n: number; at?: { x: number; y: number }; hold?: boolean } | null = null;
-  let frames = 0;
-  let frameStart = 0;
+    const U = Object.fromEntries(
+      ['uRes', 'uPx', 'uTime', 'uImpact', 'uPointer', 'uSeed', 'uProg', 'uJolt', 'uResid', 'uGold', 'uFade', 'uBand', 'uBg', 'uInk', 'uAu', 'uMizu', 'uPlum'].map(
+        (n) => [n, gl.getUniformLocation(prog, n)]
+      )
+    ) as Record<string, WebGLUniformLocation | null>;
 
-  const adapt = (now: number) => {
-    // Halve the pixels once if this machine cannot hold the frame rate.
-    if (!frameStart) frameStart = now;
-    frames++;
-    if (now - frameStart > 900) {
-      const fps = (frames * 1000) / (now - frameStart);
-      frames = 0;
-      frameStart = now;
-      if (phase !== 'idle' && fps < 42 && dpr > 0.75) {
-        dpr = lowDpr = Math.max(0.75, dpr * 0.7);
-        size();
-        inscribe(current);
-      }
-    }
-  };
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
 
-  const OUT = 240;
-  const MEND = 2700;
+    const fullDpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    let dpr = fullDpr;
+    let lowDpr = 0; // set once this machine has shown it cannot hold the frame rate
+    let cssW = 1;
+    let cssH = 1;
+    let current = 0;
+    const pointer = { x: 0.72, y: 0.8, tx: 0.72, ty: 0.8 };
+    const impact = { x: 0.5, y: 0.5 };
+    let seed = 3.7;
+    let maxR = 2;
+    let manualGoldRadius = -1;
+    const state = { prog: 0, jolt: 0, resid: 0, gold: 0, fade: 0 };
 
-  const begin = (n: number, at?: { x: number; y: number }, hold = false) => {
-    current = n;
-    if (lowDpr && dpr !== lowDpr) {
-      dpr = lowDpr;
-      size();
-    }
-    seed = 1.3 + n * 4.17 + (at ? (at.x % 13) * 0.61 : 0);
-    placeImpact(n, at);
-    inscribe(n);
-    manualGoldRadius = hold ? 0 : -1;
-    state.prog = state.jolt = state.resid = state.gold = 0;
-    state.fade = 0;
-    phase = 'break';
-    t0 = performance.now();
-  };
+    const paint = document.createElement('canvas');
+    const paintCtx = paint.getContext('2d')!;
 
-  const tick = (now: number) => {
-    raf = 0;
-    if (!visible) return;
-    const lerp = 0.14;
-    pointer.x += (pointer.tx - pointer.x) * lerp;
-    pointer.y += (pointer.ty - pointer.y) * lerp;
-    const moving = Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.0008;
-
-    if (phase === 'out') {
-      state.fade = 1 - clamp01((now - t0) / OUT);
-      if (now - t0 >= OUT && queued) begin(queued.n, queued.at, queued.hold);
-    } else if (phase === 'break') {
-      const t = now - t0;
-      state.fade = inOut(t / 260);
-      const c = t - 320;
-      state.prog = outQuart(c / 950) * maxR;
-      const jr = outCubic((c - 170) / 190);
-      const jf = 1 - outCubic((c - 400) / 780);
-      state.jolt = c < 170 ? 0 : Math.min(jr, jf);
-      state.resid = inOut((c - 420) / 700);
-      if (manualGoldRadius >= 0) {
-        state.gold = manualGoldRadius;
-      } else {
-        state.gold = inOut((c - 900) / 1500) * maxR;
-      }
-      if (c >= MEND - 320) {
-        settled();
-        phase = 'idle';
-        sharpen();
-      }
-    }
-
-    draw(now);
-    adapt(now);
-    if (phase !== 'idle' || (moving && !lowDpr)) raf = requestAnimationFrame(tick);
-  };
-
-  const wake = () => {
-    if (!raf && visible) raf = requestAnimationFrame(tick);
-  };
-
-  const rest = (n: number, at?: { x: number; y: number }) => {
-    current = n;
-    manualGoldRadius = -1;
-    seed = 1.3 + n * 4.17;
-    placeImpact(n, at);
-    inscribe(n);
-    settled();
-    draw(0);
-  };
-
-  const strike = (n: number, at?: { x: number; y: number }, hold = false) => {
-    if (reduced) {
-      rest(n, at);
-      return;
-    }
-    queued = { n, at, hold };
-    phase = 'out';
-    t0 = performance.now();
-    wake();
-  };
-
-  size();
-  readPalette();
-  gl.activeTexture(gl.TEXTURE0);
-  gl.uniform1i(gl.getUniformLocation(prog, 'uText'), 0);
-
-  // The light follows the reader. Tracking the window means it is already in
-  // the right place when the pointer arrives on the plate.
-  if (!reduced) {
-    addEventListener(
-      'pointermove',
-      (e) => {
-        const box = plate.getBoundingClientRect();
-        if (box.bottom < -80 || box.top > innerHeight) return;
-        pointer.tx = (e.clientX - box.left) / box.height;
-        pointer.ty = (box.bottom - e.clientY) / box.height;
-        wake();
-      },
-      { passive: true }
-    );
-  }
-
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-    if (visible && phase !== 'idle') wake();
-  }).observe(plate);
-
-  let resizeTimer = 0;
-  new ResizeObserver(() => {
-    clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
+    /** Re-set the DOM headline into the texture, word by word, where layout put it. */
+    const inscribe = (n: number) => {
+      const piece = claims[n].querySelector<HTMLElement>('.claim__pc--l')!;
+      const node = piece.firstChild as Text;
       const box = plate.getBoundingClientRect();
-      if (Math.abs(box.width - cssW) < 1 && Math.abs(box.height - cssH) < 1) return;
+      const cs = getComputedStyle(piece);
+      const size = parseFloat(cs.fontSize);
+      paint.width = gl.drawingBufferWidth;
+      paint.height = gl.drawingBufferHeight;
+      const k = paint.width / box.width;
+      paintCtx.setTransform(k, 0, 0, k, 0, 0);
+      paintCtx.fillStyle = '#000';
+      paintCtx.fillRect(0, 0, box.width, box.height);
+      paintCtx.fillStyle = '#fff';
+      paintCtx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+      paintCtx.textBaseline = 'alphabetic';
+      if ('letterSpacing' in paintCtx) (paintCtx as any).letterSpacing = cs.letterSpacing;
+      const ascent = paintCtx.measureText('H').fontBoundingBoxAscent;
+      const range = document.createRange();
+      const text = node.data;
+      for (const m of text.matchAll(/\S+/g)) {
+        range.setStart(node, m.index!);
+        range.setEnd(node, m.index! + m[0].length);
+        const rect = range.getClientRects()[0];
+        if (rect) paintCtx.fillText(m[0], rect.left - box.left, rect.top - box.top + ascent);
+      }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, paint);
+    };
+
+    const readPalette = () => {
+      const cs = getComputedStyle(document.documentElement);
+      const v = (n: string) => rgb(cs.getPropertyValue(n));
+      gl.uniform3fv(U.uBg, v('--tldr-bg'));
+      gl.uniform3fv(U.uInk, v('--tldr-ink'));
+      const a = v('--gold');
+      gl.uniform3fv(U.uAu, goldBase(a));
+      gl.uniform3fv(U.uMizu, v('--mizu'));
+      gl.uniform3fv(U.uPlum, v('--plum'));
+    };
+
+    const draw = (now: number) => {
+      gl.uniform1f(U.uTime, now / 1000);
+      gl.uniform2f(U.uImpact, impact.x, impact.y);
+      gl.uniform2f(U.uPointer, pointer.x, pointer.y);
+      gl.uniform1f(U.uSeed, seed);
+      gl.uniform1f(U.uProg, state.prog);
+      gl.uniform1f(U.uJolt, state.jolt);
+      gl.uniform1f(U.uResid, state.resid);
+      gl.uniform1f(U.uGold, state.gold);
+      gl.uniform1f(U.uFade, state.fade);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+
+    const size = () => {
+      const box = plate.getBoundingClientRect();
+      cssW = box.width;
+      cssH = box.height;
+      const w = Math.max(1, Math.round(cssW * dpr));
+      const h = Math.max(1, Math.round(cssH * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(U.uRes, w, h);
+      gl.uniform1f(U.uPx, 1 / cssH);
+      const aspect = cssW / cssH;
+      maxR = Math.hypot(aspect, 1) + 0.25;
+    };
+
+    const settled = () => {
+      state.prog = maxR;
+      state.jolt = 0;
+      state.resid = 1;
+      // A held break keeps whatever gold has been poured so far.
+      state.gold = manualGoldRadius >= 0 ? manualGoldRadius : maxR;
+      state.fade = 1;
+    };
+
+    const placeImpact = (n: number, at?: { x: number; y: number }) => {
+      const box = plate.getBoundingClientRect();
+      if (at) {
+        const band = claims[n].querySelector<HTMLElement>('.claim__said')!.getBoundingClientRect();
+        gl.uniform2f(U.uBand, (box.bottom - band.bottom) / box.height, (box.bottom - band.top) / box.height);
+        impact.x = (at.x - box.left) / box.height;
+        impact.y = (box.bottom - at.y) / box.height;
+        return;
+      }
+      const said = claims[n].querySelector<HTMLElement>('.claim__said')!.getBoundingClientRect();
+      gl.uniform2f(U.uBand, (box.bottom - said.bottom) / box.height, (box.bottom - said.top) / box.height);
+      // Struck to the right of the words, so the hub of the break never sits on a
+      // letter and the longest cracks run back through the sentence.
+      const seam = parseFloat(claims[n].dataset.seam ?? '45') / 100;
+      const narrow = said.width < 620;
+      impact.x = (said.left - box.left + said.width * (narrow ? 0.62 + seam * 0.5 : 0.56 + seam * 0.5)) / box.height;
+      impact.y = (box.bottom - (said.top + said.height * (0.34 + seam * 0.5))) / box.height;
+    };
+
+    /** On a slow machine motion runs small, but the frame people read is full size. */
+    const sharpen = () => {
+      if (dpr === fullDpr) return;
+      dpr = fullDpr;
       size();
-      placeImpact(current);
       inscribe(current);
-      if (phase === 'idle') draw(performance.now());
-    }, 120);
-  }).observe(plate);
+    };
 
-  const repaint = () => {
-    readPalette();
-    if (phase === 'idle') draw(performance.now());
-  };
-  new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+    // ---- timeline
+    type Phase = 'idle' | 'out' | 'break';
+    let phase: Phase = 'idle';
+    let t0 = 0;
+    let raf = 0;
+    let visible = true;
+    let queued: { n: number; at?: { x: number; y: number }; hold?: boolean } | null = null;
+    let frames = 0;
+    let frameStart = 0;
 
-  plate.classList.add('gl');
-  const impactPx = () => {
-    const box = plate.getBoundingClientRect();
-    return { x: impact.x * box.height, y: box.height - impact.y * box.height };
-  };
-  const getImpact = () => ({ x: impact.x, y: impact.y });
-  const getSeed = () => seed;
-  const getTrajectory = (count = 30) => {
-    const box = plate.getBoundingClientRect();
-    return getSeamTrajectory(impact, seed, box, count);
-  };
-  const setGoldRadius = (r: number) => {
-    const clampedR = Math.max(0, Math.min(maxR, r));
-    manualGoldRadius = clampedR;
-    state.gold = clampedR;
-    wake();
-  };
-  const setGoldProgress = (prog01: number) => {
-    const clamped = Math.max(0, Math.min(1.0, prog01));
-    setGoldRadius(clamped * maxR);
-  };
-  const triggerGoldLusterWave = () => {
-    state.gold = maxR * 1.15;
-    state.resid = 1.0;
-    state.jolt = 0.04;
-    wake();
-    const tStart = performance.now();
-    const pulseWave = (tNow: number) => {
-      const elapsed = tNow - tStart;
-      if (elapsed < 800) {
-        state.jolt = Math.max(0, 0.04 * (1.0 - elapsed / 800));
-        wake();
-        requestAnimationFrame(pulseWave);
-      } else {
-        state.jolt = 0;
-        state.gold = maxR;
-        wake();
+    const adapt = (now: number) => {
+      // Halve the pixels once if this machine cannot hold the frame rate.
+      if (!frameStart) frameStart = now;
+      frames++;
+      if (now - frameStart > 900) {
+        const fps = (frames * 1000) / (now - frameStart);
+        frames = 0;
+        frameStart = now;
+        if (phase !== 'idle' && fps < 42 && dpr > 0.75) {
+          dpr = lowDpr = Math.max(0.75, dpr * 0.7);
+          size();
+          inscribe(current);
+        }
       }
     };
-    requestAnimationFrame(pulseWave);
-  };
-  const getMaxRadius = () => maxR;
-  const settle = (n = current) => {
-    current = n;
-    seed = 1.3 + n * 4.17;
-    placeImpact(n);
-    inscribe(n);
-    manualGoldRadius = -1;
-    settled();
-    sharpen();
-    wake();
+
+    const OUT = 240;
+    const MEND = 2700;
+
+    const begin = (n: number, at?: { x: number; y: number }, hold = false) => {
+      current = n;
+      if (lowDpr && dpr !== lowDpr) {
+        dpr = lowDpr;
+        size();
+      }
+      seed = 1.3 + n * 4.17 + (at ? (at.x % 13) * 0.61 : 0);
+      placeImpact(n, at);
+      inscribe(n);
+      manualGoldRadius = hold ? 0 : -1;
+      state.prog = state.jolt = state.resid = state.gold = 0;
+      state.fade = 0;
+      phase = 'break';
+      t0 = performance.now();
+    };
+
+    const tick = (now: number) => {
+      raf = 0;
+      if (!visible) return;
+      const lerp = 0.14;
+      pointer.x += (pointer.tx - pointer.x) * lerp;
+      pointer.y += (pointer.ty - pointer.y) * lerp;
+      const moving = Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.0008;
+
+      if (phase === 'out') {
+        state.fade = 1 - clamp01((now - t0) / OUT);
+        if (now - t0 >= OUT && queued) begin(queued.n, queued.at, queued.hold);
+      } else if (phase === 'break') {
+        const t = now - t0;
+        state.fade = inOut(t / 260);
+        const c = t - 320;
+        state.prog = outQuart(c / 950) * maxR;
+        const jr = outCubic((c - 170) / 190);
+        const jf = 1 - outCubic((c - 400) / 780);
+        state.jolt = c < 170 ? 0 : Math.min(jr, jf);
+        state.resid = inOut((c - 420) / 700);
+        if (manualGoldRadius >= 0) {
+          state.gold = manualGoldRadius;
+        } else {
+          state.gold = inOut((c - 900) / 1500) * maxR;
+        }
+        if (c >= MEND - 320) {
+          settled();
+          phase = 'idle';
+          sharpen();
+        }
+      }
+
+      draw(now);
+      adapt(now);
+      if (phase !== 'idle' || (moving && !lowDpr)) raf = requestAnimationFrame(tick);
+    };
+
+    const wake = () => {
+      if (!raf && visible) raf = requestAnimationFrame(tick);
+    };
+
+    const rest = (n: number, at?: { x: number; y: number }) => {
+      current = n;
+      manualGoldRadius = -1;
+      seed = 1.3 + n * 4.17;
+      placeImpact(n, at);
+      inscribe(n);
+      settled();
+      draw(0);
+    };
+
+    const strike = (n: number, at?: { x: number; y: number }, hold = false) => {
+      if (reduced) {
+        rest(n, at);
+        return;
+      }
+      queued = { n, at, hold };
+      phase = 'out';
+      t0 = performance.now();
+      wake();
+    };
+
+    size();
+    readPalette();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.uniform1i(gl.getUniformLocation(prog, 'uText'), 0);
+
+    // The light follows the reader. Tracking the window means it is already in
+    // the right place when the pointer arrives on the plate.
+    if (!reduced) {
+      addEventListener(
+        'pointermove',
+        (e) => {
+          const box = plate.getBoundingClientRect();
+          if (box.bottom < -80 || box.top > innerHeight) return;
+          pointer.tx = (e.clientX - box.left) / box.height;
+          pointer.ty = (box.bottom - e.clientY) / box.height;
+          wake();
+        },
+        { passive: true }
+      );
+    }
+
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible && phase !== 'idle') wake();
+    }).observe(plate);
+
+    let resizeTimer = 0;
+    new ResizeObserver(() => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        const box = plate.getBoundingClientRect();
+        if (Math.abs(box.width - cssW) < 1 && Math.abs(box.height - cssH) < 1) return;
+        size();
+        placeImpact(current);
+        inscribe(current);
+        if (phase === 'idle') draw(performance.now());
+      }, 120);
+    }).observe(plate);
+
+    const repaint = () => {
+      readPalette();
+      if (phase === 'idle') draw(performance.now());
+    };
+    new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+
+    plate.prepend(canvas);
+    plate.classList.add('gl');
+    const impactPx = () => {
+      const box = plate.getBoundingClientRect();
+      return { x: impact.x * box.height, y: box.height - impact.y * box.height };
+    };
+    const getImpact = () => ({ x: impact.x, y: impact.y });
+    const getSeed = () => seed;
+    const getTrajectory = (count = 30) => {
+      const box = plate.getBoundingClientRect();
+      return getSeamTrajectory(impact, seed, box, count);
+    };
+    const setGoldRadius = (r: number) => {
+      const clampedR = Math.max(0, Math.min(maxR, r));
+      manualGoldRadius = clampedR;
+      state.gold = clampedR;
+      wake();
+    };
+    const setGoldProgress = (prog01: number) => {
+      const clamped = Math.max(0, Math.min(1.0, prog01));
+      setGoldRadius(clamped * maxR);
+    };
+    const triggerGoldLusterWave = () => {
+      state.gold = maxR * 1.15;
+      state.resid = 1.0;
+      state.jolt = 0.04;
+      wake();
+      const tStart = performance.now();
+      const pulseWave = (tNow: number) => {
+        const elapsed = tNow - tStart;
+        if (elapsed < 800) {
+          state.jolt = Math.max(0, 0.04 * (1.0 - elapsed / 800));
+          wake();
+          requestAnimationFrame(pulseWave);
+        } else {
+          state.jolt = 0;
+          state.gold = maxR;
+          wake();
+        }
+      };
+      requestAnimationFrame(pulseWave);
+    };
+    const getMaxRadius = () => maxR;
+    const settle = (n = current) => {
+      current = n;
+      seed = 1.3 + n * 4.17;
+      placeImpact(n);
+      inscribe(n);
+      manualGoldRadius = -1;
+      settled();
+      sharpen();
+      wake();
+    };
+
+    active = {
+      strike,
+      impactPx,
+      durationToMend: MEND,
+      getImpact,
+      getSeed,
+      getSeamTrajectory: getTrajectory,
+      setGoldRadius,
+      setGoldProgress,
+      triggerGoldLusterWave,
+      getMaxRadius,
+      settle,
+    };
+    for (const fn of pending.splice(0)) fn(active);
   };
 
-  return {
-    strike,
-    impactPx,
-    durationToMend: MEND,
-    getImpact,
-    getSeed,
-    getSeamTrajectory: getTrajectory,
-    setGoldRadius,
-    setGoldProgress,
-    triggerGoldLusterWave,
-    getMaxRadius,
-    settle,
-  };
+  void start();
+  return api;
 }
