@@ -79,3 +79,15 @@ Zero clicks at 21 impressions is normal; AI Overviews cite many sources and few 
 4. **Owner:** confirm `https://janmejai.in/sitemap-index.xml` is submitted for the domain property, since Google knows only 183 of 253 sitemap URLs.
 5. **Nothing to do:** the 16 redirects and the two Product snippet warnings.
 6. **In four weeks:** re-export the AI features report and compare against this one.
+
+## Update, same day: what Search Console listed, and what was done
+
+**The 16 "Page with redirect" URLs.** 15 are `https://janmejai.in/?piece=<slug>` and one is `http://janmejai.in/`. The `?piece=` URLs came from the "find it in the bowl" link at the end of every article (`Post.astro`), so the section above was wrong to call them all harmless variants. Fixed: the link is now `/#bowl`, and the homepage still handles old `?piece=` links.
+
+**The 9 "Crawled - currently not indexed" URLs.** 4 tracker claim pages (`agent-memory-filesystem`, `gartner-agentic-ai-cancellations-2027`, `nvidia-speculative-decoding-agents`, `handshake-ai-2000-per-rl-task`), `/inference/read/`, 3 recent posts (`agent-benchmark-design-cs329z`, `bm25-to-agentic-rag-cs329z`, `code-with-claude-london-2026-routines-advisor`) and `/rss.xml`. The feed is expected not to be indexed. The recent posts are probably just new. Fixed: the claim template now renders 300+ words per page.
+
+**Sitemap.** `sitemap-index.xml` was submitted on 29 Nov and last read on 3 Dec, with 247 pages discovered. The gap between the 183 pages Google knows and the sitemap is crawl pace, not a missing submission.
+
+**Cloudflare.** Email Address Obfuscation was turned off for janmejai.in, and live pages no longer contain `/cdn-cgi/l/email-protection` links.
+
+**Next:** after this deploys, press "Validate fix" on both reasons in Search Console.
