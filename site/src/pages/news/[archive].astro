@@ -42,43 +42,24 @@ const edge = plateEdge(categoryName ? `news-${catSlug(categoryName)}` : `news-${
 const clip = `polygon(0 0, 100% 0, ${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
 const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
 
-// AEO / GEO Structured Q&A entities for AI Search Engines
-const faqEntities = items.slice(0, 15).map((i: any) => ({
-  '@type': 'Question',
-  name: `${i.headline}: What will B-school interviewers ask?`,
-  acceptedAnswer: {
-    '@type': 'Answer',
-    text: `${i.angle} (Development summary: ${i.summary})`,
-  },
-}));
-
-const archivePath = `/news/${isCategory ? catSlug(categoryName!) : ''}/`;
-const archiveUrl = new URL(archivePath, Astro.site).href;
-const websiteUrl = new URL('/#website', Astro.site).href;
-const archiveFaqUrl = new URL(`${archivePath}#faq`, Astro.site).href;
-
+// Merged into the page's CollectionPage node by SEO.astro (which already sets
+// @id, url, name and description from the canonical). A FAQPage built from
+// headlines used to sit here; its questions never appeared on the page.
 const pageSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'CollectionPage',
-      '@id': archiveUrl,
-      url: archiveUrl,
-      name: title,
-      description: description,
-      isPartOf: { '@id': websiteUrl },
-      about: [
-        'MBA interview preparation India',
-        `${categoryName ?? heading} business news`,
-        'B-School GD WAT PI topics',
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': archiveFaqUrl,
-      mainEntity: faqEntities,
-    },
+  about: [
+    'MBA interview preparation India',
+    `${categoryName ?? heading} business news`,
+    'B-School GD WAT PI topics',
   ],
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: items.length,
+    itemListElement: items.slice(0, 20).map((i: any, idx: number) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: i.headline,
+    })),
+  },
 };
 ---
 
@@ -131,7 +112,7 @@ const pageSchema = {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
-            <span>All 618 Briefings</span>
+            <span>Latest briefings</span>
           </a>
         </div>
       </div>
