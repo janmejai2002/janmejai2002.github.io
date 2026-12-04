@@ -1077,7 +1077,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       });
       plate?.settle(current);
     };
-    if (plate) document.fonts.load('800 80px Inter').then(startPlate, startPlate);
+    if (plate) document.fonts.load("800 80px 'Inter Variable'").then(startPlate, startPlate);
 
     await yieldMain();
 
@@ -1631,7 +1631,6 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   .bschool {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
     gap: 1.25rem 3rem; padding-block: clamp(2.5rem, 4vw, 3.5rem) 0;
-    content-visibility: auto; contain-intrinsic-size: auto 80px;
   }
   .bschool h2 { margin: 0; font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
   .bschool p { margin: .4rem 0 0; max-width: 36rem; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
@@ -1666,6 +1665,6 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     .door .ring, .door .arc, .door .stray { transition: none; }
   }
   @media print {
-    .reader, .working, .bschool { content-visibility: visible; }
+    .reader, .working { content-visibility: visible; }
   }
 </style>
