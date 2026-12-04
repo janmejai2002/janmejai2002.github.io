@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Chrome P-256 CA Key Distrust Migration</title>
+<desc>Geometric illustration of a TLS certificate chain switching from a blocked P-256 intermediate to a compliant P-384 chain.</desc>
+<defs>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.04 0" in="noise" result="coloredNoise"/>
+<feComposite operator="in" in2="SourceGraphic"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="60" y="60" width="1480" height="780" fill="none" stroke="{{border}}" stroke-width="2"/>
+<rect x="220" y="380" width="180" height="140" fill="{{paper}}" stroke="{{ink}}" stroke-width="3"/>
+<rect x="710" y="210" width="180" height="140" fill="{{paper}}" stroke="{{ink}}" stroke-width="3" stroke-dasharray="10 8"/>
+<rect x="710" y="550" width="180" height="140" fill="{{mizu}}" fill-opacity="0.2" stroke="{{mizu}}" stroke-width="4"/>
+<rect x="1200" y="380" width="180" height="140" fill="{{paper}}" stroke="{{ink}}" stroke-width="3"/>
+<line x1="400" y1="420" x2="710" y2="280" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8 8"/>
+<line x1="890" y1="280" x2="1040" y2="345" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8 8"/>
+<line x1="1040" y1="220" x2="1040" y2="410" stroke="{{ink}}" stroke-width="6"/>
+<line x1="400" y1="480" x2="710" y2="620" stroke="{{mizu}}" stroke-width="5"/>
+<line x1="890" y1="620" x2="1200" y2="480" stroke="{{mizu}}" stroke-width="5"/>
+<circle cx="310" cy="450" r="24" fill="{{ink}}"/>
+<circle cx="800" cy="280" r="24" fill="none" stroke="{{ink}}" stroke-width="3"/>
+<circle cx="800" cy="620" r="24" fill="{{mizu}}"/>
+<circle cx="1290" cy="450" r="24" fill="{{mizu}}" stroke="{{ink}}" stroke-width="3"/>
+<rect width="1600" height="900" fill="{{ink}}" fill-opacity="0.03" filter="url(#grain)"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>AI Deflation in IT Services Contracts</title>
+<desc>Geometric visualization of contract value compression from FY27 through FY29 resting on an outcome-based pricing foundation.</desc>
+<defs>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise"/>
+<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.04 0" in="noise" result="coloredNoise"/>
+<feComposite operator="in" in2="SourceGraphic"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="60" y="60" width="1480" height="780" fill="none" stroke="{{border}}" stroke-width="2"/>
+<line x1="200" y1="680" x2="1400" y2="680" stroke="{{ink}}" stroke-width="3"/>
+<rect x="260" y="240" width="220" height="440" fill="{{ochre}}" fill-opacity="0.25" stroke="{{ink}}" stroke-width="3"/>
+<rect x="540" y="340" width="220" height="340" fill="{{ochre}}" fill-opacity="0.45" stroke="{{ink}}" stroke-width="3"/>
+<rect x="820" y="420" width="220" height="260" fill="{{ochre}}" fill-opacity="0.7" stroke="{{ink}}" stroke-width="3"/>
+<rect x="1100" y="360" width="240" height="320" fill="{{ochre}}" stroke="{{ink}}" stroke-width="3"/>
+<line x1="260" y1="240" x2="820" y2="420" stroke="{{ink}}" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="820" y1="420" x2="1100" y2="360" stroke="{{ink}}" stroke-width="3"/>
+<circle cx="260" cy="240" r="10" fill="{{ink}}"/>
+<circle cx="820" cy="420" r="10" fill="{{ink}}"/>
+<circle cx="1100" cy="360" r="10" fill="{{ink}}"/>
+<rect x="260" y="700" width="1080" height="36" fill="{{ink}}"/>
+<rect width="1600" height="900" fill="{{ink}}" fill-opacity="0.03" filter="url(#grain)"/>
+</svg>
