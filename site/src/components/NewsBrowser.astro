@@ -72,6 +72,14 @@ const toSlug = (str: string) =>
 ---
 
 <div class="news-browser" data-browser data-initial-cat={initialCat}>
+  {/* Shared icon sprite: referenced via <use>, emitted once per browser */}
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="nb-src-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7H8M17 7v9" /></symbol>
+    <symbol id="nb-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></symbol>
+    <symbol id="nb-check" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7" /></symbol>
+    <symbol id="nb-streak" viewBox="0 0 100 8" preserveAspectRatio="none"><polyline points="0,4 25,1 50,7 75,2 100,5" vector-effect="non-scaling-stroke" /></symbol>
+    <symbol id="nb-streak-gold" viewBox="0 0 100 8" preserveAspectRatio="none"><polyline points="0,4 20,1 45,7 70,2 100,5" vector-effect="non-scaling-stroke" /></symbol>
+  </svg>
   {/* 1. Function Doors matching Homepage segmented panel */}
   <div class="doors" role="group" aria-label="Filter by functional domain">
     <button
@@ -177,7 +185,6 @@ const toSlug = (str: string) =>
                   class:list={['card-scene', isLead && 'card-scene--lead']}
                   data-cat={i.category}
                   data-date={i.date}
-                  data-headline={i.headline.toLowerCase()}
                   data-id={storyId}
                 >
                   <article
@@ -198,9 +205,7 @@ const toSlug = (str: string) =>
                       <div class="card__face card__face--front">
                         {/* Wabi-Sabi Kintsugi Streak connecting adjacent tiles */}
                         <div class="tile-streak" aria-hidden="true">
-                          <svg viewBox="0 0 100 8" preserveAspectRatio="none">
-                            <polyline points="0,4 25,1 50,7 75,2 100,5" vector-effect="non-scaling-stroke" />
-                          </svg>
+                          <svg viewBox="0 0 100 8" preserveAspectRatio="none"><use href="#nb-streak" /></svg>
                         </div>
 
                         {/* Card Meta Row */}
@@ -210,9 +215,7 @@ const toSlug = (str: string) =>
                             {i.category}
                           </span>
                           <span class="q__flag" data-flag hidden>
-                            <svg class="flag-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                              <path d="M3 8.5l3.5 3.5 6.5-7" />
-                            </svg>
+                            <svg class="flag-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#nb-check" /></svg>
                             Practised
                           </span>
                         </div>
@@ -230,9 +233,7 @@ const toSlug = (str: string) =>
                           {i.source ? (
                             <a class="card__src" href={i.source} target="_blank" rel="noopener noreferrer">
                               <span>{host(i.source)}</span>
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M7 17L17 7H8M17 7v9" />
-                              </svg>
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#nb-src-arrow" /></svg>
                             </a>
                           ) : <span />}
 
@@ -258,9 +259,7 @@ const toSlug = (str: string) =>
 
                         {/* Gold Kintsugi Edge Seam */}
                         <div class="tile-streak is-gold" aria-hidden="true">
-                          <svg viewBox="0 0 100 8" preserveAspectRatio="none">
-                            <polyline points="0,4 20,1 45,7 70,2 100,5" vector-effect="non-scaling-stroke" />
-                          </svg>
+                          <svg viewBox="0 0 100 8" preserveAspectRatio="none"><use href="#nb-streak-gold" /></svg>
                         </div>
 
                         {/* Hot Seat Header: Category + Return to story */}
@@ -295,14 +294,10 @@ const toSlug = (str: string) =>
                             <button
                               type="button"
                               class="copy-angle-btn"
-                              data-copy={i.angle}
                               title="Copy question for prep notes"
                               aria-label="Copy interview question"
                             >
-                              <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                              </svg>
+                              <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#nb-copy" /></svg>
                               <span class="copy-label">Copy</span>
                             </button>
 
@@ -313,9 +308,7 @@ const toSlug = (str: string) =>
                               title="Toggle practised status"
                               aria-label="Mark story as practised"
                             >
-                              <svg class="practise-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M3 8.5l3.5 3.5 6.5-7" />
-                              </svg>
+                              <svg class="practise-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#nb-check" /></svg>
                               <span class="practise-txt">Practised</span>
                             </button>
                           </div>
@@ -323,9 +316,7 @@ const toSlug = (str: string) =>
                           {i.source && (
                             <a class="card__src" href={i.source} target="_blank" rel="noopener noreferrer">
                               <span>{host(i.source)}</span>
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M7 17L17 7H8M17 7v9" />
-                              </svg>
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#nb-src-arrow" /></svg>
                             </a>
                           )}
                         </footer>
@@ -774,7 +765,7 @@ const toSlug = (str: string) =>
     height: 100%;
     display: block;
   }
-  .tile-streak polyline {
+  .tile-streak svg {
     fill: none;
     stroke: var(--border);
     stroke-width: 1.5;
@@ -786,9 +777,9 @@ const toSlug = (str: string) =>
   .card.is-flipped .tile-streak {
     opacity: 1;
   }
-  .card:hover .tile-streak polyline,
-  .tile-streak.is-gold polyline,
-  .card.is-flipped .tile-streak polyline {
+  .card:hover .tile-streak svg,
+  .tile-streak.is-gold svg,
+  .card.is-flipped .tile-streak svg {
     stroke: var(--ochre);
     filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ochre) 65%, transparent));
   }
@@ -1375,6 +1366,10 @@ const toSlug = (str: string) =>
   const cardScenes = [...document.querySelectorAll<HTMLElement>('.card-scene')];
   const cards = [...document.querySelectorAll<HTMLElement>('.card')];
 
+  const headlineOf = new Map(
+    cardScenes.map((s) => [s, s.querySelector('.card__h')?.textContent?.toLowerCase() ?? ''] as const)
+  );
+
   let currentCategory = browserEl?.dataset.initialCat ?? 'all';
   let allFlipped = false;
 
@@ -1475,7 +1470,7 @@ const toSlug = (str: string) =>
     if (!grid) return;
 
     [...cardScenes]
-      .sort((a, b) => (a.dataset.headline ?? '').localeCompare(b.dataset.headline ?? ''))
+      .sort((a, b) => (headlineOf.get(a) ?? '').localeCompare(headlineOf.get(b) ?? ''))
       .forEach((s) => grid.appendChild(s));
 
     archive.prepend(firstDay);
@@ -1558,7 +1553,7 @@ const toSlug = (str: string) =>
     const btn = target.closest<HTMLButtonElement>('.copy-angle-btn');
     if (!btn) return;
     e.stopPropagation();
-    const textToCopy = btn.dataset.copy;
+    const textToCopy = btn.closest('.card')?.querySelector('.back__angle')?.textContent;
     if (!textToCopy) return;
 
     navigator.clipboard.writeText(textToCopy).then(() => {
