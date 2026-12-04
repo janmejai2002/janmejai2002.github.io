@@ -65,6 +65,10 @@ const image = imageProp ?? (card ? cardFor(card) : undefined);
 const imageAlt = imageAltProp ?? (shareCard ? [shareCard.title, shareCard.hook].filter(Boolean).join(' — ') : undefined);
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const markdownAlternate =
+  type === 'article' && Astro.url.pathname.startsWith('/blog/')
+    ? new URL(`${Astro.url.pathname.replace(/\/$/, '')}.md`, Astro.site).href
+    : null;
 // Crawlers will not resolve a relative og:image, so everything is absolutised
 // against `site`. The default card exists so `summary_large_image` is never a
 // promise the page cannot keep. Cards are generated (src/data/share.ts).
@@ -342,6 +346,8 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={siteName} href={new URL('rss.xml', Astro.site)} />
+{/* AI answer engines and agents can fetch clean markdown from this alternate link. */}
+{markdownAlternate && <link rel="alternate" type="text/markdown" href={markdownAlternate} />}
 
 {/* Umami Cloud: cookieless page counts and referrers, nothing personal, and a
     read API the topic feedback loop can query. Production only, and only once
