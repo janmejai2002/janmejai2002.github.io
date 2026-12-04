@@ -1,17 +1,12 @@
 ---
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-700.css';
-import '@fontsource/inter/latin-800.css';
 import '@fontsource/newsreader/latin-400.css';
 import '@fontsource/newsreader/latin-500.css';
 import '@fontsource/newsreader/latin-600.css';
 import '@fontsource/newsreader/latin-700.css';
 import '@fontsource/newsreader/latin-400-italic.css';
 import '@fontsource/newsreader/latin-700-italic.css';
-import inter400Woff2 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-import inter800Woff2 from '@fontsource/inter/files/inter-latin-800-normal.woff2?url';
+import interVariableWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import newsreader400Woff2 from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
 import SEO from '../components/SEO.astro';
 import type { EntityRef } from '../data/entities';
 import Wordmark from '../components/Wordmark.astro';
@@ -121,8 +116,8 @@ const year = new Date().getFullYear();
       })();
     </script>
     <SEO {...seo} />
-    <link rel="preload" as="font" type="font/woff2" href={inter800Woff2} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={inter400Woff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={interVariableWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={newsreader400Woff2} crossorigin />
     <slot name="head" />
     <script is:inline>
       if (window.__waibiRestoreHead) window.__waibiRestoreHead();
