@@ -756,7 +756,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   fromHash();
   // Sent here from an article's bowl: go to the bowl once the list has settled
   // its length, or the jump lands somewhere the page has since moved away from.
-  const askedFor = new URLSearchParams(location.search).get('piece');
+  // Old links used /?piece=<slug>; Google counted each as its own URL, so links now use /#bowl.
+  const askedFor = location.hash === '#bowl' || new URLSearchParams(location.search).has('piece');
   if (askedFor && bowl) requestAnimationFrame(() => bowl.scrollIntoView({ block: 'center' }));
 
   /* ---------- deferred interactive art & crew (desktop only, after first paint) ---------- */
