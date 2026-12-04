@@ -113,7 +113,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/src/data/news.json site/src/data/status.json
           git commit -m "Sync news archive and pipeline status from Notion (${{ steps.diff.outputs.count }} entries)"
-          git push
+          # publish-from-notion can push to main while this job runs (its
+          # builds take minutes). Rebase onto the new tip and retry instead
+          # of failing the whole sync on a race.
+          for attempt in 1 2 3; do
+            git pull --rebase -q origin main && git push -q && break
+            if [ "$attempt" = 3 ]; then echo "push failed after 3 attempts"; exit 1; fi
+            sleep 5
+          done
 
       # A push made with the default GITHUB_TOKEN does NOT trigger other
       # workflows — GitHub blocks that to prevent recursive runs. deploy.yml
