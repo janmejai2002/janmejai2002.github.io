@@ -1,0 +1,21 @@
+---
+import ArchivePage from '../[archive].astro';
+import { newsArchives, paginateNews } from '../../../data/news-archive';
+
+export function getStaticPaths() {
+  return newsArchives.flatMap((archive) => {
+    const pages = paginateNews(archive.items);
+    return pages.slice(1).map((items, index) => ({
+      params: { archive: archive.archive, page: String(index + 2) },
+      props: {
+        ...archive,
+        items,
+        page: index + 2,
+        pageCount: pages.length,
+      },
+    }));
+  });
+}
+---
+
+<ArchivePage {...Astro.props} />

@@ -3,37 +3,27 @@ import Base from '../../layouts/Base.astro';
 import NewsBrowser from '../../components/NewsBrowser.astro';
 import NewsNav from '../../components/NewsNav.astro';
 import DomainMark from '../../components/DomainMark.astro';
-import { allNews, categories, catSlug, months, monthLabel, NEWS_ACCENT } from '../../data/news-archive';
+import { newsArchives, paginateNews, NEWS_ACCENT, NEWS_ARCHIVE_PAGE_SIZE, catSlug } from '../../data/news-archive';
 import { plateEdge, EDGE_DEPTH } from '../../lib/bowl';
 
 export function getStaticPaths() {
-  return [
-    ...categories.map((c) => ({
-      params: { archive: catSlug(c) },
-      props: {
-        isCategory: true,
-        categoryName: c,
-        heading: `${c} Intelligence`,
-        title: `${c} News for B-School Interviews — wAIbi-sabi`,
-        description: `${c} stories curated for Indian B-school interview prep, each with the strategic angle an interviewer is primed to push on.`,
-        items: allNews.filter((i) => i.category === c),
-      },
-    })),
-    ...months.map((m) => ({
-      params: { archive: m },
-      props: {
-        isCategory: false,
-        categoryName: null,
-        heading: monthLabel(m),
-        title: `B-School Business News, ${monthLabel(m)} — wAIbi-sabi`,
-        description: `Business news from ${monthLabel(m)} for Indian B-school interviews, with the angle an interviewer is likely to push on.`,
-        items: allNews.filter((i) => i.date.startsWith(m)),
-      },
-    })),
-  ];
+  return newsArchives.map((archive) => ({
+    params: { archive: archive.archive },
+    props: {
+      ...archive,
+      items: paginateNews(archive.items)[0] ?? [],
+      page: 1,
+      pageCount: Math.ceil(archive.items.length / NEWS_ARCHIVE_PAGE_SIZE),
+    },
+  }));
 }
 
-const { heading, title, description, items, isCategory, categoryName } = Astro.props;
+const { heading, title: baseTitle, description: baseDescription, items, isCategory, categoryName, page = 1, pageCount = 1 } = Astro.props;
+const title = page > 1 ? `${baseTitle} — page ${page}` : baseTitle;
+const description = page > 1 ? `${baseDescription} — page ${page}` : baseDescription;
+const pagePath = (n: number) => n === 1 ? `/news/${Astro.params.archive}/` : `/news/${Astro.params.archive}/${n}/`;
+const previousPath = page > 1 ? pagePath(page - 1) : null;
+const nextPath = page < pageCount ? pagePath(page + 1) : null;
 
 const currentAccent = categoryName ? NEWS_ACCENT[categoryName] ?? 'ochre' : 'ochre';
 const uniqueDates = new Set(items.map((i: any) => i.date)).size;
@@ -76,7 +66,7 @@ const pageSchema = {
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'BSchool news', path: '/news/' },
-    { name: heading },
+    { name: page > 1 ? `${heading} — page ${page}` : heading },
   ]}
 >
   {/* Atmospheric Wabi-Sabi Kintsugi Plate Hero */}
@@ -134,6 +124,13 @@ const pageSchema = {
   <div class="wrap pg-body">
     <NewsBrowser items={items} initialCat={isCategory ? categoryName! : 'all'} isLeadDay={false} />
     <NewsNav />
+    {pageCount > 1 && (
+      <nav class="archive-pagination" aria-label="Archive pages">
+        {previousPath ? <a class="plate-back" href={previousPath}>← Previous page</a> : <span />}
+        <span aria-current="page">Page {page} of {pageCount}</span>
+        {nextPath ? <a class="plate-back" href={nextPath}>Next page →</a> : <span />}
+      </nav>
+    )}
   </div>
 </Base>
 
@@ -276,5 +273,22 @@ const pageSchema = {
   .pg-body {
     padding-top: clamp(2rem, 4vw, 3.5rem);
     padding-bottom: 4rem;
+  }
+  .archive-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: .8125rem;
+    font-weight: 700;
+  }
+  .archive-pagination .plate-back {
+    min-width: 8rem;
+  }
+  .archive-pagination .plate-back:last-child {
+    justify-content: flex-end;
   }
 </style>

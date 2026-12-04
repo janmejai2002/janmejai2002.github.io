@@ -41,3 +41,43 @@ export const monthLabel = (m: string) =>
     year: 'numeric',
     timeZone: 'UTC',
   });
+
+export const NEWS_ARCHIVE_PAGE_SIZE = 150;
+
+export type NewsArchive = {
+  archive: string;
+  isCategory: boolean;
+  categoryName: string | null;
+  heading: string;
+  title: string;
+  description: string;
+  items: NewsItem[];
+};
+
+export const newsArchives: NewsArchive[] = [
+  ...categories.map((category) => ({
+    archive: catSlug(category),
+    isCategory: true,
+    categoryName: category,
+    heading: `${category} Intelligence`,
+    title: `${category} News for B-School Interviews — wAIbi-sabi`,
+    description: `${category} stories curated for Indian B-school interview prep, each with the strategic angle an interviewer is primed to push on.`,
+    items: allNews.filter((item) => item.category === category),
+  })),
+  ...months.map((month) => ({
+    archive: month,
+    isCategory: false,
+    categoryName: null,
+    heading: monthLabel(month),
+    title: `B-School Business News, ${monthLabel(month)} — wAIbi-sabi`,
+    description: `Business news from ${monthLabel(month)} for Indian B-school interviews, with the angle an interviewer is likely to push on.`,
+    items: allNews.filter((item) => item.date.startsWith(month)),
+  })),
+];
+
+export const paginateNews = <T>(items: T[], pageSize = NEWS_ARCHIVE_PAGE_SIZE): T[][] => {
+  if (!Number.isInteger(pageSize) || pageSize < 1) throw new RangeError('pageSize must be a positive integer');
+  return Array.from({ length: Math.ceil(items.length / pageSize) }, (_, index) =>
+    items.slice(index * pageSize, (index + 1) * pageSize)
+  );
+};
