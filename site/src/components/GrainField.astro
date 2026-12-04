@@ -218,20 +218,15 @@
   if (!shouldSkip()) {
     const schedule = () => {
       if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(initGrain, { timeout: 1200 });
+        window.requestIdleCallback(() => void initGrain(), { timeout: 4000 });
       } else {
-        window.setTimeout(initGrain, 1200);
+        window.setTimeout(() => void initGrain(), 4000);
       }
     };
-    if (document.readyState === 'loading') {
-      document.addEventListener(
-        'DOMContentLoaded',
-        () => requestAnimationFrame(() => window.setTimeout(schedule, 0)),
-        { once: true }
-      );
-    } else {
-      requestAnimationFrame(() => window.setTimeout(schedule, 0));
-    }
+    // The field is felt, not read, so it waits until the page has finished
+    // loading and the main thread is idle before it compiles its shader.
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
   }
 </script>
 
