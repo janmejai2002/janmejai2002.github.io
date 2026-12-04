@@ -3,37 +3,27 @@ import Base from '../../layouts/Base.astro';
 import NewsBrowser from '../../components/NewsBrowser.astro';
 import NewsNav from '../../components/NewsNav.astro';
 import DomainMark from '../../components/DomainMark.astro';
-import { allNews, categories, catSlug, months, monthLabel, NEWS_ACCENT } from '../../data/news-archive';
+import { newsArchives, paginateNews, NEWS_ACCENT, NEWS_ARCHIVE_PAGE_SIZE, catSlug } from '../../data/news-archive';
 import { plateEdge, EDGE_DEPTH } from '../../lib/bowl';
 
 export function getStaticPaths() {
-  return [
-    ...categories.map((c) => ({
-      params: { archive: catSlug(c) },
-      props: {
-        isCategory: true,
-        categoryName: c,
-        heading: `${c} Intelligence`,
-        title: `${c} News for B-School Interviews — wAIbi-sabi`,
-        description: `${c} stories curated for Indian B-school interview prep, each with the strategic angle an interviewer is primed to push on.`,
-        items: allNews.filter((i) => i.category === c),
-      },
-    })),
-    ...months.map((m) => ({
-      params: { archive: m },
-      props: {
-        isCategory: false,
-        categoryName: null,
-        heading: monthLabel(m),
-        title: `B-School Business News, ${monthLabel(m)} — wAIbi-sabi`,
-        description: `Business news from ${monthLabel(m)} for Indian B-school interviews, with the angle an interviewer is likely to push on.`,
-        items: allNews.filter((i) => i.date.startsWith(m)),
-      },
-    })),
-  ];
+  return newsArchives.map((archive) => ({
+    params: { archive: archive.archive },
+    props: {
+      ...archive,
+      items: paginateNews(archive.items)[0] ?? [],
+      page: 1,
+      pageCount: Math.ceil(archive.items.length / NEWS_ARCHIVE_PAGE_SIZE),
+    },
+  }));
 }
 
-const { heading, title, description, items, isCategory, categoryName } = Astro.props;
+const { heading, title: baseTitle, description: baseDescription, items, isCategory, categoryName, page = 1, pageCount = 1 } = Astro.props;
+const title = page > 1 ? `${baseTitle} — page ${page}` : baseTitle;
+const description = page > 1 ? `${baseDescription} — page ${page}` : baseDescription;
+const pagePath = (n: number) => n === 1 ? `/news/${Astro.params.archive}/` : `/news/${Astro.params.archive}/${n}/`;
+const previousPath = page > 1 ? pagePath(page - 1) : null;
+const nextPath = page < pageCount ? pagePath(page + 1) : null;
 
 const currentAccent = categoryName ? NEWS_ACCENT[categoryName] ?? 'ochre' : 'ochre';
 const uniqueDates = new Set(items.map((i: any) => i.date)).size;
@@ -42,43 +32,24 @@ const edge = plateEdge(categoryName ? `news-${catSlug(categoryName)}` : `news-${
 const clip = `polygon(0 0, 100% 0, ${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
 const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
 
-// AEO / GEO Structured Q&A entities for AI Search Engines
-const faqEntities = items.slice(0, 15).map((i: any) => ({
-  '@type': 'Question',
-  name: `${i.headline}: What will B-school interviewers ask?`,
-  acceptedAnswer: {
-    '@type': 'Answer',
-    text: `${i.angle} (Development summary: ${i.summary})`,
-  },
-}));
-
-const archivePath = `/news/${isCategory ? catSlug(categoryName!) : ''}/`;
-const archiveUrl = new URL(archivePath, Astro.site).href;
-const websiteUrl = new URL('/#website', Astro.site).href;
-const archiveFaqUrl = new URL(`${archivePath}#faq`, Astro.site).href;
-
+// Merged into the page's CollectionPage node by SEO.astro (which already sets
+// @id, url, name and description from the canonical). A FAQPage built from
+// headlines used to sit here; its questions never appeared on the page.
 const pageSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'CollectionPage',
-      '@id': archiveUrl,
-      url: archiveUrl,
-      name: title,
-      description: description,
-      isPartOf: { '@id': websiteUrl },
-      about: [
-        'MBA interview preparation India',
-        `${categoryName ?? heading} business news`,
-        'B-School GD WAT PI topics',
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': archiveFaqUrl,
-      mainEntity: faqEntities,
-    },
+  about: [
+    'MBA interview preparation India',
+    `${categoryName ?? heading} business news`,
+    'B-School GD WAT PI topics',
   ],
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: items.length,
+    itemListElement: items.slice(0, 20).map((i: any, idx: number) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: i.headline,
+    })),
+  },
 };
 ---
 
@@ -95,7 +66,7 @@ const pageSchema = {
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'BSchool news', path: '/news/' },
-    { name: heading },
+    { name: page > 1 ? `${heading} — page ${page}` : heading },
   ]}
 >
   {/* Atmospheric Wabi-Sabi Kintsugi Plate Hero */}
@@ -131,7 +102,7 @@ const pageSchema = {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
-            <span>All 618 Briefings</span>
+            <span>Latest briefings</span>
           </a>
         </div>
       </div>
@@ -153,6 +124,13 @@ const pageSchema = {
   <div class="wrap pg-body">
     <NewsBrowser items={items} initialCat={isCategory ? categoryName! : 'all'} isLeadDay={false} />
     <NewsNav />
+    {pageCount > 1 && (
+      <nav class="archive-pagination" aria-label="Archive pages">
+        {previousPath ? <a class="plate-back" href={previousPath}>← Previous page</a> : <span />}
+        <span aria-current="page">Page {page} of {pageCount}</span>
+        {nextPath ? <a class="plate-back" href={nextPath}>Next page →</a> : <span />}
+      </nav>
+    )}
   </div>
 </Base>
 
@@ -295,5 +273,22 @@ const pageSchema = {
   .pg-body {
     padding-top: clamp(2rem, 4vw, 3.5rem);
     padding-bottom: 4rem;
+  }
+  .archive-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: .8125rem;
+    font-weight: 700;
+  }
+  .archive-pagination .plate-back {
+    min-width: 8rem;
+  }
+  .archive-pagination .plate-back:last-child {
+    justify-content: flex-end;
   }
 </style>

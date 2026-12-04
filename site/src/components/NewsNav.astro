@@ -1,7 +1,7 @@
 ---
 import { categories, catSlug, months, monthLabel } from '../data/news-archive';
 const path = Astro.url.pathname;
-const current = (href: string) => (path === href ? 'page' : undefined);
+const current = (href: string) => (path === href || path.startsWith(href) ? 'page' : undefined);
 ---
 
 <nav class="newsnav" aria-label="News archives">

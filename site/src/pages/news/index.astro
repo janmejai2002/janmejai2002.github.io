@@ -6,8 +6,16 @@ import Crew from '../../components/Crew.astro';
 import { allNews } from '../../data/news-archive';
 import { plateEdge, EDGE_DEPTH } from '../../lib/bowl';
 
-// Full run of all briefings across the archive
-const items = allNews;
+// The front page carries the last 30 days only. Rendering the whole archive
+// made this one HTML file 5.7 MB; Googlebot reads only the first 2 MB of a
+// page, and mobile readers paid for every card. Older briefings live on the
+// month and category archives that NewsNav links to.
+const RECENT_DAYS = 30;
+const newestIso = allNews[0]?.date;
+const cutoffIso = newestIso
+  ? new Date(Date.parse(newestIso + 'T00:00:00Z') - RECENT_DAYS * 86_400_000).toISOString().slice(0, 10)
+  : '';
+const items = allNews.filter((i) => i.date > cutoffIso);
 
 const edge = plateEdge('news');
 const clip = `polygon(0 0, 100% 0, ${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
@@ -90,45 +98,26 @@ const hotlist = activeItems.slice(0, 5).map((item) => ({
   rawId: `${item.date}:${item.headline}`,
 }));
 
-// AEO / GEO Structured Q&A entities for AI Search Engines (Perplexity, Gemini, ChatGPT Search)
-const faqEntities = allNews.slice(0, 15).map((i) => ({
-  '@type': 'Question',
-  name: `${i.headline}: What will B-school interviewers ask?`,
-  acceptedAnswer: {
-    '@type': 'Answer',
-    text: `${i.angle} (Development summary: ${i.summary})`,
-  },
-}));
-
-const newsUrl = new URL('/news/', Astro.site).href;
-const websiteUrl = new URL('/#website', Astro.site).href;
-const newsFaqUrl = new URL('/news/#faq', Astro.site).href;
-
+// Merged into the page's CollectionPage node by SEO.astro. The old FAQPage
+// built from headlines was dropped: its questions never appeared on the page,
+// which Google's structured-data rules treat as misleading markup.
 const pageSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'CollectionPage',
-      '@id': newsUrl,
-      url: newsUrl,
-      name: 'BSchool Placement News & Interview Angles — wAIbi-sabi',
-      description:
-        'Daily business news curated for Indian B-school interviews (IIM, XLRI, FMS, SPJIMR). Every briefing pairs verified commercial developments across Finance, Consulting, Ops, Marketing, and Product with the exact counter-question interview panels ask.',
-      isPartOf: { '@id': websiteUrl },
-      about: [
-        'MBA interview preparation India',
-        'Business news for MBA placements',
-        'Consulting case interview questions',
-        'Finance interview questions India',
-        'WAT GD PI topics',
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': newsFaqUrl,
-      mainEntity: faqEntities,
-    },
+  about: [
+    'MBA interview preparation India',
+    'Business news for MBA placements',
+    'Consulting case interview questions',
+    'Finance interview questions India',
+    'WAT GD PI topics',
   ],
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: items.length,
+    itemListElement: items.slice(0, 20).map((i, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: i.headline,
+    })),
+  },
 };
 ---
 
@@ -241,7 +230,7 @@ const pageSchema = {
   </svg>
 
   <div class="wrap pg-body">
-    <NewsBrowser items={items} totalCount={allNews.length} isLeadDay={true} />
+    <NewsBrowser items={items} isLeadDay={true} />
     <NewsNav />
   </div>
 </Base>
