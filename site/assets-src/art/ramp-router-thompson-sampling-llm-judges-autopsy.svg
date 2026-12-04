@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Ramp Thompson Sampling tier routing and deliberating LLM judge alignment</title>
+  <desc>Two routing lanes on the left show traffic shifting around a midday latency spike from the moss Flex lane to Standard, while two divergent judge arcs on the right converge into one moss-highlighted verdict circle.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="80" y="80" width="1440" height="740" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="820" y1="80" x2="820" y2="820" stroke="{{border}}" stroke-width="1"/>
+  <line x1="140" y1="310" x2="740" y2="310" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="140" y1="530" x2="740" y2="530" stroke="{{moss}}" stroke-width="3.5"/>
+  <circle cx="220" cy="530" r="12" fill="{{moss}}"/>
+  <circle cx="310" cy="530" r="12" fill="{{moss}}"/>
+  <path d="M360,530 L410,530 L445,230 L485,310 L540,310" fill="none" stroke="{{ink}}" stroke-width="2.5" stroke-dasharray="7,6"/>
+  <circle cx="540" cy="310" r="12" fill="{{paper}}" stroke="{{ink}}" stroke-width="2.5"/>
+  <circle cx="620" cy="530" r="12" fill="{{moss}}"/>
+  <circle cx="690" cy="530" r="12" fill="{{moss}}"/>
+  <rect x="140" y="640" width="600" height="60" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="140" y="640" width="440" height="60" fill="{{moss}}" fill-opacity="0.2" stroke="{{moss}}" stroke-width="2"/>
+  <path d="M960,240 A190,190 0 0,1 1160,420" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <path d="M960,660 A190,190 0 0,0 1160,480" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <circle cx="960" cy="240" r="14" fill="{{paper}}" stroke="{{ink}}" stroke-width="2.5"/>
+  <circle cx="960" cy="660" r="14" fill="{{paper}}" stroke="{{ink}}" stroke-width="2.5"/>
+  <rect x="1130" y="395" width="70" height="110" fill="{{moss}}" fill-opacity="0.24" stroke="{{moss}}" stroke-width="3"/>
+  <line x1="1200" y1="450" x2="1350" y2="450" stroke="{{moss}}" stroke-width="4"/>
+  <circle cx="1390" cy="450" r="42" fill="{{moss}}" fill-opacity="0.22" stroke="{{moss}}" stroke-width="3"/>
+  <circle cx="1390" cy="450" r="12" fill="{{moss}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Pairwise Judge Position-Swap Calibration</title>
+  <desc>Minimal geometric diagram of two unequal response bars in forward order on top and swapped order below, calibrated across a central vermilion hanko fulcrum.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="200" y="180" width="1200" height="220" fill="none" stroke="{{border}}" stroke-width="3"/>
+  <rect x="260" y="250" width="460" height="80" fill="{{hanko}}"/>
+  <rect x="880" y="250" width="260" height="80" fill="{{ink}}"/>
+  <line x1="800" y1="180" x2="800" y2="400" stroke="{{border}}" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <line x1="800" y1="400" x2="800" y2="500" stroke="{{ink}}" stroke-width="3"/>
+  <rect x="765" y="415" width="70" height="70" fill="{{hanko}}"/>
+  <rect x="200" y="500" width="1200" height="220" fill="none" stroke="{{ink}}" stroke-width="4"/>
+  <rect x="260" y="570" width="260" height="80" fill="{{ink}}"/>
+  <rect x="880" y="570" width="460" height="80" fill="{{ink}}"/>
+  <line x1="800" y1="500" x2="800" y2="720" stroke="{{ink}}" stroke-width="3"/>
+  <circle cx="800" cy="610" r="14" fill="{{hanko}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
