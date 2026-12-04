@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { CLAIMS, type ClaimStatus, type TrackerClaim } from '../../../data/agent-tracker';
 
 export function getStaticPaths() {
@@ -14,6 +15,37 @@ interface Props {
 }
 
 const { claim } = Astro.props;
+const posts = await getCollection('blog');
+const linkedPost = claim.article
+  ? posts.find((post) => post.id === claim.article || post.id.endsWith(`/${claim.article}`))
+  : undefined;
+
+const plainText = (markdown: string) =>
+  markdown
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1')
+    .replace(/[*_`>#]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const tldrMatch = linkedPost?.body.match(/## Executive TL;DR([\s\S]*?)(?:<\/div>|\n## )/i);
+const analysisSummary = tldrMatch ? plainText(tldrMatch[1]) : linkedPost?.data.description;
+
+const STATUS_MEANING: Record<ClaimStatus, string> = {
+  holds: 'The available evidence supports the claim as stated, within the scope and limits described in the evidence summary.',
+  partly: 'Some parts of the claim are supported, while other parts remain uncertain, overstated, or not attributable to the stated cause.',
+  'walked back': 'The original claim was later revised or qualified by its source; the verdict reflects that change and the evidence now available.',
+  unsupported: 'The cited evidence does not substantiate the claim as stated. This describes the evidence reviewed, not proof that the claim is false.',
+  'mechanism open': 'A plausible explanation or mechanism is described, but the evidence does not yet establish the claimed outcome.',
+};
+
+const relatedClaims = CLAIMS.filter((other) => other.id !== claim.id)
+  .map((other) => ({ other, sameOrg: other.who === claim.who }))
+  .filter(({ other }) => other.who === claim.who || other.status === claim.status)
+  .sort((a, b) => Number(b.sameOrg) - Number(a.sameOrg))
+  .slice(0, 4)
+  .map(({ other }) => other);
 
 const htmlAttrLen = (s: string) =>
   s
@@ -63,7 +95,7 @@ const reviewedLabel = new Date(`${claim.reviewed}T00:00:00Z`).toLocaleDateString
   timeZone: 'UTC',
 });
 
-const accessedDate = new Date().toISOString().slice(0, 10);
+const accessedDate = claim.reviewed;
 const citationLine = `Minhas, J.S. — wAIbi-sabi evidence tracker, claim ${claim.id}, accessed ${accessedDate}.`;
 
 const STATUS_ACCENT: Record<ClaimStatus, string> = {
@@ -143,6 +175,19 @@ const claimSchema = {
       <h2>Evidence summary</h2>
       <p>{claim.evidence}</p>
 
+      <h2>What this status means</h2>
+      <p>{STATUS_MEANING[claim.status]}</p>
+
+      {analysisSummary && linkedPost && (
+        <>
+          <h2>From the analysis</h2>
+          <p>
+            <a class="linkish" href={`/blog/${claim.article}/`}>{linkedPost.data.title}</a>
+          </p>
+          <p>{analysisSummary}</p>
+        </>
+      )}
+
       <h2>Full autopsy</h2>
       <p>
         <a class="linkish" href={`/blog/${claim.article}/`}>
@@ -160,6 +205,19 @@ const claimSchema = {
           ))
         }
       </ul>
+
+      <h2>Related claims</h2>
+      {relatedClaims.length > 0 ? (
+        <ul class="source-list">
+          {relatedClaims.map((related) => (
+            <li>
+              <a href={`/tracker/claim/${related.id}/`} rel="noopener">
+                {related.who}: {related.verdict} ({related.status})
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : <p>No related claims are currently listed.</p>}
 
       <h2>Citation</h2>
       <p class="citation-note">Copyable citation line for this claim entry:</p>
