@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Salesforce External AI Agent Metering</title>
+<desc>Geometric illustration contrasting a small standard action cost against a ten-times larger Flow-triggered action cost.</desc>
+<defs>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.04 0" in="noise" result="coloredNoise"/>
+<feComposite operator="in" in2="SourceGraphic"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="60" y="60" width="1480" height="780" fill="none" stroke="{{border}}" stroke-width="2"/>
+<line x1="200" y1="680" x2="1400" y2="680" stroke="{{ink}}" stroke-width="3"/>
+<circle cx="300" cy="450" r="56" fill="{{paper}}" stroke="{{ink}}" stroke-width="3"/>
+<line x1="356" y1="450" x2="620" y2="450" stroke="{{ink}}" stroke-width="4"/>
+<rect x="620" y="250" width="60" height="400" fill="{{ochre}}" stroke="{{ink}}" stroke-width="3"/>
+<line x1="680" y1="580" x2="920" y2="640" stroke="{{ink}}" stroke-width="3"/>
+<line x1="680" y1="340" x2="920" y2="240" stroke="{{ochre}}" stroke-width="4"/>
+<rect x="920" y="610" width="280" height="70" fill="{{ochre}}" fill-opacity="0.3" stroke="{{ink}}" stroke-width="3"/>
+<rect x="920" y="180" width="280" height="380" fill="{{ochre}}" fill-opacity="0.75" stroke="{{ink}}" stroke-width="3"/>
+<line x1="920" y1="256" x2="1200" y2="256" stroke="{{paper}}" stroke-width="2"/>
+<line x1="920" y1="332" x2="1200" y2="332" stroke="{{paper}}" stroke-width="2"/>
+<line x1="920" y1="408" x2="1200" y2="408" stroke="{{paper}}" stroke-width="2"/>
+<line x1="920" y1="484" x2="1200" y2="484" stroke="{{paper}}" stroke-width="2"/>
+<rect width="1600" height="900" fill="{{ink}}" fill-opacity="0.03" filter="url(#grain)"/>
+</svg>
