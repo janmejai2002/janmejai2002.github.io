@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Alibaba's Qwen4-35B-A3B Runs on 24GB Laptops at $0.55 Per Task",
+    "date": "2026-12-05",
+    "category": "Product Management",
+    "summary": "Alibaba released Qwen4-35B-A3B under an Apache 2.0 license, packing a 1-million-token context window into 56.82 billion total parameters with just 3 billion active per token so quantized builds run on 18 to 25 GB laptop memory. Scoring 25 on the Artificial Analysis Intelligence Index, it averages $0.55 per task—over six times cheaper than dense Qwen3.8-27B at $3.53—and prices cloud APIs at $0.06 input and $0.36 output per million tokens.",
+    "angle": "A PM panel will ask how local 3B-active MoE models under Apache 2.0 change B2B SaaS pricing and enterprise data-residency objections when offline laptops handle invoice audits and contract review. You should also address the trade-off between 175 million verbose output tokens and lower per-token API rates.",
+    "source": "https://venturebeat.com/technology/qwen4-35b-a3b-stuns-a-small-fast-cheap-apache-2-0-open-weights-model-that-can-run-locally-on-standard-laptops"
+  },
+  {
+    "headline": "EY Survey: 99% Hit AI Agent Errors, Only 6% Have Full Controls",
+    "date": "2026-12-05",
+    "category": "Consulting",
+    "summary": "EY and Oxford Economics surveyed 1,754 senior leaders and found 41% let AI agents make or approve material business decisions, yet 99% suffered an agent issue or near miss over the past year and only 6% have a full monitoring, detection, and recovery chain. Organizations with connected controls are far more likely to report task savings (64% versus 39%) and trust agents on financial transactions without prior human sign-off (54% versus 33%).",
+    "angle": "A consulting panel will ask how an enterprise risk team builds an \"agentic chain of control\" when 21% of firms let agents initiate financial transactions and 19% let them execute contracts. Expect follow-ups on why measuring net AI ROI must include monitoring, governance, and recovery costs alongside compute.",
+    "source": "https://www.prnewswire.com/apac/news-releases/ey-survey-organizations-with-connected-ai-agent-controls-more-likely-to-report-greater-savings-and-to-reinvest-in-growth-302957213.html"
+  },
+  {
+    "headline": "RBI MPC Hikes Repo Rate 50 bps to 6%, Lifts FY27 GDP Outlook to 7.5%",
+    "date": "2026-12-05",
+    "category": "Finance",
+    "summary": "The RBI's Monetary Policy Committee voted unanimously on December 4 to raise the repo rate by 50 basis points to 6.00%, adjusting the SDF to 5.75% and MSF to 6.25% while keeping its calibrated tightening stance. Following 7.9% Q2 real GDP growth and 6.09% October CPI (8.94% food inflation), the central bank lifted its FY27 GDP forecast from 7.1% to 7.5% and nudged its FY27 inflation projection to 5.3%.",
+    "angle": "An IIM finance panel will ask why the MPC followed October's 25 bps hike with a 50 bps move even as real GDP grew 7.9%, and how a 6.00% repo rate transmits to bank NIMs and corporate bond spreads. Be ready to explain why the SDF-to-MSF corridor width stays 50 bps and what calibrated tightening signals for Q4.",
+    "source": "https://bfsi.economictimes.indiatimes.com/amp/articles/rbi-mpc-hikes-repo-rate-by-50-bps-to-6-in-dec-policy-maintains-calibrated-tightening-stance/136439856"
+  },
+  {
+    "headline": "UniUni Sued Over Plan to Cut 90% of US Ops After $118M Net Loss",
+    "date": "2026-12-05",
+    "category": "Operations",
+    "summary": "Investor Oakmount Holdings sued alternative parcel carrier UniUni over a $15 million note, alleging UniUni cut US volume by 50% and pursued a deal with rival Gofo to shut 90% of its US warehousing and delivery operations. Filings show UniUni posted a nearly $118 million net loss in FY2025 and projected US daily volume falling from 973,000 packages in August to 400,000 by March 2027, though both carriers deny the deal.",
+    "angle": "An IIM or XLRI operations panel will ask why challenger parcel networks struggle to match FedEx and UPS unit economics once sub-scale sortation and linehaul density drop 50%. Expect questions on peak-season carrier handoffs and how debt covenants constrain network retrenchment.",
+    "source": "https://www.supplychaindive.com/news/uniuni-could-reduce-us-operations-via-potential-gofo-deal-lawsuit-claims/875988/"
+  },
+  {
+    "headline": "WARC: Meta Ad Costs Jump 23% in North America vs 1% in APAC",
+    "date": "2026-12-05",
+    "category": "Marketing",
+    "summary": "WARC Media's Global Ad Trends report shows Meta's average price per ad rose 14% year over year in Q3 2026, led by a 23% jump in the US and Canada compared with 10% in Europe and 1% in Asia Pacific. While India and the US see social ad costs outpace television, Charlie Oscar data shows a 125-percentage-point spread across individual Meta accounts from -26.6% to +98.8% as budgets crowd into lower-funnel performance formats.",
+    "angle": "An IIM marketing panel will ask why two brands on the same Meta auction see a 125-point gap in cost-per-reach changes and why scale alone no longer buys cheaper CPMs. Expect follow-ups on shifting budgets toward post-Christmas windows or upper-funnel TV when Advantage+ performance auctions overheat.",
+    "source": "https://www.medianews4u.com/meta-ad-costs-rise-unevenly-across-markets-as-performance-campaigns-face-greater-inflation-warc-media/"
+  },
+  {
     "headline": "Destination XL Joins Meta's Muse AI Agent After 4% Q3 Sales Drop",
     "date": "2026-12-04",
     "category": "Marketing",
