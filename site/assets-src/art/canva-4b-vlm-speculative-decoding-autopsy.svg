@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Canva 4B VLM speculative decoding compression and grammar verification</title>
+  <desc>Sequential bars on the left compress through a central moss grammar gate into a compact 240ms column with probability circles on the right, with one offset hollow square below the gate.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="80" y="80" width="1440" height="740" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="140" y1="680" x2="1460" y2="680" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="140" y="210" width="440" height="32" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="140" y="265" width="440" height="32" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="140" y="320" width="440" height="32" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="140" y="375" width="440" height="32" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="140" y="430" width="440" height="32" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="140" y="485" width="440" height="32" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="140" y="540" width="440" height="32" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="580" y1="226" x2="740" y2="370" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="580" y1="391" x2="740" y2="391" stroke="{{moss}}" stroke-width="3"/>
+  <line x1="580" y1="556" x2="740" y2="415" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="740" y="230" width="140" height="320" fill="{{moss}}" fill-opacity="0.2" stroke="{{moss}}" stroke-width="3"/>
+  <line x1="740" y1="335" x2="880" y2="335" stroke="{{moss}}" stroke-width="2"/>
+  <line x1="740" y1="445" x2="880" y2="445" stroke="{{moss}}" stroke-width="2"/>
+  <rect x="782" y="590" width="56" height="56" transform="rotate(7 810 618)" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="6,5"/>
+  <line x1="880" y1="390" x2="1060" y2="390" stroke="{{moss}}" stroke-width="4"/>
+  <rect x="1060" y="230" width="120" height="450" fill="{{moss}}" fill-opacity="0.24" stroke="{{moss}}" stroke-width="3"/>
+  <line x1="1180" y1="290" x2="1380" y2="290" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="1310" cy="290" r="14" fill="{{moss}}" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1180" y1="390" x2="1380" y2="390" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="1360" cy="390" r="14" fill="{{moss}}" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1180" y1="490" x2="1380" y2="490" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="1240" cy="490" r="14" fill="{{paper}}" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="1180" y1="590" x2="1380" y2="590" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="1335" cy="590" r="14" fill="{{moss}}" stroke="{{ink}}" stroke-width="2"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
