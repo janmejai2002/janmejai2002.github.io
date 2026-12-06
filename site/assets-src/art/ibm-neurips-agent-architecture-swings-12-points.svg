@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Agent Architecture Evaluation Matrix</title>
+<desc>Geometric grid illustrating architecture-driven score swings and an open-weight generality sink across evaluation lanes.</desc>
+<defs>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise"/>
+<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.04 0" in="noise" result="coloredNoise"/>
+<feComposite operator="in" in2="SourceGraphic"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="60" y="60" width="1480" height="780" fill="none" stroke="{{border}}" stroke-width="2"/>
+<line x1="220" y1="220" x2="1380" y2="220" stroke="{{border}}" stroke-width="2"/>
+<line x1="220" y1="340" x2="1380" y2="340" stroke="{{border}}" stroke-width="2"/>
+<line x1="220" y1="460" x2="1380" y2="460" stroke="{{border}}" stroke-width="2"/>
+<line x1="220" y1="580" x2="1380" y2="580" stroke="{{border}}" stroke-width="2"/>
+<line x1="220" y1="700" x2="1380" y2="700" stroke="{{border}}" stroke-width="2"/>
+<rect x="300" y="190" width="140" height="60" fill="{{mizu}}" fill-opacity="0.35" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="520" y="175" width="140" height="90" fill="{{mizu}}" fill-opacity="0.6" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="740" y="185" width="140" height="70" fill="{{mizu}}" fill-opacity="0.45" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="960" y="165" width="140" height="110" fill="{{mizu}}" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="1180" y="180" width="140" height="80" fill="{{mizu}}" fill-opacity="0.5" stroke="{{ink}}" stroke-width="2.5"/>
+<polyline points="370,460 590,410 810,440 1030,690 1250,430" fill="none" stroke="{{ink}}" stroke-width="4"/>
+<circle cx="370" cy="460" r="14" fill="{{mizu}}" stroke="{{ink}}" stroke-width="3"/>
+<circle cx="590" cy="410" r="14" fill="{{mizu}}" stroke="{{ink}}" stroke-width="3"/>
+<circle cx="810" cy="440" r="14" fill="{{mizu}}" stroke="{{ink}}" stroke-width="3"/>
+<circle cx="1030" cy="690" r="18" fill="{{ink}}"/>
+<circle cx="1250" cy="430" r="14" fill="{{mizu}}" stroke="{{ink}}" stroke-width="3"/>
+<rect width="1600" height="900" fill="{{ink}}" fill-opacity="0.03" filter="url(#grain)"/>
+</svg>

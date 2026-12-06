@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Young Firms vs. Eight-Year Veterans AI Revenue Lift</title>
+<desc>Geometric bar trajectory contrasting rising 18-month revenue gains for young firms against a flat zero-lift baseline for older firms.</desc>
+<defs>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise"/>
+<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.04 0" in="noise" result="coloredNoise"/>
+<feComposite operator="in" in2="SourceGraphic"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="60" y="60" width="1480" height="780" fill="none" stroke="{{border}}" stroke-width="2"/>
+<line x1="200" y1="660" x2="1400" y2="660" stroke="{{ink}}" stroke-width="5"/>
+<rect x="260" y="590" width="150" height="70" fill="{{ochre}}" fill-opacity="0.25" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="490" y="450" width="150" height="210" fill="{{ochre}}" fill-opacity="0.45" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="720" y="430" width="150" height="230" fill="{{ochre}}" fill-opacity="0.6" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="950" y="390" width="150" height="270" fill="{{ochre}}" fill-opacity="0.75" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="1180" y="230" width="150" height="430" fill="{{ochre}}" stroke="{{ink}}" stroke-width="3"/>
+<polyline points="335,590 565,450 795,430 1025,390 1255,230" fill="none" stroke="{{ink}}" stroke-width="3" stroke-dasharray="10 8"/>
+<circle cx="335" cy="590" r="10" fill="{{ink}}"/>
+<circle cx="565" cy="450" r="10" fill="{{ink}}"/>
+<circle cx="795" cy="430" r="10" fill="{{ink}}"/>
+<circle cx="1025" cy="390" r="10" fill="{{ink}}"/>
+<circle cx="1255" cy="230" r="12" fill="{{ink}}"/>
+<rect width="1600" height="900" fill="{{ink}}" fill-opacity="0.03" filter="url(#grain)"/>
+</svg>
