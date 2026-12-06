@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Grab Scarlet modular skills, data verification gate, and Grab Bench drift check</title>
+  <desc>A compact moss core connected to four skill cards feeds a central verification gate and a tall moss merge column on the right, while one misaligned dashed block sits below.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="80" y="80" width="1440" height="740" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="140" y="180" width="160" height="440" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6,6"/>
+  <circle cx="440" cy="400" r="46" fill="{{moss}}" fill-opacity="0.24" stroke="{{moss}}" stroke-width="3"/>
+  <circle cx="440" cy="400" r="14" fill="{{moss}}"/>
+  <line x1="486" y1="365" x2="620" y2="230" stroke="{{moss}}" stroke-width="2.5"/>
+  <line x1="486" y1="388" x2="620" y2="345" stroke="{{moss}}" stroke-width="2.5"/>
+  <line x1="486" y1="412" x2="620" y2="460" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="486" y1="435" x2="620" y2="575" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="620" y="190" width="180" height="80" fill="{{moss}}" fill-opacity="0.18" stroke="{{moss}}" stroke-width="2.5"/>
+  <rect x="620" y="305" width="180" height="80" fill="{{moss}}" fill-opacity="0.18" stroke="{{moss}}" stroke-width="2.5"/>
+  <rect x="620" y="420" width="180" height="80" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="620" y="535" width="180" height="80" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="800" y1="230" x2="960" y2="390" stroke="{{moss}}" stroke-width="2.5"/>
+  <line x1="800" y1="345" x2="960" y2="395" stroke="{{moss}}" stroke-width="2.5"/>
+  <line x1="800" y1="460" x2="960" y2="405" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="800" y1="575" x2="960" y2="415" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="960" y="250" width="56" height="300" fill="{{paper}}" stroke="{{ink}}" stroke-width="2.5"/>
+  <rect x="970" y="320" width="36" height="160" fill="{{moss}}" stroke="{{ink}}" stroke-width="1.5"/>
+  <line x1="1016" y1="400" x2="1170" y2="400" stroke="{{moss}}" stroke-width="4"/>
+  <rect x="1170" y="180" width="230" height="440" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="1170" y="268" width="230" height="352" fill="{{moss}}" fill-opacity="0.22" stroke="{{moss}}" stroke-width="3"/>
+  <rect x="960" y="660" width="320" height="85" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8,6"/>
+  <line x1="990" y1="702" x2="1140" y2="702" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1175" y1="684" x2="1250" y2="684" stroke="{{moss}}" stroke-width="3"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
