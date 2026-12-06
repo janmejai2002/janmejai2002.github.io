@@ -1,5 +1,45 @@
 [
   {
+    "headline": "57% of Firms Hit Confidently Wrong AI Answers, Driving Silent Churn",
+    "date": "2026-12-06",
+    "category": "Product Management",
+    "summary": "VentureBeat's survey of 101 companies shows 57% have seen an AI agent deliver a confidently wrong answer, which often triggers silent week-one user abandonment without bug reports. To prevent churn across its 400-company, $2.3 billion portfolio, VC firm Draper Associates wired 15,000 contacts into Claude via MCP with a server-enforced citation contract and read-only default.",
+    "angle": "A PM panel will ask why average retrieval accuracy is invisible to executive users and how a server-enforced citation contract prevents silent week-one churn. You should also explain why read-only defaults and explicit write previews build more enterprise trust than raw model upgrades.",
+    "source": "https://venturebeat.com/orchestration/one-confidently-wrong-answer-can-drive-employees-away-from-ai-heres-how-a-vc-firm-built-its-claude-integration-around-that-risk"
+  },
+  {
+    "headline": "India's Top 50 Brands Grow 10% to Rs 12.67T as Blinkit Enters List",
+    "date": "2026-12-06",
+    "category": "Marketing",
+    "summary": "Interbrand's Best Indian Brands 2026 table grew 10% to Rs 12,674.99 billion, with eight brands—led by TCS at Rs 1,361.44 billion and Jio jumping 27% to Rs 763.47 billion—now valued above Rs 500 billion. Automotive brand value jumped 32% and Fashion led sector growth at 40%, while nine new entrants including Indigo, Blinkit (No. 42), and Tata Nexon joined the top 50.",
+    "angle": "An IIM marketing panel will ask how quick-commerce brand Blinkit broke into the Top 50 at No. 42 alongside legacy conglomerates like TCS and Reliance. Expect follow-ups on why sub-brands like Nexon and Pulsar entered the table independently of their corporate parents.",
+    "source": "https://www.medianews4u.com/indias-top-50-brands-grow-10-to-rs-12674-99-billion-with-eight-now-above-rs-500-billion-report/"
+  },
+  {
+    "headline": "Indian CFOs Recalibrate Capex as RBI Rate Hike Meets 6.1% Inflation",
+    "date": "2026-12-06",
+    "category": "Consulting",
+    "summary": "Indian CFOs at Raymond Lifestyle, DTDC, and Gulf Oil Lubricants expect the RBI's 50 bps repo rate hike to 6% to raise working-capital costs and curb discretionary spending even as FY27 GDP guidance rises to 7.5%. With October retail inflation at 6.1% pushing up fuel and logistics expenses, finance leaders are deferring non-essential projects while protecting automation and route-optimisation investments.",
+    "angle": "A consulting panel will ask how you advise a discretionary consumer or logistics client to triage capex when borrowing costs rise 50 bps under supply-led inflation. Be ready to separate high-payback working-capital and automation projects from deferrable capacity expansion.",
+    "source": "https://cfo.economictimes.indiatimes.com/amp/news/policy/rbis-50-bps-rate-hike-may-hit-consumer-demand-prompt-companies-to-recalibrate-capex-cfos-say/136468702"
+  },
+  {
+    "headline": "RBI Lets Banks Issue General-Purpose Bonds as Credit Beats Deposits",
+    "date": "2026-12-06",
+    "category": "Finance",
+    "summary": "The RBI permitted banks to issue general-purpose bonds in the domestic market alongside infrastructure and affordable-housing bonds, giving lenders a flexible funding tool as credit growth hits 19.3% against 16.4% deposit growth. Separately, bankers noted the 50 bps repo rate hike to 6.00% automatically reprices EBLR-linked bank loans upward, while NBFCs like Tata Capital face higher funding costs.",
+    "angle": "An IIM finance panel will ask how general-purpose domestic bonds change a bank's Asset-Liability Management (ALM) and net interest margin compared with short-term certificates of deposit. Be ready to explain why banks with EBLR-linked assets reprice faster than NBFCs carrying fixed-rate liabilities.",
+    "source": "https://bfsi.economictimes.indiatimes.com/amp/articles/bankers-welcome-rbis-general-purpose-bond-move-to-widen-funding-avenues/136473754"
+  },
+  {
+    "headline": "TVS Motor Invests $50M to Double Indonesia Capacity to 500,000 Units",
+    "date": "2026-12-06",
+    "category": "Operations",
+    "summary": "TVS Motor is investing more than $50 million to double its Indonesian manufacturing capacity to 500,000 two-wheelers this year to supply ASEAN, African, and Latin American export markets. The plant employs over 950 workers, has built over one million units to date, and sources over 45% local content from more than 60 Indonesian suppliers.",
+    "angle": "An IIM or XLRI operations panel will ask why an Indian two-wheeler OEM expands capacity in Indonesia (500,000 units, 45%+ local content) instead of exporting all volume from Indian plants. Expect questions on regional FTA rules of origin, supplier localisation, and currency hedging across African and Latin American markets.",
+    "source": "https://www.businesswire.com/news/home/20261204901366/en/TVS-Motor-Doubles-Indonesia-Manufacturing-Capacity-Through-%2450-Million-Investment-to-Boost-Global-Exports"
+  },
+  {
     "headline": "Alibaba's Qwen4-35B-A3B Runs on 24GB Laptops at $0.55 Per Task",
     "date": "2026-12-05",
     "category": "Product Management",
