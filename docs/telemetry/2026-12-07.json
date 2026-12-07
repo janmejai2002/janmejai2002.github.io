@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T17:45:23.991Z",
+  "sources": {
+    "bing": {
+      "present": false,
+      "properties": [],
+      "window": null,
+      "impressions": 0,
+      "clicks": 0,
+      "ctr": 0,
+      "distinctQueries": 0,
+      "distinctPages": 0
+    },
+    "gsc": {
+      "present": true,
+      "properties": [
+        "sc-domain:janmejai.in"
+      ],
+      "window": "2026-09-08 .. 2026-12-07",
+      "impressions": 40,
+      "clicks": 0,
+      "ctr": 0,
+      "distinctQueries": 25,
+      "distinctPages": 0
+    }
+  },
+  "totals": {
+    "impressions": 40,
+    "clicks": 0,
+    "ctr": 0,
+    "distinctQueries": 25,
+    "distinctPages": 0
+  }
+}
