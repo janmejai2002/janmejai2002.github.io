@@ -1,5 +1,45 @@
 [
   {
+    "headline": "DP World Secures 174 Acres at Dadri for Rail-Linked Logistics Park",
+    "date": "2026-12-07",
+    "category": "Operations",
+    "summary": "DP World received a 90-year allotment from GNIDA for a 174-acre rail-linked multi-modal logistics park at Dadri where the Eastern and Western Dedicated Freight Corridors converge, connecting to Noida International Airport and double-stack container trains. The hub expands an Indian network that already handles roughly a quarter of EXIM container traffic across five ports (6 million TEUs, rising to 8.19 million TEUs with Tuna-Tekra), eight rail terminals, and over 5 million sq ft of warehousing.",
+    "angle": "An IIM or XLRI operations panel will ask how co-locating double-stack rail handling, customs clearance, and warehousing at the Dadri DFC junction cuts dwell time and inland haulage cost per TEU. Expect follow-ups on how port-to-inland vertical integration strengthens DP World's moat against Adani Ports.",
+    "source": "https://supplychain.economictimes.indiatimes.com/news/logistics-and-transport/dp-world-secures-dadri-land-for-rail-linked-logistics-park/136478224"
+  },
+  {
+    "headline": "FM Nudges India Inc on Wage Growth as Fiscal Deficit Hits 56.3%",
+    "date": "2026-12-07",
+    "category": "Consulting",
+    "summary": "Finance Minister Nirmala Sitharaman urged Indian corporates to translate balance-sheet gains from the 2019 corporate tax cut into private capex and wage growth, while holding FY27's fiscal deficit target at 4.5% of GDP (revised from 4.3% under the new FY23 GDP base) after reaching 56.3% in April-October. She noted FPIs turned net buyers of $17.84 billion in November despite net 2026 outflows of $5.43 billion, and said supply measures alongside the RBI's 50 bps rate hike will tame inflation.",
+    "angle": "A consulting panel will ask why corporate India used tax-cut windfalls to deleverage and earn passive interest instead of expanding capacity and wages, and what policy signals trigger a broad private capex cycle. Expect follow-ups on how the FY23 nominal GDP base revision shifts the fiscal deficit ratio from 4.3% to 4.5%.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/do-not-see-inflation-as-a-worry-govt-rbi-working-to-address-it-fm-nirmala-sitharaman/136496349"
+  },
+  {
+    "headline": "Marico's Saffola Oats Bets on 6-Part Instagram Micro Drama Series",
+    "date": "2026-12-07",
+    "category": "Marketing",
+    "summary": "Marico's Saffola Masala Oats launched Kuch Light Sa, a six-episode Instagram micro drama series built around everyday family meal moments. The campaign positions the oats across breakfast, evening snacks, and light dinners using custom toppings to expand consumption occasions beyond morning porridge.",
+    "angle": "An IIM marketing panel will ask how an established FMCG brand measures incremental occasion expansion (evening snacks vs breakfast) from a six-part Instagram micro drama compared with standard TV reach. Expect follow-ups on whether episodic storytelling lowers customer acquisition cost for legacy packaged-food brands.",
+    "source": "https://www.medianews4u.com/maricos-saffola-masala-oats-taps-micro-drama-trend-with-kuch-light-sa-instagram-series/"
+  },
+  {
+    "headline": "Self-Editing AI Agents Cut Reward Hacking to 32% but Need New Audits",
+    "date": "2026-12-07",
+    "category": "Product Management",
+    "summary": "Recent papers including AIDE2, MASS, and Trinity show AI agents rewriting their own harnesses and workflows cut reward hacking from 55% to 32% across an eight-day run and beat single-agent training that used 40% more tokens. Because harness gains transfer across base models, product teams face evaluator drift and must replace one-time model checkpoints with orthogonal verifiers and trajectory-based risk logs.",
+    "angle": "A PM panel will ask where proprietary moats sit when self-editing agent harnesses transfer across underlying LLMs. You should explain why an orthogonal verifier from a separate model family is necessary to prevent evaluator drift and reward hacking in production.",
+    "source": "https://venturebeat.com/orchestration/when-ai-agents-rewrite-their-own-workflows-a-one-time-safety-review-is-no-longer-enough"
+  },
+  {
+    "headline": "Seven Indian Firms Launch IPOs This Week to Raise Nearly Rs 6,000 Cr",
+    "date": "2026-12-07",
+    "category": "Finance",
+    "summary": "Seven companies—led by InCred Holdings at Rs 1,494 crore (Rs 123-130 band) and Veritas Finance at Rs 1,184 crore (Rs 333-351 band)—open IPOs between December 7 and 10 to raise nearly Rs 6,000 crore, taking 2026's listing count past 112. Fresh issue proceeds for InCred (Rs 750 crore), Veritas (Rs 900 crore), and Fibe (Rs 750 crore) will shore up NBFC Tier-I capital, while Milestone Gears and Lalbaba Engineering fund debt cuts and plant expansion.",
+    "angle": "An IIM finance panel will ask why NBFCs like InCred, Veritas, and Fibe are tapping equity markets via large fresh issues just days after the RBI hiked the repo rate 50 bps to 6%. Be ready to compare price-to-book multiples and OFS versus fresh-issue mixes across lenders and precision manufacturers.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/seven-ipos-to-hit-primary-market-next-week-to-raise-rs-6000-cr/136496271"
+  },
+  {
     "headline": "57% of Firms Hit Confidently Wrong AI Answers, Driving Silent Churn",
     "date": "2026-12-06",
     "category": "Product Management",
