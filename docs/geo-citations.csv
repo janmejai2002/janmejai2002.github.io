@@ -37,3 +37,34 @@ date,prompt_id,engine,mode,cited_domain,cited_url,citation_rank,matches_tldr,not
 2026-12-01,p29,gemini-search,grounded,,,,,no grounding chunks returned
 2026-12-01,p30,gemini-search,grounded,,,,,"top domain: arxiv.org (2/15); also: assets.kpmg.com, www.legal500.com, kpmg.com"
 2026-12-01,p31,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-07,p01,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-07,p02,gemini-search,grounded,,,,,"top domain: mlq.ai (1/11); also: medium.com, docs.vllm.ai, forkast.news"
+2026-12-07,p03,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/speculative-decoding-agent-tool-calling/,3,true,janmejai.in
+2026-12-07,p04,gemini-search,grounded,,,,,"top domain: www.gmicloud.ai (2/10); also: openreview.net, github.com, packet.ai"
+2026-12-07,p05,gemini-search,grounded,,,,,"top domain: news.ycombinator.com (2/4); also: aider.chat, deepwiki.com"
+2026-12-07,p06,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-07,p07,gemini-search,grounded,,,,,"top domain: www.forbes.com (2/13); also: www.cio.com, www.softwareseni.com, bricks-bytes.com"
+2026-12-07,p08,gemini-search,grounded,,,,,"top domain: www.reddit.com (3/13); also: openrouter.ai, xinference.co, packet.ai"
+2026-12-07,p09,gemini-search,grounded,,,,,"top domain: slatehq.com (1/12); also: neilpatel.com, www.conductor.com, reunionmarketing.com"
+2026-12-07,p10,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-07,p11,gemini-search,grounded,,,,,"top domain: www.youtube.com (2/11); also: 0xhagen.medium.com, medium.com, kaamfu.ai"
+2026-12-07,p12,gemini-search,grounded,,,,,"top domain: dev.to (2/15); also: www.uber.com, www.getwren.ai, medium.com"
+2026-12-07,p13,gemini-search,grounded,,,,,"top domain: airbnb.tech (2/7); also: linkalab.it, medium.com, m.youtube.com"
+2026-12-07,p14,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/shopify-sidekick-task-experts-autopsy/,5,true,janmejai.in
+2026-12-07,p15,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/duolingo-max-gpt4-autopsy/,8,true,janmejai.in
+2026-12-07,p16,gemini-search,grounded,,,,,"top domain: www.youtube.com (3/15); also: medium.com, www.anthropic.com, resources.anthropic.com"
+2026-12-07,p17,gemini-search,grounded,,,,,"top domain: www.ratel.sh (2/12); also: proceedings.iclr.cc, arxiv.org, decagon.ai"
+2026-12-07,p18,gemini-search,grounded,,,,,"top domain: www.augmentcode.com (3/24); also: www.splunk.com, arxiv.org, www.reddit.com"
+2026-12-07,p19,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/agent-memory-memgpt-kv-cache-memoryarena/,4,true,janmejai.in
+2026-12-07,p20,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/reiner-pope-blackwell-roofline-fast-mode/,1,true,janmejai.in
+2026-12-07,p21,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-07,p22,gemini-search,grounded,,,,,"top domain: medium.com (2/19); also: dev.to, www.salesforce.com, harshitdawar.medium.com"
+2026-12-07,p23,gemini-search,grounded,,,,,"top domain: www.premai.io (2/16); also: www.splunk.com, www.impressico.com, fast.io"
+2026-12-07,p24,gemini-search,grounded,,,,,"top domain: openai.com (2/12); also: www.mintlify.com, jdmeier.com, www.presidio.com"
+2026-12-07,p25,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-07,p26,gemini-search,grounded,,,,,"top domain: www.nber.org (2/26); also: arxiv.org, www.ai-first.company, htek.dev"
+2026-12-07,p27,gemini-search,grounded,,,,,"top domain: ailayoffs.org (9/28); also: www.bankingnewsai.com, www.customerexperiencedive.com, www.youtube.com"
+2026-12-07,p28,gemini-search,grounded,,,,,"top domain: www.moring.ai (2/10); also: ballet.dev, www.gartner.com, www.forbes.com"
+2026-12-07,p29,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-07,p30,gemini-search,grounded,,,,,"top domain: www.khaitanco.com (1/9); also: a5cyber.com, assets.kpmg.com, cy5.io"
+2026-12-07,p31,gemini-search,grounded,,,,,no grounding chunks returned
