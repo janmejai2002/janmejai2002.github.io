@@ -1,0 +1,35 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Stateless Agentic Git Compute and Multi-Model Routing</title>
+  <desc>Minimal geometric diagram of incoming commit bars passing through a vermilion hanko security and Fusion routing gate into three stateless workers anchored to blob storage.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="180" y="210" width="280" height="54" fill="{{ink}}"/>
+  <rect x="180" y="294" width="280" height="54" fill="{{ink}}"/>
+  <rect x="180" y="378" width="280" height="54" fill="{{ink}}"/>
+  <rect x="180" y="462" width="280" height="54" fill="{{ink}}"/>
+  <line x1="460" y1="237" x2="640" y2="363" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="460" y1="321" x2="640" y2="363" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="460" y1="405" x2="640" y2="363" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="460" y1="489" x2="640" y2="363" stroke="{{ink}}" stroke-width="2.5"/>
+  <rect x="640" y="293" width="140" height="140" fill="{{hanko}}"/>
+  <line x1="780" y1="363" x2="960" y2="230" stroke="{{ink}}" stroke-width="3"/>
+  <line x1="780" y1="363" x2="960" y2="363" stroke="{{ink}}" stroke-width="3"/>
+  <line x1="780" y1="363" x2="960" y2="496" stroke="{{border}}" stroke-width="3" stroke-dasharray="10 8"/>
+  <rect x="960" y="180" width="420" height="100" fill="none" stroke="{{ink}}" stroke-width="3.5"/>
+  <rect x="990" y="205" width="220" height="50" fill="{{ink}}"/>
+  <rect x="960" y="313" width="420" height="100" fill="none" stroke="{{ink}}" stroke-width="3.5"/>
+  <rect x="990" y="338" width="220" height="50" fill="{{hanko}}"/>
+  <rect x="960" y="446" width="420" height="100" fill="none" stroke="{{border}}" stroke-width="3" stroke-dasharray="12 8"/>
+  <rect x="990" y="471" width="220" height="50" fill="none" stroke="{{border}}" stroke-width="2.5"/>
+  <line x1="1170" y1="280" x2="1170" y2="313" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="1170" y1="413" x2="1170" y2="446" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="1170" y1="546" x2="1170" y2="640" stroke="{{ink}}" stroke-width="3"/>
+  <rect x="180" y="640" width="1200" height="90" fill="{{ink}}"/>
+  <rect x="1290" y="662" width="46" height="46" fill="{{hanko}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
