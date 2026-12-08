@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Accenture Fires Americas CEO for Cause, Taps Sharma for $36.6B Unit",
+    "date": "2026-12-08",
+    "category": "Consulting",
+    "summary": "Accenture dismissed Americas CEO John Walsh for cause on December 7 over an undisclosed personal relationship with an employee, stripping his severance and unvested equity after a 40-year tenure. The $74.18 billion consultancy appointed Chief Strategy and Reinvention Services Officer Manish Sharma—a 31-year veteran—to lead the $36.55 billion Americas unit while keeping his global role.",
+    "angle": "A consulting panel will ask how a $74.18B partnership protects client trust and board governance when enforcing zero-tolerance ethics policies at the C-suite level. Expect follow-ups on why Accenture handed the $36.55B Americas P&L back to its Reinvention Services chief to accelerate AI-led deal conversion.",
+    "source": "https://www.staffingindustry.com/news/global-daily-news/accenture-fires-americas-ceo-after-discovering-undisclosed-relationship"
+  },
+  {
+    "headline": "DoorDash Adds Instinct AI Ordering Despite 500-of-320M Agent Usage",
+    "date": "2026-12-08",
+    "category": "Product Management",
+    "summary": "DoorDash partnered with AI agent startup Instinct to let users text grocery lists, recipe screenshots, or party invites for automated delivery ordering, alongside expanding drone deliveries with Alphabet's Wing. Still, consumer agent demand remains tiny—Uber's CFO disclosed only 500 of 320 million Q3 trips and orders used an agent—just as DoorDash disclosed a breach affecting over 273 million users via AI-assisted attackers.",
+    "angle": "A PM panel will ask why delivery marketplaces invest in third-party AI agent integrations when Uber saw just 500 agent orders out of 320 million trips, and how off-app ordering threatens high-margin in-app ad revenue. You should also address the security trade-offs of delegating customer PII to autonomous tools.",
+    "source": "https://techcrunch.com/2026/12/07/instinct-and-doordash-team-up-for-agent-led-deliveries/"
+  },
+  {
+    "headline": "Early 2027 Lunar New Year Compresses Q1 Supply Chains by 11 Days",
+    "date": "2026-12-08",
+    "category": "Operations",
+    "summary": "Lunar New Year falls on February 6, 2027—11 days earlier than 2026's February 17—creating a six-to-eight-week factory and blank-sailing disruption across China, Taiwan, and Vietnam, with major Asian transshipment hubs prone to 14-to-21-day delays. Logistics providers Geodis and Seko advise shippers to book vessel space four to five weeks ahead instead of three to four, and hold 30% to 40% extra Q1 seasonal stock.",
+    "angle": "An IIM or XLRI operations panel will ask how a retailer balances holding 30-40% extra safety stock (tying up working capital) against air-freight contingency costs when ocean carriers announce blank sailings. Expect questions on ABC SKU triage to ship high-stockout-cost items first.",
+    "source": "https://www.supplychaindive.com/news/earlier-lunar-new-year-could-squeeze-supply-chains-in-q1/876095/"
+  },
+  {
+    "headline": "Sensex Jumps 681 Points to 84,478 as Investors Rotate Into Indian IT",
+    "date": "2026-12-08",
+    "category": "Finance",
+    "summary": "The Sensex climbed 681.19 points (0.81%) to 84,478.13 and the Nifty rose 222.30 points (0.87%) to 25,921.20 on December 7 as the Nifty IT index jumped over 4%, led by Tech Mahindra (+5.48%), HCL Tech (+4.97%), and TCS (+4.48%). While Brent crude rose 1.13% to $92.67 and FIIs sold Rs 456.31 crore on Friday, investors rotated into Indian IT services after the Nasdaq fell 2.37% on global AI valuation concerns.",
+    "angle": "An IIM finance panel will ask why Indian IT exporters rallied over 4% right after a 2.37% Nasdaq sell-off and a 50 bps RBI rate hike. Be ready to explain how global capital rotation out of crowded AI hardware trades and softer US jobs data ahead of the December 9 Fed decision lift IT multiples.",
+    "source": "https://bfsi.economictimes.indiatimes.com/amp/articles/markets-rally-for-2nd-day-on-buying-in-it-stocks-sensex-jumps-681-points/136526568"
+  },
+  {
+    "headline": "WPP Media: India Ad Market to Grow 11.1% to $22.9 Billion in 2026",
+    "date": "2026-12-08",
+    "category": "Marketing",
+    "summary": "WPP Media's 2026 forecast projects India's advertising market will grow 11.1% to $22.9 billion, outpacing China (6.9%), Japan (9.4%), and Australia (9.8%) as global ad growth rises to 11%. Commerce and retail media reached $201.3 billion globally (up 11.9%), surpassing total TV ($174.7 billion), while consumers are 4.4 times more likely to buy when assisted by an AI agent.",
+    "angle": "An IIM marketing panel will ask how brands allocate spend across a K-shaped ad market where affluent households pay to avoid ads while lower-income users fund free tiers with attention. Expect follow-ups on why retail media ($201.3B) overtook global TV and how AI agents lift purchase odds 4.4x.",
+    "source": "https://www.medianews4u.com/india-ad-market-to-grow-by-11-1-in-2026-to-22-9-billion-dollars-wpp-media/"
+  },
+  {
     "headline": "DP World Secures 174 Acres at Dadri for Rail-Linked Logistics Park",
     "date": "2026-12-07",
     "category": "Operations",
