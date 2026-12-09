@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Carnelian forecasts 16%–18% annual India equity returns",
+    "date": "2026-12-09",
+    "category": "Finance",
+    "summary": "Carnelian Asset Management, which manages Rs 230 billion ($2.48 billion), projects 16% to 18% annual Indian equity returns over the next three to five years after record $16.69 billion foreign inflows lifted the Nifty by 13.4% in November. Fund manager Manoj Bahety expects mid- and small-caps to beat the Nifty by 200 to 300 basis points and says the RBI's 50-bp rate hike will hit real estate and autos without stalling private capex.",
+    "angle": "With the Nifty trading around 20x earnings and the RBI hiking rates by 50 bps, how do you justify a 16% to 18% return forecast without assuming multiple expansion? Expect follow-ups on why foreign capital flowed into Indian financials despite rate headwinds.",
+    "source": "https://bfsi.economictimes.indiatimes.com/amp/articles/india-equities-could-return-16-18-over-next-three-to-five-years-carnelian-says/136551083"
+  },
+  {
+    "headline": "EY sees Rs 5.6 lakh crore cash unlock in India Inc working capital",
+    "date": "2026-12-09",
+    "category": "Consulting",
+    "summary": "An EY India study of 760 listed companies from FY22 to FY26 found net working capital grew 60% to Rs 15.7 lakh crore while revenue rose 46%, lengthening median cash conversion from 73 to 78 days and dropping ROCE from 16% to 14%. Narrowing the execution gap with top-quartile peers across receivables, inventory, and payables could unlock Rs 5.6 lakh crore in internal liquidity.",
+    "angle": "If a manufacturing client's revenue grows 46% while ROCE slips from 16% to 14%, how do you diagnose whether the bottleneck sits in receivable days, inventory buffers, or supplier terms? Panelists will push you on why only 43% of surveyed CFOs maintain aligned working capital KPIs despite 83% calling it a board priority.",
+    "source": "https://www.ey.com/en_in/insights/strategy-transactions/turning-growth-into-cash-india-incs-inr-5-point-6-lakh-crore-opportunity"
+  },
+  {
+    "headline": "Meta cuts AI agent task costs in half with Muse Ember 1.1",
+    "date": "2026-12-09",
+    "category": "Product Management",
+    "summary": "Meta released Muse Ember 1.1 at $0.07 input and $0.35 output per million tokens, cutting estimated per-task cost to $0.077 from $0.136 on Ember 1.0 while removing its 3x surcharge above 200,000 tokens. The proprietary model scores 40.8 on the Artificial Analysis Intelligence Index v5.0.2 and is free through December 15 before flat 1M-context billing begins.",
+    "angle": "When designing an enterprise AI agent, how do you route subagent calls between a $0.077-per-task proprietary API like Muse Ember 1.1 and self-hosted open-weight models like Qwen4-35B-A3B? Be ready to discuss latency SLAs, data residency constraints, and vendor lock-in.",
+    "source": "https://venturebeat.com/technology/meta-launches-updated-small-proprietary-model-muse-ember-1-1-cutting-per-task-costs-in-half"
+  },
+  {
+    "headline": "Swiggy Instamart to exit 10 Tier II and III cities",
+    "date": "2026-12-09",
+    "category": "Operations",
+    "summary": "Swiggy's quick commerce arm Instamart plans to shut operations in around 10 Tier II and III cities to reassess demand and unit viability. The pullback follows a Q2 FY27 expansion in which Instamart added 69 dark stores across higher-potential markets.",
+    "angle": "What dark-store utilization, average order value, and drop-density thresholds make a 10-minute delivery model unviable in Tier II and III cities? Panelists will test how you decide between shutting down a city hub and consolidating into fewer dark stores with longer delivery windows.",
+    "source": "https://brandequity.economictimes.indiatimes.com/news/business-of-brands/instamart-to-scale-back-operations-in-10-cities-amid-quick-commerce-reset/136561416"
+  },
+  {
+    "headline": "TAM Media and Sensori.Ai pair ad data with neuroscience",
+    "date": "2026-12-09",
+    "category": "Marketing",
+    "summary": "TAM Media Research and Sensori.Ai signed an MoU to combine over 25 years of Indian advertising and audience data with algorithmic neuroscience for CPG and media clients. The partners will run client pilots connecting ad spend and TV content exposure to nonconscious consumer responses.",
+    "angle": "How would you measure incremental ROI on a neuromarketing pilot for a mass-market FMCG brand when standard reach and GRP metrics already dictate media buying? Panelists may also probe data privacy boundaries and whether nonconscious ad testing scales across Tier II and III Indian audiences.",
+    "source": "https://www.medianews4u.com/tam-media-research-and-sensori-ai-partner-to-decode-consumer-desire-and-strengthen-brand-communication/"
+  },
+  {
     "headline": "Accenture Fires Americas CEO for Cause, Taps Sharma for $36.6B Unit",
     "date": "2026-12-08",
     "category": "Consulting",
