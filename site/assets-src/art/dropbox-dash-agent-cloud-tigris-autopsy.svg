@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Dropbox Dash Funnel and Probabilistic Chain</title>
+  <desc>Dense enterprise index layers funnel through a narrow moss feature-store gate into an isolated agent workspace, where a misaligned chain link ripples off-axis and a dashed arc loops back for rollback.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="110" y="100" width="1380" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <path d="M180,220H460M180,260H460M180,300H460M180,340H460M180,380H460M180,420H460M180,460H460M180,500H460M180,540H460M180,580H460M180,620H460M180,660H460" stroke="{{border}}" stroke-width="1.5"/>
+  <path d="M220,220V660M300,220V660M380,220V660" stroke="{{border}}" stroke-width="1"/>
+  <path d="M460,220L610,410M460,380L610,435M460,500L610,465M460,660L610,490" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="610" y="390" width="32" height="120" fill="{{moss}}" opacity="0.9"/>
+  <line x1="642" y1="450" x2="770" y2="450" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="770" y="310" width="260" height="280" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="790" y="330" width="220" height="240" fill="none" stroke="{{border}}" stroke-width="1" stroke-dasharray="6,6"/>
+  <circle cx="900" cy="450" r="36" fill="none" stroke="{{moss}}" stroke-width="2.5"/>
+  <circle cx="900" cy="450" r="6" fill="{{moss}}"/>
+  <line x1="1030" y1="450" x2="1110" y2="450" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="1110" cy="450" r="8" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1118" y1="450" x2="1185" y2="450" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="1193" cy="450" r="8" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1201" y1="450" x2="1272" y2="450" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="1280" cy="450" r="8" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1287" y1="454" x2="1365" y2="518" stroke="{{moss}}" stroke-width="2.5"/>
+  <circle cx="1372" cy="524" r="10" fill="{{moss}}"/>
+  <line x1="1382" y1="524" x2="1435" y2="524" stroke="{{moss}}" stroke-width="2" stroke-dasharray="5,5"/>
+  <path d="M900,310C900,190 420,170 300,220" fill="none" stroke="{{ink}}" stroke-width="1.5" stroke-dasharray="8,8"/>
+  <circle cx="300" cy="220" r="5" fill="{{ink}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.055"/>
+</svg>
