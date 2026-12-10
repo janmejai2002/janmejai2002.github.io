@@ -1,5 +1,45 @@
 [
   {
+    "headline": "84% of staffing executives raise tech and automation spend",
+    "date": "2026-12-10",
+    "category": "Consulting",
+    "summary": "A Staffing Industry Analysts survey of 316 complete and 466 partial executive responses found a net 84% of staffing leaders plan to increase technology and automation spending over the next year, up from 71% in 2025. Training and upskilling ranked second at 61% (up from 52%), ahead of internal headcount expansion at 38% and M&A at 25%.",
+    "angle": "Why are staffing firms increasing internal headcount plans (38%) alongside a surge in automation spending (84%) and training budgets (61%)? If you were advising a mid-sized IT staffing firm, where would you deploy AI first to protect gross margins without hurting recruiter-client relationships?",
+    "source": "https://www.staffingindustry.com/news/global-daily-news/staffing-execs-bet-big-on-tech-in-2026"
+  },
+  {
+    "headline": "AI suggests new brands in 71% of Indian shopping journeys",
+    "date": "2026-12-10",
+    "category": "Marketing",
+    "summary": "A CII-BCG report found that one-third of urban online shoppers in India use AI for most purchases—1.7 times the global rate—and AI recommends a previously unconsidered brand in 71% of those journeys. While 43% of shoppers trust AI tools compared with 17% who trust retail staff, only 22% of Indian marketing leaders currently let AI run autonomously despite potential 3x ROI gains.",
+    "angle": "When an AI assistant replaces both the search box and retail salesperson for 71% of brand discovery, how should an Indian D2C brand shift spending between performance ads and structured product data? Panelists will also test how you measure incremental ROI before letting AI manage paid ad budgets autonomously.",
+    "source": "https://www.medianews4u.com/ai-recommends-new-brands-in-71-of-ai-assisted-shopping-journeys-in-india-cii-bcg-report/"
+  },
+  {
+    "headline": "Google rolls out Gemini Agent and Minis across Workspace",
+    "date": "2026-12-10",
+    "category": "Product Management",
+    "summary": "Google launched a phased global rollout of its Gemini Agent inside Workspace Business plans ($7 to $22 per user monthly), adding support for Anthropic Claude 5.5 models today and OpenAI models next week under one admin console. The update introduces personal and corporate-identity team \"minis\" alongside a Knowledge Catalog that Google says cuts token usage by up to 75% and raises accuracy nearly 4x.",
+    "angle": "Why did Google bundle Gemini Agent natively into Workspace Business plans and support rival Anthropic and OpenAI models instead of charging a separate per-seat add-on? Be ready to discuss how giving team minis their own corporate email and Drive identity changes enterprise permissioning and churn.",
+    "source": "https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees"
+  },
+  {
+    "headline": "RBI proposes mandatory loan rate range disclosures by banks",
+    "date": "2026-12-10",
+    "category": "Finance",
+    "summary": "The Reserve Bank of India proposed rules effective April 1, 2027 requiring commercial banks to publish minimum, maximum, and weighted average interest rates alongside maximum APR for retail and MSME loans on websites and digital lending apps. Banks must also specify the benchmark, reset frequency, and spread on floating-rate loans in sanction letters and report quarterly microfinance rates to self-regulatory organisations.",
+    "angle": "How does forcing banks to publish actual weighted average rates and maximum APRs alter pricing power in unsecured retail and MSME lending? Expect questions on why the RBI excluded Small Finance Banks, Payments Banks, and Regional Rural Banks from this draft mandate.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/rbi-asks-banks-to-disclose-minimum-maximum-average-interest-rates-on-loans/136564395"
+  },
+  {
+    "headline": "US import rule threatens Jan 5 customs broker bottleneck",
+    "date": "2026-12-10",
+    "category": "Operations",
+    "summary": "Trade groups including the U.S. Chamber of Commerce and National Retail Federation urged U.S. Customs and Border Protection to delay a January 5, 2027 rule requiring foreign importers of record to be CTPAT-validated or use a validated customs broker until at least July 31, 2027. Because 78% of active customs brokers lack CTPAT validation and non-Canadian foreign firms cannot obtain it directly, logistics providers warn of port delays, higher brokerage fees, and demurrage charges.",
+    "angle": "When a regulatory deadline leaves 78% of customs brokers ineligible to clear foreign importer shipments during post-holiday restocking, how would you redesign a cross-border importer-of-record structure? Panelists will probe the trade-offs between buffer inventory, air-freight contingencies, and higher brokerage fees.",
+    "source": "https://www.supplychaindive.com/news/cbps-looming-import-rule-change-sparks-concern-among-supply-chain-stakehol/876706/"
+  },
+  {
     "headline": "Carnelian forecasts 16%–18% annual India equity returns",
     "date": "2026-12-09",
     "category": "Finance",
