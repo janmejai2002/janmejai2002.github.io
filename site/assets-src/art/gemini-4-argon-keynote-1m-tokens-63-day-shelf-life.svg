@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Single-Step 1M Decode vs 63-Day Model Cutoff</title>
+  <desc>Geometric diagram contrasting a segmented lower multi-step path against a continuous upper hanko decode beam that breaks at a vertical cutoff line into an offset dashed redirect path.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="100" width="1360" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <path d="M220,160V740M420,160V740M620,160V740M820,160V740M1020,160V740M1220,160V740M1420,160V740M180,300H1420M180,450H1420M180,600H1420" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <path d="M180,740H1420M180,160V740" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <path d="M220,660H380V610H540V560H700V510H860V460H1020" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <circle cx="380" cy="660" r="4" fill="{{ink}}"/>
+  <circle cx="540" cy="610" r="4" fill="{{ink}}"/>
+  <circle cx="700" cy="560" r="4" fill="{{ink}}"/>
+  <circle cx="860" cy="510" r="4" fill="{{ink}}"/>
+  <rect x="220" y="268" width="880" height="24" fill="{{hanko}}" opacity="0.22"/>
+  <line x1="220" y1="280" x2="1100" y2="280" stroke="{{hanko}}" stroke-width="5"/>
+  <circle cx="220" cy="280" r="7" fill="{{hanko}}"/>
+  <circle cx="1100" cy="280" r="7" fill="{{hanko}}"/>
+  <line x1="1100" y1="140" x2="1100" y2="760" stroke="{{ink}}" stroke-width="2" stroke-dasharray="10,6"/>
+  <line x1="1100" y1="280" x2="1135" y2="340" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1135" y1="340" x2="1420" y2="340" stroke="{{border}}" stroke-width="3" stroke-dasharray="12,8"/>
+  <circle cx="1135" cy="340" r="6" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.055"/>
+</svg>
