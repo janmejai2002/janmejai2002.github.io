@@ -1,5 +1,45 @@
 [
   {
+    "headline": "70% of Indian CMOs lack ownership of growth goals: McKinsey",
+    "date": "2026-12-11",
+    "category": "Marketing",
+    "summary": "A McKinsey survey of 109 senior Indian marketing leaders found 70% face a gap between growth accountability and actual ownership of business levers. Although 41% of Asia-Pacific CMOs expect AI to exceed 25% of marketing budgets within three years, 91% of Indian leaders say AI remains stuck in small pilots.",
+    "angle": "If 70% of Indian CMOs are held accountable for growth without controlling pricing, product, or sales levers, how would you redesign marketing KPIs and cross-functional governance? Panelists will also ask why 91% of Indian teams struggle to move AI from pilot campaigns into core revenue operations.",
+    "source": "https://www.medianews4u.com/70-of-indian-marketing-leaders-face-growth-accountability-gap-mckinsey-report/"
+  },
+  {
+    "headline": "71% of Indian CEOs prioritize tech sovereignty in AI shift: Deloitte",
+    "date": "2026-12-11",
+    "category": "Consulting",
+    "summary": "Deloitte's CEO AI Leadership Report 2026 found 71% of Indian business leaders prioritize technology sovereignty and 66% place enterprise-wide AI among their top three priorities, versus 51% across APEC. While 35% are reallocating or freezing existing tech budgets to fund AI, 77% flag operating costs as a major hurdle and 86% stress maintaining human accountability.",
+    "angle": "When 77% of Indian CEOs worry about AI operating costs yet 71% demand technology sovereignty, how do you advise a client on which AI capabilities to build in-house versus buy from hyperscalers? Panelists will test how you structure governance so human accountability does not slow down workflow automation.",
+    "source": "https://www.medianews4u.com/71-of-indian-business-leaders-identify-technology-sovereignty-as-strategic-priority-deloitte/"
+  },
+  {
+    "headline": "India-US trade pact nears final stretch on relative tariff terms",
+    "date": "2026-12-11",
+    "category": "Operations",
+    "summary": "Commerce Minister Piyush Goyal said the India-US trade deal is in its final stages, arguing that tariff parity against rivals like Vietnam and Bangladesh matters more than headline rates of 17%, 25%, or 50%. New Delhi withheld duty concessions on sensitive farm goods such as rice and dairy while prioritizing US imports of coking coal, GPUs for $200 billion in data center investments, and $75–100 billion in Boeing aircraft orders for IndiGo.",
+    "angle": "Why does relative tariff parity against Vietnam and Bangladesh dictate export competitiveness more than the absolute US duty rate for Indian apparel and electronics supply chains? Panelists may also probe how securing US GPUs and Boeing planes reshapes India's domestic infrastructure and aviation capacity.",
+    "source": "https://supplychain.economictimes.indiatimes.com/news/policy-and-trade/india-us-trade-deal-nears-conclusion-as-talks-enter-final-stretch/136583055"
+  },
+  {
+    "headline": "RBI issues RAAI guidance and flags future AI rules for finance",
+    "date": "2026-12-11",
+    "category": "Finance",
+    "summary": "The Reserve Bank of India issued its voluntary RAAI Guidance 2026 for banks, NBFCs, and fintechs—built on the FREE-AI committee's 26 recommendations—while warning that formal regulations may follow as adoption grows. Lenders remain liable for third-party AI errors, must maintain non-AI customer service channels, and are urged to install kill-switch safeguards for autonomous systems.",
+    "angle": "How does holding a bank fully liable for third-party AI errors change vendor contracts, model risk management, and build-versus-buy decisions for Indian lenders? Expect follow-ups on the cost of maintaining parallel human service channels while scaling AI underwriting.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/rbi-issues-ai-framework-for-financial-sector-signals-possible-regulations-as-adoption-grows/136621807"
+  },
+  {
+    "headline": "Sunflower launches $4.2M-backed AI email app to replace inbox zero",
+    "date": "2026-12-11",
+    "category": "Product Management",
+    "summary": "Backed by $4.2 million in seed funding, Sunflower launched its Gmail client publicly after two years of development to replace traditional \"inbox zero\" workflows with a curated Home tab. The app processes data largely on-device—relying on a zero-training Google Cloud Gemini SLA for its Magic Reply assistant—without storing user emails or logs on its own servers.",
+    "angle": "How can a standalone consumer email client like Sunflower defend retention and monetize when Gmail's native AI Inbox already bundles similar prioritization for free? Be ready to evaluate the product trade-offs of on-device privacy versus cross-app agentic automation.",
+    "source": "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/"
+  },
+  {
     "headline": "84% of staffing executives raise tech and automation spend",
     "date": "2026-12-10",
     "category": "Consulting",
