@@ -61,10 +61,10 @@ async function buildCards(): Promise<PageCard[]> {
   const cards: PageCard[] = [
     {
       key: 'home',
-      label: 'Applied-AI journal',
-      title: 'Applied AI, written while it is still wrong.',
-      hook: `${plural(posts.length, 'piece')} on what benchmarks leave out and what breaks in production. The bowl is not finished.`,
-      meta: 'Five themes',
+      label: 'Janmejai Singh Minhas',
+      title: 'How real companies build and pay for AI.',
+      hook: `Teardowns with the numbers. ${plural(posts.length, 'piece')} on LLM cost, agents and MCP, and AI company autopsies.`,
+      meta: 'Three hubs',
       accent: 'hanko',
       visual: { kind: 'bowl', accents: bowlAccents },
       cast: { who: 'tsugi', mood: 'proud' },

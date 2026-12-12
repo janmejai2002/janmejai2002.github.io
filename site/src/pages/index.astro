@@ -10,6 +10,8 @@ import { CLAIMS as TRACKER_CLAIMS } from '../data/agent-tracker';
 import { plateEdge, EDGE_DEPTH } from '../lib/bowl';
 import { pickCrew, WHO, type Mood, type Who } from '../lib/crew';
 import { newestFirst } from '../lib/posts';
+import { TOPICS } from '../data/topics';
+import { HUBS, FEATURED, HERO_POOLS, HERO_PER_HUB, NEWSLETTER } from '../data/featured';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   newestFirst
@@ -34,79 +36,102 @@ const JAG = [
   [-0.5, 100],
 ];
 const seamOf = (x: number) => JAG.map(([dx, y]) => [+(x + dx).toFixed(2), y] as const);
-const HERO_CLAIM_IDS = [
-  'klarna-ai-customer-service-graded-honestly',
-  'the-95-percent-number',
-  'agent-memory-filesystem',
-  'ai-overviews-traffic-loss-measure-your-own',
-  'eu-ai-act-timeline-chatgpt-kratsios',
-] as const;
-
 const seamFor = (slug: string) => 36 + ([...slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % 12);
+const hubOf = Object.fromEntries(HUBS.map((h) => [h.id, h]));
 
-// A renamed or retired post drops out of the hero instead of failing the build:
-// publishing is automated, and one stale slug must never be able to block it.
-const live = HERO_CLAIM_IDS.flatMap((id) => {
-  const entry = TRACKER_CLAIMS.find((t) => t.id === id);
-  if (!entry) {
-    console.warn(`agent-tracker.ts: skipping missing claim ${id}`);
-    return [];
-  }
-  const post = posts.find((p) => slugOf(p) === entry.article);
-  if (!post) {
-    console.warn(`agent-tracker.ts: skipping missing post ${entry.article}`);
-    return [];
-  }
-  const c = {
-    slug: entry.article,
-    subject: entry.subject ?? entry.who,
-    claim: entry.teaserClaim ?? entry.claim,
-    mend: entry.mend ?? entry.evidence,
-    seam: entry.seam ?? seamFor(entry.article),
-  };
-  return [{ c, post }];
-});
-
-/* One article per track, picked at random on each visit (the inline script
-   after the cues). The page ships a small pool per track: its hand-written
-   claims from agent-tracker.ts, plus its newest posts, which use their Reader Question
-   as the line and their meta description as the finding. */
-const POOL_PER_TRACK = 4;
-const handSlugs = new Set(live.map(({ c }) => c.slug));
-const pool = TRACKS.flatMap((t) => [
-  ...live.filter(({ post }) => post.data.track === t.id).map(({ c, post }) => ({ ...c, kind: 'claim' as const, post })),
-  ...posts
-    .filter((p) => p.data.track === t.id && !handSlugs.has(slugOf(p)))
-    .slice(0, POOL_PER_TRACK)
-    .map((p) => ({
+/* The plate breaks named companies' claims, a pool per hub (data/featured.ts).
+   The pools are interleaved so the cue row mixes the hubs. A renamed or retired
+   claim or post drops out instead of failing the build: publishing is
+   automated, and one stale id must never be able to block it. */
+const SEAL: Record<string, string> = {
+  holds: 'Holds up',
+  partly: 'Partly true',
+  'walked back': 'Walked back',
+  unsupported: 'Unsupported',
+  'mechanism open': 'Unproven',
+};
+const longest = Math.max(...HUBS.map((h) => HERO_POOLS[h.id].length));
+const pool = Array.from({ length: longest }, (_, i) => HUBS.map((h) => [h, HERO_POOLS[h.id][i]] as const))
+  .flat()
+  .flatMap(([hub, id]) => {
+    if (!id) return [];
+    const entry = TRACKER_CLAIMS.find((t) => t.id === id);
+    if (!entry) {
+      console.warn(`featured.ts: skipping missing claim ${id}`);
+      return [];
+    }
+    const post = posts.find((p) => slugOf(p) === entry.article);
+    if (!post) {
+      console.warn(`featured.ts: skipping missing post ${entry.article}`);
+      return [];
+    }
+    return [{
+      slug: entry.article,
+      who: entry.who,
+      subject: entry.subject ?? entry.who,
+      claim: entry.teaserClaim ?? entry.claim,
+      mend: entry.mend ?? post.data.description,
+      seam: entry.seam ?? seamFor(entry.article),
+      seal: SEAL[entry.status] ?? 'Checked',
+      verdict: entry.verdict,
+      holds: entry.status === 'holds',
+      hub,
+    }];
+  });
+// Should every hand-picked claim go stale at once, the newest posts stand in.
+const heroPool = pool.length
+  ? pool
+  : posts.slice(0, 3).map((p) => ({
       slug: slugOf(p),
-      subject: t.label,
+      who: slugOf(p),
+      subject: trackOf[p.data.track].label,
       claim: p.data.question ?? p.data.title,
       mend: p.data.description,
       seam: seamFor(slugOf(p)),
-      kind: 'question' as const,
-      post: p,
-    })),
-]);
-if (!pool.length) throw new Error('index.astro: no published post for the hero');
-const claims = pool.map(({ post, ...c }) => {
+      seal: '',
+      verdict: '',
+      holds: false,
+      hub: HUBS[0],
+    }));
+if (!heroPool.length) throw new Error('index.astro: no published post for the hero');
+const claims = heroPool.map(({ hub, ...c }) => {
   const pts = seamOf(c.seam);
   const edge = pts.map(([x, y]) => `${x}% ${y}%`);
   const first = pts[0][0];
   const last = pts[pts.length - 1][0];
   return {
     ...c,
-    label: c.kind === 'claim' ? 'Claimed' : 'The question',
     long: c.claim.length > 60,
-    trackId: post.data.track,
+    hubId: hub.id,
+    hubShort: hub.short,
     href: `/blog/${c.slug}/`,
-    accent: trackOf[post.data.track].accent,
-    track: trackOf[post.data.track].label,
+    accent: hub.accent,
     line: pts.map(([x, y]) => `${x},${y}`).join(' '),
     left: `polygon(-4% -25%, ${first}% -25%, ${edge.join(', ')}, ${last}% 125%, -4% 125%)`,
     right: `polygon(104% -25%, ${first}% -25%, ${edge.join(', ')}, ${last}% 125%, 104% 125%)`,
   };
 });
+
+/* The editorial layer under the plate: one number per lead teardown, and the
+   three hubs. Same rule: a missing slug is skipped. */
+const postBySlug = new Map(posts.map((p) => [slugOf(p), p]));
+const featured = FEATURED.flatMap((f) => {
+  const post = postBySlug.get(f.slug);
+  if (!post) {
+    console.warn(`featured.ts: skipping missing post ${f.slug}`);
+    return [];
+  }
+  const hub = hubOf[f.hub];
+  const [before, after] = f.count === undefined ? [f.figure, ''] : f.figure.split(String(f.count));
+  return [{ ...f, post, hub, before, after }];
+});
+const hubs = HUBS.map((h) => {
+  const topic = TOPICS.find((t) => t.id === h.id);
+  const inHub = ((topic?.slugs ?? []) as readonly string[]).filter((s) => postBySlug.has(s));
+  const lead = (h.lead as readonly string[]).flatMap((s) => (postBySlug.has(s) ? [postBySlug.get(s)!] : []));
+  return { ...h, count: inHub.length, lead, href: topic ? `/topics/${h.id}/` : '/blog/' };
+});
+const letterAction = /^https:\/\/\S+$/.test(NEWSLETTER.action.trim()) ? NEWSLETTER.action.trim() : '';
 
 const INITIAL_ROWS = 8;
 
@@ -131,8 +156,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
 
 <Base
   card="home"
-  title="wAIbi-sabi — Applied AI, in practice"
-  description="wAIbi-sabi: an applied-AI journal. What benchmarks leave out, what breaks in production, and what the research says past the abstract."
+  title="Janmejai Singh Minhas — teardowns of how companies build and pay for AI"
+  description="Teardowns of how real companies build and pay for AI, with the numbers: LLM cost and inference economics, agents and MCP, and AI company autopsies."
   section="Applied AI"
   wide
   immersive
@@ -140,18 +165,31 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   <section class="plate" aria-labelledby="thesis" style={`clip-path:${edgeClip}`}>
     <div class="wrap plate__in">
       <header class="plate__id">
-        <h1 id="thesis">The models are never finished<span class="plate__caret" aria-hidden="true"></span></h1>
-        <p>
-          Writing about AI that shows its working: what the benchmarks leave out, what breaks
-          in production, and which parts do not hold up.
-        </p>
+        <h1 id="thesis">Teardowns of how real companies build and pay for AI<span class="plate__caret" aria-hidden="true"></span></h1>
+        <div class="plate__by">
+          <p>
+            <strong>With the numbers.</strong> What the launch post claimed, what the filings,
+            price sheets and benchmarks say, and what it cost.
+          </p>
+          <p class="plate__who">
+            By <a href="/about/">Janmejai Singh Minhas</a>, who built credit-risk models at
+            American Express and red-teams frontier models.
+          </p>
+        </div>
       </header>
 
       <div class="stage" data-stage>
         <div class="claims" data-claims>
           {claims.map((c, n) => (
-            <div class:list={['claim', c.long && 'claim--long', n === 0 && 'on', n === 0 && 'play']} data-claim={n} data-seam={c.seam} data-track={c.trackId}>
-              <span class="claim__k">{c.label}</span>
+            <div class:list={['claim', c.long && 'claim--long', n === 0 && 'on', n === 0 && 'play']} data-claim={n} data-seam={c.seam} data-track={c.hubId} data-who={c.who}>
+              <span class="claim__head">
+                <span class="claim__k">{c.subject} said</span>
+                {c.seal && (
+                  <span class:list={['claim__seal', c.holds && 'claim__seal--holds']} title={c.verdict}>
+                    <span class="sr">Verdict: </span>{c.seal}
+                  </span>
+                )}
+              </span>
               <span class="claim__said">
                 <span class="sr">{c.claim}</span>
                 <span class="claim__pc claim__pc--l" style={`clip-path:${c.left}`} aria-hidden="true">{c.claim}</span>
@@ -161,9 +199,9 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
                 </svg>
               </span>
               <span class="claim__mend">
-                <span class="claim__k claim__k--gold">What the article found</span>
+                <span class="claim__k claim__k--gold">What the numbers say</span>
                 <span class="claim__fix">{c.mend}</span>
-                <a class="claim__go" href={c.href}>Read the {c.track.toLowerCase()} piece <span aria-hidden="true">→</span></a>
+                <a class="claim__go" href={c.href} data-umami-event="home-plate-read" data-umami-event-slug={c.slug}>Read the teardown <span aria-hidden="true">→</span></a>
               </span>
             </div>
           ))}
@@ -175,8 +213,9 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
               type="button"
               class:list={['cue', n === 0 && 'cue--on']}
               data-cue={n}
-              data-track={c.trackId}
+              data-track={c.hubId}
               aria-pressed={n === 0 ? 'true' : 'false'}
+              aria-label={`${c.subject}, ${c.hubShort.toLowerCase()}`}
               style={`--accent:var(--${c.accent})`}
             >
               <span class="cue__dot" aria-hidden="true"></span>{c.subject}
@@ -193,17 +232,27 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
           </div>
           <button type="button" class="cue-pause" data-pause>Pause</button>
         </div>
-        {/* One claim per track, chosen at random on every visit. Inline and
-            synchronous, so it runs before first paint and before the page
-            script below reads the claims (it maps cues to claims by position). */}
-        <script is:inline>
+        {/* HERO_PER_HUB claims per hub, chosen at random on every visit, never
+            the same company twice. Inline and synchronous, so it runs before
+            first paint and before the page script below reads the claims (it
+            maps cues to claims by position). */}
+        <script is:inline define:vars={{ perHub: HERO_PER_HUB }}>
           (function () {
             var claims = [].slice.call(document.querySelectorAll('[data-claim]'));
             var cues = [].slice.call(document.querySelectorAll('[data-cue]'));
             var groups = {};
             claims.forEach(function (el, i) { (groups[el.dataset.track] = groups[el.dataset.track] || []).push(i); });
-            var keep = {};
-            Object.keys(groups).forEach(function (t) { var g = groups[t]; keep[g[Math.floor(Math.random() * g.length)]] = true; });
+            var keep = {}, seen = {};
+            Object.keys(groups).forEach(function (t) {
+              var g = groups[t].slice();
+              for (var i = g.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = g[i]; g[i] = g[j]; g[j] = x; }
+              var took = 0;
+              g.forEach(function (k) {
+                var who = claims[k].dataset.who.split(' ')[0];
+                if (took >= perHub || seen[who]) return;
+                keep[k] = true; seen[who] = true; took++;
+              });
+            });
             var n = 0;
             claims.forEach(function (el, i) {
               if (!keep[i]) { el.remove(); if (cues[i]) cues[i].remove(); return; }
@@ -241,6 +290,81 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     <CrewActor who="uso" moods={['idle', 'doubt', 'sideeye']} />
     <CrewActor who="fude" moods={['idle', 'scribble']} />
   </div>
+
+  {featured.length > 0 && (
+    <section class="ledger wrap" aria-labelledby="ledger-h">
+      <div class="sec-head">
+        <h2 id="ledger-h">Start with the numbers</h2>
+        <p>One figure from each of {featured.length} teardowns. Every one is sourced in the piece.</p>
+      </div>
+      <ol class="ledger__grid">
+        {featured.map((f, i) => (
+          <li class="tally" style={`--accent:var(--${f.hub.accent});--i:${i}`} data-tally>
+            <a href={`/blog/${f.slug}/`} data-umami-event="home-featured" data-umami-event-slug={f.slug}>
+              <span class="tally__co"><span class="tally__dot" aria-hidden="true"></span>{f.company}<span class="tally__hub">{f.hub.short}</span></span>
+              <span class="tally__fig">
+                {f.before}{f.count !== undefined && <span data-count={f.count}>{f.count}</span>}{f.after}
+                <svg class="tally__seam" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+                  <polyline points="0,13 18,9 31,15 47,7 63,12 78,6 100,10" vector-effect="non-scaling-stroke" />
+                </svg>
+              </span>
+              <span class="tally__says">{f.says}</span>
+              <span class="tally__title">{f.post.data.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  <section class="hubs" aria-labelledby="hubs-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="hubs-h">Three subjects, followed closely</h2>
+        <p>Most of what gets published here lands in one of these. Each hub starts with the pieces worth reading first.</p>
+      </div>
+      <div class="hubs__row">
+        {hubs.map((h) => (
+          <article class="hub" style={`--accent:var(--${h.accent});--tint:var(--wash-${h.accent})`}>
+            <span class="hub__n" aria-hidden="true">{h.n}</span>
+            <h3 class="hub__label"><a href={h.href} data-umami-event="home-hub" data-umami-event-hub={h.id}>{h.label}</a></h3>
+            <p class="hub__q">{h.question}</p>
+            <ol class="hub__lead">
+              {h.lead.map((p) => (
+                <li><a href={`/blog/${slugOf(p)}/`} data-umami-event="home-hub-lead" data-umami-event-slug={slugOf(p)}>{p.data.title}</a></li>
+              ))}
+            </ol>
+            <a class="hub__go" href={h.href} aria-hidden="true" tabindex="-1">{h.count ? `All ${h.count} pieces` : 'Open the hub'} <span>→</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="letter wrap" aria-labelledby="letter-h">
+    <span class="letter__mark" aria-hidden="true"></span>
+    <div class="letter__text">
+      <h2 id="letter-h">One teardown a week, by email</h2>
+      <p>{NEWSLETTER.promise} No roundups, no filler.</p>
+    </div>
+    {letterAction ? (
+      <form class="letter__form" action={letterAction} method="post" target="_blank" data-umami-event="home-newsletter">
+        <label for="letter-email">Email address</label>
+        <div class="letter__row">
+          <input id="letter-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
+          <button type="submit" class="more">Subscribe</button>
+        </div>
+      </form>
+    ) : (
+      <div class="letter__form letter__form--soon">
+        <p>The list opens this month. Until then, every piece goes out by RSS and on LinkedIn.</p>
+        <div class="letter__row">
+          <a class="more" href="/rss.xml" data-umami-event="home-follow" data-umami-event-via="rss">Follow by RSS</a>
+          <a class="linkish" href="https://linkedin.com/in/janmejai" rel="me noopener" data-umami-event="home-follow" data-umami-event-via="linkedin">Follow on LinkedIn →</a>
+        </div>
+      </div>
+    )}
+  </section>
 
   <section class="reader wrap" aria-labelledby="reader-h" id="writing">
     <a class="again" data-again hidden href="/">
@@ -337,55 +461,52 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
 
   <section class="working" aria-labelledby="working-h">
     <div class="wrap working__in">
-      <div class="working__text">
-        <h2 id="working-h">You should know how this gets made.</h2>
-        <p>
-          Scheduled routines find the topics, research them, draft them and draw the art. A
-          person decides which of those parts get to reach you.
+      <div class="author">
+        <span class="author__k">Who writes this</span>
+        <h2 id="working-h">Janmejai Singh Minhas</h2>
+        <p class="author__lede">
+          I build machine learning systems that have to work outside a notebook, and I break
+          other people's.
         </p>
-        <a class="linkish" href="/blog/how-this-blog-builds-itself/">How this blog builds itself →</a>
-      </div>
-
-      <div class="flow" role="img" aria-label="Topics are found, researched and drafted by routines. Technical and Business pieces then wait for a human sign-off. Talks, Case Studies and Basics publish on their own.">
-        <ol class="flow__steps" aria-hidden="true">
-          <li>Found</li>
-          <li>Researched</li>
-          <li>Drafted</li>
-        </ol>
-        <div class="flow__lanes" aria-hidden="true">
-          <div class="lane lane--human">
-            <span class="lane__seal">Human<br />sign-off</span>
-            <span class="lane__who">Technical, Business</span>
-            <span class="lane__end">Published</span>
-          </div>
-          <div class="lane">
-            <span class="lane__who">Talks, Case Studies, Basics</span>
-            <span class="lane__end">Published</span>
-          </div>
+        <p>
+          Medical imaging, credit risk models at American Express, and red-teaming frontier
+          models, where I rank #352 on Gray Swan. This site is where I take apart how companies
+          build and pay for AI, one set of numbers at a time.
+        </p>
+        <div class="author__links">
+          <a class="more" href="/about/">More about me</a>
+          <a class="linkish" href="https://linkedin.com/in/janmejai" rel="me noopener">LinkedIn</a>
+          <a class="linkish" href="https://github.com/janmejai2002" rel="me noopener">GitHub</a>
         </div>
       </div>
 
-      <div class="author">
-        <h3>Janmejai Singh Minhas</h3>
+      <div class="working__text">
+        <h3>How this gets made</h3>
         <p>
-          I build machine learning systems that have to work outside a notebook, and I break
-          other people's. Medical imaging, credit risk models at American Express, and
-          red-teaming frontier models, where I rank #352 on Gray Swan.
+          Scheduled routines find the topics, research them, draft them and draw the art. Every
+          draft has to pass the same automated gates before it publishes, and one that fails
+          goes back for repair.
         </p>
-        <a class="linkish" href="/about/">More about me →</a>
+        <div class="flow" role="img" aria-label="Topics are found, researched and drafted by routines, then checked by automated gates before they publish. A draft that fails the gates goes back for repair.">
+          <ol class="flow__steps" aria-hidden="true">
+            <li>Found</li>
+            <li>Researched</li>
+            <li>Drafted</li>
+            <li>Gated</li>
+            <li>Published</li>
+          </ol>
+        </div>
+        <a class="linkish" href="/blog/how-this-blog-builds-itself/">How this blog builds itself →</a>
       </div>
     </div>
   </section>
 
   <section class="wrap bschool">
-    <div>
-      <h2>BSchool News Archive</h2>
-      <p>
-        A daily business-news digest for Indian B-school placement prep. Each story comes with
-        the angle an interviewer is likely to push on.
-      </p>
-    </div>
-    <a href="/news/" class="bschool__go">Browse the archive <span aria-hidden="true">→</span></a>
+    <p>
+      <strong>Also here:</strong> a daily business-news digest for Indian B-school placement prep,
+      with the angle an interviewer is likely to push on.
+    </p>
+    <a href="/news/" class="linkish">BSchool News Archive →</a>
   </section>
 </Base>
 
@@ -402,6 +523,40 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   );
   const skipArt = reduced || saveData || window.innerWidth < 768;
   const touch = matchMedia('(hover: none)').matches;
+
+  /* ---------- the ledger: each number counts up and its seam draws in once ---------- */
+  const tallies = [...document.querySelectorAll<HTMLElement>('[data-tally]')];
+  if (!reduced && 'IntersectionObserver' in window && tallies.length) {
+    const countUp = (el: HTMLElement) => {
+      const to = Number(el.dataset.count);
+      if (!Number.isFinite(to) || to < 2) return;
+      const t0 = performance.now();
+      const dur = 900 + Math.min(to, 900) * 0.4;
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur);
+        el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    // The observer's first report says what is already on screen without forcing
+    // a layout at startup; those stay as they are, and only the rest wait to draw.
+    const started = new WeakSet<Element>();
+    const seen = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const el = e.target as HTMLElement;
+        const first = !started.has(el);
+        started.add(el);
+        if (first && e.isIntersecting) { seen.unobserve(el); continue; }
+        if (first) { el.classList.add('wait'); continue; }
+        if (!e.isIntersecting) continue;
+        seen.unobserve(el);
+        el.classList.add('in');
+        el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+      }
+    }, { rootMargin: '0px 0px -12% 0px' });
+    for (const t of tallies) seen.observe(t);
+  }
 
   /* ---------- the cracked claim ---------- */
   const stage = document.querySelector<HTMLElement>('[data-stage]');
@@ -1388,6 +1543,29 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     margin: 0; font-size: 1rem; line-height: 1.6; color: var(--tldr-dim); text-wrap: pretty;
   }
 
+  .plate__id p strong { color: var(--tldr-ink); font-weight: 700; }
+  .plate__id .plate__who { margin-top: .6rem; font-size: .9375rem; }
+  .plate__who a { color: var(--tldr-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--ochre); }
+  .plate__who a:hover { color: var(--ochre); }
+  .plate__who a:focus-visible { outline-color: var(--ochre); outline-offset: 3px; }
+
+  /* The verdict lands like a seal once the claim has been mended. */
+  .claim__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-height: 2.25rem; }
+  .claim__head .claim__k { min-width: 0; }
+  .claim__seal {
+    flex: none; display: inline-flex; align-items: center; padding: .3rem .7rem .32rem;
+    font-size: .9375rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2;
+    color: color-mix(in srgb, var(--hanko) 70%, var(--tldr-ink));
+    border: 2px solid var(--hanko); border-radius: 7px 7px 7px 2px; transform-origin: 100% 50%;
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tldr-bg) 60%, transparent), inset 0 0 0 3px color-mix(in srgb, var(--hanko) 50%, transparent);
+    transform: rotate(-4deg);
+  }
+  .claim__seal--holds { color: color-mix(in srgb, var(--moss) 65%, var(--tldr-ink)); border-color: var(--moss); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--tldr-bg) 60%, transparent), inset 0 0 0 3px color-mix(in srgb, var(--moss) 50%, transparent); }
+  .claim.play .claim__seal { animation: seal-in .5s cubic-bezier(.2, 1.5, .4, 1) 2.05s backwards; }
+  .plate.gl .claim.play .claim__seal { animation-delay: 2.45s; }
+  .claim.held .claim__seal { animation: none; opacity: var(--mend, 0); }
+  @keyframes seal-in { from { opacity: 0; transform: rotate(-4deg) scale(1.9); } 60% { opacity: 1; } }
+
   /* ---------- the claim ---------- */
   .stage { padding-top: clamp(1.75rem, 3.5vw, 2.75rem); }
   /* All five share one grid cell, so swapping never moves the page. */
@@ -1575,49 +1753,140 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     border: 0; border-radius: 999px; min-height: 2.75rem; padding: 0 1.4rem; margin-top: 1.5rem; cursor: pointer;
   }
 
-  /* ---------- how it gets made ---------- */
+  /* ---------- section heads below the plate ---------- */
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: .75rem 4rem; align-items: end; }
+  .sec-head h2 { margin: 0; font-size: clamp(1.875rem, 3.6vw, 3rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; }
+  .sec-head p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
+
+  /* ---------- the ledger: one number per lead teardown ---------- */
+  .ledger { padding-top: clamp(4.5rem, 8vw, 7rem); }
+  .ledger__grid {
+    list-style: none; margin: clamp(2rem, 3.5vw, 3rem) 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem);
+  }
+  .tally { border-top: 1px solid var(--border); }
+  .tally a {
+    display: flex; flex-direction: column; height: 100%; padding: 1.35rem 0 2.25rem;
+    color: inherit; text-decoration: none;
+  }
+  .tally__co { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; font-weight: 700; }
+  .tally__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .tally__hub { margin-left: auto; font-weight: 600; color: var(--ink-faint); }
+  .tally__fig {
+    position: relative; display: block; width: max-content; max-width: 100%;
+    margin-top: 1rem; font-size: clamp(3rem, 5.6vw, 5rem); font-weight: 800;
+    letter-spacing: -.05em; line-height: .95; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .tally__seam {
+    position: absolute; left: -2%; right: -2%; bottom: -.32em; width: 104%; height: .32em; overflow: visible;
+  }
+  .tally__seam polyline {
+    fill: none; stroke: var(--ochre); stroke-width: 2; stroke-linejoin: miter;
+    stroke-dasharray: 140; stroke-dashoffset: 0;
+    transition: stroke-width var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease);
+  }
+  .tally__says { margin-top: 1.5rem; font-family: var(--serif); font-size: 1.1875rem; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+  .tally__title {
+    margin-top: auto; padding-top: 1rem; font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--ink-soft);
+  }
+  .tally a:hover .tally__title, .tally a:focus-visible .tally__title { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .tally a:hover .tally__seam polyline, .tally a:focus-visible .tally__seam polyline {
+    stroke-width: 3.25; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 70%, transparent));
+  }
+  .tally a:focus-visible { outline-offset: 6px; }
+  /* Drawn in when the row scrolls into view; the resting state is the finished seam. */
+  html.js .tally.wait .tally__seam polyline { stroke-dashoffset: 140; }
+  html.js .tally.in .tally__seam polyline { transition: stroke-dashoffset 1s var(--ease) calc(var(--i) % 3 * 120ms + 250ms); stroke-dashoffset: 0; }
+
+  /* ---------- the three hubs ---------- */
+  .hubs { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(3.5rem, 6vw, 5rem); background: var(--paper-2); border-block: 1px solid var(--border); }
+  .hubs__row { margin-top: clamp(2rem, 3.5vw, 3rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+  .hub {
+    position: relative; display: flex; flex-direction: column; padding: 1.5rem 1.5rem 1.35rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .hub::before {
+    content: ''; position: absolute; left: 1.5rem; right: 1.5rem; top: -1px; height: 2px;
+    background: var(--accent); transform: scaleX(.18); transform-origin: left;
+    transition: transform .5s var(--ease);
+  }
+  .hub:hover, .hub:focus-within { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: color-mix(in srgb, var(--tint) 100%, var(--card)); transform: translateY(-3px); }
+  .hub:hover::before, .hub:focus-within::before { transform: scaleX(1); }
+  .hub__n {
+    font-size: clamp(3rem, 5vw, 4.25rem); font-weight: 800; letter-spacing: -.05em; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px var(--accent);
+  }
+  .hub__label { margin: 1rem 0 0; font-size: 1.375rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; text-wrap: balance; }
+  .hub__label a { color: inherit; text-decoration: none; }
+  .hub__label a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .hub__label a:focus-visible { outline: none; }
+  .hub:has(.hub__label a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .hub__q { margin: .6rem 0 0; font-family: var(--serif); font-size: 1.125rem; line-height: 1.45; color: var(--ink-soft); text-wrap: pretty; }
+  .hub__lead { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; }
+  .hub__lead li { border-top: 1px solid var(--border-soft); }
+  .hub__lead a {
+    position: relative; z-index: 1; display: block; padding: .7rem 0; min-height: 2.75rem; box-sizing: border-box;
+    font-size: .9375rem; font-weight: 600; line-height: 1.35; color: var(--ink); text-decoration: none;
+  }
+  .hub__lead a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .hub__go { margin-top: auto; padding-top: 1rem; font-size: .9375rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .hub__go span { display: inline-block; transition: transform var(--dur) var(--ease); }
+  .hub:hover .hub__go span { transform: translateX(4px); }
+
+  /* ---------- the newsletter ---------- */
+  .letter {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 28rem); gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+    margin-top: clamp(3rem, 5vw, 4rem); padding-block: 2rem; border-block: 1px solid var(--border);
+  }
+  .letter__mark { width: 12px; height: 12px; background: var(--ochre); transform: rotate(45deg); align-self: start; margin-top: .65rem; }
+  .letter h2 { margin: 0; font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+  .letter__text p { margin: .4rem 0 0; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
+  .letter__form label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .4rem; }
+  .letter__form p { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--ink-soft); }
+  .letter__row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; margin-top: .75rem; }
+  .letter__form label + .letter__row { margin-top: 0; }
+  .letter__row input {
+    flex: 1 1 12rem; min-height: 2.75rem; padding: 0 1rem; font: inherit; font-size: 1rem; color: var(--ink);
+    background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+  }
+  .letter__row input:focus-visible { outline: 2px solid var(--ochre); outline-offset: 2px; }
+  .letter .more { margin-top: 0; }
+  a.more { display: inline-flex; align-items: center; text-decoration: none; }
+
+  /* ---------- who writes this, and how it gets made ---------- */
   .working { margin-top: clamp(3.5rem, 6vw, 5.5rem); background: var(--paper-2); border-block: 1px solid var(--border); }
   .working__in {
-    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
-    gap: 2.5rem clamp(2rem, 4vw, 4rem); padding-block: clamp(2.5rem, 5vw, 4rem); align-items: start;
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 2.5rem clamp(2.5rem, 6vw, 6rem); padding-block: clamp(3rem, 6vw, 4.5rem); align-items: start;
   }
-  .working h2 { margin: 0; font-size: clamp(1.625rem, 2.6vw, 2.25rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.12; text-wrap: balance; }
-  .working p { margin: .85rem 0 1rem; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; }
-  .author h3 { margin: 0; font-size: 1.0625rem; font-weight: 800; letter-spacing: -.012em; }
-  .author p { font-size: .9375rem; margin-top: .5rem; }
+  .author__k { display: block; font-size: .9375rem; font-weight: 600; color: var(--ink-soft); }
+  .working h2 { margin: .35rem 0 0; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.02; text-wrap: balance; }
+  .working h3 { margin: 0; font-size: 1.125rem; font-weight: 800; letter-spacing: -.015em; }
+  .working p { margin: .85rem 0 1rem; font-size: 1rem; line-height: 1.6; color: var(--ink-soft); text-wrap: pretty; max-width: 40rem; }
+  .working .author__lede { margin-top: 1.1rem; font-family: var(--serif); font-size: clamp(1.25rem, 1.9vw, 1.5rem); line-height: 1.4; color: var(--ink); }
+  .author__links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.25rem; }
+  .author__links .more { margin-top: 0; }
+  .working__text { padding-top: .5rem; }
 
-  .flow { font-size: .9375rem; font-weight: 600; }
+  .flow { margin: 1.25rem 0 1.5rem; font-size: .875rem; font-weight: 600; }
   .flow__steps { list-style: none; margin: 0; padding: 0; display: flex; }
   .flow__steps li { flex: 1; position: relative; padding-top: 1.1rem; }
   .flow__steps li::before {
     content: ''; position: absolute; top: 3px; left: 0; width: 9px; height: 9px;
     transform: rotate(45deg); background: var(--ink);
   }
+  .flow__steps li:nth-child(4)::before { background: var(--ochre); }
   .flow__steps li::after { content: ''; position: absolute; top: 7px; left: 9px; right: 0; height: 1px; background: var(--ink-soft); }
-  .flow__lanes { margin-top: 1.1rem; display: grid; gap: .6rem; }
-  .lane {
-    display: flex; align-items: center; gap: .9rem; min-height: 3.75rem; padding: .5rem .9rem;
-    border: 1px solid var(--border); border-radius: 12px; background: var(--paper);
-  }
-  .lane__who { flex: 1; min-width: 0; line-height: 1.3; }
-  .lane__end { color: var(--ink-soft); white-space: nowrap; }
-  .lane__end::before { content: '→ '; }
-  .lane__seal {
-    flex: none; display: grid; place-items: center; width: 3.9rem; height: 3.9rem; margin-block: -.25rem;
-    font-size: .75rem; line-height: 1.1; font-weight: 800; text-align: center;
-    color: color-mix(in srgb, var(--hanko) 78%, var(--ink));
-    border: 2px solid var(--hanko); border-radius: 8px 8px 8px 2px; transform: rotate(-4deg);
-  }
+  .flow__steps li:last-child::after { display: none; }
 
-  /* ---------- bschool ---------- */
+  /* ---------- bschool, kept to one line ---------- */
   .bschool {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-    gap: 1.25rem 3rem; padding-block: clamp(2.5rem, 4vw, 3.5rem) 0;
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+    gap: .75rem 2rem; padding-block: 1.75rem 0;
   }
-  .bschool h2 { margin: 0; font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; }
-  .bschool p { margin: .4rem 0 0; max-width: 36rem; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
-  .bschool__go { font-size: .9375rem; font-weight: 700; text-decoration: none; color: var(--on-solid); background: var(--solid); padding: .75rem 1.3rem; border-radius: 999px; white-space: nowrap; }
-
+  .bschool p { margin: 0; max-width: 44rem; font-size: .9375rem; line-height: 1.55; color: var(--ink-soft); }
+  .bschool strong { color: var(--ink); }
 
   @media (max-width: 68rem) {
     .plate__id { grid-template-columns: 1fr; }
@@ -1628,6 +1897,15 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     .doors::-webkit-scrollbar { display: none; }
     .door { flex: 0 0 min(15.5rem, 66vw); scroll-snap-align: start; padding: .85rem .9rem; }
     .working__in { grid-template-columns: minmax(0, 1fr); }
+    .sec-head { grid-template-columns: minmax(0, 1fr); }
+    .ledger__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hubs__row { grid-template-columns: minmax(0, 1fr); }
+    .hub { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.25rem; }
+    .hub > :not(.hub__n) { grid-column: 2; }
+    .hub__n { grid-row: 1 / span 4; }
+    .hub__label { margin-top: .35rem; }
+    .letter { grid-template-columns: auto minmax(0, 1fr); }
+    .letter__form { grid-column: 2; }
   }
   @media (max-width: 60rem) {
     /* Under the list here, so the bowl never delays the first question. */
@@ -1637,13 +1915,29 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   @media (max-width: 40rem) {
     .cue-pause { margin-left: 0; }
     .seat { flex-basis: 100%; margin-left: 0; order: 9; --seat: 2.75rem; }
-    .lane { flex-wrap: wrap; }
-    .lane__end { flex-basis: 100%; }
+    /* One swipeable row on a phone, so six numbers do not cost six screens. */
+    .ledger__grid {
+      display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin-inline: calc(-1 * var(--gutter, 1rem)); padding-inline: var(--gutter, 1rem); scroll-padding-inline: var(--gutter, 1rem);
+    }
+    .ledger__grid::-webkit-scrollbar { display: none; }
+    .tally { flex: 0 0 min(19rem, 82%); scroll-snap-align: start; }
+    .tally a { padding-bottom: 1.5rem; }
+    .tally__fig { font-size: 3.25rem; }
+    .hub { display: flex; }
+    .hub__n { font-size: 2.75rem; }
+    .letter { grid-template-columns: minmax(0, 1fr); }
+    .letter__mark { display: none; }
+    .letter__form { grid-column: auto; }
+    .flow__steps li { font-size: .8125rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .claim.play .claim__seam, .claim.play .claim__pc--l,
     .claim.play .claim__pc--r, .claim.play .claim__mend, .auto .cue--on .cue__bar { animation: none; }
     .door .ring, .door .arc, .door .stray { transition: none; }
+    .claim.play .claim__seal { animation: none; }
+    .hub, .hub::before, .hub__go span { transition: none; }
+    .hub:hover, .hub:focus-within { transform: none; }
   }
 </style>
