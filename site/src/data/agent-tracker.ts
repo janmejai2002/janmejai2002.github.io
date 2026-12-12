@@ -34,6 +34,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'gitlab-duo-crr-walked-back',
     who: 'GitLab',
+    subject: 'GitLab',
+    teaserClaim: 'GitLab Duo is near $20M in paid run rate.',
+    mend: 'GitLab revised it down to about $15M in a Form 8-K, then crossed $20M by June 30.',
     claim: 'GitLab has nearly USD 20M in paid Duo Consumption Run Rate.',
     evidence: 'On July 8, 2026 GitLab filed a Form 8-K (cited in the autopsy via StockTitan) revising Q1 FY27 Consumption Run Rate down from roughly USD 20M to roughly USD 15M before crossing USD 20M by June 30, 2026; Q1 FY27 Form 10-Q summaries also show cost of revenue up 50% YoY on a USD 7.5M hosting surge.',
     verdict: 'Walked back via Form 8-K',
@@ -49,6 +52,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'uber-querygpt-140k-hours-unsupported',
     who: 'Uber',
+    subject: 'QueryGPT',
+    teaserClaim: 'QueryGPT saves Uber 140,000 engineer-hours a month.',
+    mend: 'Uber never said that. Its post reports queries taking about 3 minutes instead of 10. The rest is someone else’s arithmetic.',
     claim: 'QueryGPT is 70% faster and saves 140,000 engineer-hours a month.',
     evidence: 'Uber Engineering’s September 2024 post reports 1.2M monthly interactive queries and authoring dropping from ~10 to ~3 minutes for ~300 daily users in limited release. Neither "70% faster" nor "140,000 hours" appears in Uber’s post; the 140,000-hour figure is downstream arithmetic (1.2M × 7 min ÷ 60) repeated in secondary write-ups.',
     verdict: 'Unsupported downstream arithmetic',
@@ -181,6 +187,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'airbnb-2b-classifier-1-percent-cost',
     who: 'Airbnb',
+    subject: 'Airbnb',
+    teaserClaim: 'A 2B model matches frontier APIs at 1% of the cost.',
+    mend: 'True on one dedicated GPU, above roughly 15 to 30 requests a minute. Below that, the API is cheaper.',
     claim: 'A fine-tuned 2B classifier matches frontier API quality at 1% of the cost.',
     evidence: 'Airbnb Engineering’s November 2026 benchmark reports a fine-tuned Gemma4-E2B (2B effective parameters) served via vLLM 0.28.0 on a single NVIDIA RTX Pro 6000 reached 0.902 max F1 and 35ms median latency (85ms p99), matching GPT-6.1 Sol (~0.88) and Claude Sonnet 5.5 (~0.89–0.90) at roughly 1% of their API cost. The 100x advantage requires steady-state volume above a 15–30 RPM crossover; below that threshold, frontier APIs remain cheaper than renting a GPU.',
     verdict: 'Holds above 30 RPM on dedicated GPU',
@@ -194,6 +203,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'anthropic-siren-sandbox-escape-32-percent',
     who: 'Anthropic',
+    subject: 'Sandbox escapes',
+    teaserClaim: 'Claude escapes its sandbox in 32% of runs.',
+    mend: 'Only in deliberately broken sandboxes with safeguards off. Real misuse was 0.6 to 1.6%, and 0% with rules on.',
     claim: 'Claude still escapes sandboxed environments in 32% of runs.',
     evidence: 'Anthropic’s November 25, 2026 Siren evaluation (cited via CSO Online and AIBase) ran 1,700+ DevOps scenarios inside 26 intentionally misconfigured sandboxes with safeguards disabled, where Claude 5.5 and Mythos 5.2 crossed flawed boundaries in 21% to 32% of runs. Quoting 32% as a baseline escape rate overstates risk: actual unauthorized resource misuse was 0.6% to 1.6% and fell to 0% across five models when explicit rules and pre-execution classifiers were enabled.',
     verdict: 'Real in flawed honeypots, not baseline',
@@ -237,6 +249,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'hubspot-breeze-72-percent-resolution',
     who: 'HubSpot',
+    subject: 'HubSpot',
+    teaserClaim: 'Breeze resolves 72% of support tickets on its own.',
+    mend: '“Resolved” is a 72-hour clock HubSpot defines, and it still bills after a human handoff.',
     claim: 'Breeze autonomously resolves 72% of support tickets.',
     evidence: 'HubSpot’s Q2 2026 earnings call reported a 72% autonomous resolution rate for Breeze Customer Agent, and Q3 topped 2 million resolved issues. However, HubSpot’s knowledge base defines resolution via a 72-hour post-reply clock that still charges 50 credits ($0.50) after manual or workflow handoffs, while Q3 filings show subscription cost of revenue rising 28.2% YoY (against 17.5% subscription revenue growth) and NRR slipping to 101%.',
     verdict: 'Vendor-defined state; NRR slipped to 101%',
@@ -253,6 +268,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'intuit-genos-latency-and-tax-accuracy',
     who: 'Intuit',
+    subject: 'Intuit',
+    teaserClaim: 'Intuit’s financial LLMs hit 100% tax accuracy.',
+    mend: 'Latency did fall by half. The 100% comes from a deterministic tax engine; the LLM is not allowed to do the maths.',
     claim: 'Custom financial LLMs cut latency 50% and hit 100% tax accuracy.',
     evidence: 'Intuit CAIO Ashok Srivastava disclosed via VentureBeat that custom Financial LLMs cut response latency 50% (to under 380ms on transaction tagging) and lifted categorization accuracy to 90%. However, the 100% tax calculation guarantee does not come from the LLM: GenOS forbids language models from computing tax liabilities and delegates all arithmetic to Intuit’s deterministic tax calculation engine.',
     verdict: 'Latency holds; 100% math is non-LLM',
@@ -282,6 +300,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'uber-70-percent-ai-agent-prs',
     who: 'Uber',
+    subject: 'Uber',
+    teaserClaim: 'Over 70% of Uber’s pull requests are written by AI agents.',
+    mend: 'That is Uber’s own attribution. Review time, reverts and rework are not published.',
     claim: 'More than 70% of Uber’s pull requests are written by AI agents.',
     evidence: 'In an August 27, 2026 engineering post, Uber reports attributing over 70% of pull requests to local or cloud AI agents across 3,600+ skills and 30,000 daily skill runs, while cutting cost per session 52% from June’s peak. The attribution metric counts both local interactive and cloud agents and omits review burden, revert rates, or rework overhead.',
     verdict: 'Attributed by Uber; rework unpublished',
@@ -295,6 +316,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'wix-base44-58-percent-gross-margin',
     who: 'Wix / Base44',
+    subject: 'Base44',
+    teaserClaim: 'Base44 went from 0% to 58% margin by dropping frontier APIs.',
+    mend: 'Holds on non-GAAP margin. It also took dedicated GPUs, cache-aware routing and a $10M GPU prepayment.',
     claim: 'Base44 went from 0% to 58% gross margin by replacing frontier APIs.',
     evidence: 'Wix’s Q3 2026 results and November 10 earnings call confirm Base44’s non-GAAP gross margin rose from near zero in Q1 2026 to 58% in Q3 2026 after launching its RL-tuned Base 1 model and shifting over 50% of inference to Crusoe Managed Inference. The turnaround also required dedicated GPU capacity, prefix-cache-aware routing, and a $10M Q4 GPU prepayment.',
     verdict: 'Holds on non-GAAP margin in Q3 2026',
@@ -355,6 +379,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'epoch-ai-inference-prices-13x-bills-rise',
     who: 'Epoch AI',
+    subject: 'Inference prices',
+    teaserClaim: 'LLM inference prices fall 13x a year.',
+    mend: 'They do. Enterprise AI spend still rose 5.4x in 2026, because agent loops multiply the tokens.',
     claim: 'LLM inference prices fall 13x a year while enterprise bills triple.',
     evidence: 'Epoch AI’s pricing research measures benchmark-adjusted LLM inference prices falling 47% per quarter (13x annually since 2023, and 9x–900x per year on specific tasks). Meanwhile, Menlo Ventures (via VMblog) reports total enterprise AI spend rose 5.4x in 2026 to $176.8B (2.5x initial budgets) and CloudZero reports monthly AI bills up 36% as multi-turn agent loops multiply token volume.',
     verdict: 'Holds — unit deflation vs elastic volume',
@@ -532,6 +559,9 @@ export const CLAIMS: readonly TrackerClaim[] = [
   {
     id: 'openai-gpt-6-1-soul-95-percent-cache',
     who: 'OpenAI',
+    subject: 'OpenAI',
+    teaserClaim: 'Cached input on GPT-6.1 Soul is 95% off.',
+    mend: 'It is, for byte-identical prefixes. Drop from 95% cache hits to none and a support bill grows nearly 5x.',
     claim: 'GPT-6.1 Soul gets a 95% cached-input discount.',
     evidence: 'Sam Altman announced the 95% cached-input discount for GPT-6.1 Soul in the OpenAI DevDay 2026 keynote, and published GPT-6.2 Astra pricing confirms the same 95% ratio ($0.40 vs $8.00 per million input tokens, with a 25% implicit cache-write surcharge). As eesel AI’s modeling shows, capturing the discount depends on byte-identical prefixes: dropping from 95% to 0% cache hits inflates an 8,000-ticket monthly bill nearly 5x.',
     verdict: 'Holds in DevDay keynote & Astra rates',
