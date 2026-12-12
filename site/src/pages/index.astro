@@ -253,13 +253,19 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
                 keep[k] = true; seen[who] = true; took++;
               });
             });
+            // Where the live plate will run, the first claim waits whole for it
+            // to break; the page script falls back to the CSS break if it never comes.
+            var conn = navigator.connection;
+            var pre = !!window.WebGL2RenderingContext && !(conn && conn.saveData) &&
+              !matchMedia('(prefers-reduced-motion: reduce)').matches;
             var n = 0;
             claims.forEach(function (el, i) {
               if (!keep[i]) { el.remove(); if (cues[i]) cues[i].remove(); return; }
               var first = n === 0;
               el.dataset.claim = String(n);
               el.classList.toggle('on', first);
-              el.classList.toggle('play', first);
+              el.classList.toggle('play', first && !pre);
+              el.classList.toggle('pre', first && pre);
               if (cues[i]) {
                 cues[i].dataset.cue = String(n);
                 cues[i].classList.toggle('cue--on', first);
@@ -521,7 +527,12 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   const saveData = Boolean(
     (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   );
-  const skipArt = reduced || saveData || window.innerWidth < 768;
+  // The plate runs everywhere it can. On a phone the bowl and the edge crew
+  // stay still, to keep the page light.
+  const skipArt = reduced || saveData;
+  // Read before anything rewrites the URL: `?gl=force` runs the plate on a CPU renderer.
+  const forceGl = new URLSearchParams(location.search).get('gl') === 'force';
+  const lite = window.innerWidth < 768;
   const touch = matchMedia('(hover: none)').matches;
 
   /* ---------- the ledger: each number counts up and its seam draws in once ---------- */
@@ -595,7 +606,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     current = n;
     claimEls.forEach((el, i) => {
       el.classList.toggle('on', i === n);
-      el.classList.remove('play', 'held');
+      el.classList.remove('play', 'held', 'pre');
     });
     cues.forEach((c, i) => {
       c.classList.toggle('cue--on', i === n);
@@ -639,6 +650,19 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   stage?.addEventListener('focusout', () => hold(false));
   if (reduced && pause) pause.hidden = true;
   syncAuto();
+
+  /** The first claim waits whole for the live plate. If the plate cannot run,
+   *  or has not started in time, the CSS break plays instead. */
+  const releasePre = () => {
+    const el = claimEls[current];
+    if (!el?.classList.contains('pre')) return;
+    el.classList.remove('pre');
+    void el.offsetWidth;
+    if (!reduced) el.classList.add('play');
+    plateEl?.setAttribute('data-gl', plateEl.dataset.gl || 'css');
+  };
+  if (skipArt) releasePre();
+  else window.setTimeout(releasePre, 4500);
 
   /* ---------- the question list ---------- */
   const rows = [...document.querySelectorAll<HTMLElement>('[data-q]')];
@@ -918,33 +942,32 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   /* ---------- deferred interactive art & crew (desktop only, after first paint) ---------- */
   const yieldMain = () => new Promise<void>((r) => window.setTimeout(r, 0));
 
+  /** A chunk that fails to load (a dropped connection, a deploy mid-visit) gets one more try. */
+  const load = <T,>(get: () => Promise<T>) => get().catch(() => new Promise<void>((r) => setTimeout(r, 900)).then(get));
+
   async function initArt() {
     if (skipArt) return;
+    // The plate first: it is the first thing on screen, and it compiles off the main thread.
+    const { createPlate } = await load(() => import('../scripts/kintsugi'));
+    const platePromise = plateEl ? createPlate({ plate: plateEl, claims: claimEls, reduced, force: forceGl }) : Promise.resolve(null);
     const [
-      { createPlate },
       { createCast },
       { createEdgeStage },
       { createDirector, fill, choose },
-      { createBowl },
-      { createBowlScenes },
       { linesFor, JOB },
     ] = await Promise.all([
-      import('../scripts/kintsugi'),
-      import('../lib/crew-actor'),
-      import('../scripts/edge-scenes'),
-      import('../lib/crew-director'),
-      import('../scripts/bowl'),
-      import('../scripts/bowl-scenes'),
-      import('../lib/crew-lines'),
+      load(() => import('../lib/crew-actor')),
+      load(() => import('../scripts/edge-scenes')),
+      load(() => import('../lib/crew-director')),
+      load(() => import('../lib/crew-lines')),
     ]);
-
-    await yieldMain();
 
     const seatEl = document.querySelector<HTMLElement>('[data-seat]');
     const hint = document.querySelector<HTMLElement>('[data-hint]');
 
     // Null without WebGL2, in which case the CSS crack below it stays in charge.
-    const plate = plateEl ? createPlate({ plate: plateEl, claims: claimEls, reduced }) : null;
+    const plate = await platePromise.catch(() => null);
+    if (!plate) releasePre();
     const cast = seatEl ? createCast(seatEl, { reduced }) : null;
     const director = createDirector({
       gapMs: 8000,
@@ -993,7 +1016,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     await yieldMain();
 
     /* ---------- scenes on the edge below the plate ---------- */
-    const edgeEl = document.querySelector<HTMLElement>('[data-edge-stage]');
+    const edgeEl = lite ? null : document.querySelector<HTMLElement>('[data-edge-stage]');
     const edgeCast = edgeEl ? createCast(edgeEl, { reduced }) : null;
     const edge = edgeEl && edgeCast
       ? createEdgeStage({
@@ -1044,6 +1067,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     let loop = 0;
     let lastTick = 0;
     let restTimer = 0;
+    const mendedHere = new Set<number>();
+    let rewarded = false;
     const STALL = 2400;
     const BREAK = 1250;
 
@@ -1071,6 +1096,14 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
         }
       }
       sit('tsugi', 'proud');
+      // A small reward for whoever mends every claim on the plate by hand.
+      if (byReader) {
+        mendedHere.add(current);
+        if (mendedHere.size === claimEls.length && !rewarded) {
+          rewarded = true;
+          window.setTimeout(() => plate?.triggerGoldLusterWave(), 500);
+        }
+      }
       const spoke = byReader && speak('mended-reader', 'tsugi');
       setHint(HINT.rest);
       restTimer = window.setTimeout(rest, spoke ? 4800 : 1800);
@@ -1216,24 +1249,40 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       let quiet = 0;
       const stir = () => {
         clearTimeout(quiet);
-        quiet = window.setTimeout(() => phase === 'whole' && scene(), 14000);
+        quiet = window.setTimeout(() => phase === 'whole' && scene(), 9000);
       };
       for (const ev of ['pointermove', 'pointerdown', 'scroll', 'keydown']) addEventListener(ev, stir, { passive: true });
       stir();
     }
 
+    /* The opening: once the headline font is in (so the texture matches the
+       words), Oops breaks the first claim on the live plate. A reader who has
+       already moved on to another claim, or the CSS fallback that already
+       played, gets a quiet settled plate instead. */
     const startPlate = () => {
-      claimEls.forEach((el, i) => {
-        el.classList.toggle('on', i === current);
-        el.classList.remove('play');
-      });
-      cues.forEach((c, i) => {
-        c.classList.toggle('cue--on', i === current);
-        c.setAttribute('aria-pressed', String(i === current));
-      });
-      plate?.settle(current);
+      if (!plate) return;
+      const el = claimEls[current];
+      if (!el?.classList.contains('pre')) {
+        plate.settle(current);
+        return;
+      }
+      el.classList.remove('pre');
+      void el.offsetWidth;
+      el.classList.add('play');
+      plate.strike(current);
+      if (seatEl && phase === 'whole') {
+        clearTimeout(restTimer);
+        sit('oops', 'swing');
+        cast?.get('oops')?.act('hit', 360);
+        window.setTimeout(() => phase === 'whole' && sit('oops', 'panic'), 420);
+        restTimer = window.setTimeout(() => phase === 'whole' && rest(), 2600);
+      }
     };
-    if (plate) document.fonts.load('800 80px Inter').then(startPlate, startPlate);
+    if (plate) {
+      const fontIn = document.fonts.load('800 80px Inter');
+      // A font that never arrives must not hold the plate back for long.
+      Promise.race([fontIn, new Promise((r) => setTimeout(r, 1500))]).then(startPlate, startPlate);
+    }
 
     await yieldMain();
 
@@ -1252,8 +1301,14 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       pvWho.hidden = false;
     };
 
+    const bowlMods = bowl && !lite
+      ? await Promise.all([load(() => import('../scripts/bowl')), load(() => import('../scripts/bowl-scenes'))]).catch(() => null)
+      : null;
+    const createBowl = bowlMods?.[0].createBowl;
+    const createBowlScenes = bowlMods?.[1].createBowlScenes;
+
     function setupBowl() {
-      if (!bowl) return null;
+      if (!bowl || !createBowl) return null;
       const api = createBowl({
         root: bowl,
         reduced,
@@ -1290,7 +1345,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     const talk = bowl?.querySelector<HTMLElement>('[data-bowl-talk]');
     const rimEl = bowl?.querySelector<HTMLElement>('[data-bowl-stage]');
     const rimCast = rimEl ? createCast(rimEl, { reduced, bubble: talk?.querySelector('[data-say]'), voice: talk }) : null;
-    const rim = bowlApi && rimCast
+    const rim = bowlApi && rimCast && createBowlScenes
       ? createBowlScenes({
           bowl: bowlApi,
           cast: rimCast,
@@ -1378,6 +1433,33 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
         g.addEventListener('pointerleave', () => g.classList.remove('on'));
       }
 
+      /* The bowl is not a picture. Left alone in view for a while, it offers
+         something: Kiki spins it and lifts out a piece the reader has not read.
+         A few times a visit at most, and never while someone is handling it. */
+      if (rim && !reduced) {
+        let offers = 0;
+        let idleTimer = 0;
+        let inView = false;
+        const OFFER_AFTER = 9000;
+        const offer = () => {
+          if (!inView || offers >= 3 || rim.busy || bowlApi.dragging || bowlApi.opened) return arm();
+          const slug = choosePiece();
+          if (!slug) return;
+          offers++;
+          void rim.pick(slug).then(arm);
+        };
+        const arm = () => {
+          clearTimeout(idleTimer);
+          if (inView && offers < 3) idleTimer = window.setTimeout(offer, OFFER_AFTER);
+        };
+        new IntersectionObserver((entries) => {
+          inView = entries[0].isIntersecting;
+          arm();
+        }, { threshold: 0.6 }).observe(bowl!);
+        for (const ev of ['pointerdown', 'wheel', 'keydown']) bowl!.addEventListener(ev, arm, { passive: true });
+        bowl!.addEventListener('pointermove', arm, { passive: true });
+      }
+
       const MILESTONES = [1, 3, 5, 10, 20, 35, 50, 75, 100];
       new IntersectionObserver(
         (entries, io) => {
@@ -1427,14 +1509,13 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   }
 
   if (!skipArt) {
-    const scheduleArt = () => {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(() => void initArt(), { timeout: 1200 });
-      } else {
-        window.setTimeout(() => void initArt(), 1200);
-      }
-    };
-    requestAnimationFrame(() => window.setTimeout(scheduleArt, 0));
+    const start = () =>
+      initArt().catch((err) => {
+        console.warn('homepage art did not start', err);
+        releasePre();
+      });
+    if ('requestIdleCallback' in window) window.requestIdleCallback(() => void start(), { timeout: 400 });
+    else window.setTimeout(() => void start(), 200);
   }
 </script>
 
@@ -1509,6 +1590,10 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   .seat .crew-line__who { color: var(--ochre); }
   .seat + .cue-pause { margin-left: 0; }
   html:not(.js) .seat { display: none; }
+
+  /* Waiting whole for the live plate to break it (at most a few seconds). */
+  .claim.pre .claim__pc { transform: none; }
+  .claim.pre .claim__seam, .claim.pre .claim__mend, .claim.pre .claim__seal { opacity: 0; }
 
   /* A held repair: the finding is written in as the gold goes in. */
   .claim.held .claim__mend { animation: none; opacity: 1; }

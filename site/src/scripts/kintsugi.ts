@@ -35,6 +35,8 @@ uniform float uResid;     // permanent slip after settling, 0..1
 uniform float uGold;      // radius the gold has reached
 uniform float uFade;      // text and seams in or out
 uniform vec2  uBand;      // the headline's lower and upper edge, in uv.y
+uniform float uHover;     // pointer over the plate, 0..1
+uniform vec2  uQuiet;     // the small print's lower and upper edge, in uv.y
 uniform sampler2D uText;
 uniform vec3  uBg, uInk, uAu, uMizu, uPlum;
 
@@ -107,12 +109,17 @@ void main(){
   vec2 q = vec2(log(r + HUB) * RADIAL, (atan(d.y, d.x) / TAU + .5) * WEDGES);
   q += vec2(wob * .55 + jag * .2, wob * .8 - jag * .24);
 
-  // A real break runs out of energy. Wider than tall, so it stays in the
-  // headline's band and leaves the small print above and below alone.
-  float rr = length(d * vec2(.62, 1.85));
-  float reach = smoothstep(1.02, .16, rr + jag * .16);
-  reach *= smoothstep(uBand.x - .075, uBand.x + .035, uv.y + jag * .07)
-         * smoothstep(uBand.y + .075, uBand.y - .035, uv.y + jag * .07);
+  // A real break runs out of energy, but a hard strike crosses the whole plate:
+  // a little wider than tall, strongest through the headline, and still alive
+  // where it reaches the plate's top and its broken edge.
+  float rr = length(d * vec2(.5, .82));
+  float reach = smoothstep(1.3, .12, rr + jag * .16);
+  float inBand = smoothstep(uBand.x - .1, uBand.x + .03, uv.y + jag * .07)
+               * smoothstep(uBand.y + .1, uBand.y - .03, uv.y + jag * .07);
+  reach *= .55 + .45 * inBand;
+  // Over the small print it thins to a hairline, so the words stay easy to read.
+  float inQuiet = smoothstep(uQuiet.x - .02, uQuiet.x + .03, uv.y) * smoothstep(uQuiet.y + .02, uQuiet.y - .03, uv.y);
+  reach *= 1. - .7 * inQuiet;
 
   vec2 id;
   vec3 v = voronoi(q, id);
@@ -175,7 +182,7 @@ void main(){
   float seam = smoothstep(w + aa, w - aa, edge) * crack;
 
   // Gold warms the glaze just beside the join.
-  col += uAu * exp(-edge / (w * 3. + .0022)) * .16 * crack * goldIn;
+  col += uAu * exp(-edge / (w * 3. + .0022)) * (.16 + .5 * exp(-dot(toL, toL) * 22.) * uHover) * crack * goldIn;
 
   // The bare crack is dark. Gold arrives later.
   vec3 gap = uBg * .16;
@@ -185,6 +192,9 @@ void main(){
   float molten = smoothstep(.2, 0., uGold - fr) * goldIn;
   vec3 gold = kinGold(uAu, t, seamTan, toL, fall);
   gold += kinMolten(uAu, fr * 62. + wVar * 5., uTime) * molten;
+  // Seams near the pointer come alive: the gold runs hot where a hand is over it.
+  float near = exp(-dot(toL, toL) * 22.) * uHover * goldIn;
+  gold += kinMolten(uAu, dot(p, seamTan) * 70. + wVar * 4., uTime * 1.6) * near * .9 + uAu * near * .35;
   col = mix(col, mix(gap, gold, goldIn), seam);
 
   // Plate edge sinks slightly, so the band reads as an object.
@@ -230,8 +240,8 @@ export function getSeamTrajectory(
   const aspect = box.width / Math.max(1, box.height);
   const points: SeamPoint[] = [];
   // The crack travels westward through the headline band.
-  // We bound maxSeamR so it stays within the plate and matches the shader's energy reach (length(d * vec2(.62, 1.85))).
-  const maxSeamR = Math.max(0.15, Math.min(uImpact.x - 0.06, aspect * 0.65, 1.35));
+  // We bound maxSeamR so it stays within the plate and matches the shader's energy reach (length(d * vec2(.5, .82))).
+  const maxSeamR = Math.max(0.15, Math.min(uImpact.x - 0.06, aspect * 0.8, 1.7));
 
   for (let i = 0; i <= count; i++) {
     const s = i / count;
@@ -244,9 +254,9 @@ export function getSeamTrajectory(
     const w3 = Math.cos(prog * 24.0 + uSeed * 3.1) * 0.05;
     const theta = Math.PI + (w1 + w2 + w3);
 
-    // Vertical displacement is compressed by 1.85 to match fragment shader's length(d * vec2(.62, 1.85))
+    // Vertical displacement is scaled to match the fragment shader's length(d * vec2(.5, .82))
     const rawPx = uImpact.x + r * Math.cos(theta);
-    const rawPy = uImpact.y + (r / 1.85) * Math.sin(theta);
+    const rawPy = uImpact.y + (r * (0.5 / 0.82)) * Math.sin(theta);
 
     const px = Math.max(0.04, Math.min(aspect - 0.04, rawPx));
     const py = Math.max(0.12, Math.min(0.88, rawPy));
@@ -305,29 +315,60 @@ interface Options {
   plate: HTMLElement;
   claims: HTMLElement[];
   reduced: boolean;
+  /** Run even on a CPU renderer (testing only). */
+  force?: boolean;
 }
 
-export function createPlate({ plate, claims, reduced }: Options): Plate | null {
+/** Wait for the GPU to finish compiling without blocking the main thread:
+ *  KHR_parallel_shader_compile where it exists, a few yields where it does not. */
+const linked = async (gl: WebGL2RenderingContext, prog: WebGLProgram) => {
+  const ext = gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null;
+  const frame = () => new Promise<void>((r) => setTimeout(r, 16));
+  if (ext) {
+    for (let i = 0; i < 300 && !gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR); i++) await frame();
+  } else {
+    await frame();
+  }
+  return gl.getProgramParameter(prog, gl.LINK_STATUS) as boolean;
+};
+
+export async function createPlate({ plate, claims, reduced, force = false }: Options): Promise<Plate | null> {
   const canvas = document.createElement('canvas');
   canvas.className = 'plate__gl';
   canvas.setAttribute('aria-hidden', 'true');
-  const gl = canvas.getContext('webgl2', { antialias: false, depth: false, alpha: false, powerPreference: 'high-performance' });
+  // A full-screen shader on a CPU renderer (no GPU, or a blocklisted one) costs
+  // whole seconds of main thread per break, so those machines get the CSS break.
+  // `?gl=force` overrides it for testing.
+  const gl = canvas.getContext('webgl2', {
+    antialias: false, depth: false, alpha: false, powerPreference: 'high-performance',
+    failIfMajorPerformanceCaveat: !force,
+  });
   if (!gl) return null;
+  if (!force) {
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) return null;
+  }
 
-  const compile = (type: number, src: string) => {
+  // Compile and link first, ask how it went afterwards: asking straight away
+  // makes the browser finish the whole compile in one long task.
+  const shader = (type: number, src: string) => {
     const s = gl.createShader(type)!;
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    return s;
   };
-  const vs = compile(gl.VERTEX_SHADER, VERT);
-  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) return null;
+  const vs = shader(gl.VERTEX_SHADER, VERT);
+  const fs = shader(gl.FRAGMENT_SHADER, FRAG);
   const prog = gl.createProgram()!;
   gl.attachShader(prog, vs);
   gl.attachShader(prog, fs);
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  if (!(await linked(gl, prog))) {
+    console.warn('kintsugi: shader did not link', gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog));
+    return null;
+  }
+  if (gl.isContextLost()) return null;
   gl.useProgram(prog);
 
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -337,7 +378,7 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
   const U = Object.fromEntries(
-    ['uRes', 'uPx', 'uTime', 'uImpact', 'uPointer', 'uSeed', 'uProg', 'uJolt', 'uResid', 'uGold', 'uFade', 'uBand', 'uBg', 'uInk', 'uAu', 'uMizu', 'uPlum'].map(
+    ['uRes', 'uPx', 'uTime', 'uImpact', 'uPointer', 'uSeed', 'uProg', 'uJolt', 'uResid', 'uGold', 'uFade', 'uBand', 'uHover', 'uQuiet', 'uBg', 'uInk', 'uAu', 'uMizu', 'uPlum'].map(
       (n) => [n, gl.getUniformLocation(prog, n)]
     )
   ) as Record<string, WebGLUniformLocation | null>;
@@ -349,8 +390,6 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
 
-  plate.prepend(canvas);
-
   const fullDpr = Math.min(window.devicePixelRatio || 1, 1.6);
   let dpr = fullDpr;
   let lowDpr = 0; // set once this machine has shown it cannot hold the frame rate
@@ -358,6 +397,8 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
   let cssH = 1;
   let current = 0;
   const pointer = { x: 0.72, y: 0.8, tx: 0.72, ty: 0.8 };
+  const hover = { v: 0, t: 0, until: 0 };
+  const mark = (v: string) => (plate.dataset.gl = v);
   const impact = { x: 0.5, y: 0.5 };
   let seed = 3.7;
   let maxR = 2;
@@ -417,6 +458,7 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
     gl.uniform1f(U.uResid, state.resid);
     gl.uniform1f(U.uGold, state.gold);
     gl.uniform1f(U.uFade, state.fade);
+    gl.uniform1f(U.uHover, hover.v);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -446,8 +488,13 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
     state.fade = 1;
   };
 
+  const quiet = plate.querySelector<HTMLElement>('.plate__id');
   const placeImpact = (n: number, at?: { x: number; y: number }) => {
     const box = plate.getBoundingClientRect();
+    if (quiet) {
+      const q = quiet.getBoundingClientRect();
+      gl.uniform2f(U.uQuiet, (box.bottom - q.bottom) / box.height, (box.bottom - q.top) / box.height);
+    } else gl.uniform2f(U.uQuiet, 2, 2);
     if (at) {
       const band = claims[n].querySelector<HTMLElement>('.claim__said')!.getBoundingClientRect();
       gl.uniform2f(U.uBand, (box.bottom - band.bottom) / box.height, (box.bottom - band.top) / box.height);
@@ -515,6 +562,7 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
     state.prog = state.jolt = state.resid = state.gold = 0;
     state.fade = 0;
     phase = 'break';
+    mark('striking');
     t0 = performance.now();
   };
 
@@ -524,7 +572,12 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
     const lerp = 0.14;
     pointer.x += (pointer.tx - pointer.x) * lerp;
     pointer.y += (pointer.ty - pointer.y) * lerp;
-    const moving = Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.0008;
+    hover.v += (hover.t - hover.v) * 0.08;
+    const glowing = hover.v > 0.02 && now < hover.until;
+    const moving =
+      Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.0008 ||
+      Math.abs(hover.t - hover.v) > 0.01 ||
+      glowing;
 
     if (phase === 'out') {
       state.fade = 1 - clamp01((now - t0) / OUT);
@@ -546,6 +599,7 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
       if (c >= MEND - 320) {
         settled();
         phase = 'idle';
+        mark('struck');
         sharpen();
       }
     }
@@ -566,6 +620,7 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
     placeImpact(n, at);
     inscribe(n);
     settled();
+    mark('rest');
     draw(0);
   };
 
@@ -595,10 +650,26 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
         if (box.bottom < -80 || box.top > innerHeight) return;
         pointer.tx = (e.clientX - box.left) / box.height;
         pointer.ty = (box.bottom - e.clientY) / box.height;
+        const over = e.clientY >= box.top && e.clientY <= box.bottom;
+        hover.t = over ? 1 : 0;
+        // The hot gold shimmers for a moment after the hand stops, then rests.
+        if (over) hover.until = performance.now() + 1400;
         wake();
       },
       { passive: true }
     );
+    // A finger only reports while it is down, so touch lights the seams it drags across.
+    plate.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      hover.t = 1;
+      hover.until = performance.now() + 2200;
+      wake();
+    });
+    addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse') return;
+      hover.t = 0;
+      wake();
+    });
   }
 
   new IntersectionObserver((entries) => {
@@ -626,7 +697,15 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
   new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
 
+  // Only swap in once the first frame is drawn: the claim, whole, on the glaze.
+  // Until then the page's own plate and headline stay in place.
+  placeImpact(0);
+  inscribe(0);
+  state.fade = 1;
+  draw(performance.now());
+  plate.prepend(canvas);
   plate.classList.add('gl');
+  mark('ready');
   const impactPx = () => {
     const box = plate.getBoundingClientRect();
     return { x: impact.x * box.height, y: box.height - impact.y * box.height };
@@ -647,25 +726,26 @@ export function createPlate({ plate, claims, reduced }: Options): Plate | null {
     const clamped = Math.max(0, Math.min(1.0, prog01));
     setGoldRadius(clamped * maxR);
   };
+  /** A reward: a band of hot gold sweeps through every seam, left to right. */
   const triggerGoldLusterWave = () => {
-    state.gold = maxR * 1.15;
-    state.resid = 1.0;
-    state.jolt = 0.04;
-    wake();
+    if (reduced) return;
+    const aspect = cssW / cssH;
+    const from = { x: pointer.tx, y: pointer.ty };
     const tStart = performance.now();
-    const pulseWave = (tNow: number) => {
-      const elapsed = tNow - tStart;
-      if (elapsed < 800) {
-        state.jolt = Math.max(0, 0.04 * (1.0 - elapsed / 800));
-        wake();
-        requestAnimationFrame(pulseWave);
-      } else {
-        state.jolt = 0;
-        state.gold = maxR;
-        wake();
+    const sweep = (tNow: number) => {
+      const k = clamp01((tNow - tStart) / 1800);
+      pointer.tx = pointer.x = -0.2 + (aspect + 0.4) * inOut(k);
+      pointer.ty = pointer.y = 0.5 + 0.18 * Math.sin(k * Math.PI * 2);
+      hover.t = hover.v = k < 0.92 ? 1 : 0;
+      hover.until = tNow + 300;
+      wake();
+      if (k < 1) requestAnimationFrame(sweep);
+      else {
+        pointer.tx = from.x;
+        pointer.ty = from.y;
       }
     };
-    requestAnimationFrame(pulseWave);
+    requestAnimationFrame(sweep);
   };
   const getMaxRadius = () => maxR;
   const settle = (n = current) => {
