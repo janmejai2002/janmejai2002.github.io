@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>TRACE Act Checkpoint and Decentralized Model Mirrors</title>
+<desc>A central hub gate bisected by an ochre checkpoint barrier while outer dashed paths route around it.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<line x1="180" y1="450" x2="640" y2="450" stroke="{{ink}}" stroke-width="2"/>
+<line x1="960" y1="450" x2="1420" y2="450" stroke="{{ink}}" stroke-width="2"/>
+<rect x="640" y="330" width="320" height="240" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="788" y="310" width="24" height="280" fill="{{ochre}}" fill-opacity="0.3" stroke="{{ochre}}" stroke-width="2.5"/>
+<path d="M 320 450 C 440 200, 1160 200, 1280 450" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="8 8"/>
+<path d="M 320 450 C 440 700, 1160 700, 1280 450" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="8 8"/>
+<path d="M 240 450 C 360 110, 920 100, 1100 175" fill="none" stroke="{{ink}}" stroke-width="1.8" stroke-dasharray="6 6"/>
+<path d="M 1190 230 C 1270 295, 1320 370, 1360 450" fill="none" stroke="{{ink}}" stroke-width="1.8" stroke-dasharray="6 6"/>
+<path d="M 240 450 C 360 790, 1240 790, 1360 450" fill="none" stroke="{{ink}}" stroke-width="1.8" stroke-dasharray="6 6"/>
+<circle cx="320" cy="450" r="6" fill="{{ink}}"/>
+<circle cx="1280" cy="450" r="6" fill="{{ink}}"/>
+<circle cx="800" cy="262" r="5" fill="{{border}}"/>
+<circle cx="800" cy="638" r="5" fill="{{border}}"/>
+<circle cx="1100" cy="175" r="5" fill="{{ochre}}"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
