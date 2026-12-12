@@ -351,9 +351,11 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
 
 {/* Umami Cloud: cookieless page counts and referrers, nothing personal, and a
     read API the topic feedback loop can query. Production only, and only once
-    a website ID exists — see src/seo.ts for the fill-in steps. */}
+    a website ID exists — see src/seo.ts for the fill-in steps. data-domains
+    limits tracking to the live host, so `astro preview` on localhost (a prod
+    build) no longer counts as traffic. */}
 {import.meta.env.PROD && UMAMI_WEBSITE_ID && (
-  <script defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_WEBSITE_ID} />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_WEBSITE_ID} data-domains="janmejai.in" />
 )}
 
 {/* Microsoft Clarity tracking (session recording & heatmaps) via Bing Webmaster Tools */}
