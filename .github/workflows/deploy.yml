@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      indexnow_sitemap:
+        description: Submit every sitemap URL to IndexNow (one-off backfill)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -61,7 +66,10 @@ jobs:
   indexnow:
     needs: deploy
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'push' }}
+    # Runs on dispatch too. Every unattended publish and news sync pushes with
+    # GITHUB_TOKEN and then dispatches this workflow (a GITHUB_TOKEN push does
+    # not fire `push`), so a push-only condition meant no automated article
+    # was submitted to IndexNow from 2026-12-04 on.
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -69,10 +77,41 @@ jobs:
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        with:
+          node-version: 22
+
+      - name: Submit URLs changed recently (dispatched deploy)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.indexnow_sitemap }}" = "true" ]; then
+            node site/scripts/indexnow.mjs --sitemap
+            exit 0
+          fi
+          # A dispatched deploy has no before-SHA. Publish and sync dispatch
+          # within minutes of their push, so take what changed on main in the
+          # last 6 hours; resubmitting an unchanged URL once is harmless.
+          base=$(git rev-list -1 --before="6 hours ago" HEAD || true)
+          if [ -z "$base" ]; then
+            echo "No commit older than 6 hours — running sitemap backfill."
+            node site/scripts/indexnow.mjs --sitemap
+            exit 0
+          fi
+          changed=$(git diff --name-only --diff-filter=ACMR "$base" HEAD)
+          if [ -z "$changed" ]; then
+            echo "Nothing changed in the last 6 hours — nothing to submit."
+            exit 0
+          fi
+          printf '%s\n' "$changed" | node site/scripts/indexnow.mjs --stdin
+
+      - uses: actions/setup-node@v4
+        if: ${{ github.event_name == 'push' }}
         with:
           node-version: 22
 
       - name: Submit changed URLs
+        if: ${{ github.event_name == 'push' }}
         run: |
           before="${{ github.event.before }}"
           changed=""
