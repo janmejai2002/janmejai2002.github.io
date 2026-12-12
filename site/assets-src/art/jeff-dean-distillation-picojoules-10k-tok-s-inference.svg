@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Memory Fetch Energy vs Compute Utilization</title>
+  <desc>Geometric diagram contrasting batch-1 memory starvation on the left grid against amortized multi-token reuse on the right grid, with one offset hollow cell showing a rejected speculative draft token.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="100" width="1360" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <line x1="800" y1="140" x2="800" y2="760" stroke="{{border}}" stroke-width="1" stroke-dasharray="8,8"/>
+  <line x1="180" y1="450" x2="340" y2="450" stroke="{{ink}}" stroke-width="5"/>
+  <circle cx="240" cy="450" r="10" fill="{{hanko}}"/>
+  <path d="M360,210H680V690H360ZM360,270H680M360,330H680M360,390H680M360,450H680M360,510H680M360,570H680M360,630H680M440,210V690M520,210V690M600,210V690" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="360" y="450" width="80" height="60" fill="{{hanko}}"/>
+  <line x1="880" y1="450" x2="1040" y2="450" stroke="{{ink}}" stroke-width="5"/>
+  <circle cx="940" cy="450" r="10" fill="{{hanko}}"/>
+  <path d="M1040,450L1060,240M1040,450L1060,300M1040,450L1060,360M1040,450L1060,420M1040,450L1060,480M1040,450L1060,540M1040,450L1060,600M1040,450L1060,660" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <path d="M1060,210H1380V690H1060ZM1060,270H1380M1060,330H1380M1060,390H1380M1060,450H1380M1060,510H1380M1060,570H1380M1060,630H1380M1140,210V690M1220,210V690M1300,210V690" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="1060" y="210" width="80" height="300" fill="{{hanko}}"/>
+  <rect x="1078" y="510" width="80" height="60" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <rect x="1060" y="570" width="80" height="120" fill="{{hanko}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.055"/>
+</svg>
