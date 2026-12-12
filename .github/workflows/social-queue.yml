@@ -1,0 +1,50 @@
+name: Social queue
+
+# Lints queued blog-to-social copy on the social-queue branch and, when TYPEFULLY_API_KEY is set,
+# sends ready files to Typefully (X/Threads/Bluesky scheduled, LinkedIn/Substack as drafts).
+# See social/README.md. Pushes made with GITHUB_TOKEN do not re-trigger this workflow.
+
+on:
+  push:
+    branches: [social-queue]
+    paths: ['social/queue/**', 'social/config.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-queue
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: social-queue
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lint queued copy
+        run: node social/lint.mjs --write || echo "Some files are blocked; they will not be sent."
+
+      - name: Send to Typefully
+        env:
+          TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+          TYPEFULLY_SOCIAL_SET_ID: ${{ vars.TYPEFULLY_SOCIAL_SET_ID }}
+        run: node social/push-typefully.mjs
+
+      - name: Record statuses
+        run: |
+          if [ -n "$(git status --porcelain social/queue)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add social/queue
+            git commit -m "social: record lint and send status"
+            git push origin HEAD:social-queue
+          fi
