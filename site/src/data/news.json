@@ -1,5 +1,45 @@
 [
   {
+    "headline": "68% of Indian buyers drop brands over poor CX: Twimbit-Nasscom",
+    "date": "2026-12-12",
+    "category": "Marketing",
+    "summary": "A Twimbit-Nasscom benchmark of 500 enterprises and 2,026 consumers found 68% of Indian buyers cut or stopped using a brand over poor customer experience, versus just 16% who switched for lower prices. Even though 92% of surveyed consumers have tried AI support tools, 57% of churned buyers blamed poor support and 42% cited slow resolution.",
+    "angle": "Why did 57% of churning Indian customers still blame poor support despite 92% using AI support tools? Panelists will ask how you balance chatbot deflection cost savings against first-contact resolution and frontline empowerment.",
+    "source": "https://www.medianews4u.com/68-of-indian-consumers-walk-away-over-poor-customer-experience-state-of-cx-india-2026-report/"
+  },
+  {
+    "headline": "Gofo caps parcel weight at 7 lbs to protect peak last-mile capacity",
+    "date": "2026-12-12",
+    "category": "Operations",
+    "summary": "Last-mile carrier Gofo temporarily halted new labels for Gofo Parcel shipments above 7 pounds or 1,440 cubic inches—down from its normal 20-pound cap—after bulky packages strained holiday delivery capacity. The carrier asked shippers to reroute affected parcels to rival networks and said it is overhauling its 2027 pricing structure to match network design.",
+    "angle": "When dimensional-weight pricing fails to deter bulky parcels during peak season, should a carrier impose hard mid-season intake caps or dynamic surge surcharges? Panelists will test how such a cutoff hurts shipper retention versus protecting on-time SLAs for core lightweight e-commerce.",
+    "source": "https://www.supplychaindive.com/news/gofo-restricts-heavier-package-entry-amid-peak-season-volume-surge/877065/"
+  },
+  {
+    "headline": "India forex reserves dip to $698.6B as gold holdings jump $4.74B",
+    "date": "2026-12-12",
+    "category": "Finance",
+    "summary": "RBI data for the week ended December 4 showed India's foreign exchange reserves fell $802 million to $698.59 billion as a $5.46 billion drop in foreign currency assets to $579.59 billion outweighed valuation and holding gains. Gold reserves jumped $4.74 billion to $95.93 billion, accounting for nearly 14% of total reserves compared with 83% in foreign currency assets.",
+    "angle": "What drives a $5.46 billion weekly drop in India's foreign currency assets, and how much of the $4.74 billion gold jump reflects RBI dollar defense versus global bullion revaluation? Expect questions on import cover adequacy and rupee stability around 92.45 per dollar.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/indias-forex-reserves-decline-despite-usd-4-74-billion-jump-in-gold-reserves-rbi/136654891"
+  },
+  {
+    "headline": "OpenAI ships GPT-6.3 Astra with native video and 24-hour agent mode",
+    "date": "2026-12-12",
+    "category": "Product Management",
+    "summary": "Just 24 days after GPT-6.2 Astra drew developer backlash, OpenAI launched GPT-6.3 Astra at the same $8/$40 per million token rate with native audio-video perception and a 24-hour Persistent mode. Native media tokenization cut estimated LVBench video analysis cost nearly 95% from $5.11 to $0.26 per answer, while Terminal-Bench 4.1 coding tasks cost $4.40 versus $49.98 on Claude Fable 5.2.",
+    "angle": "Why does token efficiency ($4.40 vs $49.98 per task at identical $8/$40 list rates) matter more to enterprise AI procurement than headline per-million-token pricing? Be ready to discuss how a 24-hour Persistent agent mode changes human-in-the-loop approval gates and sandbox security.",
+    "source": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode"
+  },
+  {
+    "headline": "Wipro folds consulting and AI into expanded Designit marketing unit",
+    "date": "2026-12-12",
+    "category": "Consulting",
+    "summary": "Wipro expanded its subsidiary Designit into a global Marketing and Experience unit powered by Wipro Intelligence, combining consulting, creative design, MarTech, and AI-driven operations. Operating across Marketing and Experience plus Product and Service Design, the practice uses Wipro as Client Zero alongside enterprise clients like IKEA.",
+    "angle": "How do IT services giants like Wipro and Accenture Song compete against traditional holding companies like WPP and Publicis for CMO transformation budgets? Panelists will press you on margin differences between creative retainers and tech-enabled MarTech implementation.",
+    "source": "https://www.medianews4u.com/wipro-expands-designit-into-full-scale-marketing-and-experience-business/"
+  },
+  {
     "headline": "70% of Indian CMOs lack ownership of growth goals: McKinsey",
     "date": "2026-12-11",
     "category": "Marketing",
