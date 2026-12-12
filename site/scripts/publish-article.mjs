@@ -39,6 +39,8 @@ import { fileURLToPath } from 'node:url';
 import { api, queryAll, blocksDeep, toMarkdown, plain, inline, flagBlocked, clearBlockedReason, PRODUCTION_DS } from './lib/notion.mjs';
 import { parseHeader } from './lib/header.mjs';
 import { fallbackArt } from './lib/fallback-art.mjs';
+import { paint } from './lib/palette.mjs';
+import sharp from 'sharp';
 import { CAPS, TRACKS as TRACK_REGISTRY, AUTO_TRACKS, REPAIR, routeFailure } from '../harness/registry.mjs';
 import { formatFindings, findingsJson } from '../harness/rules.mjs';
 import { gateBody } from './lib/gate.mjs';
@@ -230,6 +232,21 @@ for (const page of rows) {
   const ART_SRC = join(here, '..', 'assets-src', 'art');
   const svgFile = join(ART_SRC, `${slug}.svg`);
   let art = null;
+  // The XML check in liftArtworkSvg is hand-rolled and has missed SVGs that
+  // libxml2 still refuses (Dec-2026: an article sat stuck behind "Input buffer
+  // has corrupt header" in make-images). Ask Sharp itself, in both palettes,
+  // before trusting the routine's SVG; on failure use fallback art, exactly as
+  // for any other unusable Artwork SVG section.
+  if (liftedArt.svg) {
+    try {
+      for (const theme of ['light', 'dark']) {
+        await sharp(Buffer.from(paint(liftedArt.svg, theme)), { density: 72 }).resize(160, 90).png().toBuffer();
+      }
+    } catch (err) {
+      note(id, title, `Artwork SVG from Notion does not render (${err instanceof Error ? err.message.split('\n')[0] : err}) — using fallback art.`);
+      liftedArt.svg = null;
+    }
+  }
   if (liftedArt.svg) {
     art = { svg: liftedArt.svg, alt: liftedArt.alt, label: 'routine artwork from Notion' };
   } else if (existsSync(svgFile)) {

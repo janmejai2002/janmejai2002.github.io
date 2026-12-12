@@ -31,16 +31,36 @@ export function token() {
   throw new Error('No NOTION_TOKEN in the environment. Set NOTION_TOKEN in .env.global or as a repository secret.');
 }
 
+// Notion allows about three requests a second per integration. close-loop
+// alone reads ~200 pages per deploy, so pace every call rather than burst.
+const MIN_GAP_MS = 340;
+let lastCall = 0;
+
 export async function api(path, { method = 'GET', body } = {}) {
-  const res = await fetch(`https://api.notion.com/v1${path}`, {
-    method,
-    headers: {
-      Authorization: `Bearer ${token()}`,
-      'Notion-Version': NOTION_VERSION,
-      'Content-Type': 'application/json',
-    },
-    ...(body ? { body: JSON.stringify(body) } : {}),
-  });
+  // Notion rate-limits bursts (429, 2026-12-09 failed a whole publish run on
+  // one) and has brief 5xx blips. Retry those a few times, honouring
+  // Retry-After; anything else (401, 400, 404) fails at once.
+  let res;
+  for (let attempt = 0; ; attempt++) {
+    const gap = lastCall + MIN_GAP_MS - Date.now();
+    if (gap > 0) await new Promise((r) => setTimeout(r, gap));
+    lastCall = Date.now();
+    res = await fetch(`https://api.notion.com/v1${path}`, {
+      method,
+      headers: {
+        Authorization: `Bearer ${token()}`,
+        'Notion-Version': NOTION_VERSION,
+        'Content-Type': 'application/json',
+      },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+    });
+    const retryable = res.status === 429 || res.status >= 500;
+    if (!retryable || attempt >= 4) break;
+    const after = Number(res.headers.get('retry-after'));
+    const waitMs = Number.isFinite(after) && after > 0 ? after * 1000 : 1000 * 2 ** attempt;
+    await res.text().catch(() => {});
+    await new Promise((r) => setTimeout(r, Math.min(waitMs, 30000)));
+  }
   if (!res.ok) {
     throw new Error(`Notion ${res.status} on ${method} ${path}: ${await res.text()}`);
   }

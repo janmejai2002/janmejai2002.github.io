@@ -69,7 +69,14 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      # Check out the tip of main, not the commit that triggered the run. The
+      # concurrency group queues runs, but a queued run keeps the sha it was
+      # triggered at; on 2026-12-12 a queued run rebuilt the four articles the
+      # run before it had just pushed (their Notion rows flip to Published only
+      # after close-loop), and its rebase then hit add/add conflicts.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
