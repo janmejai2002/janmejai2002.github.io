@@ -142,6 +142,9 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // /about/ is a standalone static build in public/about/ (source: janmejai2002/janmejai-about),
+      // so Astro does not see it as a page; list it here.
+      customPages: ['https://janmejai.in/about/'],
       filter: (page) => !page.endsWith('/status/') && !page.endsWith('/work/'),
       serialize(item) {
         const path = new URL(item.url).pathname;
@@ -173,6 +176,9 @@ export default defineConfig({
         const infLastmod = INFERENCE_DATES.get(path);
         if (infLastmod) {
           return { ...item, lastmod: infLastmod, changefreq: 'monthly', priority: 0.7 };
+        }
+        if (path === '/about/') {
+          return { ...item, changefreq: 'monthly', priority: 0.8 };
         }
         if (path.startsWith('/tools/')) {
           return { ...item, changefreq: 'weekly', priority: 0.8 };
