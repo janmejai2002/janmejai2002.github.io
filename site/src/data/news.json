@@ -1,5 +1,45 @@
 [
   {
+    "headline": "60% of leaders value critical thinking over AI tool skills: Emeritus",
+    "date": "2026-12-13",
+    "category": "Consulting",
+    "summary": "Emeritus' CLO Strategy Report 2027, based on interviews with 30 senior leaders across 12 countries including India, found 60% prioritize critical thinking and judgement over AI tool proficiency at 40%. Although 19 of 30 leaders ranked middle managers as the top AI training priority, only 20% of organizations tie AI learning programs to measurable business outcomes.",
+    "angle": "If AI automates entry-level analytical work and only 20% of firms link AI training to business outcomes, how do consulting firms rebuild their junior-analyst apprenticeship model? Panelists will ask how you measure ROI 60 to 90 days after training middle managers to validate AI outputs.",
+    "source": "https://www.medianews4u.com/60-of-business-leaders-prioritise-critical-thinking-over-ai-tool-proficiency-emeritus-report/"
+  },
+  {
+    "headline": "AI agent exploits Power BI zero-day across 50+ organizations",
+    "date": "2026-12-13",
+    "category": "Product Management",
+    "summary": "Zscaler ThreatLabz reported that an attacker used an AI agent built on Cairn, Claude Code, and DeepSeek-Flash-Cyber to exploit a Power BI Report Server zero-day in a campaign targeting over 50 organizations from September to November. The flaw leaked the server's ASP.NET machine key for remote code execution while the operator throttled agent request rates to evade detection, and Microsoft has not confirmed a fix.",
+    "angle": "As offensive AI agents automate reconnaissance and exploit generation across 50+ enterprise targets at low request rates, how should a B2B SaaS product manager redesign rate-limiting and anomaly detection? Be ready to discuss default-on key rotation and customer disclosure timelines when zero-days hit on-premises software.",
+    "source": "https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix"
+  },
+  {
+    "headline": "GIFT City climbs to 37th globally as banking assets top $196B",
+    "date": "2026-12-13",
+    "category": "Finance",
+    "summary": "GIFT City climbed nine spots to 37th globally and 26th for fintech in the September 2026 Global Financial Centres Index after reaching over 1,430 registered entities and $196.09 billion in IFSC banking assets. With 68.39% of IFSC banking credit India-linked and $49.29 billion in external commercial borrowings, the hub projects 2,000+ entities and up to 66,000 jobs within five years.",
+    "angle": "If 68.39% of GIFT City's IFSC banking credit is still India-linked, is it genuinely capturing offshore capital flows from Singapore and Dubai or merely onshoring domestic corporate borrowing? Expect questions on unified regulation under IFSCA versus RBI and SEBI oversight.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/gift-city-climbs-to-37th-globally-emerging-as-indias-new-international-finance-hub/136674994"
+  },
+  {
+    "headline": "India Today adds UPI to Google-powered digital subscriptions",
+    "date": "2026-12-13",
+    "category": "Marketing",
+    "summary": "India Today Group became the first Indian media conglomerate to deploy Google's full Reader Revenue Manager Enterprise suite with native two-click UPI payments. Built over a year with Google, the system connects checkout directly to more than 15 million consented reader relationships without requiring credit cards.",
+    "angle": "How does replacing credit-card paywalls with two-click UPI checkout change unit economics, churn, and ARPU for Indian digital news publishers? Panelists will also test how you monetize 15 million consented first-party user profiles in a post-cookie ad market.",
+    "source": "https://www.medianews4u.com/india-today-group-brings-upi-to-googlepowered-subscriptions-building-on-its-first-party-data-foundation/"
+  },
+  {
+    "headline": "Kochi port slashes fees 80% to win oil ship-to-ship transfers",
+    "date": "2026-12-13",
+    "category": "Operations",
+    "summary": "Kochi port cut anchorage and cargo-handling charges by 80% for two years starting December 1 to attract ship-to-ship oil transfers as tanker attacks near Fujairah raise war-risk insurance in the Gulf of Oman. Kpler data showed roughly a dozen transfers off Mumbai and in the Gulf of Kutch last month, close to October's peak of 15.",
+    "angle": "When geopolitical risk shifts maritime trans-shipment toward India's west coast, how should ports balance steep 80% fee discounts against anchorage congestion and environmental risk? Panelists will probe why shippers weigh Kochi and the Gulf of Kutch against closer Persian Gulf alternatives like Sohar.",
+    "source": "https://supplychain.economictimes.indiatimes.com/news/logistics-and-transport/india-courts-more-oil-ship-to-ship-transfers-as-west-asia-risks-rise/136647114"
+  },
+  {
     "headline": "68% of Indian buyers drop brands over poor CX: Twimbit-Nasscom",
     "date": "2026-12-12",
     "category": "Marketing",
