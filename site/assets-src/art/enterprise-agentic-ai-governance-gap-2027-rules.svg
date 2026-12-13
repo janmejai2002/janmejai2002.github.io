@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Enterprise AI Agent Adoption vs Governance Gap</title>
+<desc>A long 71 percent adoption bar overhanging a short 21 percent ochre governance bar, crossed by vertical enforcement deadline lines.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<line x1="240" y1="220" x2="240" y2="680" stroke="{{ink}}" stroke-width="2.5"/>
+<line x1="1360" y1="220" x2="1360" y2="680" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 8"/>
+<rect x="240" y="300" width="414" height="72" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="654" y="300" width="381" height="72" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="240" y="490" width="235" height="72" fill="{{ochre}}" fill-opacity="0.28" stroke="{{ochre}}" stroke-width="2.5"/>
+<line x1="740" y1="190" x2="740" y2="710" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="920" y1="190" x2="920" y2="710" stroke="{{ochre}}" stroke-width="2.5"/>
+<line x1="1140" y1="190" x2="1140" y2="710" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="920" cy="336" r="6" fill="{{ink}}"/>
+<circle cx="920" cy="526" r="6" fill="{{ochre}}"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

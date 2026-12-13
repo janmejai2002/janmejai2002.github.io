@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Lost in the Middle U-Shaped Attention Curve</title>
+<desc>Twenty vertical passage bars along a baseline with a plum U-shaped attention curve dipping beneath a middle passage bar.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<line x1="200" y1="680" x2="1400" y2="680" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="230" y="340" width="28" height="340" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<rect x="290" y="420" width="28" height="260" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="350" y="490" width="28" height="190" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="410" y="540" width="28" height="140" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="470" y="575" width="28" height="105" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="530" y="600" width="28" height="80" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="590" y="615" width="28" height="65" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="650" y="625" width="28" height="55" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="710" y="630" width="28" height="50" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="770" y="470" width="28" height="210" fill="{{plum}}" fill-opacity="0.22" stroke="{{plum}}" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="830" y="630" width="28" height="50" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="890" y="625" width="28" height="55" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="950" y="615" width="28" height="65" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="1010" y="600" width="28" height="80" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="1070" y="575" width="28" height="105" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="1130" y="540" width="28" height="140" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="1190" y="490" width="28" height="190" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="1250" y="420" width="28" height="260" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="1310" y="340" width="28" height="340" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<path d="M 244 300 C 420 630, 1180 630, 1324 300" fill="none" stroke="{{plum}}" stroke-width="3"/>
+<circle cx="244" cy="300" r="6" fill="{{plum}}"/>
+<circle cx="1324" cy="300" r="6" fill="{{plum}}"/>
+<circle cx="784" cy="470" r="6" fill="none" stroke="{{plum}}" stroke-width="2"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
