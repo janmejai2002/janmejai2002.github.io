@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Search Smuggling Narrowing Retrieval Around a Guess</title>
+<desc>Distribution ticks along a baseline where escalating search loops converge on a guessed value, missing the true upper percentile tick on the right.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<line x1="200" y1="680" x2="1400" y2="680" stroke="{{ink}}" stroke-width="2.5"/>
+<line x1="260" y1="650" x2="260" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="350" y1="650" x2="350" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="440" y1="650" x2="440" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="530" y1="640" x2="530" y2="720" stroke="{{mizu}}" stroke-width="3"/>
+<line x1="620" y1="650" x2="620" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="710" y1="650" x2="710" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="800" y1="650" x2="800" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="890" y1="650" x2="890" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="980" y1="650" x2="980" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="1070" y1="650" x2="1070" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="1160" y1="650" x2="1160" y2="710" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="1310" y1="620" x2="1310" y2="740" stroke="{{ink}}" stroke-width="3"/>
+<circle cx="800" cy="210" r="8" fill="{{ink}}"/>
+<path d="M 800 210 C 680 340, 560 480, 530 640" fill="none" stroke="{{mizu}}" stroke-width="2.5"/>
+<path d="M 800 210 C 720 350, 610 500, 530 640" fill="none" stroke="{{mizu}}" stroke-width="1.8" stroke-dasharray="6 6"/>
+<path d="M 800 210 C 630 330, 500 470, 530 640" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+<path d="M 800 210 C 790 360, 650 510, 530 640" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<circle cx="530" cy="640" r="7" fill="{{mizu}}"/>
+<circle cx="1310" cy="620" r="7" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
