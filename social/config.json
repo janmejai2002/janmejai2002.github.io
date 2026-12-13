@@ -5,9 +5,9 @@
   "maxBlogPostsPerWeek": 3,
   "platforms": {
     "linkedin": { "enabled": true, "autopublish": false, "maxChars": 3000, "targetChars": [900, 1500] },
-    "x":        { "enabled": true, "autopublish": true,  "maxChars": 280,  "threadPosts": [1, 7] },
-    "threads":  { "enabled": true, "autopublish": true,  "maxChars": 500,  "threadPosts": [1, 4] },
-    "bluesky":  { "enabled": true, "autopublish": true,  "maxChars": 300,  "threadPosts": [1, 4] },
+    "x":        { "enabled": true, "autopublish": false,  "maxChars": 280,  "threadPosts": [1, 7] },
+    "threads":  { "enabled": true, "autopublish": false,  "maxChars": 500,  "threadPosts": [1, 4] },
+    "bluesky":  { "enabled": true, "autopublish": false,  "maxChars": 300,  "threadPosts": [1, 4] },
     "substack": { "enabled": true, "autopublish": false, "maxChars": 1500 }
   },
   "typefully": {
