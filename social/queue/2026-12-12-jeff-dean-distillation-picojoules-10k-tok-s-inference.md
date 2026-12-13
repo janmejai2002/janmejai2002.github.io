@@ -4,8 +4,9 @@ url: https://janmejai.in/blog/jeff-dean-distillation-picojoules-10k-tok-s-infere
 title: Jeff Dean on Distillation, Picojoules, and 10,000 Tok/s Inference
 pillar: production
 created: "2026-12-12"
-status: ready
+status: sent
 lint: []
+typefully: {"x":12648056,"threads":12648056,"substack":12648057}
 ---
 
 ## linkedin

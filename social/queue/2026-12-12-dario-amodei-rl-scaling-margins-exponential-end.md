@@ -4,8 +4,9 @@ url: https://janmejai.in/blog/dario-amodei-rl-scaling-margins-exponential-end/
 title: Dario Amodei on RL Scaling, Margins, and the Exponential End
 pillar: economics
 created: "2026-12-12"
-status: ready
+status: sent
 lint: []
+typefully: {"x":12648049,"threads":12648049,"substack":12648050}
 ---
 
 ## linkedin
