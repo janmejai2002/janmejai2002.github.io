@@ -36,6 +36,9 @@ export const GET: APIRoute = async (context) => {
     '',
     '> An applied-AI blog by Janmejai Singh Minhas. Every article answers a question a working professional actually asked, opens with an Executive TL;DR of the findings, and cites primary sources. Evidence is graded and corrections are published, not hidden.',
     '',
+    '## Author',
+    `- [Janmejai Singh Minhas](${origin}/about/): Works on the economics, production reliability and governance of AI: what AI costs and returns, what holds up with real users, and where it breaks. Flagship MBA at XLRI; former engineer and peer-reviewed researcher in medical imaging. Co-author of INFERENCE.`,
+    '',
     '## Tracks',
     ...trackLines,
     '',
@@ -67,7 +70,6 @@ export const GET: APIRoute = async (context) => {
     `- [Full Executive TL;DR Digest](${origin}/llms-full.txt): Single-file digest of all published article Executive TL;DRs for coding agents.`,
     `- [Sitemap](${origin}/sitemap-index.xml)`,
     `- [RSS](${origin}/rss.xml)`,
-    `- [About the author](${origin}/about/)`,
     '',
   ];
 
