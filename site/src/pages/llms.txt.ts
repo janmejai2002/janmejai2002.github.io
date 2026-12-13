@@ -43,6 +43,7 @@ export const GET: APIRoute = async (context) => {
     ...topicLines,
     '',
     '## Tools & Archives',
+    `- [Questions & Direct Answers](${origin}/questions/): Answer-first index of every question answered on wAIbi-sabi, grouped by editorial track with direct summaries and links to full analyses.`,
     `- [BSchool News Archive](${origin}/news/): Daily business news curated for Indian B-school interviews across finance, marketing, operations, product, and consulting, with the angle interviewers push on.`,
     `- [Projects & Systems](${origin}/work/): Production architectures and empirical research by Janmejai Singh Minhas: autonomous AI publishing pipelines, frontier model red-teaming, credit risk RAG, bio-imaging, and sovereign edge computing.`,
     `- [AI Deployment Claims Tracker](${origin}/tracker/): Public claims about AI deployments compared with the evidence behind them, with a verdict and primary source for each.`,
