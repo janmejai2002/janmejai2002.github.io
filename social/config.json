@@ -12,7 +12,7 @@
   },
   "typefully": {
     "_comment": "Set the GitHub secret TYPEFULLY_API_KEY and put your social set id here (GET https://api.typefully.com/v2/social-sets). Until both exist, nothing is sent anywhere.",
-    "socialSetId": null,
+    "socialSetId": 384204,
     "schedule": "next-free-slot"
   }
 }

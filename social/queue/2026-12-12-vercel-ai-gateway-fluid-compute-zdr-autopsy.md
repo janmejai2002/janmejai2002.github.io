@@ -4,8 +4,9 @@ url: https://janmejai.in/blog/vercel-ai-gateway-fluid-compute-zdr-autopsy/
 title: Vercel AI Autopsy: <8% CPU Compute, 71% Open Weight, and ZDR Leaks
 pillar: economics
 created: "2026-12-12"
-status: ready
+status: sent
 lint: []
+typefully: {"x":12648044,"threads":12648044,"substack":12648045}
 ---
 
 ## linkedin
