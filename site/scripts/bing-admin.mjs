@@ -46,6 +46,14 @@ async function safe(label, fn) {
 }
 
 if (action === 'status') {
+  // What a crawler gets from the old domain: the status code decides whether
+  // Bing treats the move as permanent (301/308) or temporary (302/307).
+  for (const url of [OLD, `${OLD}blog/`, `${OLD}blog/uber-querygpt-text-to-sql-case-study/`, 'http://www.janmejai.in/']) {
+    await safe(`Redirect ${url}`, async () => {
+      const res = await fetch(url, { redirect: 'manual', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)' } });
+      return { status: res.status, location: res.headers.get('location') };
+    });
+  }
   await safe('User sites', () => call('GetUserSites'));
   for (const site of [NEW, OLD]) {
     await safe(`Feeds (${site})`, () => call('GetFeeds', { siteUrl: site }));
