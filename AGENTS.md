@@ -119,7 +119,7 @@ pipeline, not just the symptom:
   Domain migration branch `migration/janmejai-in-custom-domain` is already merged into `main`.
 
 ### Verify before claiming done
-`cd site && npm run build` (runs crew/commerce/regression checks, astro build, build+design checks).
+`cd site && npm run build` (runs crew/regression checks, astro build, build+design checks).
 Never report success without its real output.
 
 ### How to work here

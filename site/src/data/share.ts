@@ -156,7 +156,7 @@ async function buildCards(): Promise<PageCard[]> {
       key: 'about',
       label: 'About',
       title: 'Janmejai Singh Minhas',
-      hook: 'Credit risk modelling at American Express. Clinical computer vision. Frontier-model red teaming.',
+      hook: 'What AI costs and where it breaks. Clinical computer vision. Frontier-model red teaming.',
       meta: `${plural(posts.length, 'piece')} so far`,
       accent: 'ochre',
       visual: { kind: 'bowl', accents: bowlAccents },

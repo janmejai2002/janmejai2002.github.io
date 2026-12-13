@@ -44,7 +44,7 @@ export const GET: APIRoute = async (context) => {
     '',
     '## Tools & Archives',
     `- [BSchool News Archive](${origin}/news/): Daily business news curated for Indian B-school interviews across finance, marketing, operations, product, and consulting, with the angle interviewers push on.`,
-    `- [Projects & Systems](${origin}/work/): Production architectures and empirical research by Janmejai Singh Minhas: autonomous AI publishing pipelines, frontier model red-teaming, credit risk RAG, bio-imaging, and sovereign edge computing.`,
+    `- [Projects & Systems](${origin}/work/): Production architectures and empirical research by Janmejai Singh Minhas: autonomous AI publishing pipelines, frontier model red-teaming, bio-imaging, and sovereign edge computing.`,
     `- [AI Deployment Claims Tracker](${origin}/tracker/): Public claims about AI deployments compared with the evidence behind them, with a verdict and primary source for each.`,
     `- [Prompt Caching Cost Calculator](${origin}/tools/prompt-caching-calculator/): Interactive calculator to work out whether prompt caching saves money on your workload, monthly savings, and break-even call count.`,
     '',

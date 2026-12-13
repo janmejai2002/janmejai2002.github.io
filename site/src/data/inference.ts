@@ -2522,9 +2522,9 @@ export const INFERENCE_GLOSSARY: InferenceGlossaryItem[] = [
 export const INFERENCE_AUTHORS = [
   {
     name: 'Janmejai Singh Minhas',
-    role: 'Co-author · Credit Risk, Computer Vision & Red Teaming',
+    role: 'Co-author · AI Economics, Computer Vision & Red Teaming',
     accent: 'mizu' as AccentKey,
-    bio: 'Credit Risk Modelling at American Express (Business portfolio rating models), published clinical computer vision researcher in Elsevier (ESWA) and Springer, Gray Swan AI frontier-model red teamer (#352 global rank), and MBA candidate at XLRI.',
+    bio: 'Published clinical computer vision researcher in Elsevier (ESWA) and Springer, Gray Swan AI frontier-model red teamer (#352 global rank), and MBA candidate at XLRI.',
     linkHref: '/about/',
     linkLabel: 'Read full background on wAIbi-sabi',
   },
