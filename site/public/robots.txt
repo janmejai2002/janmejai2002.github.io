@@ -7,7 +7,7 @@
 # below, not on GPTBot.
 # Google-Extended is allowed on purpose: besides training, Google documents it
 # as covering grounding in Gemini Apps and Vertex AI, which is a citation path.
-# This list needs refreshing roughly quarterly as new agents appear (refreshed 2026-12-04).
+# This list needs refreshing roughly quarterly as new agents appear (refreshed 2026-12-14).
 
 # Retrieval, search and user-triggered fetchers — allowed
 User-agent: OAI-SearchBot
@@ -69,6 +69,14 @@ User-agent: cohere-training-data-crawler
 Disallow: /
 
 User-agent: Diffbot
+Disallow: /
+
+# Shared AI-training opt-out token (Microsoft honours it from 2027-02-01;
+# Google and OpenAI have said they plan to). It controls use, not crawling,
+# and it never affects search or Bing AI grounding (citations). Google reads
+# it as a Google-Extended block only when Google-Extended is not named, and
+# it is named and allowed above, so Gemini grounding is unaffected.
+User-agent: __usage_ai-training
 Disallow: /
 
 # Everyone else

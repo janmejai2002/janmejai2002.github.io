@@ -1,0 +1,38 @@
+# Manual Bing Webmaster admin actions (site move, sitemap submission, status
+# audit). Site Move is no longer in the Webmaster Tools UI, only in the API.
+# Read-only unless an action other than "status" is chosen.
+
+name: Bing admin
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        options: [status, site-move, submit-feeds]
+        default: status
+  # A PR that changes the script runs the read-only status audit.
+  pull_request:
+    paths: [site/scripts/bing-admin.mjs, .github/workflows/bing-admin.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  admin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run ${{ inputs.action || 'status' }}
+        working-directory: site
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          BING_WEBMASTER_API_KEY_2: ${{ secrets.BING_WEBMASTER_API_KEY_2 }}
+        run: node scripts/bing-admin.mjs "${{ inputs.action || 'status' }}"
