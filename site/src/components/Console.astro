@@ -1,0 +1,193 @@
+---
+/* The console: one box that answers from everything on janmejai.in.
+ *
+ * mode="home": the front door, drawn on the home page's dark plate.
+ * mode="overlay": the same instrument as a ⌘K dialog on every other page.
+ *
+ * It searches what is published and shows its verdicts. It never generates an
+ * answer, so every result is something written and checked. The index loads
+ * from /console.json on first use. Logic lives in scripts/console.ts. */
+export interface Props {
+  mode: 'home' | 'overlay';
+  /** Shown under the box before anyone types. */
+  counts?: { pieces: number; verdicts: number; systems: number; units: number };
+}
+const { mode, counts } = Astro.props;
+const id = mode === 'home' ? 'cs-home' : 'cs-dlg';
+
+/* Starting points, written the way people actually worry. Six show at a time,
+   rotated daily by the script, so a returning visitor sees something new
+   without anything moving on the page. `q` is what the chip searches for;
+   a `/word` is a command. */
+const STARTS = [
+  { label: 'Will AI take my job?', q: 'jobs layoffs hiring workforce cuts roles' },
+  { label: 'Is this AI tool worth paying for?', q: 'cost price pricing worth roi bill' },
+  { label: 'What actually happened at Klarna?', q: 'klarna' },
+  { label: "Explain tokens like I'm new", q: 'token tokens tokenizer basics' },
+  { label: 'What changed in AI this week?', q: '/new' },
+  { label: 'Can I trust what the model told me?', q: 'hallucination trust evaluation benchmark verdict' },
+  { label: 'What has he built?', q: '/work' },
+  { label: 'Which company claims hold up?', q: '/verdicts' },
+  { label: 'How do AI agents fail?', q: 'agent agents fail failure security injection' },
+  { label: 'Prep me for a placement interview', q: 'placement interview consulting inference' },
+];
+---
+
+{mode === 'home' ? (
+  <div class="cs cs--home" data-console="home" data-starts={JSON.stringify(STARTS)}>
+    <label class="cs__label" for={id}>Ask about AI, or about anything on this site</label>
+    <div class="cs__box">
+      <span class="cs__prompt" aria-hidden="true"></span>
+      <input
+        id={id}
+        class="cs__in"
+        type="search"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls={`${id}-list`}
+        aria-autocomplete="list"
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        placeholder="Type a question, or a company"
+        data-cs-in
+      />
+      <kbd class="cs__kbd" aria-hidden="true">/</kbd>
+    </div>
+    <ul class="cs__starts" aria-label="Or start with one of these" data-cs-starts>
+      {STARTS.map((s, i) => (
+        <li data-i={i} hidden={i >= 6}><button type="button" data-cs-start={s.q}>{s.label}</button></li>
+      ))}
+    </ul>
+    <ol id={`${id}-list`} class="cs__list" role="listbox" aria-label="Results" data-cs-list hidden></ol>
+    <p class="cs__foot" data-cs-status aria-live="polite">
+      {counts
+        ? `${counts.pieces} pieces, ${counts.verdicts} verdicts, ${counts.systems} systems and ${counts.units} course units, all searchable. Type / for shortcuts.`
+        : 'Type / for shortcuts.'}
+    </p>
+  </div>
+) : (
+  <dialog class="cs-dlg" data-console="overlay" aria-label="Search janmejai.in" data-starts={JSON.stringify(STARTS.slice(0, 6))}>
+    <div class="cs cs--overlay">
+      <div class="cs__box">
+        <span class="cs__prompt" aria-hidden="true"></span>
+        <input
+          id={id}
+          class="cs__in"
+          type="search"
+          role="combobox"
+          aria-label="Search everything on janmejai.in"
+          aria-expanded="false"
+          aria-controls={`${id}-list`}
+          aria-autocomplete="list"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="go"
+          placeholder="Search writing, verdicts, work and INFERENCE"
+          data-cs-in
+        />
+        <button type="button" class="cs__esc" data-cs-close aria-label="Close">Esc</button>
+      </div>
+      <ul class="cs__starts" aria-label="Or start with one of these" data-cs-starts>
+        {STARTS.slice(0, 6).map((s, i) => (
+          <li data-i={i}><button type="button" data-cs-start={s.q}>{s.label}</button></li>
+        ))}
+      </ul>
+      <ol id={`${id}-list`} class="cs__list" role="listbox" aria-label="Results" data-cs-list hidden></ol>
+      <p class="cs__foot" data-cs-status aria-live="polite">Type / for shortcuts. Enter opens, arrows move.</p>
+    </div>
+  </dialog>
+)}
+
+<script>
+  import { mountConsole } from '../scripts/console';
+  mountConsole();
+</script>
+
+<style is:global>
+  /* The console is one instrument in every room: dark glaze, paper type, a gold prompt. */
+  .cs { --cs-ink: var(--tldr-ink); --cs-dim: var(--tldr-dim); --cs-hair: var(--tldr-hair); color: var(--cs-ink); }
+  .cs__label {
+    display: block; font: 600 .9375rem/1.4 var(--font); color: var(--cs-dim); margin-bottom: .7rem;
+  }
+  .cs__box {
+    position: relative; display: flex; align-items: center; gap: .75rem;
+    border: 1px solid var(--cs-hair); border-radius: 14px;
+    background: color-mix(in srgb, var(--tldr-ink) 6%, transparent);
+    padding: .35rem .9rem .35rem 1.05rem;
+    transition: border-color var(--dur-fast, .15s) ease, background var(--dur-fast, .15s) ease;
+  }
+  .cs__box:focus-within { border-color: var(--ochre); background: color-mix(in srgb, var(--tldr-ink) 9%, transparent); }
+  .cs__prompt { width: 9px; height: 9px; flex: none; background: var(--ochre); transform: rotate(45deg); }
+  .cs__in {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--cs-ink);
+    font: 500 clamp(1.25rem, 2.6vw, 1.9rem)/1.3 var(--serif); padding: .75rem 0;
+    -webkit-appearance: none; appearance: none;
+  }
+  .cs__in:focus, .cs__in:focus-visible { outline: 0; }
+  .cs__in::placeholder { color: var(--cs-dim); opacity: 1; }
+  .cs__in::-webkit-search-cancel-button { display: none; }
+  .cs__kbd, .cs__esc {
+    flex: none; font: 600 .8125rem/1 var(--font); color: var(--cs-dim);
+    border: 1px solid var(--cs-hair); border-radius: 6px; padding: .35rem .5rem; background: transparent;
+  }
+  .cs__esc { cursor: pointer; }
+  .cs__starts { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cs__starts li[hidden] { display: none; }
+  .cs__starts button {
+    font: 500 1rem/1.25 var(--serif); color: var(--cs-ink); background: transparent; cursor: pointer;
+    border: 1px solid var(--cs-hair); border-radius: 999px; padding: .5rem .9rem; min-height: 44px;
+    transition: border-color var(--dur-fast, .15s) ease, color var(--dur-fast, .15s) ease;
+  }
+  .cs__starts button:hover, .cs__starts button:focus-visible { border-color: var(--ochre); outline: 0; }
+  .cs--typed .cs__starts { display: none; }
+
+  .cs__list { list-style: none; margin: .85rem 0 0; padding: 0; border-top: 1px solid var(--cs-hair); }
+  .cs__list[hidden] { display: none; }
+  .cs__row > a {
+    display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: baseline;
+    padding: .8rem .6rem; color: var(--cs-ink); text-decoration: none; border-bottom: 1px solid var(--cs-hair);
+    border-radius: 6px;
+  }
+  .cs__row[aria-selected='true'] > a, .cs__row > a:hover { background: color-mix(in srgb, var(--tldr-ink) 8%, transparent); }
+  .cs__room { font: 600 .8125rem/1.3 var(--font); color: var(--cs-dim); display: flex; gap: .45rem; align-items: center; }
+  .cs__room::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--acc, var(--ochre)); flex: none; }
+  .cs__t { font: 500 1.0625rem/1.35 var(--serif); }
+  .cs__s { grid-column: 2; font: 400 .875rem/1.4 var(--font); color: var(--cs-dim); }
+  .cs__seal {
+    grid-row: 1; grid-column: 3; justify-self: end; font: 700 .75rem/1 var(--font); color: var(--ochre); white-space: nowrap;
+    border: 1px solid currentColor; border-radius: 4px; padding: .3rem .4rem; transform: rotate(-2deg);
+  }
+  .cs__m { grid-column: 3; font: 500 .8125rem/1.3 var(--font); color: var(--cs-dim); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cs__none { padding: 1rem .6rem .4rem; font: 500 1rem/1.45 var(--serif); color: var(--cs-ink); }
+  .cs__none a { color: var(--cs-ink); }
+  .cs__foot { margin: .85rem 0 0; font: 500 .875rem/1.45 var(--font); color: var(--cs-dim); }
+  .cs__foot kbd { font: inherit; border: 1px solid var(--cs-hair); border-radius: 4px; padding: 0 .3rem; }
+
+  @media (max-width: 40rem) {
+    .cs__row > a { grid-template-columns: minmax(0, 1fr) auto; }
+    .cs__room { grid-column: 1 / -1; }
+    .cs__s { grid-column: 1 / -1; }
+    .cs__seal { grid-row: auto; grid-column: 2; }
+    .cs__m { grid-column: 1 / -1; text-align: left; }
+    .cs__kbd { display: none; }
+    /* A swipe row on a phone, so the box and the first results stay above the keyboard. */
+    .cs__starts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--wrap-pad, 1rem) * -1); padding-inline: var(--wrap-pad, 1rem); }
+    .cs__starts::-webkit-scrollbar { display: none; }
+    .cs__starts button { white-space: nowrap; }
+  }
+
+  /* ⌘K everywhere else: the same glaze, floating over the page. */
+  .cs-dlg {
+    width: min(46rem, calc(100vw - 1.5rem)); max-height: min(78vh, 46rem); margin: 10vh auto auto;
+    padding: 1.1rem; border: 1px solid var(--tldr-hair); border-radius: 18px;
+    background: var(--tldr-bg); color: var(--tldr-ink); overflow: auto;
+    box-shadow: 0 30px 80px -20px var(--shadow);
+  }
+  .cs-dlg::backdrop { background: color-mix(in srgb, var(--tldr-bg) 55%, transparent); backdrop-filter: blur(2px); }
+  .cs-dlg .cs__in { font-size: clamp(1.15rem, 2.2vw, 1.5rem); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cs-dlg[open] { animation: cs-in .16s ease-out; }
+    @keyframes cs-in { from { opacity: 0; transform: translateY(-6px); } }
+  }
+</style>

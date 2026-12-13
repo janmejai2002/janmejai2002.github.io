@@ -10,8 +10,10 @@ import { CLAIMS as TRACKER_CLAIMS } from '../data/agent-tracker';
 import { plateEdge, EDGE_DEPTH } from '../lib/bowl';
 import { pickCrew, WHO, type Mood, type Who } from '../lib/crew';
 import { newestFirst } from '../lib/posts';
-import { TOPICS } from '../data/topics';
-import { HUBS, FEATURED, HERO_POOLS, HERO_PER_HUB, NEWSLETTER } from '../data/featured';
+import { NEWSLETTER } from '../data/featured';
+import { ACTIVE_WORK_IDS } from '../data/projects';
+import { INFERENCE_UNITS } from '../data/inference';
+import Console from '../components/Console.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   newestFirst
@@ -25,24 +27,7 @@ const counts = Object.fromEntries(
   TRACKS.map((t) => [t.id, posts.filter((p) => p.data.track === t.id).length])
 );
 
-/* The same zigzag for every claim, moved to that claim's seam. One shape drives
-   the two clip-paths and the drawn line, so the pieces always meet on it. */
-const JAG = [
-  [1.2, 0],
-  [-0.9, 18],
-  [1.6, 41],
-  [-1.4, 63],
-  [0.7, 82],
-  [-0.5, 100],
-];
-const seamOf = (x: number) => JAG.map(([dx, y]) => [+(x + dx).toFixed(2), y] as const);
-const seamFor = (slug: string) => 36 + ([...slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % 12);
-const hubOf = Object.fromEntries(HUBS.map((h) => [h.id, h]));
-
-/* The plate breaks named companies' claims, a pool per hub (data/featured.ts).
-   The pools are interleaved so the cue row mixes the hubs. A renamed or retired
-   claim or post drops out instead of failing the build: publishing is
-   automated, and one stale id must never be able to block it. */
+/* The tracker's verdict on a piece, shown as its seal in the ledger. */
 const SEAL: Record<string, string> = {
   holds: 'Holds up',
   partly: 'Partly true',
@@ -50,87 +35,18 @@ const SEAL: Record<string, string> = {
   unsupported: 'Unsupported',
   'mechanism open': 'Unproven',
 };
-const longest = Math.max(...HUBS.map((h) => HERO_POOLS[h.id].length));
-const pool = Array.from({ length: longest }, (_, i) => HUBS.map((h) => [h, HERO_POOLS[h.id][i]] as const))
-  .flat()
-  .flatMap(([hub, id]) => {
-    if (!id) return [];
-    const entry = TRACKER_CLAIMS.find((t) => t.id === id);
-    if (!entry) {
-      console.warn(`featured.ts: skipping missing claim ${id}`);
-      return [];
-    }
-    const post = posts.find((p) => slugOf(p) === entry.article);
-    if (!post) {
-      console.warn(`featured.ts: skipping missing post ${entry.article}`);
-      return [];
-    }
-    return [{
-      slug: entry.article,
-      who: entry.who,
-      subject: entry.subject ?? entry.who,
-      claim: entry.teaserClaim ?? entry.claim,
-      mend: entry.mend ?? post.data.description,
-      seam: entry.seam ?? seamFor(entry.article),
-      seal: SEAL[entry.status] ?? 'Checked',
-      verdict: entry.verdict,
-      holds: entry.status === 'holds',
-      hub,
-    }];
-  });
-// Should every hand-picked claim go stale at once, the newest posts stand in.
-const heroPool = pool.length
-  ? pool
-  : posts.slice(0, 3).map((p) => ({
-      slug: slugOf(p),
-      who: slugOf(p),
-      subject: trackOf[p.data.track].label,
-      claim: p.data.question ?? p.data.title,
-      mend: p.data.description,
-      seam: seamFor(slugOf(p)),
-      seal: '',
-      verdict: '',
-      holds: false,
-      hub: HUBS[0],
-    }));
-if (!heroPool.length) throw new Error('index.astro: no published post for the hero');
-const claims = heroPool.map(({ hub, ...c }) => {
-  const pts = seamOf(c.seam);
-  const edge = pts.map(([x, y]) => `${x}% ${y}%`);
-  const first = pts[0][0];
-  const last = pts[pts.length - 1][0];
-  return {
-    ...c,
-    long: c.claim.length > 60,
-    hubId: hub.id,
-    hubShort: hub.short,
-    href: `/blog/${c.slug}/`,
-    accent: hub.accent,
-    line: pts.map(([x, y]) => `${x},${y}`).join(' '),
-    left: `polygon(-4% -25%, ${first}% -25%, ${edge.join(', ')}, ${last}% 125%, -4% 125%)`,
-    right: `polygon(104% -25%, ${first}% -25%, ${edge.join(', ')}, ${last}% 125%, 104% 125%)`,
-  };
-});
-
-/* The editorial layer under the plate: one number per lead teardown, and the
-   three hubs. Same rule: a missing slug is skipped. */
-const postBySlug = new Map(posts.map((p) => [slugOf(p), p]));
-const featured = FEATURED.flatMap((f) => {
-  const post = postBySlug.get(f.slug);
-  if (!post) {
-    console.warn(`featured.ts: skipping missing post ${f.slug}`);
-    return [];
-  }
-  const hub = hubOf[f.hub];
-  const [before, after] = f.count === undefined ? [f.figure, ''] : f.figure.split(String(f.count));
-  return [{ ...f, post, hub, before, after }];
-});
-const hubs = HUBS.map((h) => {
-  const topic = TOPICS.find((t) => t.id === h.id);
-  const inHub = ((topic?.slugs ?? []) as readonly string[]).filter((s) => postBySlug.has(s));
-  const lead = (h.lead as readonly string[]).flatMap((s) => (postBySlug.has(s) ? [postBySlug.get(s)!] : []));
-  return { ...h, count: inHub.length, lead, href: topic ? `/topics/${h.id}/` : '/blog/' };
-});
+const liveSlugs = new Set(posts.map(slugOf));
+const sealOf = new Map<string, string>();
+for (const c of TRACKER_CLAIMS) {
+  if (SEAL[c.status] && !sealOf.has(c.article)) sealOf.set(c.article, SEAL[c.status]);
+}
+const consoleCounts = {
+  pieces: posts.length,
+  verdicts: TRACKER_CLAIMS.filter((c) => liveSlugs.has(c.article)).length,
+  systems: ACTIVE_WORK_IDS.length,
+  units: INFERENCE_UNITS.length,
+};
+const freeUnits = INFERENCE_UNITS.filter((u) => u.isFree).length;
 const letterAction = /^https:\/\/\S+$/.test(NEWSLETTER.action.trim()) ? NEWSLETTER.action.trim() : '';
 
 const INITIAL_ROWS = 8;
@@ -156,221 +72,31 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
 
 <Base
   card="home"
-  title="Janmejai Singh Minhas — teardowns of how companies build and pay for AI"
-  description="Teardowns of how real companies build and pay for AI, with the numbers: LLM cost and inference economics, agents and MCP, and AI company autopsies."
+  title="Janmejai Singh Minhas — applied AI, explained and checked"
+  description="Ask about AI and get a checked answer: teardowns of how companies build and pay for AI, plain explainers, verdicts on company claims, and the systems I build."
   section="Applied AI"
+  schema={{ about: { '@id': new URL('/#person', Astro.site).href } }}
   wide
   immersive
 >
-  <section class="plate" aria-labelledby="thesis" style={`clip-path:${edgeClip}`}>
-    <div class="wrap plate__in">
-      <header class="plate__id">
-        <h1 id="thesis">Teardowns of how real companies build and pay for AI<span class="plate__caret" aria-hidden="true"></span></h1>
-        <div class="plate__by">
-          <p>
-            <strong>With the numbers.</strong> What the launch post claimed, what the filings,
-            price sheets and benchmarks say, and what it cost.
-          </p>
-          <p class="plate__who">
-            By <a href="/about/">Janmejai Singh Minhas</a>, who built credit-risk models at
-            American Express and red-teams frontier models.
-          </p>
-        </div>
+  {/* The front door is a console, not a masthead: it helps before it asks. */}
+  <section class="plate plate--console" aria-labelledby="thesis" style={`clip-path:${edgeClip}`}>
+    <div class="wrap plate__in front">
+      <header class="front__id">
+        <h1 id="thesis">AI, from the basics to the hardest problems, <span>explained and checked.</span></h1>
+        <p class="front__by">
+          I'm <a href="/about/">Janmejai Singh Minhas</a>. I build and red-team AI systems, and I write
+          down how companies build and pay for them, with the numbers. Ask it here.
+        </p>
       </header>
-
-      <div class="stage" data-stage>
-        <div class="claims" data-claims>
-          {claims.map((c, n) => (
-            <div class:list={['claim', c.long && 'claim--long', n === 0 && 'on', n === 0 && 'play']} data-claim={n} data-seam={c.seam} data-track={c.hubId} data-who={c.who}>
-              <span class="claim__head">
-                <span class="claim__k">{c.subject} said</span>
-                {c.seal && (
-                  <span class:list={['claim__seal', c.holds && 'claim__seal--holds']} title={c.verdict}>
-                    <span class="sr">Verdict: </span>{c.seal}
-                  </span>
-                )}
-              </span>
-              <span class="claim__said">
-                <span class="sr">{c.claim}</span>
-                <span class="claim__pc claim__pc--l" style={`clip-path:${c.left}`} aria-hidden="true">{c.claim}</span>
-                <span class="claim__pc claim__pc--r" style={`clip-path:${c.right}`} aria-hidden="true">{c.claim}</span>
-                <svg class="claim__seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points={c.line} vector-effect="non-scaling-stroke" />
-                </svg>
-              </span>
-              <span class="claim__mend">
-                <span class="claim__k claim__k--gold">What the numbers say</span>
-                <span class="claim__fix">{c.mend}</span>
-                <a class="claim__go" href={c.href} data-umami-event="home-plate-read" data-umami-event-slug={c.slug}>Read the teardown <span aria-hidden="true">→</span></a>
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div class="cues" data-cues>
-          {claims.map((c, n) => (
-            <button
-              type="button"
-              class:list={['cue', n === 0 && 'cue--on']}
-              data-cue={n}
-              data-track={c.hubId}
-              aria-pressed={n === 0 ? 'true' : 'false'}
-              aria-label={`${c.subject}, ${c.hubShort.toLowerCase()}`}
-              style={`--accent:var(--${c.accent})`}
-            >
-              <span class="cue__dot" aria-hidden="true"></span>{c.subject}
-              <span class="cue__bar" aria-hidden="true"></span>
-            </button>
-          ))}
-          <div class="seat on-plate" data-seat hidden>
-            <div class="seat__who">
-              <CrewActor who="oops" moods={['idle', 'swing', 'panic', 'sideeye']} />
-              <CrewActor who="tsugi" moods={['idle', 'paint', 'proud']} />
-              <CrewActor who="kiki" moods={['listen', 'happy']} />
-            </div>
-            <span class="seat__text" aria-live="polite"><span class="seat__hint" data-quiet data-hint></span><span class="crew-line" data-say></span></span>
-          </div>
-          <button type="button" class="cue-pause" data-pause>Pause</button>
-        </div>
-        {/* HERO_PER_HUB claims per hub, chosen at random on every visit, never
-            the same company twice. Inline and synchronous, so it runs before
-            first paint and before the page script below reads the claims (it
-            maps cues to claims by position). */}
-        <script is:inline define:vars={{ perHub: HERO_PER_HUB }}>
-          (function () {
-            var claims = [].slice.call(document.querySelectorAll('[data-claim]'));
-            var cues = [].slice.call(document.querySelectorAll('[data-cue]'));
-            var groups = {};
-            claims.forEach(function (el, i) { (groups[el.dataset.track] = groups[el.dataset.track] || []).push(i); });
-            var keep = {}, seen = {};
-            Object.keys(groups).forEach(function (t) {
-              var g = groups[t].slice();
-              for (var i = g.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = g[i]; g[i] = g[j]; g[j] = x; }
-              var took = 0;
-              g.forEach(function (k) {
-                var who = claims[k].dataset.who.split(' ')[0];
-                if (took >= perHub || seen[who]) return;
-                keep[k] = true; seen[who] = true; took++;
-              });
-            });
-            // Where the live plate will run, the first claim waits whole for it
-            // to break; the page script falls back to the CSS break if it never comes.
-            var conn = navigator.connection;
-            var pre = !!window.WebGL2RenderingContext && !(conn && conn.saveData) &&
-              !matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var n = 0;
-            claims.forEach(function (el, i) {
-              if (!keep[i]) { el.remove(); if (cues[i]) cues[i].remove(); return; }
-              var first = n === 0;
-              el.dataset.claim = String(n);
-              el.classList.toggle('on', first);
-              el.classList.toggle('play', first && !pre);
-              el.classList.toggle('pre', first && pre);
-              if (cues[i]) {
-                cues[i].dataset.cue = String(n);
-                cues[i].classList.toggle('cue--on', first);
-                cues[i].setAttribute('aria-pressed', first ? 'true' : 'false');
-              }
-              n++;
-            });
-          })();
-        </script>
-      </div>
+      <Console mode="home" counts={consoleCounts} />
     </div>
-
   </section>
-  {/* The broken edge is the crew's stage: they stand on the gold line itself. */}
-  <div class="edge-stage" data-edge-stage data-edge={edgeLine} data-depth={EDGE_DEPTH} aria-hidden="true">
+  <div class="edge-stage edge-stage--still" aria-hidden="true">
     <svg class="plate-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none">
       <polyline points={edgeLine} vector-effect="non-scaling-stroke" />
     </svg>
-    <svg class="plate-edge plate-edge--lit" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" data-edge-lit>
-      <polyline points={edgeLine} vector-effect="non-scaling-stroke" />
-    </svg>
-    <span class="edge-board" data-board>
-      <svg viewBox="0 0 60 12"><path d="M2 7L9 3L31 2L52 3L58 6L50 9L28 10L8 10Z" /><path class="edge-board__seam" d="M20 3L24 6L21 9M41 3L38 6L42 9" /></svg>
-    </span>
-    <CrewActor who="kiki" moods={['happy']} />
-    <CrewActor who="tsugi" moods={['paint', 'proud', 'idle']} />
-    <CrewActor who="oops" moods={['swing', 'panic']} />
-    <CrewActor who="uso" moods={['idle', 'doubt', 'sideeye']} />
-    <CrewActor who="fude" moods={['idle', 'scribble']} />
   </div>
-
-  {featured.length > 0 && (
-    <section class="ledger wrap" aria-labelledby="ledger-h">
-      <div class="sec-head">
-        <h2 id="ledger-h">Start with the numbers</h2>
-        <p>One figure from each of {featured.length} teardowns. Every one is sourced in the piece.</p>
-      </div>
-      <ol class="ledger__grid">
-        {featured.map((f, i) => (
-          <li class="tally" style={`--accent:var(--${f.hub.accent});--i:${i}`} data-tally>
-            <a href={`/blog/${f.slug}/`} data-umami-event="home-featured" data-umami-event-slug={f.slug}>
-              <span class="tally__co"><span class="tally__dot" aria-hidden="true"></span>{f.company}<span class="tally__hub">{f.hub.short}</span></span>
-              <span class="tally__fig">
-                {f.before}{f.count !== undefined && <span data-count={f.count}>{f.count}</span>}{f.after}
-                <svg class="tally__seam" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline points="0,13 18,9 31,15 47,7 63,12 78,6 100,10" vector-effect="non-scaling-stroke" />
-                </svg>
-              </span>
-              <span class="tally__says">{f.says}</span>
-              <span class="tally__title">{f.post.data.title}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )}
-
-  <section class="hubs" aria-labelledby="hubs-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="hubs-h">Three subjects, followed closely</h2>
-        <p>Most of what gets published here lands in one of these. Each hub starts with the pieces worth reading first.</p>
-      </div>
-      <div class="hubs__row">
-        {hubs.map((h) => (
-          <article class="hub" style={`--accent:var(--${h.accent});--tint:var(--wash-${h.accent})`}>
-            <span class="hub__n" aria-hidden="true">{h.n}</span>
-            <h3 class="hub__label"><a href={h.href} data-umami-event="home-hub" data-umami-event-hub={h.id}>{h.label}</a></h3>
-            <p class="hub__q">{h.question}</p>
-            <ol class="hub__lead">
-              {h.lead.map((p) => (
-                <li><a href={`/blog/${slugOf(p)}/`} data-umami-event="home-hub-lead" data-umami-event-slug={slugOf(p)}>{p.data.title}</a></li>
-              ))}
-            </ol>
-            <a class="hub__go" href={h.href} aria-hidden="true" tabindex="-1">{h.count ? `All ${h.count} pieces` : 'Open the hub'} <span>→</span></a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="letter wrap" aria-labelledby="letter-h">
-    <span class="letter__mark" aria-hidden="true"></span>
-    <div class="letter__text">
-      <h2 id="letter-h">One teardown a week, by email</h2>
-      <p>{NEWSLETTER.promise} No roundups, no filler.</p>
-    </div>
-    {letterAction ? (
-      <form class="letter__form" action={letterAction} method="post" target="_blank" data-umami-event="home-newsletter">
-        <label for="letter-email">Email address</label>
-        <div class="letter__row">
-          <input id="letter-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
-          <button type="submit" class="more">Subscribe</button>
-        </div>
-      </form>
-    ) : (
-      <div class="letter__form letter__form--soon">
-        <p>The list opens this month. Until then, every piece goes out by RSS and on LinkedIn.</p>
-        <div class="letter__row">
-          <a class="more" href="/rss.xml" data-umami-event="home-follow" data-umami-event-via="rss">Follow by RSS</a>
-          <a class="linkish" href="https://linkedin.com/in/janmejai" rel="me noopener" data-umami-event="home-follow" data-umami-event-via="linkedin">Follow on LinkedIn →</a>
-        </div>
-      </div>
-    )}
-  </section>
 
   <section class="reader wrap" aria-labelledby="reader-h" id="writing">
     <a class="again" data-again hidden href="/">
@@ -379,14 +105,10 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       <span class="again__at" data-again-at></span>
     </a>
     <div class="reader__top">
-      <h2 id="reader-h">What are you trying to work out?</h2>
-      <div class="find">
-        <label for="find-q">Search {posts.length} questions</label>
-        <div class="find__box">
-          <input id="find-q" type="search" autocomplete="off" placeholder="cost, latency, Klarna…" data-find />
-          <kbd aria-hidden="true">/</kbd>
-        </div>
-      </div>
+      <h2 id="reader-h">The ledger</h2>
+      <p class="reader__sub">Every piece, newest first. Filter by what you are here for, or type in the box above and this narrows too.</p>
+      {/* The console above drives this list; the box itself lives up there. */}
+      <input type="search" class="sr" tabindex="-1" aria-hidden="true" data-find />
     </div>
 
     <div class="doors" role="group" aria-label="Filter by what you are here for">
@@ -435,6 +157,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
               <a href={`/blog/${slugOf(post)}/`}>
                 <span class="q__ask">{post.data.question ?? post.data.title}</span>
                 <span class="q__title">{post.data.title}</span>
+                {sealOf.has(slugOf(post)) && <span class="q__seal">{sealOf.get(slugOf(post))}</span>}
                 <span class="q__meta">
                   <span class="q__dot" aria-hidden="true"></span>{t.label}
                   {post.data.readingTime && <span> · {post.data.readingTime.replace(' read', '')}</span>}
@@ -507,12 +230,56 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     </div>
   </section>
 
-  <section class="wrap bschool">
-    <p>
-      <strong>Also here:</strong> a daily business-news digest for Indian B-school placement prep,
-      with the angle an interviewer is likely to push on.
-    </p>
-    <a href="/news/" class="linkish">BSchool News Archive →</a>
+  {/* The rest of the house. Each room keeps its own look; the console reaches all of them. */}
+  <section class="rooms wrap" aria-labelledby="rooms-h">
+    <h2 id="rooms-h">Elsewhere on janmejai.in</h2>
+    <div class="rooms__row">
+      <a class="room" href="/work/" style="--accent:var(--moss)" data-umami-event="home-room" data-umami-event-room="work">
+        <span class="room__k">Work</span>
+        <span class="room__t">Things built around a constraint</span>
+        <span class="room__d">{ACTIVE_WORK_IDS.length} working systems, from a test-integrity guard to the pipeline that publishes this site, each with its receipts.</span>
+      </a>
+      <a class="room" href="/inference/" style="--accent:var(--plum)" data-umami-event="home-room" data-umami-event-room="inference">
+        <span class="room__k">INFERENCE</span>
+        <span class="room__t">The applied AI compendium</span>
+        <span class="room__d">A {INFERENCE_UNITS.length}-unit course for business, product and placement rooms. {freeUnits} units are free to read.</span>
+      </a>
+      <a class="room" href="/news/" style="--accent:var(--indigo)" data-umami-event="home-room" data-umami-event-room="news">
+        <span class="room__k">BSchool News</span>
+        <span class="room__t">The business pages, for placement prep</span>
+        <span class="room__d">A daily digest with the angle an interviewer is likely to push on.</span>
+      </a>
+      <a class="room" href="/about/" style="--accent:var(--hanko)" data-umami-event="home-room" data-umami-event-room="about">
+        <span class="room__k">About</span>
+        <span class="room__t">A portfolio told not to talk about me</span>
+        <span class="room__d">Try to make it. Or audit it, or ask it for the business case.</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="letter wrap" aria-labelledby="letter-h">
+    <span class="letter__mark" aria-hidden="true"></span>
+    <div class="letter__text">
+      <h2 id="letter-h">One teardown a week, by email</h2>
+      <p>{NEWSLETTER.promise} No roundups, no filler.</p>
+    </div>
+    {letterAction ? (
+      <form class="letter__form" action={letterAction} method="post" target="_blank" data-umami-event="home-newsletter">
+        <label for="letter-email">Email address</label>
+        <div class="letter__row">
+          <input id="letter-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
+          <button type="submit" class="more">Subscribe</button>
+        </div>
+      </form>
+    ) : (
+      <div class="letter__form letter__form--soon">
+        <p>Until the list opens, every piece goes out by RSS and on LinkedIn.</p>
+        <div class="letter__row">
+          <a class="more" href="/rss.xml" data-umami-event="home-follow" data-umami-event-via="rss">Follow by RSS</a>
+          <a class="linkish" href="https://linkedin.com/in/janmejai" rel="me noopener" data-umami-event="home-follow" data-umami-event-via="linkedin">Follow on LinkedIn →</a>
+        </div>
+      </div>
+    )}
   </section>
 </Base>
 
@@ -531,7 +298,6 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   // stay still, to keep the page light.
   const skipArt = reduced || saveData;
   // Read before anything rewrites the URL: `?gl=force` runs the plate on a CPU renderer.
-  const forceGl = new URLSearchParams(location.search).get('gl') === 'force';
   const lite = window.innerWidth < 768;
   const touch = matchMedia('(hover: none)').matches;
 
@@ -899,6 +665,12 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     state.open = true;
     render();
   });
+  // The console above is the only search box; what is typed there narrows the ledger.
+  addEventListener('console:query', (e) => {
+    if (!find) return;
+    find.value = String((e as CustomEvent).detail ?? '');
+    find.dispatchEvent(new Event('input'));
+  });
   find?.addEventListener('input', () => {
     state.text = find.value;
     render();
@@ -913,12 +685,9 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   reset?.addEventListener('click', clearAll);
   clear?.addEventListener('click', clearAll);
 
+  // "/" and ⌘K belong to the console (scripts/console.ts).
   addEventListener('keydown', (e) => {
-    const typing = /^(INPUT|TEXTAREA)$/.test((e.target as HTMLElement).tagName);
-    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) {
-      e.preventDefault();
-      find?.focus();
-    } else if (e.key === 'Escape' && e.target === find && find) {
+    if (e.key === 'Escape' && e.target === find && find) {
       find.value = '';
       state.text = '';
       render();
@@ -948,8 +717,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   async function initArt() {
     if (skipArt) return;
     // The plate first: it is the first thing on screen, and it compiles off the main thread.
-    const { createPlate } = await load(() => import('../scripts/kintsugi'));
-    const platePromise = plateEl ? createPlate({ plate: plateEl, claims: claimEls, reduced, force: forceGl }) : Promise.resolve(null);
+    // The front door is the console now: the plate stays still glaze, and nothing moves on its own.
+    const platePromise = Promise.resolve(null as Awaited<ReturnType<typeof import('../scripts/kintsugi')['createPlate']>> | null);
     const [
       { createCast },
       { createEdgeStage },
@@ -2024,5 +1793,52 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     .claim.play .claim__seal { animation: none; }
     .hub, .hub::before, .hub__go span { transition: none; }
     .hub:hover, .hub:focus-within { transform: none; }
+  }
+
+  /* ---------- the front door: the console fills the first screen ---------- */
+  .plate--console { min-height: min(88svh, 52rem); display: flex; align-items: center; }
+  .plate--console .front { width: 100%; padding-block: clamp(2.5rem, 7vh, 5rem) clamp(4.5rem, 9vh, 6.5rem); }
+  .front { display: grid; gap: clamp(1.5rem, 3.5vh, 2.5rem); }
+  .front > * { max-width: 62rem; min-width: 0; }
+  .front__id h1 {
+    margin: 0; font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 800; line-height: 1.04;
+    letter-spacing: -.035em; color: var(--tldr-ink); text-wrap: balance;
+  }
+  .front__id h1 span { color: var(--ochre); }
+  .front__by { margin: .9rem 0 0; max-width: 40rem; font: 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.5 var(--serif); color: var(--tldr-dim); }
+  .front__by a { color: var(--tldr-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--ochre); }
+  .edge-stage--still { pointer-events: none; }
+
+  /* ---------- the ledger: dense, scannable, colour only where it means something ---------- */
+  .reader__top { display: block; }
+  .reader__sub { margin: .5rem 0 0; color: var(--ink-soft); font-size: .9375rem; max-width: 40rem; }
+  .q a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding: .9rem 0; }
+  .q__ask { grid-column: 1; font-size: clamp(1.1rem, 1.45vw, 1.3rem); }
+  .q__title, .q__meta { grid-column: 1; }
+  .q__title { margin-top: .3rem; font-size: .875rem; }
+  .q__seal {
+    grid-column: 2; grid-row: 1; align-self: start; margin-top: .2rem;
+    font: 700 .75rem/1 var(--font); color: var(--ochre); white-space: nowrap;
+    border: 1px solid currentColor; border-radius: 4px; padding: .3rem .4rem; transform: rotate(-2deg);
+  }
+
+  /* ---------- the rest of the house ---------- */
+  .rooms { margin-top: clamp(3.5rem, 7vw, 6rem); }
+  .rooms h2 { margin: 0 0 1.25rem; font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; }
+  .rooms__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+  .room {
+    display: grid; align-content: start; gap: .45rem; padding: 1.1rem 1.25rem 1.5rem 0; margin-right: 1.25rem;
+    text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--border);
+  }
+  .room__k { display: flex; align-items: center; gap: .45rem; font: 700 .875rem/1.3 var(--font); color: var(--ink-soft); }
+  .room__k::before { content: ''; width: 8px; height: 8px; background: var(--accent); transform: rotate(45deg); }
+  .room__t { font: 800 1.2rem/1.2 var(--font); letter-spacing: -.015em; }
+  .room__d { font: 400 1rem/1.45 var(--serif); color: var(--ink-soft); }
+  .room:hover .room__t, .room:focus-visible .room__t { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+  @media (max-width: 64rem) { .rooms__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) {
+    .rooms__row { grid-template-columns: minmax(0, 1fr); }
+    .room { margin-right: 0; }
+    .plate--console { min-height: auto; }
   }
 </style>

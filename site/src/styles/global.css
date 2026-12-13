@@ -728,6 +728,21 @@ footer a:hover { color: var(--mizu); }
   font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em;
   color: var(--ink) !important; margin-right: 1.25rem; padding: 0 !important;
 }
+/* The house mark: the name, with the gold marker the kintsugi pages use. */
+.topnav__name { text-transform: none; display: inline-flex; align-items: center; gap: .45rem; }
+.topnav__name span { width: 7px; height: 7px; background: var(--ochre); transform: rotate(45deg); }
+.topnav__name::after { display: none; }
+/* ⌘K: the same console as the home page, from any room. */
+.topnav__ask {
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink-soft);
+  background: none; border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .5rem .35rem .8rem; min-height: 1.9rem;
+  transition: color .25s, border-color .25s;
+}
+.topnav__ask:hover { color: var(--ink); border-color: var(--ochre); }
+.topnav__ask kbd { font: 600 .6875rem/1 var(--font); letter-spacing: 0; border: 1px solid var(--border); border-radius: 4px; padding: .2rem .3rem; }
+@media (hover: none) { .topnav__ask kbd { display: none; } }
+@media (pointer: coarse) { .topnav__ask { min-height: 44px; } }
 /* Same calming as the old masthead lockup: a real "i", so the caret does not
    read as a stray cursor beside the nav links. */
 .topnav__mark .wordmark__caret, .topnav__mark .wordmark__idot { display: none; }
