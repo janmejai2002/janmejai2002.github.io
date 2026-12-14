@@ -10,7 +10,7 @@ import { CLAIMS as TRACKER_CLAIMS } from '../data/agent-tracker';
 import { plateEdge, EDGE_DEPTH } from '../lib/bowl';
 import { pickCrew, WHO, type Mood, type Who } from '../lib/crew';
 import { newestFirst } from '../lib/posts';
-import { NEWSLETTER } from '../data/featured';
+import { HUBS, HERO_POOLS, NEWSLETTER } from '../data/featured';
 import { ACTIVE_WORK_IDS } from '../data/projects';
 import { INFERENCE_UNITS } from '../data/inference';
 import Console from '../components/Console.astro';
@@ -40,6 +40,41 @@ const sealOf = new Map<string, string>();
 for (const c of TRACKER_CLAIMS) {
   if (SEAL[c.status] && !sealOf.has(c.article)) sealOf.set(c.article, SEAL[c.status]);
 }
+
+/* The plate breaks named companies' claims, a pool per hub (data/featured.ts).
+   A renamed or retired claim or post drops out instead of failing the build:
+   publishing is automated, and one stale id must never be able to block it. */
+const JAG = [[1.2, 0], [-0.9, 18], [1.6, 41], [-1.4, 63], [0.7, 82], [-0.5, 100]];
+const seamFor = (slug: string) => 36 + ([...slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % 12);
+const claims = HUBS.flatMap((hub) =>
+  HERO_POOLS[hub.id].flatMap((id) => {
+    const c = TRACKER_CLAIMS.find((t) => t.id === id);
+    if (!c || !liveSlugs.has(c.article)) {
+      console.warn(`featured.ts: skipping claim ${id}`);
+      return [];
+    }
+    // One shape drives the two clip-paths and the drawn line, so the pieces always meet on it.
+    const pts = JAG.map(([dx, y]) => [+((c.seam ?? seamFor(c.article)) + dx).toFixed(2), y]);
+    const cut = pts.map(([x, y]) => `${x}% ${y}%`).join(', ');
+    const [first, last] = [pts[0][0], pts[pts.length - 1][0]];
+    return [{
+      hub,
+      who: c.who,
+      subject: c.subject ?? c.who,
+      // A word joiner keeps names like GPT-4 on one line.
+      claim: (c.teaserClaim ?? c.claim).replace(/-(?=\d)/g, '-\u2060'),
+      mend: c.mend ?? c.verdict,
+      seal: SEAL[c.status] ?? 'Checked',
+      holds: c.status === 'holds',
+      verdict: c.verdict,
+      slug: c.article,
+      seam: c.seam ?? seamFor(c.article),
+      line: pts.map(([x, y]) => `${x},${y}`).join(' '),
+      left: `polygon(-4% -25%, ${first}% -25%, ${cut}, ${last}% 125%, -4% 125%)`,
+      right: `polygon(104% -25%, ${first}% -25%, ${cut}, ${last}% 125%, 104% 125%)`,
+    }];
+  })
+);
 const consoleCounts = {
   pieces: posts.length,
   verdicts: TRACKER_CLAIMS.filter((c) => liveSlugs.has(c.article)).length,
@@ -81,21 +116,106 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
 >
   {/* The front door is a console, not a masthead: it helps before it asks. */}
   <section class="plate plate--console" aria-labelledby="thesis" style={`clip-path:${edgeClip}`}>
-    <div class="wrap plate__in front">
-      <header class="front__id">
-        <h1 id="thesis">AI, from the basics to the hardest problems, <span>explained and checked.</span></h1>
-        <p class="front__by">
-          I'm <a href="/about/">Janmejai Singh Minhas</a>. I build and red-team AI systems, and I write
-          down how companies build and pay for them, with the numbers. Ask it here.
-        </p>
-      </header>
+    <div class="wrap plate__in front" data-stage>
+      {/* The headline is the first thing the plate breaks and mends. Real company claims follow it. */}
+      <div class="claims" data-claims>
+        <div class="claim claim--thesis on" data-claim="0" data-seam="44" data-track="site" data-who="site">
+          <h1 id="thesis" class="claim__said"><span class="claim__pc claim__pc--l">AI, from the basics to the hardest problems, <span data-gold>explained and checked.</span></span></h1>
+          <p class="front__by">
+            I'm <a href="/about/">Janmejai Singh Minhas</a>. I build and red-team AI systems, and I write
+            down how companies build and pay for them, with the numbers. Ask it here.
+          </p>
+        </div>
+        {claims.map((c, n) => (
+          <div class="claim" data-claim={n + 1} data-seam={c.seam} data-track={c.hub.id} data-who={c.who}>
+            <span class="claim__head">
+              <span class="claim__k">{c.subject}, the claim</span>
+              <span class:list={['claim__seal', c.holds && 'claim__seal--holds']} title={c.verdict}>
+                <span class="sr">Verdict: </span>{c.seal}
+              </span>
+            </span>
+            <span class="claim__said">
+              <span class="sr">{c.claim}</span>
+              <span class="claim__pc claim__pc--l" style={`clip-path:${c.left}`} aria-hidden="true">{c.claim}</span>
+              <span class="claim__pc claim__pc--r" style={`clip-path:${c.right}`} aria-hidden="true">{c.claim}</span>
+              <svg class="claim__seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points={c.line} vector-effect="non-scaling-stroke" />
+              </svg>
+            </span>
+            <span class="claim__mend">
+              <span class="claim__fix">{c.mend}</span>
+              <a class="claim__go" href={`/blog/${c.slug}/`} data-umami-event="home-plate-read" data-umami-event-slug={c.slug}>Read the teardown <span aria-hidden="true">→</span></a>
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div class="front__use" data-quiet-zone>
       <Console mode="home" counts={consoleCounts} />
+
+      <div class="cues" data-cues role="group" aria-label="What the plate shows">
+        <button type="button" class="cue cue--on" data-cue="0" data-track="site" aria-pressed="true" style="--accent:var(--ochre)">
+          <span class="cue__dot" aria-hidden="true"></span>This site<span class="cue__bar" aria-hidden="true"></span>
+        </button>
+        {claims.map((c, n) => (
+          <button type="button" class="cue" data-cue={n + 1} data-track={c.hub.id} aria-pressed="false" style={`--accent:var(--${c.hub.accent})`}>
+            <span class="cue__dot" aria-hidden="true"></span>{c.subject}<span class="cue__bar" aria-hidden="true"></span>
+          </button>
+        ))}
+        <button type="button" class="cue-pause" data-pause>Play</button>
+        <div class="seat on-plate" data-seat hidden>
+          <div class="seat__who">
+            <CrewActor who="oops" moods={['idle', 'swing', 'panic', 'sideeye']} />
+            <CrewActor who="tsugi" moods={['idle', 'paint', 'proud']} />
+            <CrewActor who="kiki" moods={['listen', 'happy']} />
+          </div>
+          <span class="seat__text" aria-live="polite"><span class="seat__hint" data-quiet data-hint></span><span class="crew-line" data-say></span></span>
+        </div>
+      </div>
+      </div>
+      {/* One claim per hub, drawn at random on every visit, never the same company
+          twice. Inline and synchronous, so it runs before first paint and before
+          the page script reads the claims (cues map to claims by position). */}
+      <script is:inline>
+        (function () {
+          var claims = [].slice.call(document.querySelectorAll('[data-claim]'));
+          var cues = [].slice.call(document.querySelectorAll('[data-cue]'));
+          var groups = {}, keep = { 0: true }, seen = {}, n = 0;
+          claims.forEach(function (el, i) { if (i) (groups[el.dataset.track] = groups[el.dataset.track] || []).push(i); });
+          Object.keys(groups).forEach(function (t) {
+            var left = groups[t].filter(function (k) { return !seen[claims[k].dataset.who.split(' ')[0]]; });
+            if (!left.length) return;
+            var k = left[Math.floor(Math.random() * left.length)];
+            keep[k] = true;
+            seen[claims[k].dataset.who.split(' ')[0]] = true;
+          });
+          claims.forEach(function (el, i) {
+            if (!keep[i]) { el.remove(); cues[i].remove(); return; }
+            el.dataset.claim = cues[i].dataset.cue = String(n++);
+          });
+          // Where the live plate will run, the headline waits whole for it to break.
+          var conn = navigator.connection;
+          if (window.WebGL2RenderingContext && !(conn && conn.saveData) && !matchMedia('(prefers-reduced-motion: reduce)').matches) claims[0].classList.add('pre');
+        })();
+      </script>
     </div>
   </section>
-  <div class="edge-stage edge-stage--still" aria-hidden="true">
+  {/* The broken edge is the crew's stage: they stand on the gold line itself. */}
+  <div class="edge-stage" data-edge-stage data-edge={edgeLine} data-depth={EDGE_DEPTH} aria-hidden="true">
     <svg class="plate-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none">
       <polyline points={edgeLine} vector-effect="non-scaling-stroke" />
     </svg>
+    <svg class="plate-edge plate-edge--lit" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" data-edge-lit>
+      <polyline points={edgeLine} vector-effect="non-scaling-stroke" />
+    </svg>
+    <span class="edge-board" data-board>
+      <svg viewBox="0 0 60 12"><path d="M2 7L9 3L31 2L52 3L58 6L50 9L28 10L8 10Z" /><path class="edge-board__seam" d="M20 3L24 6L21 9M41 3L38 6L42 9" /></svg>
+    </span>
+    <CrewActor who="kiki" moods={['happy']} />
+    <CrewActor who="tsugi" moods={['paint', 'proud', 'idle']} />
+    <CrewActor who="oops" moods={['swing', 'panic']} />
+    <CrewActor who="uso" moods={['idle', 'doubt', 'sideeye']} />
+    <CrewActor who="fude" moods={['idle', 'scribble']} />
   </div>
 
   <section class="reader wrap" aria-labelledby="reader-h" id="writing">
@@ -294,10 +414,11 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   const saveData = Boolean(
     (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   );
-  // The plate runs everywhere it can. On a phone the bowl and the edge crew
-  // stay still, to keep the page light.
+  // The plate and the edge crew run everywhere they can. On a phone the bowl
+  // stays still, to keep the page light.
   const skipArt = reduced || saveData;
   // Read before anything rewrites the URL: `?gl=force` runs the plate on a CPU renderer.
+  const glForce = new URLSearchParams(location.search).get('gl') === 'force';
   const lite = window.innerWidth < 768;
   const touch = matchMedia('(hover: none)').matches;
 
@@ -409,12 +530,27 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     syncAuto();
   });
 
-  const hold = (on: boolean) => stage?.classList.toggle('held', on);
-  stage?.addEventListener('pointerenter', () => hold(true));
-  stage?.addEventListener('pointerleave', () => hold(false));
-  stage?.addEventListener('focusin', () => hold(true));
-  stage?.addEventListener('focusout', () => hold(false));
-  if (reduced && pause) pause.hidden = true;
+  // Reading a claim, or scrolling past the plate, holds the next break back.
+  const why = new Set<string>();
+  const hold = (reason: string, on: boolean) => {
+    if (on) why.add(reason);
+    else why.delete(reason);
+    stage?.classList.toggle('held', why.size > 0);
+  };
+  for (const el of document.querySelectorAll<HTMLElement>('.claim__mend, .front__by, [data-cues]')) {
+    el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && hold('hover', true));
+    el.addEventListener('pointerleave', () => hold('hover', false));
+    el.addEventListener('focusin', () => hold('focus', true));
+    el.addEventListener('focusout', () => hold('focus', false));
+  }
+  if (plateEl) new IntersectionObserver((e) => hold('away', !e[0].isIntersecting), { threshold: 0.35 }).observe(plateEl);
+  // Someone using the console has the floor: the plate stops changing its words.
+  document.querySelector('[data-cs-in]')?.addEventListener('focus', () => {
+    if (!auto) return;
+    auto = false;
+    syncAuto();
+  });
+  if (skipArt && pause) pause.hidden = true;
   syncAuto();
 
   /** The first claim waits whole for the live plate. If the plate cannot run,
@@ -717,8 +853,9 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   async function initArt() {
     if (skipArt) return;
     // The plate first: it is the first thing on screen, and it compiles off the main thread.
-    // The front door is the console now: the plate stays still glaze, and nothing moves on its own.
-    const platePromise = Promise.resolve(null as Awaited<ReturnType<typeof import('../scripts/kintsugi')['createPlate']>> | null);
+    const platePromise = plateEl
+      ? load(() => import('../scripts/kintsugi')).then(({ createPlate }) => createPlate({ plate: plateEl, claims: claimEls, reduced, force: glForce }))
+      : Promise.resolve(null);
     const [
       { createCast },
       { createEdgeStage },
@@ -785,7 +922,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     await yieldMain();
 
     /* ---------- scenes on the edge below the plate ---------- */
-    const edgeEl = lite ? null : document.querySelector<HTMLElement>('[data-edge-stage]');
+    const edgeEl = document.querySelector<HTMLElement>('[data-edge-stage]');
     const edgeCast = edgeEl ? createCast(edgeEl, { reduced }) : null;
     const edge = edgeEl && edgeCast
       ? createEdgeStage({
@@ -955,7 +1092,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       }, BREAK);
     };
 
-    const onPlate = (e: Event) => !(e.target as HTMLElement).closest('a, button, input');
+    const onPlate = (e: Event) => !(e.target as HTMLElement).closest('a, button, input, .cs');
     plateEl?.addEventListener('pointerdown', (e) => {
       downOnBreak = phase !== 'whole';
       if (!downOnBreak || !onPlate(e) || e.button > 0) return;
@@ -999,6 +1136,28 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       seatEl.hidden = false;
       rest();
     }
+
+    /* ---------- the console and the plate are one object ---------- */
+    const box = document.querySelector<HTMLInputElement>('[data-cs-in]');
+    if (box && plate) {
+      const ruler = document.createElement('canvas').getContext('2d')!;
+      // The light sits at the caret, so the gold runs warm under each word typed.
+      box.addEventListener('input', () => {
+        const r = box.getBoundingClientRect();
+        ruler.font = getComputedStyle(box).font;
+        plate.lightAt(r.left + Math.min(r.width, ruler.measureText(box.value).width), r.top + r.height / 2);
+      });
+      // Picking a question strikes the plate right there. Captured, because the
+      // console hides the buttons as soon as it hears the click.
+      document.querySelector('[data-cs-starts]')?.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest('[data-cs-start]');
+        if (!b) return;
+        const r = b.getBoundingClientRect();
+        auto = false;
+        syncAuto();
+        show(current, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      }, true);
+    }
     const greet = (freshCount: number) => {
       if (!seatEl || !plate || !freshCount || phase !== 'whole') return;
       sit('kiki', 'listen');
@@ -1030,6 +1189,11 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
        played, gets a quiet settled plate instead. */
     const startPlate = () => {
       if (!plate) return;
+      // One pass through the claims on its own, then it rests on the headline.
+      if (!scrollY && document.activeElement !== box) {
+        auto = true;
+        syncAuto();
+      }
       const el = claimEls[current];
       if (!el?.classList.contains('pre')) {
         plate.settle(current);
@@ -1345,6 +1509,9 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   .plate.gl { cursor: crosshair; background: var(--tldr-bg); }
   .plate.gl::before { display: none; }
   .plate.gl .claim__pc, .plate.gl .claim__seam { visibility: hidden; }
+  /* The page's h1 stays readable to assistive tech whichever claim is showing. */
+  .claim--thesis h1 { visibility: visible; }
+  .plate.gl .claim--thesis .claim__pc, .plate.gl .claim--thesis [data-gold] { visibility: visible; color: transparent; }
   .plate.gl a, .plate.gl button { cursor: pointer; }
   .plate.gl .claim.play .claim__mend { animation-delay: 1.75s; }
   /* ---------- the crew's seat, at the end of the cue row ---------- */
@@ -1492,7 +1659,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     background: var(--ochre); transform: scaleX(0); transform-origin: left;
   }
   .cue--on .cue__bar { transform: scaleX(1); }
-  .auto .cue--on .cue__bar { animation: cue-fill 9s linear; }
+  .auto .cue--on .cue__bar { animation: cue-fill 8s linear; }
   .held .cue--on .cue__bar { animation-play-state: paused; }
   @keyframes cue-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .cue-pause {
@@ -1800,14 +1967,23 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   .plate--console .front { width: 100%; padding-block: clamp(2.5rem, 7vh, 5rem) clamp(4.5rem, 9vh, 6.5rem); }
   .front { display: grid; gap: clamp(1.5rem, 3.5vh, 2.5rem); }
   .front > * { max-width: 62rem; min-width: 0; }
-  .front__id h1 {
-    margin: 0; font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 800; line-height: 1.04;
-    letter-spacing: -.035em; color: var(--tldr-ink); text-wrap: balance;
-  }
-  .front__id h1 span { color: var(--ochre); }
-  .front__by { margin: .9rem 0 0; max-width: 40rem; font: 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.5 var(--serif); color: var(--tldr-dim); }
+  .front > .claims { max-width: 74rem; }
+  .front__use { display: grid; gap: inherit; }
+  .front__use > * { min-width: 0; }
+  .front .claim__head, .front .claim__mend { width: 100%; max-width: 62rem; }
+  .front .claims { align-items: end; }
+  .front .claim__said { margin: .35rem 0 0; font-size: clamp(2.125rem, 5.2vw, 4.5rem); line-height: 1.04; color: var(--tldr-ink); }
+  .front .claim__said [data-gold] { color: var(--ochre); }
+  .front .claim__mend { grid-template-columns: minmax(0, 1fr) auto; margin-top: 1rem; }
+  .front .claim__fix { font-size: clamp(1.0625rem, 1.5vw, 1.3rem); max-width: 48rem; }
+  .front .claim__go { display: inline-flex; align-items: center; }
+  /* The break runs behind the console, as if under glass. */
+  .front .cs__box, .front .cs__starts button { background: color-mix(in srgb, color-mix(in srgb, var(--tldr-bg) 92%, var(--tldr-ink)) 82%, transparent); }
+  .front .cs__list { background: color-mix(in srgb, var(--tldr-bg) 78%, transparent); }
+  .front .cues { margin-top: 0; gap: .25rem 1.5rem; }
+  .front .cue-pause { margin-left: 0; }
+  .front__by { margin: 1rem 0 0; max-width: 40rem; font: 400 clamp(1.05rem, 1.4vw, 1.2rem)/1.5 var(--serif); color: var(--tldr-dim); }
   .front__by a { color: var(--tldr-ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--ochre); }
-  .edge-stage--still { pointer-events: none; }
 
   /* ---------- the ledger: dense, scannable, colour only where it means something ---------- */
   .reader__top { display: block; }
@@ -1840,5 +2016,11 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     .rooms__row { grid-template-columns: minmax(0, 1fr); }
     .room { margin-right: 0; }
     .plate--console { min-height: auto; }
+    .plate--console .front { padding-block: 1.75rem 5rem; }
+    .front { gap: 1.25rem; }
+    .front .claim__mend { grid-template-columns: minmax(0, 1fr); margin-top: .75rem; }
+    .front .cues { gap: 0 1.1rem; }
+    .front .cue-pause { margin-left: auto; }
+    .front .seat { flex-basis: 100%; order: 9; }
   }
 </style>

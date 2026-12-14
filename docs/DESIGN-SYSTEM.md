@@ -63,6 +63,11 @@ Motion confirms something or tells the story of a repair. Nothing loops forever
 except a glow on the artwork's accent mark, and that pauses off-screen. Everything
 has a `prefers-reduced-motion` state showing the finished result.
 
+The home page's plate is the exception that proves it: it breaks and mends its headline,
+then one company claim per hub, once through, and rests. Typing in the console moves the
+light to the caret, picking a question strikes the plate there, and focusing the box stops
+the pass. Seams thin out behind small print (`data-quiet-zone`).
+
 ## The archive bowl
 
 The archive is a kintsugi bowl built from its articles, not a bowl holding them. Each article is one piece of the wall (`site/src/lib/bowl-wall.ts`): the oldest at the foot, each new one added at the rim, so the rim is always the newest work and is left as raw clay until the next pieces join it. The faint dashed outline above is where the bowl grows next. The joins are the site's gold; a piece the reader has finished gets a heavier seam and a breath of gold leaf.
