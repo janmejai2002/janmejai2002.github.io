@@ -68,3 +68,34 @@ date,prompt_id,engine,mode,cited_domain,cited_url,citation_rank,matches_tldr,not
 2026-12-07,p29,gemini-search,grounded,,,,,no grounding chunks returned
 2026-12-07,p30,gemini-search,grounded,,,,,"top domain: www.khaitanco.com (1/9); also: a5cyber.com, assets.kpmg.com, cy5.io"
 2026-12-07,p31,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-14,p01,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-14,p02,gemini-search,grounded,,,,,"top domain: medium.com (2/10); also: pydantic.dev, agentpatterns.ai, www.analyticsvidhya.com"
+2026-12-14,p03,gemini-search,grounded,,,,,"top domain: arxiv.org (4/18); also: www.youtube.com, www.mindstudio.ai, dev.to"
+2026-12-14,p04,gemini-search,grounded,,,,,"top domain: arxiv.org (3/15); also: www.gmicloud.ai, github.com, menuagentic.com"
+2026-12-14,p05,gemini-search,grounded,,,,,"top domain: arxiv.org (1/4); also: levelup.gitconnected.com, agentpatterns.ai, paulg.info"
+2026-12-14,p06,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-14,p07,gemini-search,grounded,,,,,"top domain: bricks-bytes.com (1/11); also: fortune.com, www.mindstudio.ai, www.youtube.com"
+2026-12-14,p08,gemini-search,grounded,,,,,"top domain: www.marka-development.com (2/15); also: xinference.co, traversaal.ai, www.infratailors.ai"
+2026-12-14,p09,gemini-search,grounded,,,,,"top domain: www.reddit.com (2/14); also: www.searchenginejournal.com, neilpatel.com, www.rivalmind.com"
+2026-12-14,p10,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-14,p11,gemini-search,grounded,,,,,"top domain: kaamfu.ai (1/11); also: www.entrepreneur.com, 0xhagen.medium.com, www.digitalapplied.com"
+2026-12-14,p12,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/uber-querygpt-text-to-sql-case-study/,5,true,janmejai.in
+2026-12-14,p13,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/airbnb-glowc-classifier-autopsy/,2,true,janmejai.in
+2026-12-14,p14,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/shopify-sidekick-task-experts-autopsy/,2,true,janmejai.in
+2026-12-14,p15,gemini-search,grounded,,,,,"top domain: jordanmartenstyn.substack.com (2/14); also: www.classcentral.com, investors.duolingo.com, techcrunch.com"
+2026-12-14,p16,gemini-search,grounded,,,,,"top domain: www.anthropic.com (3/12); also: claude.com, www.youtube.com, www.mindstudio.ai"
+2026-12-14,p17,gemini-search,grounded,,,,,"top domain: www.youtube.com (3/11); also: arxiv.org, openreview.net, decagon.ai"
+2026-12-14,p18,gemini-search,grounded,,,,,"top domain: www.augmentcode.com (2/11); also: medium.com, www.youtube.com, www.jetbrains.com"
+2026-12-14,p19,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/agent-memory-memgpt-kv-cache-memoryarena/,2,true,janmejai.in
+2026-12-14,p20,gemini-search,grounded,janmejai.in,https://janmejai.in/blog/reiner-pope-blackwell-roofline-fast-mode/,1,true,janmejai.in
+2026-12-14,p21,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-14,p22,gemini-search,grounded,,,,,"top domain: www.youtube.com (2/13); also: redis.io, emergent.sh, www.ovaledge.com"
+2026-12-14,p23,gemini-search,grounded,,,,,"top domain: www.llamaindex.ai (2/7); also: www.premai.io, www.firecrawl.dev, www.reddit.com"
+2026-12-14,p24,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-14,p25,gemini-search,grounded,,,,,no grounding chunks returned
+2026-12-14,p26,gemini-search,grounded,,,,,"top domain: redeagle.tech (3/28); also: www.youtube.com, www.digitalapplied.com, 1businessworld.com"
+2026-12-14,p27,gemini-search,grounded,janmejai.in,https://janmejai.in/tracker/,1,true,janmejai.in
+2026-12-14,p28,gemini-search,grounded,,,,,"top domain: www.moring.ai (1/7); also: www.gartner.com, www.forbes.com, www.reddit.com"
+2026-12-14,p29,gemini-search,grounded,,,,,"top domain: www.youtube.com (1/4); also: www.productmap.io, www.unitcostai.com, slavikdev.com"
+2026-12-14,p30,gemini-search,grounded,,,,,"top domain: arxiv.org (2/9); also: assets.kpmg.com, af.net, www.finacle.com"
+2026-12-14,p31,gemini-search,grounded,,,,,no grounding chunks returned
