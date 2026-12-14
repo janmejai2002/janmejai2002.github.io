@@ -354,8 +354,6 @@ reporting a defect. And if something is unverified, say so.
 - **The About stat band** leads with three Gray Swan numbers against one research
   number. Red teaming is a **hobby, not work** — it was removed from the work
   timeline for that reason. The band may want rebalancing.
-- **The Amex custom-GPT work** is a natural fourth `/projects/` entry. Offered,
-  not approved.
 - **Publishing the two task prompts verbatim** in `/blog/how-this-blog-builds-itself/`.
   They are the most copyable part and nothing in them is sensitive.
 - **The radar has 5 unrated ideas** waiting on `Interest Rating`, plus 2 rated

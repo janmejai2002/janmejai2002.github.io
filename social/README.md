@@ -10,8 +10,8 @@ Claude Doc, https://claude.ai/artifact/PzX6KHR6MkVyPMZtesMGzN
    `social/queue/` on the `social-queue` branch, picks at most 3 a week (newest first), writes one queue file per post
    following `social/VOICE.md`, runs the lint, and pushes to the `social-queue` branch. It never touches `main`, Notion
    or the pipeline databases.
-2. **Lint (`social/lint.mjs`).** Hard errors (slop words, em dashes, bait, length, Amex wording) block the file.
-   Soft flags (finance topics, any Amex mention, odd length) mark it `needs-review`.
+2. **Lint (`social/lint.mjs`).** Hard errors (slop words, em dashes, bait, length, speaking for a company) block the file.
+   Soft flags (finance topics, named financial firms, odd length) mark it `needs-review`.
 3. **Push (`.github/workflows/social-queue.yml` -> `social/push-typefully.mjs`).** On every push to `social-queue`:
    - `ready` files: X, Threads and Bluesky are scheduled into your next free Typefully slot; LinkedIn and Substack land
      as Typefully drafts for you to approve.

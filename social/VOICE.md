@@ -7,7 +7,7 @@ Full research and reasoning: the "Social growth playbook 2026" Claude Doc (link 
 
 Janmejai Singh Minhas. AI, business and governance: what AI really costs, what it really does, and where it breaks.
 One line: "I price AI like a CFO and test it like a risk team." MBA candidate at XLRI, two peer-reviewed AI papers,
-ranked #352 on Gray Swan's red-teaming arena, risk modelling internship at American Express (past and future employer, never a source).
+ranked #352 on Gray Swan's red-teaming arena. Never name or describe any employer, past or future.
 
 Every post sits in one pillar. Put it in the frontmatter as `pillar`:
 - `economics`: "Is this worth what it costs?" (tokens, pricing, caching, unit economics, build vs buy)
@@ -43,10 +43,10 @@ Rocket, pointing-down, check-mark, fire, sparkles emoji. More than 3 hashtags; a
 
 Never paste the same text into two sections. Each platform gets its own version.
 
-## Guardrails (American Express and compliance)
+## Guardrails (employers and compliance)
 
-- Never mention Amex models, data, documents, vendors, tools, teams or projects, even anonymised. Do not mention Amex at all
-  unless the blog post itself does; never imply Amex endorses, uses or said anything.
+- Never mention any employer's models, data, documents, vendors, tools, teams or projects, even anonymised, and never say
+  where he works or will work. Never imply any company endorses, uses or said anything it has not said publicly.
 - Opinions or predictions about card issuers, payment networks, lenders, banks or fintech: do not write them. Neutral sourced
   facts only, and lint will route the file to human review.
 - No client names or results without written permission. No working jailbreaks against live products.

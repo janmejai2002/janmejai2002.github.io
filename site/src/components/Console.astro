@@ -54,11 +54,13 @@ const STARTS = [
       />
       <kbd class="cs__kbd" aria-hidden="true">/</kbd>
     </div>
-    <ul class="cs__starts" aria-label="Or start with one of these" data-cs-starts>
+    <p class="sr" id={`${id}-starts`}>Or start with one of these</p>
+    <ul class="cs__starts" aria-labelledby={`${id}-starts`} data-cs-starts>
       {STARTS.map((s, i) => (
         <li data-i={i} hidden={i >= 6}><button type="button" data-cs-start={s.q}>{s.label}</button></li>
       ))}
     </ul>
+    <!-- [html-validate-disable-next prefer-native-element -- combobox popup: results are links, not form options] -->
     <ol id={`${id}-list`} class="cs__list" role="listbox" aria-label="Results" data-cs-list hidden></ol>
     <p class="cs__foot" data-cs-status aria-live="polite">
       {counts
@@ -67,8 +69,9 @@ const STARTS = [
     </p>
   </div>
 ) : (
-  <dialog class="cs-dlg" data-console="overlay" aria-label="Search janmejai.in" data-starts={JSON.stringify(STARTS.slice(0, 6))}>
+  <dialog class="cs-dlg" data-console="overlay" aria-labelledby={`${id}-title`} data-starts={JSON.stringify(STARTS.slice(0, 6))}>
     <div class="cs cs--overlay">
+      <p class="sr" id={`${id}-title`}>Search janmejai.in</p>
       <div class="cs__box">
         <span class="cs__prompt" aria-hidden="true"></span>
         <input
@@ -88,11 +91,13 @@ const STARTS = [
         />
         <button type="button" class="cs__esc" data-cs-close aria-label="Close">Esc</button>
       </div>
-      <ul class="cs__starts" aria-label="Or start with one of these" data-cs-starts>
+      <p class="sr" id={`${id}-starts`}>Or start with one of these</p>
+      <ul class="cs__starts" aria-labelledby={`${id}-starts`} data-cs-starts>
         {STARTS.slice(0, 6).map((s, i) => (
           <li data-i={i}><button type="button" data-cs-start={s.q}>{s.label}</button></li>
         ))}
       </ul>
+      <!-- [html-validate-disable-next prefer-native-element -- combobox popup: results are links, not form options] -->
       <ol id={`${id}-list`} class="cs__list" role="listbox" aria-label="Results" data-cs-list hidden></ol>
       <p class="cs__foot" data-cs-status aria-live="polite">Type / for shortcuts. Enter opens, arrows move.</p>
     </div>

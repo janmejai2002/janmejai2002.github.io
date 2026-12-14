@@ -82,8 +82,9 @@ const BAIT = [
 ];
 const NOT_JUST = /\bit'?s not (just|only) [^.]{1,60}[,;]? it'?s\b/i;
 const EMOJI_SPAM = /[\u{1F680}\u{1F447}\u{2705}\u{1F525}\u{1F4A1}\u{1F449}\u{2728}]/u;
-const AMEX = /\b(amex|american express)\b/i;
-const AMEX_ENDORSE = /\b(at (amex|american express),? (we|our)|(amex|american express) (uses|is using|built|told|internally)|our team at)\b/i;
+const FIRM = "(visa|mastercard|amex|american express|discover|jpmorgan|chase|citi|hsbc|hdfc|icici|sbi|axis bank|paypal|stripe|razorpay)";
+const NAMED_FIRM = new RegExp(`\\b${FIRM}\\b`, "i");
+const SPEAKS_FOR = new RegExp(`\\b(at ${FIRM},? (we|our)|${FIRM} (uses|is using|built|told|internally)|our team at|at my (employer|company|firm)|where i work)\\b`, "i");
 const FINANCE = /\b(visa|mastercard|card issuer|credit card|payments? network|lender|lending|nbfc|bank(s|ing)?|fintech|rbi|credit risk|underwriting)\b/i;
 const SECRET = /\b(confidential|internal (doc|deck|memo|tool|data)|under nda|not public yet)\b/i;
 
@@ -119,10 +120,10 @@ export function lintCopy(file) {
     let run = 0, worst = 0;
     for (const l of lines) { run = l.trim().length < 70 && !/^[-*\d]/.test(l.trim()) ? run + 1 : 0; worst = Math.max(worst, run); }
     if (p === "linkedin" && worst > 5) review.push(`${p}: ${worst} short one-liners in a row (broetry)`);
-    if (AMEX_ENDORSE.test(all)) errors.push(`${p}: implies speaking for or about Amex internals`);
-    else if (AMEX.test(all)) review.push(`${p}: mentions American Express`);
+    if (SPEAKS_FOR.test(all)) errors.push(`${p}: implies speaking for or about a company's internals`);
+    else if (NAMED_FIRM.test(all)) review.push(`${p}: names a financial firm`);
     if (SECRET.test(all)) errors.push(`${p}: mentions confidential or internal material`);
-    if (FINANCE.test(all)) review.push(`${p}: financial-services topic (Amex guardrail)`);
+    if (FINANCE.test(all)) review.push(`${p}: financial-services topic (employer guardrail)`);
   }
   if (meta.url && !Object.values(platforms).flat().some((t) => t.includes(meta.url))) {
     review.push("no platform links the post");
