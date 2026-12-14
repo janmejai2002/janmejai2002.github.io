@@ -1,5 +1,45 @@
 [
   {
+    "headline": "95% use AI at work, yet only 35% redesign workflows: EY study",
+    "date": "2026-12-14",
+    "category": "Consulting",
+    "summary": "EY's 2026 Work Reimagined study of 21,500 employees across 70+ countries found 95% use AI at work—up from 75% in 2024—but only 35% have redesigned workflows and 58% expect checking AI agent outputs to take more effort than doing the work. Futurum data shows 86.7% of partners now rank AI consulting their top growth priority inside a $1.05 trillion channel market.",
+    "angle": "If 58% of employees think verifying AI agent outputs takes more effort than manual work, how do you structure a consulting engagement to prove net productivity gains? Panelists will ask why 85% of AI-confident staff still use risky personal AI accounts despite corporate rollouts.",
+    "source": "https://futurumgroup.com/insights/ai-adoption-is-universal-value-creation-is-not/"
+  },
+  {
+    "headline": "Anthropic survey of 490K Claude users puts AI safety ahead of cost",
+    "date": "2026-12-14",
+    "category": "Product Management",
+    "summary": "Anthropic's qualitative survey of 490,074 Claude and Claude Code users across 180 countries found 32% prioritized safer AI development while 27% wanted lower prices and wider access. Overall positive sentiment reached 70%—up from 67% in 2025—yet respondents rated AI's economic effect on people around them negatively over 80% of the time.",
+    "angle": "When high-income users demand stricter AI safety (32%) while emerging-market users flag affordability (27%), how should a global SaaS product manager price and tier frontier features? Be ready to explain why self-employed developers reported net negative sentiment despite coding-agent adoption.",
+    "source": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+  },
+  {
+    "headline": "Banks gain edge over NBFCs as gold-loan boom slows: Axis Capital",
+    "date": "2026-12-14",
+    "category": "Finance",
+    "summary": "India's gold loans grew 60.6% year-on-year to Rs 23.3 lakh crore in September 2026—contributing 30% of incremental retail credit—even though active accounts rose only 13% and Q2 FY27 origination volumes slipped 4.1%. Axis Capital favors banks over NBFCs as higher interest rates, fading bullion tailwinds, and drought across top southern states squeeze smaller borrowers.",
+    "angle": "When 60.6% loan-book growth comes from a 33% rise in ticket size and higher gold prices while origination volume drops 4.1%, what happens to NBFC asset quality if bullion prices correct? Expect questions on why banks hold a funding-cost advantage over gold-loan NBFCs.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/banks-could-gain-as-gold-loan-growth-slows-and-nbfcs-face-pressure/136712929"
+  },
+  {
+    "headline": "Maharashtra plans Rs 85,315 Cr rail freight link to JNPT and Vadhvan",
+    "date": "2026-12-14",
+    "category": "Operations",
+    "summary": "Maharashtra is evaluating a four-phase, 933-km rail freight corridor estimated at Rs 85,315 crore along the Samruddhi Mahamarg to connect Nagpur's MIHAN hub with JNPT and Vadhvan Port. Built on existing expressway land to avoid fresh acquisition delays, the alignment will also assess utility corridors and at least 1,500 MW of solar power.",
+    "angle": "How does piggybacking a 933-km freight rail line onto an existing expressway right-of-way change project IRR and execution risk in Indian infrastructure? Panelists will ask how direct rail links to Vadhvan Port shift container dwell times and modal share away from long-haul trucking.",
+    "source": "https://supplychain.economictimes.indiatimes.com/news/logistics-and-transport/maharashtra-plans-933km-freight-rail-corridor-to-link-nagpur-with-coastal-ports/136697506"
+  },
+  {
+    "headline": "Myntra M-Now clocks 4x order growth across 1,700 brands",
+    "date": "2026-12-14",
+    "category": "Marketing",
+    "summary": "Myntra's quick-commerce service M-Now posted fourfold year-on-year order growth and tripled its customer base, with 7 in 10 buyers returning for repeat purchases. The platform now offers 1.8 lakh styles across 1,700+ brands in 12 cities after adding 80,000 styles in 2026, while non-metro orders rose 3.6 times.",
+    "angle": "How does quick-commerce fashion avoid margin erosion from high return rates and fragmented inventory across 1.8 lakh styles? Panelists will also test how you acquire Gen Z shoppers (up nearly 4x) in Tier II cities without cannibalizing Myntra's standard delivery funnel.",
+    "source": "https://textile.economictimes.indiatimes.com/news/manufacturing-retailing/myntras-m-now-clocks-4x-order-growth-and-expands-to-1700-brands/136685525"
+  },
+  {
     "headline": "60% of leaders value critical thinking over AI tool skills: Emeritus",
     "date": "2026-12-13",
     "category": "Consulting",
