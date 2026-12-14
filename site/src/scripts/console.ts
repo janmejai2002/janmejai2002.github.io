@@ -132,6 +132,8 @@ function setup(root: HTMLElement) {
     active = -1;
     input.removeAttribute('aria-activedescendant');
     list.innerHTML = shown.map((e, i) => rowHTML(e, i, listId)).join('');
+    // Rows settle in when the list first opens, not on every keystroke after.
+    list.classList.toggle('cs__list--in', list.hidden);
     list.hidden = false;
     input.setAttribute('aria-expanded', 'true');
     if (status) status.textContent = note;

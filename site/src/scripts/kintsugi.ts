@@ -13,7 +13,7 @@
  * with no WebGL2: the page just never adds the `.gl` class.
  */
 
-import { GOLD_GLSL, goldBase } from '../lib/gold';
+import { GOLD_GLSL, goldBase, resolveColor } from '../lib/gold';
 
 const VERT = `#version 300 es
 in vec2 a;
@@ -24,7 +24,8 @@ precision highp float;
 out vec4 outColor;
 
 uniform vec2  uRes;       // drawing buffer, px
-uniform float uPx;        // one CSS pixel in plate-height units
+uniform float uPx;        // one CSS pixel in plane units
+uniform float uGrow;      // plate height over the height the plane is measured in
 uniform float uTime;
 uniform vec2  uImpact;
 uniform vec2  uPointer;
@@ -36,9 +37,9 @@ uniform float uGold;      // radius the gold has reached
 uniform float uFade;      // text and seams in or out
 uniform vec2  uBand;      // the headline's lower and upper edge, in uv.y
 uniform float uHover;     // pointer over the plate, 0..1
-uniform vec2  uQuiet;     // the small print's lower and upper edge, in uv.y
+uniform vec3  uQuiet;     // the small print's lower and upper edge in uv.y, and its right edge in uv.x
 uniform sampler2D uText;
-uniform vec3  uBg, uInk, uAu, uMizu, uPlum;
+uniform vec3  uBg, uInk, uInkAu, uAu, uMizu, uPlum;
 
 const float TAU = 6.2831853;
 const float WEDGES = 12.;
@@ -97,9 +98,11 @@ float swell(vec2 p){
 
 ${GOLD_GLSL}
 void main(){
-  float aspect = uRes.x / uRes.y;
+  // The plane hangs from the plate's top edge and keeps its scale when the
+  // plate grows (results opening under the console), so a break never moves.
+  float aspect = uRes.x / uRes.y * uGrow;
   vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = vec2(uv.x * aspect, uv.y);
+  vec2 p = vec2(uv.x * aspect, uv.y * uGrow + 1. - uGrow);
 
   // ---- fracture coordinates
   vec2 d = p - uImpact;
@@ -118,8 +121,9 @@ void main(){
                * smoothstep(uBand.y + .1, uBand.y - .03, uv.y + jag * .07);
   reach *= .55 + .45 * inBand;
   // Over the small print it thins to a hairline, so the words stay easy to read.
-  float inQuiet = smoothstep(uQuiet.x - .02, uQuiet.x + .03, uv.y) * smoothstep(uQuiet.y + .02, uQuiet.y - .03, uv.y);
-  reach *= 1. - .7 * inQuiet;
+  float inQuiet = smoothstep(uQuiet.x - .02, uQuiet.x + .03, uv.y) * smoothstep(uQuiet.y + .02, uQuiet.y - .03, uv.y)
+                * smoothstep(uQuiet.z + .03, uQuiet.z - .02, uv.x);
+  reach *= 1. - .72 * inQuiet;
 
   vec2 id;
   vec3 v = voronoi(q, id);
@@ -145,7 +149,8 @@ void main(){
   float cs = cos(spin), sn = sin(spin);
   vec2 rel = p - centre;
   vec2 src = centre + vec2(cs * rel.x + sn * rel.y, -sn * rel.x + cs * rel.y) - off;
-  float ink = texture(uText, vec2(src.x / aspect, src.y)).r * uFade;
+  // Red holds the plain words, green the ones set in gold.
+  vec2 ink = texture(uText, vec2(src.x / aspect, (src.y - 1.) / uGrow + 1.)).rg * uFade;
 
   // ---- glaze
   float e = .01;
@@ -172,14 +177,15 @@ void main(){
   col += (hash21(gl_FragCoord.xy) - .5) * .018;
 
   // ---- inscription, which catches the same light as the glaze
-  col = mix(col, uInk * (.94 + .14 * sheen), ink);
+  col = mix(col, uInk * (.94 + .14 * sheen), ink.r);
+  col = mix(col, uInkAu * (.96 + .3 * sheen), ink.g);
 
   // ---- seam
   float wVar = noise(p * 11. + uSeed);
   float w = uPx * (.5 + 1.25 * wVar * wVar) * (.25 + .75 * smoothstep(0., .55, reach)) + uJolt * cellHit * .003;
   w *= mix(.62, 1., smoothstep(.6, 1.6, aspect)); // phones sit closer than the seam needs
   float aa = uPx * .75;
-  float seam = smoothstep(w + aa, w - aa, edge) * crack;
+  float seam = smoothstep(w + aa, w - aa, edge) * crack * (1. - .62 * inQuiet * goldIn);
 
   // Gold warms the glaze just beside the join.
   col += uAu * exp(-edge / (w * 3. + .0022)) * (.16 + .5 * exp(-dot(toL, toL) * 22.) * uHover) * crack * goldIn;
@@ -307,6 +313,8 @@ export interface Plate {
   triggerGoldLusterWave(): void;
   /** Maximum radius in shader units */
   getMaxRadius(): number;
+  /** Bring the light to a point (viewport px) and let the gold there run warm for a moment. */
+  lightAt(x: number, y: number, ms?: number): void;
   /** Rest to settled state */
   settle(n?: number): void;
 }
@@ -378,7 +386,7 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
   const U = Object.fromEntries(
-    ['uRes', 'uPx', 'uTime', 'uImpact', 'uPointer', 'uSeed', 'uProg', 'uJolt', 'uResid', 'uGold', 'uFade', 'uBand', 'uHover', 'uQuiet', 'uBg', 'uInk', 'uAu', 'uMizu', 'uPlum'].map(
+    ['uRes', 'uPx', 'uGrow', 'uTime', 'uImpact', 'uPointer', 'uSeed', 'uProg', 'uJolt', 'uResid', 'uGold', 'uFade', 'uBand', 'uHover', 'uQuiet', 'uBg', 'uInk', 'uInkAu', 'uAu', 'uMizu', 'uPlum'].map(
       (n) => [n, gl.getUniformLocation(prog, n)]
     )
   ) as Record<string, WebGLUniformLocation | null>;
@@ -395,6 +403,8 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   let lowDpr = 0; // set once this machine has shown it cannot hold the frame rate
   let cssW = 1;
   let cssH = 1;
+  // Plane units are this many CSS px. Taken from the plate at rest and kept while it grows.
+  let unit = 0;
   let current = 0;
   const pointer = { x: 0.72, y: 0.8, tx: 0.72, ty: 0.8 };
   const hover = { v: 0, t: 0, until: 0 };
@@ -408,10 +418,10 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   const paint = document.createElement('canvas');
   const paintCtx = paint.getContext('2d')!;
 
-  /** Re-set the DOM headline into the texture, word by word, where layout put it. */
+  /** Re-set the DOM headline into the texture, word by word, where layout put it.
+   *  Hyphens end a word here, because a line may break after one. */
   const inscribe = (n: number) => {
     const piece = claims[n].querySelector<HTMLElement>('.claim__pc--l')!;
-    const node = piece.firstChild as Text;
     const box = plate.getBoundingClientRect();
     const cs = getComputedStyle(piece);
     const size = parseFloat(cs.fontSize);
@@ -421,20 +431,22 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
     paintCtx.setTransform(k, 0, 0, k, 0, 0);
     paintCtx.fillStyle = '#000';
     paintCtx.fillRect(0, 0, box.width, box.height);
-    paintCtx.fillStyle = '#fff';
     paintCtx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
     paintCtx.textBaseline = 'alphabetic';
     if ('letterSpacing' in paintCtx) (paintCtx as any).letterSpacing = cs.letterSpacing;
     const ascent = paintCtx.measureText('H').fontBoundingBoxAscent;
     const range = document.createRange();
-    const text = node.data;
-    for (const m of text.matchAll(/\S+/g)) {
-      range.setStart(node, m.index!);
-      range.setEnd(node, m.index! + m[0].length);
-      const rect = range.getClientRects()[0];
-      if (rect) paintCtx.fillText(m[0], rect.left - box.left, rect.top - box.top + ascent);
+    const words = document.createTreeWalker(piece, NodeFilter.SHOW_TEXT);
+    for (let node = words.nextNode() as Text | null; node; node = words.nextNode() as Text | null) {
+      paintCtx.fillStyle = node.parentElement?.closest('[data-gold]') ? '#0f0' : '#f00';
+      for (const m of node.data.matchAll(/[^\s-]+-*|-+/g)) {
+        range.setStart(node, m.index!);
+        range.setEnd(node, m.index! + m[0].length);
+        const rect = range.getClientRects()[0];
+        if (rect) paintCtx.fillText(m[0], rect.left - box.left, rect.top - box.top + ascent);
+      }
     }
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, paint);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paint);
   };
 
   const readPalette = () => {
@@ -442,6 +454,7 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
     const v = (n: string) => rgb(cs.getPropertyValue(n));
     gl.uniform3fv(U.uBg, v('--tldr-bg'));
     gl.uniform3fv(U.uInk, v('--tldr-ink'));
+    gl.uniform3fv(U.uInkAu, resolveColor(plate, 'var(--ochre)'));
     const a = v('--gold');
     gl.uniform3fv(U.uAu, goldBase(a));
     gl.uniform3fv(U.uMizu, v('--mizu'));
@@ -464,6 +477,7 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
 
   const size = () => {
     const box = plate.getBoundingClientRect();
+    if (!unit || Math.abs(box.width - cssW) >= 1) unit = box.height;
     cssW = box.width;
     cssH = box.height;
     const w = Math.max(1, Math.round(cssW * dpr));
@@ -474,9 +488,9 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
     }
     gl.viewport(0, 0, w, h);
     gl.uniform2f(U.uRes, w, h);
-    gl.uniform1f(U.uPx, 1 / cssH);
-    const aspect = cssW / cssH;
-    maxR = Math.hypot(aspect, 1) + 0.25;
+    gl.uniform1f(U.uPx, 1 / unit);
+    gl.uniform1f(U.uGrow, cssH / unit);
+    maxR = Math.hypot(cssW / unit, Math.max(1, cssH / unit)) + 0.25;
   };
 
   const settled = () => {
@@ -488,28 +502,34 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
     state.fade = 1;
   };
 
-  const quiet = plate.querySelector<HTMLElement>('.plate__id');
-  const placeImpact = (n: number, at?: { x: number; y: number }) => {
+  const quiet = plate.querySelector<HTMLElement>('[data-quiet-zone], .plate__id');
+  const narrowPlate = (box: DOMRect) => box.width < 620;
+  /** Where the headline and the small print sit, so the break is strongest on one and thin on the other. */
+  const placeBands = (n: number) => {
     const box = plate.getBoundingClientRect();
     if (quiet) {
       const q = quiet.getBoundingClientRect();
-      gl.uniform2f(U.uQuiet, (box.bottom - q.bottom) / box.height, (box.bottom - q.top) / box.height);
-    } else gl.uniform2f(U.uQuiet, 2, 2);
-    if (at) {
-      const band = claims[n].querySelector<HTMLElement>('.claim__said')!.getBoundingClientRect();
-      gl.uniform2f(U.uBand, (box.bottom - band.bottom) / box.height, (box.bottom - band.top) / box.height);
-      impact.x = (at.x - box.left) / box.height;
-      impact.y = (box.bottom - at.y) / box.height;
-      return;
-    }
+      // Everything between the headline and the end of the small print is for reading.
+      const top = Math.min(q.top, claims[n].querySelector('.claim__said')!.getBoundingClientRect().bottom);
+      gl.uniform3f(U.uQuiet, (box.bottom - q.bottom) / box.height, (box.bottom - top) / box.height, narrowPlate(box) ? 2 : (q.right - box.left) / box.width);
+    } else gl.uniform3f(U.uQuiet, 2, 2, 2);
     const said = claims[n].querySelector<HTMLElement>('.claim__said')!.getBoundingClientRect();
     gl.uniform2f(U.uBand, (box.bottom - said.bottom) / box.height, (box.bottom - said.top) / box.height);
+    return { box, said };
+  };
+  const placeImpact = (n: number, at?: { x: number; y: number }) => {
+    const { box, said } = placeBands(n);
+    if (at) {
+      impact.x = (at.x - box.left) / unit;
+      impact.y = 1 - (at.y - box.top) / unit;
+      return;
+    }
     // Struck to the right of the words, so the hub of the break never sits on a
     // letter and the longest cracks run back through the sentence.
     const seam = parseFloat(claims[n].dataset.seam ?? '45') / 100;
     const narrow = said.width < 620;
-    impact.x = (said.left - box.left + said.width * (narrow ? 0.62 + seam * 0.5 : 0.56 + seam * 0.5)) / box.height;
-    impact.y = (box.bottom - (said.top + said.height * (0.34 + seam * 0.5))) / box.height;
+    impact.x = (said.left - box.left + said.width * (narrow ? 0.62 + seam * 0.5 : 0.56 + seam * 0.5)) / unit;
+    impact.y = 1 - (said.top - box.top + said.height * (0.34 + seam * 0.5)) / unit;
   };
 
   /** On a slow machine motion runs small, but the frame people read is full size. */
@@ -648,8 +668,8 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
       (e) => {
         const box = plate.getBoundingClientRect();
         if (box.bottom < -80 || box.top > innerHeight) return;
-        pointer.tx = (e.clientX - box.left) / box.height;
-        pointer.ty = (box.bottom - e.clientY) / box.height;
+        pointer.tx = (e.clientX - box.left) / unit;
+        pointer.ty = 1 - (e.clientY - box.top) / unit;
         const over = e.clientY >= box.top && e.clientY <= box.bottom;
         hover.t = over ? 1 : 0;
         // The hot gold shimmers for a moment after the hand stops, then rests.
@@ -680,13 +700,32 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   let resizeTimer = 0;
   new ResizeObserver(() => {
     clearTimeout(resizeTimer);
+    // Only taller or shorter: results opening or closing. Redraw before this
+    // frame paints, so the headline never stretches while the reader types.
+    const now = plate.getBoundingClientRect();
+    if (Math.abs(now.width - cssW) < 1) {
+      if (Math.abs(now.height - cssH) < 1) return;
+      const wasFull = state.gold >= maxR - 1e-3;
+      size();
+      placeBands(current);
+      inscribe(current);
+      if (phase === 'idle') {
+        state.prog = maxR;
+        if (wasFull) state.gold = maxR;
+      }
+      draw(performance.now());
+      return;
+    }
     resizeTimer = window.setTimeout(() => {
       const box = plate.getBoundingClientRect();
       if (Math.abs(box.width - cssW) < 1 && Math.abs(box.height - cssH) < 1) return;
       size();
       placeImpact(current);
       inscribe(current);
-      if (phase === 'idle') draw(performance.now());
+      if (phase === 'idle') {
+        if (manualGoldRadius < 0 && state.prog) settled();
+        draw(performance.now());
+      }
     }, 120);
   }).observe(plate);
 
@@ -707,14 +746,12 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   plate.classList.add('gl');
   mark('ready');
   const impactPx = () => {
-    const box = plate.getBoundingClientRect();
-    return { x: impact.x * box.height, y: box.height - impact.y * box.height };
+    return { x: impact.x * unit, y: (1 - impact.y) * unit };
   };
   const getImpact = () => ({ x: impact.x, y: impact.y });
   const getSeed = () => seed;
   const getTrajectory = (count = 30) => {
-    const box = plate.getBoundingClientRect();
-    return getSeamTrajectory(impact, seed, box, count);
+    return getSeamTrajectory(impact, seed, { width: cssW, height: unit }, count);
   };
   const setGoldRadius = (r: number) => {
     const clampedR = Math.max(0, Math.min(maxR, r));
@@ -729,7 +766,7 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   /** A reward: a band of hot gold sweeps through every seam, left to right. */
   const triggerGoldLusterWave = () => {
     if (reduced) return;
-    const aspect = cssW / cssH;
+    const aspect = cssW / unit;
     const from = { x: pointer.tx, y: pointer.ty };
     const tStart = performance.now();
     const sweep = (tNow: number) => {
@@ -746,6 +783,21 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
       }
     };
     requestAnimationFrame(sweep);
+  };
+  let lightTimer = 0;
+  const lightAt = (x: number, y: number, ms = 1200) => {
+    if (reduced) return;
+    const box = plate.getBoundingClientRect();
+    pointer.tx = (x - box.left) / unit;
+    pointer.ty = 1 - (y - box.top) / unit;
+    hover.t = 1;
+    hover.until = performance.now() + ms;
+    clearTimeout(lightTimer);
+    lightTimer = window.setTimeout(() => {
+      hover.t = 0;
+      wake();
+    }, ms);
+    wake();
   };
   const getMaxRadius = () => maxR;
   const settle = (n = current) => {
@@ -769,6 +821,7 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
     setGoldRadius,
     setGoldProgress,
     triggerGoldLusterWave,
+    lightAt,
     getMaxRadius,
     settle,
   };

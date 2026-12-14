@@ -180,6 +180,9 @@ const STARTS = [
     .cs__starts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--wrap-pad, 1rem) * -1); padding-inline: var(--wrap-pad, 1rem); }
     .cs__starts::-webkit-scrollbar { display: none; }
     .cs__starts button { white-space: nowrap; }
+    /* Fades at the screen edge, so a cut-off question reads as more to swipe to. */
+    .cs__starts { -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--wrap-pad, 1rem), #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--wrap-pad, 1rem), #000 calc(100% - 3rem), transparent); scroll-snap-type: x proximity; scroll-padding-inline: var(--wrap-pad, 1rem); }
+    .cs__starts li { scroll-snap-align: start; }
   }
 
   /* ⌘K everywhere else: the same glaze, floating over the page. */
@@ -193,6 +196,11 @@ const STARTS = [
   .cs-dlg .cs__in { font-size: clamp(1.15rem, 2.2vw, 1.5rem); }
   @media (prefers-reduced-motion: no-preference) {
     .cs-dlg[open] { animation: cs-in .16s ease-out; }
+    .cs__list--in .cs__row { animation: cs-row .34s var(--ease, ease-out) backwards; }
+    .cs__list--in .cs__row:nth-child(2) { animation-delay: .04s; }
+    .cs__list--in .cs__row:nth-child(3) { animation-delay: .08s; }
+    .cs__list--in .cs__row:nth-child(n+4) { animation-delay: .12s; }
+    @keyframes cs-row { from { opacity: 0; transform: translateY(8px); } }
     @keyframes cs-in { from { opacity: 0; transform: translateY(-6px); } }
   }
 </style>
