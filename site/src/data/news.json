@@ -1,5 +1,45 @@
 [
   {
+    "headline": "95% deploy AI, yet only 10% have mature cyber defenses: Accenture",
+    "date": "2026-12-15",
+    "category": "Consulting",
+    "summary": "Accenture's survey of 2,275 CISOs and CIOs at large enterprises found 95% have deployed advanced AI, yet only 10% have mature cybersecurity controls while 68% sit in the \"Exposed\" zone and just 15% can contain and recover from attacks. With 96% seeing more AI-enabled attacks, Accenture projects global annual cyber losses could rise from $59 billion in 2026 to $299 billion in 2030.",
+    "angle": "When 95% of large clients deploy AI but 68% lack basic cyber readiness, how do you pitch a board-level security transformation without stalling product velocity? Panelists will ask how you quantify ROI on cyber-resilience investments that aim to prevent a $299 billion industry loss curve.",
+    "source": "https://www.businesswire.com/news/home/20261211697582/en/Most-Large-Organizations-Lack-Cybersecurity-Maturity-to-Keep-Pace-with-AI-Threats-According-to-New-Accenture-Research"
+  },
+  {
+    "headline": "Curative spends $24M on AI agents to replace SaaS and headcount",
+    "date": "2026-12-15",
+    "category": "Product Management",
+    "summary": "Health insurer Curative spends roughly $2 million a month on OpenAI and Anthropic—more than double its $10 million in annual savings from dropping Salesforce and other SaaS tools—because its in-house agents replace human labor. Its contracting agent cuts provider signing cost from $1,500–$2,000 to $70, reflecting a broader shift in which 29% of 459 surveyed firms cut SaaS seats over the past year.",
+    "angle": "If enterprise buyers like Curative drop per-seat SaaS contracts and route new agents from Opus down to Haiku as tests pass, how should a B2B SaaS product manager redesign pricing? Be ready to defend outcome-based pricing against pure seat-based or consumption models.",
+    "source": "https://venturebeat.com/technology/health-insurer-curative-spends-more-than-twice-as-much-on-anthropic-and-openai-as-it-expects-to-save-by-dropping-software-like-salesforce-and-says-its-growing-with-fewer-hires"
+  },
+  {
+    "headline": "India retail inflation hits 6.17%, breaches RBI 6% ceiling again",
+    "date": "2026-12-15",
+    "category": "Finance",
+    "summary": "India's November 2026 CPI retail inflation came in at 6.17% year-on-year—breaching the RBI's 2% to 6% tolerance band for a second straight month after 6.09% in October—as food inflation reached 9.04%. Rural headline inflation hit 6.74% versus 5.46% in urban areas, driven by a 117.87% jump in onion prices despite a 19.23% drop in tomatoes.",
+    "angle": "With CPI above 6% for two consecutive months and food inflation at 9.04%, should the RBI hold rates or tighten further even if monetary policy cannot cool vegetable supply shocks? Expect questions on how rural inflation at 6.74% squeezes FMCG volume recovery.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/indias-retail-inflation-at-6-17-breaches-rbis-upper-limit-for-second-straight-month-in-november/136728450"
+  },
+  {
+    "headline": "India retail media hits Rs 32,974 crore in 2026, growing 30%",
+    "date": "2026-12-15",
+    "category": "Marketing",
+    "summary": "WPP Media estimates India's retail and commerce media market grew 30% in 2026 to Rs 32,974 crore—nearly triple the 11.1% overall ad market growth—and projects it will reach Rs 42,870 crore in 2027. Retail media now accounts for 28% of digital advertising as quick commerce exceeds 22% of Indian e-commerce and Gen Z makes up over 35% of online shoppers.",
+    "angle": "When quick-commerce shoppers already know the brand they want while e-commerce shoppers browse, how should an FMCG marketer split retail media budgets between Blinkit keyword bidding and Amazon A+ storytelling? Panelists will also test whether retail media is incremental demand or a margin-eroding trade promotion tax.",
+    "source": "https://brandequity.economictimes.indiatimes.com/amp/news/media/etbe-2026-in-review-retail-media-market-closes-2026-at-rs-33000-cr/136714247"
+  },
+  {
+    "headline": "US House passes bill to map critical supply chain bottlenecks",
+    "date": "2026-12-15",
+    "category": "Operations",
+    "summary": "The US House passed bipartisan legislation directing the Commerce Department's International Trade Administration to form a Supply Chain Resilience Working Group within 120 days of enactment. The group must map vulnerabilities across manufacturing, warehousing, transportation, and distribution and submit a national resilience strategy to Congress within 18 months.",
+    "angle": "Why do enterprise supply chain teams struggle to map Tier-2 and Tier-3 supplier concentration before a disruption hits? Panelists will ask how you balance dual-sourcing and nearshoring resilience against the working capital cost of holding extra buffer inventory.",
+    "source": "https://www.supplychaindive.com/news/house-passes-bill-to-map-critical-supply-chain-risks/877044/"
+  },
+  {
     "headline": "95% use AI at work, yet only 35% redesign workflows: EY study",
     "date": "2026-12-14",
     "category": "Consulting",
