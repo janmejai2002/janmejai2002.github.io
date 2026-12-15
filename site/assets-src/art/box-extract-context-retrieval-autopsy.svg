@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Box Extract Ensemble Agreement and Human Escalation</title>
+  <desc>A layered document frame with a highlighted bounding box feeds three parallel model lanes; two lanes align on a moss consensus bar while a disagreeing lane detours upward to human review.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="110" y="100" width="1380" height="700" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <rect x="190" y="250" width="230" height="320" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="220" y1="300" x2="390" y2="300" stroke="{{border}}" stroke-width="2"/>
+  <line x1="220" y1="340" x2="360" y2="340" stroke="{{border}}" stroke-width="2"/>
+  <rect x="220" y="380" width="170" height="58" fill="none" stroke="{{moss}}" stroke-width="2.5"/>
+  <line x1="220" y1="475" x2="390" y2="475" stroke="{{border}}" stroke-width="2"/>
+  <line x1="220" y1="515" x2="340" y2="515" stroke="{{border}}" stroke-width="2"/>
+  <line x1="420" y1="410" x2="540" y2="410" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="540" y="340" width="44" height="140" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <path d="M584,370L690,290M584,410H690M584,450L690,530" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="690" y="255" width="210" height="70" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="690" y="375" width="210" height="70" fill="none" stroke="{{moss}}" stroke-width="2.5"/>
+  <rect x="690" y="495" width="210" height="70" fill="none" stroke="{{moss}}" stroke-width="2.5"/>
+  <path d="M900,410H1040M900,530L1040,470" fill="none" stroke="{{moss}}" stroke-width="3"/>
+  <rect x="1040" y="405" width="150" height="70" fill="{{moss}}" opacity="0.9"/>
+  <line x1="1190" y1="440" x2="1380" y2="440" stroke="{{moss}}" stroke-width="3"/>
+  <circle cx="1380" cy="440" r="9" fill="{{moss}}"/>
+  <path d="M900,290L1040,210H1180" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="7,5"/>
+  <rect x="1180" y="165" width="180" height="90" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="1270" cy="210" r="12" fill="none" stroke="{{moss}}" stroke-width="2.5"/>
+  <circle cx="1270" cy="210" r="4" fill="{{moss}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.055"/>
+</svg>
