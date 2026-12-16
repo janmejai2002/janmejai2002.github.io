@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Amazon expands 30-minute rapid delivery to over 300 US cities",
+    "date": "2026-12-16",
+    "category": "Operations",
+    "summary": "Amazon Now, the company's 30-minute delivery service, has expanded to more than 300 US cities across 18 states using small fulfillment hubs near shoppers. Prime members get free delivery on orders above $25 through year-end before a $3.99 fee starts in 2027, while non-Prime shoppers pay $13.99.",
+    "angle": "An operations panel will ask you to compare Amazon's micro-fulfillment economics with Indian quick-commerce players like Blinkit and Zepto. You should be ready to break down how a $25 minimum basket and a $3.99 fee cover dark-store rent and last-mile rider costs.",
+    "source": "https://www.supplychaindive.com/news/amazon-brings-rapid-delivery-to-hundreds-of-more-markets/877360/"
+  },
+  {
+    "headline": "Indian fintechs raise $2.65 billion across 181 deals in 2026",
+    "date": "2026-12-16",
+    "category": "Finance",
+    "summary": "Tracxn data shows Indian fintechs raised $2.65 billion across 181 equity rounds and five IPOs between January 1 and December 8, 2026. CRED led with a $539.6 million Series H round from Meta, followed by KreditBee at $220 million, KrazyBee at $158.6 million, and two $100 million rounds for Navi.",
+    "angle": "A finance panel will press you on why late-stage digital lenders like KreditBee and Navi still draw big cheques while early-stage deal counts stay tight. Expect follow-ups on unit economics, RBI digital-lending rules, and how five fintech IPOs change exit multiples for private investors.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/year-ender-2026-indian-fintechs-raise-2-65-billion-in-equity-funding-in-2026-181-rounds-recorded/136726436"
+  },
+  {
+    "headline": "Indian Gen Z shifts 2027 budgets to travel and chat commerce",
+    "date": "2026-12-16",
+    "category": "Marketing",
+    "summary": "A Snapchat and YouGov study shows 51% of Indian Gen Z consumers plan to spend more on travel and experiences in 2027, while saving and investing already take 21% of their monthly budgets. Nearly 68% want to shop directly inside chats with friends, and 47% have bought a product after asking a friend for an opinion.",
+    "angle": "An IIM or XLRI panel will ask how a D2C brand should split ad spend between festival discounts and year-round creator or peer-referral loops. Be ready to explain how you measure ROI when discovery happens inside private chats instead of trackable ad clicks.",
+    "source": "https://brandequity.economictimes.indiatimes.com/news/digital/51-of-gen-z-plan-to-spend-more-on-travel-and-experiences-in-2027-snapchat/136725474"
+  },
+  {
+    "headline": "MathCo names Aditya Kumbakonam CEO to chase 3x AI-native growth",
+    "date": "2026-12-16",
+    "category": "Consulting",
+    "summary": "Enterprise AI firm MathCo appointed cofounder Aditya Kumbakonam as CEO and Anuj Krishna as chief revenue officer while Sayandeb Banerjee moved to executive chairman. The company targets 3x growth over four years and plans to expand to over 4,000 staff across India and the US, adding 2,000 AI specialists and Forward Deployed Engineers.",
+    "angle": "A consulting panel will ask why analytics firms are hiring Forward Deployed Engineers and moving away from traditional offshore staffing pyramids. Be ready to explain how outcome-based AI implementation changes utilization rates, client billing, and gross margins.",
+    "source": "https://www.medianews4u.com/mathco-restructures-leadership-team-aditya-kumbakonam-takes-over-as-ceo/"
+  },
+  {
+    "headline": "Nvidia ships open 8.49B decision model for fast agent routing",
+    "date": "2026-12-16",
+    "category": "Product Management",
+    "summary": "Nvidia released its open-weight Nemotron 3.5 Decision model with 8.49 billion parameters and a 131,072-token context window to handle routine agent choices like tool calling and prompt-injection checks. In tests, the model averaged 98 milliseconds per task and scored 66 on the Artificial Analysis Decision Index, offloading roughly 20% of simple agent decisions from larger LLMs.",
+    "angle": "A product panel will ask how you decide when to route an agent workflow to a single-token classifier instead of a full reasoning model. Be prepared to discuss latency budgets, false-positive thresholds in security triage, and when open-weight self-hosting beats per-token API pricing.",
+    "source": "https://venturebeat.com/data/nvidia-says-nearly-1-5-of-ai-agent-decisions-are-simple-enough-to-hand-to-its-open-nemotron-3-5-decision"
+  },
+  {
     "headline": "95% deploy AI, yet only 10% have mature cyber defenses: Accenture",
     "date": "2026-12-15",
     "category": "Consulting",
