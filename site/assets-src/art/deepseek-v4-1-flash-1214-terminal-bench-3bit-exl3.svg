@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>MoE 90/10 Unified Memory vs NVMe Offload</title>
+<desc>A grid of MoE experts where 90 percent stay in unified memory and 10 percent sit in mizu NVMe offload, stalling wide prefill sweeps.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="340" y="130" width="920" height="510" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+<line x1="260" y1="640" x2="1340" y2="640" stroke="{{mizu}}" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="380" y="170" width="840" height="430" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="380" y1="265" x2="1220" y2="265" stroke="{{border}}" stroke-width="1"/>
+<line x1="380" y1="360" x2="1220" y2="360" stroke="{{border}}" stroke-width="1"/>
+<line x1="380" y1="455" x2="1220" y2="455" stroke="{{border}}" stroke-width="1"/>
+<line x1="380" y1="550" x2="1220" y2="550" stroke="{{border}}" stroke-width="1"/>
+<line x1="548" y1="170" x2="548" y2="600" stroke="{{border}}" stroke-width="1"/>
+<line x1="716" y1="170" x2="716" y2="600" stroke="{{border}}" stroke-width="1"/>
+<line x1="884" y1="170" x2="884" y2="600" stroke="{{border}}" stroke-width="1"/>
+<line x1="1052" y1="170" x2="1052" y2="600" stroke="{{border}}" stroke-width="1"/>
+<rect x="380" y="675" width="150" height="55" fill="{{mizu}}" fill-opacity="0.24" stroke="{{mizu}}" stroke-width="2"/>
+<rect x="552" y="675" width="150" height="55" fill="{{mizu}}" fill-opacity="0.24" stroke="{{mizu}}" stroke-width="2"/>
+<rect x="724" y="698" width="150" height="55" fill="{{mizu}}" fill-opacity="0.35" stroke="{{mizu}}" stroke-width="2.5"/>
+<rect x="896" y="675" width="150" height="55" fill="{{mizu}}" fill-opacity="0.24" stroke="{{mizu}}" stroke-width="2"/>
+<rect x="1068" y="675" width="150" height="55" fill="{{mizu}}" fill-opacity="0.24" stroke="{{mizu}}" stroke-width="2"/>
+<line x1="220" y1="220" x2="632" y2="312" stroke="{{ink}}" stroke-width="2.5"/>
+<line x1="1380" y1="220" x2="799" y2="698" stroke="{{mizu}}" stroke-width="2.5"/>
+<line x1="1380" y1="220" x2="455" y2="675" stroke="{{mizu}}" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="1380" y1="220" x2="1143" y2="675" stroke="{{mizu}}" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="632" cy="312" r="6" fill="{{ink}}"/>
+<circle cx="799" cy="698" r="6" fill="{{mizu}}"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

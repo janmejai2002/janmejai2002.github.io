@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Local AI ROI vs Broken End-to-End Workflow</title>
+<desc>Four departmental columns with ochre local-ROI caps connected by a horizontal workflow line that breaks between the middle columns.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<line x1="200" y1="710" x2="1400" y2="710" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="260" y="290" width="210" height="420" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<rect x="260" y="210" width="210" height="60" fill="{{ochre}}" fill-opacity="0.28" stroke="{{ochre}}" stroke-width="2.5"/>
+<rect x="550" y="290" width="210" height="420" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<rect x="550" y="210" width="210" height="60" fill="{{ochre}}" fill-opacity="0.28" stroke="{{ochre}}" stroke-width="2.5"/>
+<rect x="840" y="290" width="210" height="420" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="840" y="210" width="210" height="60" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<rect x="1130" y="290" width="210" height="420" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="1130" y="210" width="210" height="60" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line x1="210" y1="490" x2="760" y2="490" stroke="{{ochre}}" stroke-width="3"/>
+<line x1="840" y1="490" x2="1390" y2="490" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 8"/>
+<circle cx="760" cy="490" r="6" fill="{{ochre}}"/>
+<circle cx="840" cy="490" r="6" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
