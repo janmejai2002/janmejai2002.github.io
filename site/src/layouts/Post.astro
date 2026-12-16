@@ -72,9 +72,10 @@ const hasContents = sections.length >= 3;
 
 // The contents seam is the wordmark's crack, stretched to the height of the
 // list. A fixed zigzag, so it is the same on every visit.
-const SEAM = Array.from({ length: 41 }, (_, i) => {
-  const wob = Math.sin(i * 1.9) * 2.6 + Math.sin(i * 4.3 + 1) * 1.7 + Math.sin(i * 0.7) * 1.1;
-  return `${(7 + wob).toFixed(1)},${(i * 2.5).toFixed(1)}`;
+const SEAM = Array.from({ length: 65 }, (_, i) => {
+  const t = i / 64;
+  const wob = Math.sin(t * 11.4) * 2.4 + Math.sin(t * 27.2 + 1) * 1.35 + Math.sin(t * 4.5) * 1.1;
+  return `${(7 + wob).toFixed(1)},${(t * 100).toFixed(1)}`;
 }).join(' ');
 
 // The article's TL;DR moves up into the header plate, so the page opens with one
@@ -141,8 +142,8 @@ const headEdge = plateEdge(slug);
 const footEdge = plateEdge(`${slug}/end`);
 const headClip = `polygon(0 0,100% 0,${[...headEdge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
 const footClip = `polygon(${footEdge.map(([x, d]) => `${x.toFixed(1)}% ${d.toFixed(1)}px`).join(',')},100% 100%,0 100%)`;
-const headLine = headEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
-const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${d.toFixed(1)}`).join(' ');
+const headLine = headEdge.map(([x, d]) => `${(x * 10).toFixed(1)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
+const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(1)},${d.toFixed(1)}`).join(' ');
 
 // The bowl's copy of the art. When vector art renders in the header, no
 // raster hero is fetched there, so a compact 240px copy suffices for the shard.
@@ -346,8 +347,10 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
           )
         }
       </div>
-      <svg class="edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-        <polyline points={headLine} vector-effect="non-scaling-stroke" />
+      <svg class="edge kintsugi-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
+        <polyline class="kintsugi-edge__shadow" points={headLine} vector-effect="non-scaling-stroke" />
+        <polyline class="kintsugi-edge__gold" points={headLine} vector-effect="non-scaling-stroke" />
+        <polyline class="kintsugi-edge__shine" points={headLine} vector-effect="non-scaling-stroke" />
       </svg>
     </header>
 
@@ -423,8 +426,10 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     </div>
 
     <section class="aend" data-end style={`--edge:${footClip}`} aria-label="Where to go next">
-      <svg class="edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-        <polyline points={footLine} vector-effect="non-scaling-stroke" />
+      <svg class="edge kintsugi-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
+        <polyline class="kintsugi-edge__shadow" points={footLine} vector-effect="non-scaling-stroke" />
+        <polyline class="kintsugi-edge__gold" points={footLine} vector-effect="non-scaling-stroke" />
+        <polyline class="kintsugi-edge__shine" points={footLine} vector-effect="non-scaling-stroke" />
       </svg>
       <div class="wrap aend__in">
         <div>

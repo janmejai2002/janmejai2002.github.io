@@ -17,7 +17,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var KEY = 'waibi:passage';
-  var STEPS = 20; // points on each side of the fingertip
+  var STEPS = 36; // points on each side of the fingertip
   var OPEN_MS = 760;
   var CLOSE_MS = 620;
 
@@ -55,11 +55,12 @@
       var pts = [];
       var drift = 0;
       for (var i = 1; i <= STEPS; i++) {
-        var s = reach * Math.pow(i / STEPS, 1.25);
-        drift += (rand() - 0.5) * sway;
-        drift *= 0.86;
-        var jag = (i % 2 ? 1 : -1) * rand() * sway * 0.34;
-        var o = drift + jag;
+        var s = reach * Math.pow(i / STEPS, 1.18);
+        drift += (rand() - 0.5) * sway * 0.72;
+        drift *= 0.88;
+        var facet = Math.sin(i * 0.55 + p.seed) * sway * 0.22;
+        var jag = (rand() - 0.5) * sway * 0.28;
+        var o = drift + facet + jag;
         pts.push({ x: p.x + dir.x * s * sign + nor.x * o, y: p.y + dir.y * s * sign + nor.y * o });
       }
       return pts;
@@ -74,21 +75,24 @@
     });
     // Hairlines that leave the main crack and stop.
     var twigs = [];
-    for (var i = 4; i < pts.length - 4; i += 3) {
+    for (var i = 6; i < pts.length - 6; i += 5) {
       if (rand() < 0.35) continue;
       var sgn = rand() < 0.5 ? -1 : 1;
-      var len = 18 + rand() * 60;
-      var lean = (rand() - 0.5) * 1.2;
+      var len = 20 + rand() * 64;
+      var lean = (rand() - 0.5) * 1.15;
       var tx = nor.x * sgn + dir.x * lean;
       var ty = nor.y * sgn + dir.y * lean;
       var a = pts[i];
-      twigs.push({
-        at: i,
-        side: sgn,
-        pts: [a,
-          { x: a.x + tx * len * 0.5 + dir.x * 6 * (rand() - 0.5), y: a.y + ty * len * 0.5 + dir.y * 6 * (rand() - 0.5) },
-          { x: a.x + tx * len, y: a.y + ty * len }],
-      });
+      var tPts = [a];
+      for (var k = 1; k <= 4; k++) {
+        var f = k / 4;
+        var bend = (rand() - 0.5) * 7 * (1 - f * 0.4);
+        tPts.push({
+          x: a.x + tx * len * f + dir.x * bend,
+          y: a.y + ty * len * f + dir.y * bend,
+        });
+      }
+      twigs.push({ at: i, side: sgn, pts: tPts });
     }
     return { pts: pts, nor: nor, far: far + sway * 2.4, twigs: twigs };
   }
@@ -137,18 +141,91 @@
     canvas = ctx = null;
   }
 
-  /** The bead: a soft halo, the gold, and a bright crown. */
-  function bead(pts, width, alpha) {
-    if (pts.length < 2 || alpha <= 0) return;
-    var passes = [[gold, width * 7, 0.1], [gold, width * 3.2, 0.2], [gold, width, 1], ['#FFE9B8', width * 0.36, 0.9]];
-    for (var n = 0; n < passes.length; n++) {
-      ctx.strokeStyle = passes[n][0];
-      ctx.lineWidth = passes[n][1];
-      ctx.globalAlpha = alpha * passes[n][2];
+  function goldGrad(a, b) {
+    if (Math.hypot(b.x - a.x, b.y - a.y) < 1) return gold;
+    var g = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+    g.addColorStop(0, '#8E6320');
+    g.addColorStop(0.26, '#DFB962');
+    g.addColorStop(0.5, '#F7E3A3');
+    g.addColorStop(0.76, '#C2913A');
+    g.addColorStop(1, '#8B5E1E');
+    return g;
+  }
+
+  function strokePolyline(pts, dx, dy) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x + dx, pts[0].y + dy);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x + dx, pts[i].y + dy);
+    ctx.stroke();
+  }
+
+  function strokeTapered(pts, baseW, baseAlpha, style, dx, dy, tipBias) {
+    var segs = pts.length - 1;
+    for (var i = 0; i < segs; i++) {
+      var k = (i + 0.5) / segs;
+      var taper = 1 - 0.78 * Math.pow(k, 1.35);
+      ctx.strokeStyle = style;
+      ctx.lineWidth = Math.max(0.35, baseW * taper);
+      ctx.globalAlpha = tipBias ? baseAlpha * (0.28 + 0.72 * k) : baseAlpha;
       ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.moveTo(pts[i].x + dx, pts[i].y + dy);
+      ctx.lineTo(pts[i + 1].x + dx, pts[i + 1].y + dy);
       ctx.stroke();
+    }
+  }
+
+  /** 3-pass painterly lacquer stroke: warm dark crevice halo -> burnished molten gold core -> bright white-gold specular filament. */
+  function bead(pts, width, alpha, opt) {
+    if (pts.length < 2 || alpha <= 0) return;
+    var taper = opt && opt.taper;
+    var grad = goldGrad(pts[0], pts[pts.length - 1]);
+    var crevice = 'rgba(22, 15, 8, 0.44)';
+
+    if (taper) {
+      // Soft outer aura + Pass 1: warm dark crevice halo
+      strokeTapered(pts, width * 4.2, alpha * 0.1, gold, 0, 0, false);
+      strokeTapered(pts, width * 2.45, alpha * 0.7, crevice, 0, 0, false);
+      // Pass 2: burnished molten gold core
+      strokeTapered(pts, width, alpha * 0.98, grad, 0, 0, false);
+      // Pass 3: bright white-gold specular filament strongest at the growing tip
+      strokeTapered(pts, width * 0.36, alpha * 0.92, '#FFF3CE', -0.25, -0.25, true);
+      var tip = pts[pts.length - 1];
+      ctx.fillStyle = '#FFF6DA';
+      ctx.globalAlpha = alpha * 0.85;
+      ctx.beginPath();
+      ctx.arc(tip.x, tip.y, Math.max(0.55, width * 0.28), 0, 6.2832);
+      ctx.fill();
+    } else {
+      // Soft ambient aura + Pass 1: warm dark crevice halo
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = width * 4.2;
+      ctx.globalAlpha = alpha * 0.1;
+      strokePolyline(pts, 0, 0);
+
+      ctx.strokeStyle = crevice;
+      ctx.lineWidth = width * 2.4;
+      ctx.globalAlpha = alpha * 0.65;
+      strokePolyline(pts, 0, 0);
+
+      // Pass 2: burnished molten gold core
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = width;
+      ctx.globalAlpha = alpha * 0.98;
+      strokePolyline(pts, 0, 0);
+
+      // Pass 3: bright white-gold specular filament + luminous growing ends
+      ctx.strokeStyle = '#FFF3CE';
+      ctx.lineWidth = Math.max(0.45, width * 0.34);
+      ctx.globalAlpha = alpha * 0.72;
+      strokePolyline(pts, -0.35, -0.35);
+
+      if (pts.length >= 4) {
+        var tipCount = Math.min(4, Math.floor(pts.length / 2));
+        ctx.lineWidth = Math.max(0.55, width * 0.42);
+        ctx.globalAlpha = alpha * 0.92;
+        strokePolyline(pts.slice(0, tipCount), -0.2, -0.2);
+        strokePolyline(pts.slice(pts.length - tipCount), -0.2, -0.2);
+      }
     }
     ctx.globalAlpha = 1;
   }
@@ -162,14 +239,14 @@
     var move = function (pts, d) {
       return d ? pts.map(function (q) { return { x: q.x + c.nor.x * d, y: q.y + c.nor.y * d }; }) : pts;
     };
-    if (half < 1) bead(line, 2.4, alpha);
+    if (half < 1) bead(line, 2.35, alpha);
     else {
-      bead(move(line, half), 2.4, alpha);
-      bead(move(line, -half), 2.4, alpha);
+      bead(move(line, half), 2.35, alpha);
+      bead(move(line, -half), 2.35, alpha);
     }
     c.twigs.forEach(function (t) {
       if (Math.abs(t.at - mid) > span) return;
-      bead(half < 1 ? t.pts : move(t.pts, half * t.side), 1.1, alpha * 0.75);
+      bead(half < 1 ? t.pts : move(t.pts, half * t.side), 1.15, alpha * 0.8, { taper: true });
     });
   }
 
@@ -197,13 +274,14 @@
     var n = 4 + Math.floor(rand() * 2);
     var turn = rand() * 6.28;
     for (var i = 0; i < n; i++) {
-      var a = turn + (i / n) * 6.28 + (rand() - 0.5) * 0.7;
-      var len = (18 + rand() * 30) * (size || 1);
+      var a = turn + (i / n) * 6.28 + (rand() - 0.5) * 0.65;
+      var len = (20 + rand() * 32) * (size || 1);
       var pts = [{ x: x, y: y }];
-      for (var s = 1; s <= 4; s++) {
-        a += (rand() - 0.5) * 0.8;
+      var segs = 8;
+      for (var s = 1; s <= segs; s++) {
+        a += (rand() - 0.5) * 0.42;
         var last = pts[pts.length - 1];
-        pts.push({ x: last.x + (Math.cos(a) * len) / 4, y: last.y + (Math.sin(a) * len) / 4 });
+        pts.push({ x: last.x + (Math.cos(a) * len) / segs, y: last.y + (Math.sin(a) * len) / segs });
       }
       arms.push(pts);
     }
@@ -244,7 +322,7 @@
       var width = 1.45 * (1 - back * 0.45);
       s.arms.forEach(function (arm) {
         var pts = sliceArm(arm, reach);
-        if (pts) bead(pts, width, alpha);
+        if (pts) bead(pts, width, alpha, { taper: true });
       });
     });
     if (sparks.length) sparkRaf = requestAnimationFrame(sparkFrame);

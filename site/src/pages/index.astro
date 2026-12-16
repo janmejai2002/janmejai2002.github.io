@@ -203,7 +203,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   {/* The broken edge is the crew's stage: they stand on the gold line itself. */}
   <div class="edge-stage" data-edge-stage data-edge={edgeLine} data-depth={EDGE_DEPTH} aria-hidden="true">
     <svg class="plate-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none">
-      <polyline points={edgeLine} vector-effect="non-scaling-stroke" />
+      <polyline class="plate-edge__shadow" points={edgeLine} vector-effect="non-scaling-stroke" />
+      <polyline class="plate-edge__gold" points={edgeLine} vector-effect="non-scaling-stroke" />
     </svg>
     <svg class="plate-edge plate-edge--lit" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" data-edge-lit>
       <polyline points={edgeLine} vector-effect="non-scaling-stroke" />
@@ -218,12 +219,32 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     <CrewActor who="fude" moods={['idle', 'scribble']} />
   </div>
 
-  <section class="reader wrap" aria-labelledby="reader-h" id="writing">
+  <div class="wrap bowl-pickup">
     <a class="again" data-again hidden href="/">
       <span class="again__k">Pick up where you left off</span>
       <span class="again__ask" data-again-ask></span>
       <span class="again__at" data-again-at></span>
     </a>
+  </div>
+
+  <section class="bowl-stage wrap" aria-labelledby="bowl-stage-h">
+    <div class="bowl-stage__head">
+      <h2 id="bowl-stage-h">The archive bowl</h2>
+      <p class="bowl-stage__sub">Every piece is one article, oldest at the foot and newest at the rim. Turn it by hand, group by domain, or break it apart.</p>
+    </div>
+    <div class="bowl-stage__frame">
+      <Bowl posts={posts}>
+        <div class="pv__who" data-pv-who hidden>
+          <div class="seat__who">
+            {WHO.filter((w) => castMoods[w].length).map((w) => <CrewActor who={w} moods={castMoods[w]} />)}
+          </div>
+          <span class="pv__with" data-pv-with></span>
+        </div>
+      </Bowl>
+    </div>
+  </section>
+
+  <section class="reader wrap" aria-labelledby="reader-h" id="writing">
     <div class="reader__top">
       <h2 id="reader-h">The ledger</h2>
       <p class="reader__sub">Every piece, newest first. Filter by what you are here for, or type in the box above and this narrows too.</p>
@@ -288,17 +309,6 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
           );
         })}
       </ol>
-
-      <aside class="pv">
-        <Bowl posts={posts}>
-          <div class="pv__who" data-pv-who hidden>
-            <div class="seat__who">
-              {WHO.filter((w) => castMoods[w].length).map((w) => <CrewActor who={w} moods={castMoods[w]} />)}
-            </div>
-            <span class="pv__with" data-pv-with></span>
-          </div>
-        </Bowl>
-      </aside>
     </div>
 
     <p class="empty-q" data-none hidden>
@@ -704,6 +714,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       more.textContent = `Show all ${matches.length} questions`;
     }
     preview(matches[0]?.dataset.q);
+    artCtrl?.getBowl()?.setDomain(state.track);
     history.replaceState(null, '', state.track === 'all' ? location.pathname : `#${state.track}`);
   };
 
@@ -850,6 +861,9 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       : ' Drag it to turn it, rest on a piece to see it, and click to read it. The arrow keys work too.';
     const bar = bowl.querySelector<HTMLElement>('[data-bowl-bar]');
     if (bar) bar.hidden = false;
+    const controls = bowl.querySelector<HTMLElement>('[data-bowl-controls]');
+    if (controls) controls.hidden = false;
+    api.setDomain(state.track);
     return api;
   }
 
@@ -1310,15 +1324,19 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       bowlApi.on('pick', () => {
         const slug = choosePiece(bowlApi.opened ?? undefined);
         if (!slug) return;
-        bowlApi.close();
-        if (rim) rim.pick(slug);
-        else bowlApi.turnTo(slug, { spins: 1, ms: 1400 }).then(() => bowlApi.open(slug));
+        void bowlApi.spinPick(slug);
       });
       bowlApi.on('another', (from) => {
         const slug = choosePiece(from);
         if (!slug) return;
-        bowlApi.close();
-        window.setTimeout(() => (rim ? rim.pick(slug) : bowlApi.open(slug)), reduced ? 0 : 220);
+        void bowlApi.spinPick(slug);
+      });
+      bowlApi.on('domain', (track) => {
+        if (state.track !== track) {
+          state.track = track;
+          state.open = false;
+          render();
+        }
       });
       bowlApi.on('flick', (v) => rim?.flung(v));
       bowlApi.on('grab', () => store.set('waibi:turned', true));
@@ -1439,8 +1457,17 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       var(--tldr-bg);
   }
   /* The break where the plate meets the paper, seamed in gold so it holds in dark too. */
-  .plate-edge { display: block; position: relative; width: 100%; height: 22px; overflow: visible; pointer-events: none; }
-  .plate-edge polyline { fill: none; stroke: var(--ochre); stroke-width: 1.75; stroke-linejoin: miter; }
+  .plate-edge {
+    display: block; position: relative; width: 100%; height: 22px; overflow: visible; pointer-events: none;
+    filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--tldr-bg) 55%, transparent)) drop-shadow(0 5px 12px color-mix(in srgb, var(--shadow) 85%, transparent));
+  }
+  .plate-edge__shadow {
+    fill: none; stroke: color-mix(in srgb, var(--tldr-bg) 72%, var(--ink)); stroke-width: 3.5; stroke-linejoin: miter;
+    transform: translateY(1.25px);
+  }
+  .plate-edge polyline:not(.plate-edge__shadow) {
+    fill: none; stroke: var(--gold); stroke: url(#kintsugi-gold-h) var(--gold); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round;
+  }
 
   /* ---------- the crew's stage: the edge between the plate and the paper ----------
      Clipped sideways only, so a character can walk off either end without the
@@ -1491,7 +1518,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   .seat[hidden] { display: none; }
   html.art-on .seat[hidden],
   html.art-on .pv__who[hidden],
-  html.art-on .bowl__bar[hidden] { display: flex; visibility: hidden; }
+  html.art-on .bowl__controls[hidden],
+  html.art-on .bowl__bar[hidden] { display: flex !important; visibility: hidden; }
   .seat__who { margin-block: -.5rem -.35rem; }
   .seat__text { max-width: 24rem; font-size: .875rem; line-height: 1.35; }
   .seat .crew-line { color: var(--tldr-ink); font-size: 1rem; }
@@ -1641,6 +1669,20 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   }
   .cue-pause:hover { color: var(--tldr-ink); }
 
+  /* ---------- the centerpiece bowl stage ---------- */
+  .bowl-pickup { padding-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+  .bowl-pickup:not(:has(.again:not([hidden]))) { display: none; }
+  .bowl-stage { padding-top: clamp(2.5rem, 4.5vw, 4rem); }
+  .bowl-stage__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 2rem; margin-bottom: 1.25rem; }
+  .bowl-stage__head h2 {
+    margin: 0; font-family: var(--serif); font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    font-weight: 500; letter-spacing: -.025em; line-height: 1.1;
+  }
+  .bowl-stage__sub { margin: 0; max-width: 38rem; font-size: .9375rem; line-height: 1.55; color: var(--ink-soft); }
+  .bowl-stage__frame { max-width: 64rem; margin-inline: auto; }
+  .bowl-stage__frame .bowl__body { max-width: 46rem; margin-inline: auto; }
+  .bowl-stage__frame .bowl figcaption { max-width: 46rem; margin-inline: auto; }
+
   /* ---------- the reader's side ---------- */
   .reader { padding-top: clamp(2.75rem, 5vw, 4.5rem); }
   /* Only for someone who has already started something here. */
@@ -1715,11 +1757,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   }
   .linkish:hover { border-color: var(--ink); }
 
-  .shelf {
-    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: clamp(2rem, 4vw, 4rem); margin-top: .75rem; align-items: start;
-  }
-  .qs { list-style: none; margin: 0; padding: 0; }
+  .shelf { margin-top: .75rem; }
+  .qs { list-style: none; margin: 0; padding: 0; max-width: 64rem; }
   .q { border-bottom: 1px solid var(--border); }
   .q a { display: block; padding: 1.15rem 0; text-decoration: none; }
   .q__ask {
@@ -1737,7 +1776,6 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   .pv__who { display: flex; align-items: center; gap: .6rem; margin-top: .35rem; --seat: 2.75rem; font-size: .875rem; color: var(--ink-soft); }
   .pv__who[hidden] { display: none; }
   .pv__with { font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink); }
-  .pv { position: sticky; top: calc(var(--nav-h, 4.5rem) + 1rem); margin-top: .5rem; }
   .q--on .q__ask { background-size: 100% 1.5px; }
 
   .empty-q { margin: 1.5rem 0 0; font-size: 1rem; color: var(--ink-soft); }
@@ -1901,9 +1939,8 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     .letter__form { grid-column: 2; }
   }
   @media (max-width: 60rem) {
-    /* Under the list here, so the bowl never delays the first question. */
-    .shelf { grid-template-columns: minmax(0, 1fr); }
-    .pv { position: static; margin-top: 1.75rem; order: 1; max-width: 32rem; }
+    .bowl-stage__head { display: block; }
+    .bowl-stage__sub { margin-top: .45rem; }
   }
   @media (max-width: 40rem) {
     .cue-pause { margin-left: 0; }

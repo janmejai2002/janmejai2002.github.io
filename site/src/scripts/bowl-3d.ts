@@ -3,6 +3,11 @@
  * scripts/bowl-3d-gl.ts, markup in components/Bowl.astro).
  *
  *  - Drag sideways to turn it on its wheel. Let go mid-turn and it coasts.
+ *  - Scroll past it (when motion is allowed) and it turns and tilts gently
+ *    like a vessel on a wheel, catching the light across glaze and gold.
+ *  - Rearrange between By time (chronological spiral) and By domain (5 cohesive
+ *    sectors), filter/highlight any domain, Break apart into floating shards
+ *    or Mend with a gold luster wave, and Spin & pick an unread piece.
  *  - Rest on a piece: it eases out of the wall, its drawing bursts out of it and
  *    reassembles as its card, which settles beside it.
  *  - Click the piece or its card to go in (scripts/bowl-warp.ts).
@@ -14,13 +19,15 @@
  */
 import { createBowl3dGL, type Bowl3dGL } from './bowl-3d-gl';
 import { warpTo } from './bowl-warp';
-import type { Bowl, BowlOptions } from './bowl';
+import type { Bowl, BowlMode, BowlOptions } from './bowl';
 import { FRAME } from '../lib/bowl-form';
 import { resolveColor } from '../lib/gold';
 
 const TAU = Math.PI * 2;
+const TRACK_ORDER = ['technical', 'business', 'basics', 'case-studies', 'talks'];
 const norm = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
+const easeWheel = (t: number) => 1 - (1 - t) ** 4;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 const artCache = new Map<string, Promise<string | null>>();
@@ -44,6 +51,11 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
 
   const pieces = [...root.querySelectorAll<SVGElement>('[data-shard]')].sort((a, b) => Number(a.dataset.i) - Number(b.dataset.i));
   const slugs = pieces.map((p) => p.dataset.shard!);
+  const pieceTracks = pieces.map((p) => p.dataset.track ?? '');
+  const trackIndices = pieceTracks.map((t) => {
+    const idx = TRACK_ORDER.indexOf(t);
+    return idx >= 0 ? idx : 0;
+  });
   const index = new Map(slugs.map((s, i) => [s, i]));
   const isDark = o.isDark;
 
@@ -67,7 +79,26 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   let hovered = -1;
   let opened: string | null = null;
 
-  let angle = 0; // degrees
+  let mode: BowlMode = 'time';
+  let domain = 'all';
+  let broken = false;
+  let domainMix = 0;
+  let explodeMix = 0;
+  let mendWave = -1;
+
+  let angle = 0; // degrees (user/API rotation)
+  let scrollYaw = 0; // degrees (scroll-coupled rotation)
+  let scrollTilt = 0; // degrees (scroll-coupled elevation tilt)
+  let targetScrollYaw = 0;
+  let targetScrollTilt = 0;
+  const totalAngle = () => angle + scrollYaw;
+
+  const hideCanvasForLoss = () => {
+    root.classList.remove('live3d');
+    root.classList.add('gl-lost');
+    canvas.hidden = true;
+  };
+
   const build = () =>
     createBowl3dGL(canvas, {
       n: pieces.length,
@@ -77,6 +108,7 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
       isDark,
       reduced,
       glaze: (i) => glazes[i] ?? [0.8, 0.8, 0.8],
+      trackIndex: (i) => trackIndices[i] ?? 0,
       state(i) {
         const c = pieces[i].classList;
         const from = gildFrom.get(i);
@@ -85,11 +117,17 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
           lift: lift[i],
           off: c.contains('off'),
           gild: from === undefined ? -1 : Math.min(1, (performance.now() - from) / 1600),
+          domainMatch: domain === 'all' || pieceTracks[i] === domain,
         };
       },
-      // The still of the bowl sits behind the canvas until the canvas has the bowl on it.
-      onReady: () => root.classList.add('live3d'),
+      onReady: () => {
+        canvas.hidden = false;
+        root.classList.remove('gl-lost');
+        root.classList.add('live3d');
+      },
+      onContextLost: hideCanvasForLoss,
     });
+
   let g: Bowl3dGL | null = null;
   try {
     g = build();
@@ -98,12 +136,19 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   }
   if (!g) return null;
   let gl3 = g;
-  // A busy graphics card can take the canvas away. Show the still, then start again.
-  canvas.addEventListener('webglcontextlost', () => root.classList.remove('live3d'));
+
+  canvas.addEventListener('webglcontextlost', hideCanvasForLoss);
   canvas.addEventListener('webglcontextrestored', () => {
     try {
+      canvas.hidden = false;
+      root.classList.remove('gl-lost');
       gl3 = build() ?? gl3;
-      gl3.setAngle((angle * Math.PI) / 180);
+      gl3.setAngle((totalAngle() * Math.PI) / 180);
+      gl3.setTilt((scrollTilt * Math.PI) / 180);
+      gl3.setDomainMix(domainMix);
+      gl3.setExplodeMix(explodeMix);
+      gl3.setMendWave(mendWave);
+      gl3.setDomainFilter(domain !== 'all');
     } catch (e) {
       console.warn('bowl: 3D did not come back', e);
     }
@@ -132,6 +177,80 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
     if (!liftRaf) liftRaf = requestAnimationFrame(liftStep);
   };
 
+  /* ---------- morphing between Time <-> Domain and Break <-> Mend ---------- */
+  let modeRaf = 0;
+  const animateDomain = (to: number) => {
+    cancelAnimationFrame(modeRaf);
+    modeRaf = 0;
+    if (reduced) {
+      domainMix = to;
+      gl3.setDomainMix(domainMix);
+      if (opened) placeCard(opened);
+      return;
+    }
+    const from = domainMix;
+    if (Math.abs(to - from) < 0.001) return;
+    const t0 = performance.now();
+    const dur = 820;
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / dur);
+      domainMix = from + (to - from) * easeInOut(t);
+      gl3.setDomainMix(domainMix);
+      if (opened) placeCard(opened);
+      if (t < 1) modeRaf = requestAnimationFrame(step);
+      else modeRaf = 0;
+    };
+    modeRaf = requestAnimationFrame(step);
+  };
+
+  let explodeRaf = 0;
+  const animateExplode = (to: number) => {
+    cancelAnimationFrame(explodeRaf);
+    explodeRaf = 0;
+    if (reduced) {
+      explodeMix = to;
+      mendWave = -1;
+      gl3.setExplodeMix(explodeMix);
+      gl3.setMendWave(-1);
+      if (opened) placeCard(opened);
+      return;
+    }
+    const from = explodeMix;
+    const t0 = performance.now();
+    const dur = to > from ? 880 : 1280;
+    const step = (now: number) => {
+      const elapsed = now - t0;
+      if (to > from) {
+        const t = Math.min(1, elapsed / dur);
+        explodeMix = from + (to - from) * easeOut(t);
+        mendWave = -1;
+        gl3.setExplodeMix(explodeMix);
+        gl3.setMendWave(-1);
+        if (opened) placeCard(opened);
+        if (t < 1) explodeRaf = requestAnimationFrame(step);
+        else explodeRaf = 0;
+      } else {
+        // Draw shards back in over first 760ms, while a gold luster wave sweeps from 320ms..1280ms.
+        const tShard = Math.min(1, elapsed / 760);
+        explodeMix = from * (1 - easeInOut(tShard));
+        const tWave = (elapsed - 320) / 960;
+        mendWave = tWave >= 0 && tWave <= 1 ? tWave : -1;
+        gl3.setExplodeMix(explodeMix);
+        gl3.setMendWave(mendWave);
+        if (opened) placeCard(opened);
+        if (elapsed < dur) explodeRaf = requestAnimationFrame(step);
+        else {
+          explodeMix = 0;
+          mendWave = -1;
+          gl3.setExplodeMix(0);
+          gl3.setMendWave(-1);
+          explodeRaf = 0;
+        }
+      }
+    };
+    explodeRaf = requestAnimationFrame(step);
+  };
+
   // Any change to a piece's state (read, dimmed, gilded) is a reason to redraw.
   new MutationObserver((list) => {
     for (const m of list) {
@@ -144,6 +263,7 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
     }
     gl3.draw();
   }).observe(root.querySelector('.bowl__shards')!, { attributes: true, attributeFilter: ['class'], subtree: true });
+
   const repalette = () => {
     readGlazes();
     gl3.readPalette();
@@ -158,9 +278,9 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   const setAngle = (next: number) => {
     const delta = next - angle;
     angle = next;
-    gl3.setAngle((angle * Math.PI) / 180);
+    gl3.setAngle((totalAngle() * Math.PI) / 180);
     if (opened) placeCard(opened);
-    if (delta) emit('spin', angle, delta);
+    if (delta) emit('spin', totalAngle(), delta);
   };
   const stopMotion = () => {
     cancelAnimationFrame(coast);
@@ -183,6 +303,48 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
     coast = requestAnimationFrame(step);
   };
 
+  /* ---------- scroll-reactive potter's wheel & tilt ---------- */
+  let dragging = false;
+  let scrollRaf = 0;
+  const scrollStep = () => {
+    scrollRaf = 0;
+    if (reduced || dragging) return;
+    const dy = targetScrollYaw - scrollYaw;
+    const dt = targetScrollTilt - scrollTilt;
+    if (Math.abs(dy) < 0.02 && Math.abs(dt) < 0.01) {
+      scrollYaw = targetScrollYaw;
+      scrollTilt = targetScrollTilt;
+      gl3.setAngle((totalAngle() * Math.PI) / 180);
+      gl3.setTilt((scrollTilt * Math.PI) / 180);
+      if (opened) placeCard(opened);
+      return;
+    }
+    scrollYaw += dy * 0.16;
+    scrollTilt += dt * 0.16;
+    gl3.setAngle((totalAngle() * Math.PI) / 180);
+    gl3.setTilt((scrollTilt * Math.PI) / 180);
+    if (opened) placeCard(opened);
+    scrollRaf = requestAnimationFrame(scrollStep);
+  };
+
+  const updateScroll = () => {
+    if (reduced || dragging) return;
+    const r = root.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    if (r.bottom < -80 || r.top > vh + 80) return;
+    const span = vh + r.height;
+    const p = span > 0 ? Math.max(0, Math.min(1, (vh - r.top) / span)) : 0.5;
+    targetScrollYaw = (p - 0.5) * 42;
+    targetScrollTilt = (p - 0.5) * 7.5;
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(scrollStep);
+  };
+
+  if (!reduced) {
+    addEventListener('scroll', updateScroll, { passive: true });
+    addEventListener('resize', updateScroll, { passive: true });
+    updateScroll();
+  }
+
   /* ---------- pointer ---------- */
   const local = (e: { clientX: number; clientY: number }) => {
     const r = canvas.getBoundingClientRect();
@@ -190,7 +352,6 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   };
   const pxPerUnit = () => canvas.clientWidth / (2 * FRAME.x);
   let down: { id: number; x: number; y: number; from: number } | null = null;
-  let dragging = false;
   let justDragged = false;
   let lastPointer = 'mouse';
   let samples: { t: number; a: number }[] = [];
@@ -204,7 +365,6 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   });
   canvas.addEventListener('pointermove', (e) => {
     const p = local(e);
-    // The lamp hangs where the pointer is, in the bowl's frame.
     gl3.setLight((p.x / p.w) * 2 * FRAME.x - FRAME.x, FRAME.yMax - (p.y / p.h) * (FRAME.yMax - FRAME.yMin));
     if (down && e.pointerId === down.id) {
       if (!dragging) {
@@ -220,7 +380,6 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
           // The pointer went away. The drag simply ends.
         }
       }
-      // Sideways is round: the front of the bowl follows the finger.
       setAngle(down.from - ((e.clientX - down.x) / pxPerUnit()) * (180 / Math.PI));
       const now = performance.now();
       samples.push({ t: now, a: angle });
@@ -262,7 +421,6 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
       return;
     }
     const slug = slugs[i];
-    // A mouse has already seen the card; a finger sees it first, then goes in.
     if (lastPointer === 'mouse' || lastPointer === 'pen' || opened === slug) go(slug);
     else api.open(slug);
   });
@@ -291,7 +449,6 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
       return;
     }
     o.preview(slugs[i]);
-    // Rest on it a moment and its card comes out of it.
     const slug = slugs[i];
     if (opened && cardMode === 'hover') {
       api.open(slug, { mode: 'hover' });
@@ -314,8 +471,7 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   card.addEventListener('pointerleave', () => scheduleClose());
 
   const pieceScreen = (slug: string) => {
-    const c = gl3.centre(index.get(slug)!);
-    const p = gl3.project(c.u, c.phi);
+    const p = gl3.projectCell(index.get(slug)!);
     const cr = canvas.getBoundingClientRect();
     const br = body.getBoundingClientRect();
     return { x: p.x + cr.left - br.left, y: p.y + cr.top - br.top };
@@ -326,8 +482,8 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
     const cw = card.offsetWidth;
     const ch = card.offsetHeight;
     let x: number;
-    if (bw < cw * 1.7) x = (bw - cw) / 2; // narrow: over the bowl
-    else x = p.x < bw / 2 ? p.x + 28 : p.x - cw - 28; // beside the piece
+    if (bw < cw * 1.7) x = (bw - cw) / 2;
+    else x = p.x < bw / 2 ? p.x + 28 : p.x - cw - 28;
     x = Math.max(-bw * 0.08, Math.min(bw - cw * 0.92, x));
     const y = Math.max(-ch * 0.15, Math.min(body.clientHeight - ch * 0.6, p.y - ch * 0.45));
     card.style.left = `${x.toFixed(0)}px`;
@@ -349,8 +505,6 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
     artFor(slug).then((markup) => {
       if (!markup || frameBox.dataset.for !== slug) return;
       artSvg.innerHTML = markup;
-      // The drawing comes out of the piece: every mark starts from where the
-      // piece sits in the bowl, in the drawing's own units.
       const fr = frameBox.getBoundingClientRect();
       const br = body.getBoundingClientRect();
       const k = 1600 / Math.max(1, fr.width);
@@ -385,6 +539,40 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   card.querySelector('[data-card-close]')?.addEventListener('click', () => api.close());
   card.querySelector('[data-card-another]')?.addEventListener('click', () => opened && emit('another', opened));
   root.querySelector('[data-bowl-pick]')?.addEventListener('click', () => emit('pick'));
+
+  /* ---------- interactive editorial controls ---------- */
+  const modeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-bowl-mode]')];
+  const domainBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-bowl-domain]')];
+  const breakBtn = root.querySelector<HTMLButtonElement>('[data-bowl-break]');
+
+  const syncControlUI = () => {
+    for (const b of modeBtns) b.setAttribute('aria-pressed', String(b.dataset.bowlMode === mode));
+    for (const b of domainBtns) b.setAttribute('aria-pressed', String(b.dataset.bowlDomain === domain));
+    if (breakBtn) {
+      breakBtn.setAttribute('aria-pressed', String(broken));
+      const label = breakBtn.querySelector('[data-bowl-break-label]');
+      if (label) label.textContent = broken ? 'Mend' : 'Break apart';
+      else breakBtn.textContent = broken ? 'Mend' : 'Break apart';
+    }
+    root.classList.toggle('is-domain', mode === 'domain');
+    root.classList.toggle('is-broken', broken);
+  };
+
+  for (const b of modeBtns) {
+    b.addEventListener('click', () => {
+      const next = (b.dataset.bowlMode as BowlMode) || 'time';
+      api.setMode(next);
+    });
+  }
+  for (const b of domainBtns) {
+    b.addEventListener('click', () => {
+      const next = b.dataset.bowlDomain || 'all';
+      api.setDomain(domain === next && next !== 'all' ? 'all' : next);
+    });
+  }
+  breakBtn?.addEventListener('click', () => api.setBroken(!broken));
+  syncControlUI();
+
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && opened) {
       const inside = root.contains(document.activeElement);
@@ -420,7 +608,7 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
 
   const api: Bowl = {
     get angle() {
-      return angle;
+      return totalAngle();
     },
     get opened() {
       return opened;
@@ -428,7 +616,39 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
     get dragging() {
       return dragging;
     },
+    get mode() {
+      return mode;
+    },
+    get domain() {
+      return domain;
+    },
+    get broken() {
+      return broken;
+    },
     selected: null,
+    setMode(next) {
+      if (next === mode) return;
+      mode = next;
+      syncControlUI();
+      animateDomain(mode === 'domain' ? 1 : 0);
+      emit('mode', mode);
+    },
+    setDomain(track) {
+      const next = track || 'all';
+      if (next === domain) return;
+      domain = next;
+      gl3.setDomainFilter(domain !== 'all');
+      syncControlUI();
+      gl3.draw();
+      emit('domain', domain);
+    },
+    setBroken(next) {
+      if (next === broken) return;
+      broken = next;
+      syncControlUI();
+      animateExplode(broken ? 1 : 0);
+      emit('broken', broken);
+    },
     turnTo(slug, opts = {}) {
       const i = index.get(slug);
       if (i === undefined) return Promise.resolve();
@@ -436,14 +656,14 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
       const at = opts.at ?? -90;
       const base = gl3.centre(i).u * 360;
       const from = angle;
-      const to = from + norm(at - (base + from)) + (opts.spins ?? 0) * 360;
+      const to = from + norm(at - (base + from + scrollYaw)) + (opts.spins ?? 0) * 360;
       if (reduced || opts.ms === 0) {
         setAngle(to);
         return Promise.resolve();
       }
       const ms = opts.ms ?? 700;
       const t0 = performance.now();
-      const ease = opts.spins ? easeOut : easeInOut;
+      const ease = opts.inertia ? easeWheel : opts.spins ? easeOut : easeInOut;
       return new Promise((done) => {
         const step = (now: number) => {
           const t = Math.min(1, (now - t0) / ms);
@@ -456,6 +676,13 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
         };
         tween = requestAnimationFrame(step);
       });
+    },
+    async spinPick(slug) {
+      api.close();
+      api.selected = slug;
+      o.preview(slug);
+      await api.turnTo(slug, { at: 90, spins: reduced ? 0 : 2, ms: reduced ? 0 : 2100, inertia: true });
+      api.open(slug, { mode: 'pinned' });
     },
     open(slug, opts = {}) {
       const info = o.info(slug);
@@ -483,14 +710,12 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
       void card.offsetWidth;
       if (!reduced) card.classList.add('in');
       if (opts.focus) inCard<HTMLElement>('[data-card-go]').focus({ preventScroll: true });
-      // Most readers who look this closely go in: have it ready.
       if (!document.querySelector(`link[rel="prefetch"][href="${info.href}"]`)) {
         const l = document.createElement('link');
         l.rel = 'prefetch';
         l.href = info.href;
         document.head.append(l);
       }
-      // A glance is not a choice: only a piece the reader asked for counts as opened.
       if (cardMode === 'pinned') emit('open', slug);
     },
     close() {
@@ -505,9 +730,8 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
     },
     shard: (slug) => pieces[index.get(slug) ?? -1],
     rim(deg) {
-      // Along the top of the written pieces, at a bowl angle, in the stage's pixels.
       const top = Math.max(...pieces.slice(-12).map((_, k) => gl3.centre(pieces.length - 1 - k).phi)) + 0.015;
-      const u = ((deg * Math.PI) / 180 - (angle * Math.PI) / 180) / TAU;
+      const u = ((deg * Math.PI) / 180 - (totalAngle() * Math.PI) / 180) / TAU;
       const here = gl3.project(u, top);
       const ahead = gl3.project(u + 0.004, top);
       const cr = canvas.getBoundingClientRect();

@@ -15,15 +15,28 @@ export function mountSeam() {
   if (!el || !gold || !raw) return;
 
   const rand = rng(hash(location.pathname));
-  let x = 12;
+  const STEPS = 88;
+  const phase = rand() * Math.PI * 2;
+  const macroKnots = Array.from({ length: 11 }, () => (rand() - 0.5) * 8.4);
+  const midKnots = Array.from({ length: 29 }, () => (rand() - 0.5) * 3.8);
+  const sample = (vals: number[], t: number) => {
+    const pos = t * (vals.length - 1);
+    const idx = Math.min(vals.length - 2, Math.floor(pos));
+    return vals[idx] + (vals[idx + 1] - vals[idx]) * (pos - idx);
+  };
   const pts: string[] = [];
-  for (let i = 0; i <= 44; i++) {
-    x += (rand() - 0.5) * 9;
-    x = Math.max(5, Math.min(19, x));
-    pts.push(`${x.toFixed(1)},${((i / 44) * 1000).toFixed(1)}`);
+  for (let i = 0; i <= STEPS; i++) {
+    const t = i / STEPS;
+    const swell = Math.sin(t * Math.PI * 2.4 + phase) * 1.4;
+    const crackle = (rand() - 0.5) * 0.7;
+    const x = Math.max(4.5, Math.min(19.5, 12 + swell + sample(macroKnots, t) + sample(midKnots, t) + crackle));
+    pts.push(`${x.toFixed(1)},${(t * 1000).toFixed(1)}`);
   }
-  raw.setAttribute('points', pts.join(' '));
-  gold.setAttribute('points', pts.join(' '));
+  const pointsAttr = pts.join(' ');
+  raw.setAttribute('points', pointsAttr);
+  gold.setAttribute('points', pointsAttr);
+  el.querySelector<SVGPolylineElement>('[data-seam-shadow]')?.setAttribute('points', pointsAttr);
+  el.querySelector<SVGPolylineElement>('[data-seam-shine]')?.setAttribute('points', pointsAttr);
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const doc = document.documentElement;

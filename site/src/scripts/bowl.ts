@@ -5,6 +5,8 @@
  */
 import { createBowl3d } from './bowl-3d';
 
+export type BowlMode = 'time' | 'domain';
+
 export interface PieceInfo {
   ask: string;
   title: string;
@@ -33,6 +35,9 @@ type Events = {
   pick: [];
   another: [slug: string];
   ghost: [];
+  mode: [mode: BowlMode];
+  domain: [track: string];
+  broken: [broken: boolean];
   /** Released mid-spin, in degrees per second (signed). */
   flick: [velocity: number];
   /** Every frame the bowl turns, by `delta` degrees. */
@@ -45,10 +50,18 @@ export interface Bowl {
   readonly angle: number;
   readonly opened: string | null;
   readonly dragging: boolean;
+  readonly mode: BowlMode;
+  readonly domain: string;
+  readonly broken: boolean;
   /** The piece arrow keys move from. */
   selected: string | null;
   /** Turn so the piece sits at angle `at` in the bowl (degrees, 0 = right, -90 = far side). */
-  turnTo(slug: string, opts?: { at?: number; spins?: number; ms?: number }): Promise<void>;
+  turnTo(slug: string, opts?: { at?: number; spins?: number; ms?: number; inertia?: boolean }): Promise<void>;
+  /** Potter's-wheel spin with ceramic inertia, bringing the piece to the front and opening its card. */
+  spinPick(slug: string): Promise<void>;
+  setMode(mode: BowlMode): void;
+  setDomain(track: string): void;
+  setBroken(broken: boolean): void;
   open(slug: string, opts?: { focus?: boolean; mode?: 'hover' | 'pinned' }): void;
   close(): void;
   shard(slug: string): SVGElement | undefined;

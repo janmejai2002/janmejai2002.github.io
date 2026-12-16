@@ -19,7 +19,7 @@ const items = allNews.filter((i) => i.date > cutoffIso);
 
 const edge = plateEdge('news');
 const clip = `polygon(0 0, 100% 0, ${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
-const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
+const line = edge.map(([x, d]) => `${(x * 10).toFixed(1)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
 
 const todayIso = new Date().toISOString().slice(0, 10);
 const todayItems = allNews.filter((i) => i.date === todayIso);
@@ -200,9 +200,10 @@ const pageSchema = {
   </section>
 
   {/* Kintsugi Gold Fracture Seam */}
-  <svg class="pg-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-    <polyline points={line} class="pg-edge__glow" vector-effect="non-scaling-stroke" />
-    <polyline points={line} class="pg-edge__gold" vector-effect="non-scaling-stroke" />
+  <svg class="pg-edge kintsugi-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
+    <polyline points={line} class="kintsugi-edge__shadow" vector-effect="non-scaling-stroke" />
+    <polyline points={line} class="kintsugi-edge__gold" vector-effect="non-scaling-stroke" />
+    <polyline points={line} class="kintsugi-edge__shine" vector-effect="non-scaling-stroke" />
   </svg>
 
   <div class="wrap pg-body">
@@ -439,7 +440,7 @@ const pageSchema = {
     }
   }
 
-  /* Kintsugi Gold Line */
+  /* Kintsugi Gold Line (3-layer seam rules live in thread.css) */
   .pg-edge {
     display: block;
     position: relative;
@@ -449,18 +450,6 @@ const pageSchema = {
     overflow: visible;
     pointer-events: none;
     vertical-align: top;
-  }
-  .pg-edge polyline.pg-edge__glow {
-    fill: none;
-    stroke: color-mix(in srgb, var(--ochre) 38%, transparent);
-    stroke-width: 4;
-    filter: blur(1.5px);
-  }
-  .pg-edge polyline.pg-edge__gold {
-    fill: none;
-    stroke: var(--ochre);
-    stroke-width: 1.75;
-    stroke-linejoin: miter;
   }
 
   .pg-body {

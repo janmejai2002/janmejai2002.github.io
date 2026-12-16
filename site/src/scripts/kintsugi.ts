@@ -218,16 +218,33 @@ const inOut = (x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-const rgb = (value: string): [number, number, number] => {
+const DEFAULT_BG: [number, number, number] = [0.078, 0.118, 0.180];
+
+const rgb = (value: string, fallback: [number, number, number] = [0.5, 0.5, 0.5]): [number, number, number] => {
   const s = value.trim();
-  const hex = s.match(/^#([0-9a-f]{6})$/i);
+  const hex = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i);
   if (hex) {
-    const n = parseInt(hex[1], 16);
+    const raw = hex[1].length === 3 ? [...hex[1]].map((c) => c + c).join('') : hex[1].slice(0, 6);
+    const n = parseInt(raw, 16);
     return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
   }
+  const srgb = s.match(/color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i);
+  if (srgb) {
+    const out: [number, number, number] = [+srgb[1], +srgb[2], +srgb[3]];
+    return out.every(Number.isFinite) ? out : fallback;
+  }
   const m = s.match(/\d+(\.\d+)?/g);
-  return m && m.length >= 3 ? [+m[0] / 255, +m[1] / 255, +m[2] / 255] : [0.5, 0.5, 0.5];
+  if (m && m.length >= 3) {
+    const out: [number, number, number] = [+m[0] / 255, +m[1] / 255, +m[2] / 255];
+    return out.every(Number.isFinite) ? out : fallback;
+  }
+  return fallback;
 };
+
+const safeColor = (c: [number, number, number], fallback: [number, number, number]): [number, number, number] =>
+  c.every((x) => Number.isFinite(x) && x >= 0 && x <= 1) ? c : fallback;
+
+const isWhiteish = (c: [number, number, number]) => c[0] > 0.85 && c[1] > 0.85 && c[2] > 0.85;
 
 export interface SeamPoint {
   x: number;       // CSS px from plate top-left
@@ -348,7 +365,12 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   // whole seconds of main thread per break, so those machines get the CSS break.
   // `?gl=force` overrides it for testing.
   const gl = canvas.getContext('webgl2', {
-    antialias: false, depth: false, alpha: false, powerPreference: 'high-performance',
+    antialias: false,
+    depth: false,
+    alpha: true,
+    premultipliedAlpha: true,
+    preserveDrawingBuffer: true,
+    powerPreference: 'high-performance',
     failIfMajorPerformanceCaveat: !force,
   });
   if (!gl) return null;
@@ -421,6 +443,7 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   /** Re-set the DOM headline into the texture, word by word, where layout put it.
    *  Hyphens end a word here, because a line may break after one. */
   const inscribe = (n: number) => {
+    if (gl.isContextLost()) return;
     const piece = claims[n].querySelector<HTMLElement>('.claim__pc--l')!;
     const box = plate.getBoundingClientRect();
     const cs = getComputedStyle(piece);
@@ -450,18 +473,26 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   };
 
   const readPalette = () => {
+    if (gl.isContextLost()) return;
     const cs = getComputedStyle(document.documentElement);
-    const v = (n: string) => rgb(cs.getPropertyValue(n));
-    gl.uniform3fv(U.uBg, v('--tldr-bg'));
-    gl.uniform3fv(U.uInk, v('--tldr-ink'));
-    gl.uniform3fv(U.uInkAu, resolveColor(plate, 'var(--ochre)'));
-    const a = v('--gold');
+    const v = (n: string, fb?: [number, number, number]) => rgb(cs.getPropertyValue(n), fb);
+    const rawBg = cs.getPropertyValue('--tldr-bg').trim();
+    let bg = rawBg && !/(?:var|color-mix)\(/i.test(rawBg)
+      ? rgb(rawBg, DEFAULT_BG)
+      : resolveColor(plate, 'var(--tldr-bg)');
+    bg = safeColor(bg, DEFAULT_BG);
+    if (isWhiteish(bg)) bg = DEFAULT_BG;
+    gl.uniform3fv(U.uBg, bg);
+    gl.uniform3fv(U.uInk, v('--tldr-ink', [0.96, 0.95, 0.93]));
+    gl.uniform3fv(U.uInkAu, safeColor(resolveColor(plate, 'var(--ochre)'), [0.76, 0.57, 0.23]));
+    const a = v('--gold', [0.76, 0.57, 0.23]);
     gl.uniform3fv(U.uAu, goldBase(a));
-    gl.uniform3fv(U.uMizu, v('--mizu'));
-    gl.uniform3fv(U.uPlum, v('--plum'));
+    gl.uniform3fv(U.uMizu, v('--mizu', [0.0, 0.66, 0.72]));
+    gl.uniform3fv(U.uPlum, v('--plum', [0.54, 0.40, 0.56]));
   };
 
   const draw = (now: number) => {
+    if (gl.isContextLost()) return;
     gl.uniform1f(U.uTime, now / 1000);
     gl.uniform2f(U.uImpact, impact.x, impact.y);
     gl.uniform2f(U.uPointer, pointer.x, pointer.y);
@@ -476,6 +507,7 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   };
 
   const size = () => {
+    if (gl.isContextLost()) return;
     const box = plate.getBoundingClientRect();
     if (!unit || Math.abs(box.width - cssW) >= 1) unit = box.height;
     cssW = box.width;
@@ -536,7 +568,18 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   const sharpen = () => {
     if (dpr === fullDpr) return;
     dpr = fullDpr;
-    size();
+    canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    plate.classList.remove('gl');
+    canvas.style.display = 'none';
+    mark('lost');
+  });
+
+  size();
     inscribe(current);
   };
 
@@ -560,7 +603,18 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
       frameStart = now;
       if (phase !== 'idle' && fps < 42 && dpr > 0.75) {
         dpr = lowDpr = Math.max(0.75, dpr * 0.7);
-        size();
+        canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    plate.classList.remove('gl');
+    canvas.style.display = 'none';
+    mark('lost');
+  });
+
+  size();
         inscribe(current);
       }
     }
@@ -573,7 +627,18 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
     current = n;
     if (lowDpr && dpr !== lowDpr) {
       dpr = lowDpr;
-      size();
+      canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    plate.classList.remove('gl');
+    canvas.style.display = 'none';
+    mark('lost');
+  });
+
+  size();
     }
     seed = 1.3 + n * 4.17 + (at ? (at.x % 13) * 0.61 : 0);
     placeImpact(n, at);
@@ -630,7 +695,7 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   };
 
   const wake = () => {
-    if (!raf && visible) raf = requestAnimationFrame(tick);
+    if (!raf && visible && !gl.isContextLost()) raf = requestAnimationFrame(tick);
   };
 
   const rest = (n: number, at?: { x: number; y: number }) => {
@@ -654,6 +719,17 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
     t0 = performance.now();
     wake();
   };
+
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    plate.classList.remove('gl');
+    canvas.style.display = 'none';
+    mark('lost');
+  });
 
   size();
   readPalette();
@@ -706,7 +782,18 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
     if (Math.abs(now.width - cssW) < 1) {
       if (Math.abs(now.height - cssH) < 1) return;
       const wasFull = state.gold >= maxR - 1e-3;
-      size();
+      canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    plate.classList.remove('gl');
+    canvas.style.display = 'none';
+    mark('lost');
+  });
+
+  size();
       placeBands(current);
       inscribe(current);
       if (phase === 'idle') {
@@ -719,7 +806,18 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
     resizeTimer = window.setTimeout(() => {
       const box = plate.getBoundingClientRect();
       if (Math.abs(box.width - cssW) < 1 && Math.abs(box.height - cssH) < 1) return;
-      size();
+      canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    if (raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+    plate.classList.remove('gl');
+    canvas.style.display = 'none';
+    mark('lost');
+  });
+
+  size();
       placeImpact(current);
       inscribe(current);
       if (phase === 'idle') {
@@ -730,11 +828,23 @@ export async function createPlate({ plate, claims, reduced, force = false }: Opt
   }).observe(plate);
 
   const repaint = () => {
+    if (gl.isContextLost()) return;
     readPalette();
-    if (phase === 'idle') draw(performance.now());
+    draw(performance.now());
   };
   new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repaint);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (gl.isContextLost()) {
+      plate.classList.remove('gl');
+      canvas.style.display = 'none';
+      return;
+    }
+    readPalette();
+    draw(performance.now());
+    if (phase !== 'idle') wake();
+  });
 
   // Only swap in once the first frame is drawn: the claim, whole, on the glaze.
   // Until then the page's own plate and headline stay in place.

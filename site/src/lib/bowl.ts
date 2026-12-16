@@ -105,17 +105,45 @@ export const toPath = (pts: Pt[], decimals = 1) =>
 export const EDGE_DEPTH = 22;
 export function plateEdge(seed: string): Pt[] {
   const rand = rng([...seed].reduce((s, ch) => (Math.imul(s, 31) + ch.charCodeAt(0)) | 0, 11));
-  const STEPS = 46;
+  const STEPS = 84;
   const brk = Math.round(STEPS * (0.16 + rand() * 0.2));
+
+  // Multi-octave 1D ceramic fracture profile:
+  // 1) gentle macro swell, 2) mid-scale faceted stoneware shards, 3) subtle micro-crackle.
+  const phaseA = rand() * Math.PI * 2;
+  const phaseB = rand() * Math.PI * 2;
+  const freqA = 1.4 + rand() * 1.4;
+  const freqB = 3.1 + rand() * 1.8;
+
+  const macroKnots = 12;
+  const macroVals = Array.from({ length: macroKnots + 1 }, () => (rand() - 0.5) * 4.4);
+  const midKnots = 32;
+  const midVals = Array.from({ length: midKnots + 1 }, () => (rand() - 0.5) * 2.1);
+
+  const sampleLinear = (vals: number[], t: number) => {
+    const pos = t * (vals.length - 1);
+    const idx = Math.min(vals.length - 2, Math.floor(pos));
+    const frac = pos - idx;
+    return vals[idx] + (vals[idx + 1] - vals[idx]) * frac;
+  };
+
   const out: Pt[] = [];
-  let side = 1;
+  let prevX = -1;
   for (let i = 0; i <= STEPS; i++) {
-    const base = i < brk ? 15 : 5;
-    const x = i === 0 || i === STEPS ? (i / STEPS) * 100 : ((i + (rand() - 0.5) * 0.7) / STEPS) * 100;
-    // Alternating sides give a fracture's zigzag; a smooth random walk reads as a wave.
-    side = -side;
-    const reach = rand() < 0.2 ? 3.5 + rand() * 2.5 : 0.6 + rand() * 1.6;
-    out.push([x, Math.min(EDGE_DEPTH - 1, Math.max(1, base + side * reach))]);
+    const t = i / STEPS;
+    const rawX = i === 0 ? 0 : i === STEPS ? 100 : ((i + (rand() - 0.5) * 0.34) / STEPS) * 100;
+    const x = i === 0 ? 0 : i === STEPS ? 100 : Math.min(99.6, Math.max(prevX + 0.35, rawX));
+    prevX = x;
+
+    // Signature stoneware step down at the break, eased across two facets.
+    const base = i < brk ? 14.6 : i === brk ? 10.2 : 5.8;
+    const swell = Math.sin(t * Math.PI * freqA + phaseA) * 1.35 + Math.cos(t * Math.PI * freqB + phaseB) * 0.65;
+    const facet = sampleLinear(macroVals, t) + sampleLinear(midVals, t);
+    const chip = rand() < 0.09 ? (rand() - 0.5) * 2.0 : 0;
+    const crackle = (rand() - 0.5) * 0.65;
+
+    const y = Math.min(EDGE_DEPTH - 1.2, Math.max(1.2, base + swell + facet + chip + crackle));
+    out.push([x, y]);
   }
   return out;
 }

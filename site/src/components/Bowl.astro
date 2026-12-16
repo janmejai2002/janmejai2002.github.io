@@ -93,6 +93,37 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
   data-bowl
   style={`--disc-top:${((DISC_TOP / H) * 100).toFixed(3)}%;--rim-rx:${((R / W) * 100).toFixed(2)}%;--rim-ry:${(((R * K) / H) * 100).toFixed(2)}%;--rim-cy:${((RIM_Y / H) * 100).toFixed(2)}%;--floor-scale:${FLOOR_SCALE};--floor-drop:${((FLOOR_DROP / SIZE) * 100).toFixed(2)}%`}
 >
+  <div class="bowl__controls" data-bowl-controls hidden>
+    <div class="bowl__ctrl-group" role="group" aria-label="Arrange bowl">
+      <button type="button" class="bowl__tab" data-bowl-mode="time" aria-pressed="true">By time</button>
+      <button type="button" class="bowl__tab" data-bowl-mode="domain" aria-pressed="false">By domain</button>
+    </div>
+    <div class="bowl__ctrl-group bowl__ctrl-domains" role="group" aria-label="Filter by domain">
+      <button type="button" class="bowl__tab" data-bowl-domain="all" aria-pressed="true">All</button>
+      {TRACKS.map((t) => (
+        <button
+          type="button"
+          class="bowl__tab"
+          data-bowl-domain={t.id}
+          aria-pressed="false"
+          style={`--accent:var(--${t.accent})`}
+        >
+          <span class="bowl__tab-mark" aria-hidden="true"></span>{t.label}
+        </button>
+      ))}
+    </div>
+    <div class="bowl__ctrl-actions">
+      <button type="button" class="bowl__action" data-bowl-break aria-pressed="false">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v3.5M9 12.5V16M2 9h3.5M12.5 9H16M4.2 4.2l2.3 2.3M11.5 11.5l2.3 2.3M13.8 4.2l-2.3 2.3M6.5 11.5l-2.3 2.3" /></svg>
+        <span data-bowl-break-label>Break apart</span>
+      </button>
+      <button type="button" class="bowl__action bowl__action--pick" data-bowl-pick>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 1-7.1 5.1M2.6 3.2l.3 4.5 4.4-1" /></svg>
+        <span>Spin &amp; pick</span>
+      </button>
+    </div>
+  </div>
+
   <div
     class="bowl__body"
     data-bowl-body
@@ -348,10 +379,6 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
     {/* Who is on the piece being previewed. Filled by the page. */}
     <slot />
     <div class="bowl__bar" data-bowl-bar hidden>
-      <button type="button" class="bowl__pick" data-bowl-pick>
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 1-7.1 5.1M2.6 3.2l.3 4.5 4.4-1" /></svg>
-        Pick one for me
-      </button>
       <span class="bowl__progress" data-bowl-progress></span>
     </div>
     <p class="bowl__talk" data-bowl-talk>
@@ -414,17 +441,75 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
 
   .bowl { position: relative; margin: 0; --glaze-in: var(--bowl-in); }
 
+  /* ---------- editorial control bar on the bowl stage ---------- */
+  .bowl__controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.75rem;
+    margin-bottom: .75rem; border-bottom: 1px solid var(--border);
+  }
+  .bowl__controls[hidden] { display: none !important; }
+  .bowl__ctrl-group {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.15rem; min-width: 0;
+  }
+  .bowl__ctrl-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-left: auto;
+  }
+  .bowl__tab, .bowl__action {
+    position: relative; display: inline-flex; align-items: center; gap: .45rem;
+    min-height: 44px; padding: .35rem .1rem; margin-bottom: -1px;
+    font-family: var(--font); font-size: .875rem; font-weight: 600; line-height: 1.2;
+    color: var(--ink-soft); background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+    cursor: pointer; white-space: nowrap;
+    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+  .bowl__tab:hover, .bowl__tab:focus-visible,
+  .bowl__action:hover, .bowl__action:focus-visible {
+    color: var(--ink); border-bottom-color: var(--accent, var(--gold)); outline: 0;
+  }
+  .bowl__tab[aria-pressed='true'],
+  .bowl__action[aria-pressed='true'] {
+    color: var(--ink); border-bottom-color: var(--accent, var(--gold));
+  }
+  .bowl__tab[aria-pressed='true']::before {
+    content: ''; width: 6px; height: 6px; background: var(--accent, var(--gold)); transform: rotate(45deg); flex: none;
+  }
+  .bowl__tab-mark {
+    width: 7px; height: 7px; border: 1.5px solid var(--accent, var(--gold)); transform: rotate(45deg); flex: none;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .bowl__tab[aria-pressed='true'] .bowl__tab-mark { display: none; }
+  .bowl__action svg {
+    width: 1rem; height: 1rem; fill: none; stroke: var(--gold); stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex: none;
+  }
+  .bowl__action--pick:hover svg { animation: pick-turn .7s var(--ease); }
+
+  @media (max-width: 60rem) {
+    .bowl__controls { gap: .4rem 1.25rem; }
+    .bowl__ctrl-actions { margin-left: 0; }
+  }
+  @media (max-width: 48rem) {
+    .bowl__controls { gap: .25rem 1rem; }
+    .bowl__ctrl-domains {
+      flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+      gap: 1rem; padding-right: .5rem;
+    }
+    .bowl__ctrl-domains::-webkit-scrollbar { display: none; }
+    .bowl__ctrl-domains > * { flex: none; }
+  }
+
   /* ---------- the bowl built from its pieces (3D) ---------- */
   .bowl__3d, .bowl__still { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .bowl__3d { touch-action: pan-y; opacity: 0; transition: opacity .5s ease; }
-  .bowl__still { pointer-events: none; transition: opacity .3s ease .5s; }
+  .bowl__3d { touch-action: pan-y; opacity: 0; transition: opacity .45s ease; }
+  .bowl__still { pointer-events: none; opacity: 1; transition: opacity .25s ease .2s; }
   .bowl.live3d .bowl__3d { opacity: 1; }
   .bowl.live3d .bowl__still { opacity: 0; }
+  .bowl.live3d .bowl__table { opacity: 0; }
+  .bowl.gl-lost .bowl__3d { opacity: 0; visibility: hidden; transition: none; }
+  .bowl.gl-lost .bowl__still { opacity: 1; transition: none; }
   /* The flat pieces only hold state (read, off, gilded) for the page. Never shown. */
   .bowl .bowl__outside, .bowl .bowl__inside, .bowl .bowl__rimplane { display: none; }
   .bowl__table {
     position: absolute; left: 22%; right: 22%; bottom: 7%; height: 9%;
-    border-radius: 50%; pointer-events: none;
+    border-radius: 50%; pointer-events: none; transition: opacity .3s ease;
     background: radial-gradient(closest-side, color-mix(in srgb, var(--bowl-shadow) 38%, transparent), transparent);
   }
   html.js .bowl { padding-top: 2%; }
@@ -569,7 +654,7 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
   .bowl__peek[hidden] { display: none; }
   .bowl__peek.enter { opacity: 0; translate: 0 6px; }
   .bowl__peek .bowl__ask { font-size: 1rem; }
-  .bowl__go-hint { margin: .45rem 0 0; font-size: .75rem; font-weight: 600; color: var(--ink-soft); }
+  .bowl__go-hint { margin: .45rem 0 0; font-size: .8125rem; font-weight: 600; color: var(--ink-soft); }
 
   /* ---------- the lifted piece ---------- */
   .bowl__card {
@@ -578,7 +663,7 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
     width: min(88%, 25rem); padding: .85rem .95rem 1rem;
     background: var(--card); color: var(--ink);
     border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--border));
-    border-radius: 14px 18px 12px 20px;
+    border-radius: 6px;
     box-shadow: 0 18px 40px -12px color-mix(in srgb, var(--bowl-shadow) 60%, transparent), 0 0 0 4px color-mix(in srgb, var(--gold) 14%, transparent);
     transform-origin: var(--fx, 50%) var(--fy, 50%);
   }
@@ -588,29 +673,32 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
   @keyframes card-lift { from { opacity: 0; transform: scale(.18) rotate(-8deg); } }
   @keyframes card-drop { to { opacity: 0; transform: scale(.2) rotate(6deg); } }
   .bowl__x {
-    position: absolute; top: .45rem; right: .45rem; z-index: 1;
-    display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
-    border: 0; border-radius: 50%; background: color-mix(in srgb, var(--card) 80%, transparent); color: var(--ink); cursor: pointer;
+    position: absolute; top: .25rem; right: .25rem; z-index: 1;
+    display: grid; place-items: center; width: 44px; height: 44px;
+    border: 0; border-radius: 2px; background: color-mix(in srgb, var(--card) 86%, transparent); color: var(--ink); cursor: pointer;
   }
-  .bowl__x svg { width: .85rem; height: .85rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .bowl__x svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .bowl__x:hover, .bowl__x:focus-visible { background: var(--paper-2); }
-  .bowl__ck { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .65rem 0 0; font-size: .75rem; font-weight: 600; letter-spacing: .02em; color: var(--ink-soft); }
-  .bowl__dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent, var(--gold)); }
-  .bowl__read { margin-left: auto; padding: .1rem .45rem; border-radius: 99px; background: color-mix(in srgb, var(--gold) 24%, transparent); color: var(--ink); }
+  .bowl__ck { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .65rem 0 0; font-size: .8125rem; font-weight: 600; letter-spacing: .01em; color: var(--ink-soft); }
+  .bowl__dot { width: .5rem; height: .5rem; transform: rotate(45deg); background: var(--accent, var(--gold)); }
+  .bowl__read { margin-left: auto; padding: .15rem .45rem; border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--border)); border-radius: 2px; background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--ink); }
   .bowl__ask { margin: .35rem 0 0; font-family: var(--serif); font-size: 1.125rem; line-height: 1.3; text-wrap: pretty; }
-  .bowl__ct { margin: .35rem 0 0; font-size: .8125rem; line-height: 1.4; color: var(--ink-soft); }
-  .bowl__acts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .85rem; }
+  .bowl__ct { margin: .35rem 0 0; font-size: .875rem; line-height: 1.4; color: var(--ink-soft); }
+  .bowl__acts { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: .85rem; }
   .bowl__go {
-    display: inline-flex; align-items: center; gap: .35rem; min-height: 2.5rem; padding: .5rem .95rem; border-radius: 99px;
-    background: var(--solid); color: var(--on-solid); font-size: .875rem; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .4rem .1rem;
+    border: 0; border-bottom: 2px solid var(--gold); border-radius: 0;
+    background: none; color: var(--ink); font-size: .9375rem; font-weight: 700; text-decoration: none;
+    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
   }
-  .bowl__go:hover, .bowl__go:focus-visible { background: color-mix(in srgb, var(--solid) 85%, var(--gold)); }
+  .bowl__go:hover, .bowl__go:focus-visible { color: var(--gold); border-bottom-color: var(--ink); }
   .bowl__another, .bowl__pick {
-    display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; padding: .4rem .2rem; border: 0; background: none;
-    font: inherit; font-size: .875rem; font-weight: 600; color: var(--ink); cursor: pointer;
-    text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px;
+    display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .4rem .1rem; border: 0; background: none;
+    font: inherit; font-size: .875rem; font-weight: 600; color: var(--ink-soft); cursor: pointer;
+    border-bottom: 1.5px solid var(--border); border-radius: 0;
+    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
   }
-  .bowl__another:hover, .bowl__pick:hover { text-decoration-thickness: 3px; }
+  .bowl__another:hover, .bowl__pick:hover { color: var(--ink); border-bottom-color: var(--gold); }
 
   /* ---------- the card that comes out of a piece (3D) ----------
      The drawing arrives first, out of the piece; the card forms around it. */
@@ -636,7 +724,7 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
     from { opacity: 0; transform: translate(calc(var(--ox, 0px) + var(--dx) * .12), calc(var(--oy, 0px) + var(--dy) * .12)) rotate(var(--r)) scale(.12); }
     40% { opacity: 1; }
   }
-  .bowl__card.bloom:hover .bowl__go { background: color-mix(in srgb, var(--solid) 85%, var(--gold)); }
+  .bowl__card.bloom:hover .bowl__go { color: var(--gold); }
 
   /* ---------- the way into an article ---------- */
   .warp { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
@@ -659,22 +747,22 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
 
   /* ---------- the caption ---------- */
   .bowl figcaption { margin-top: .75rem; }
-  .bowl__now { margin: 0; min-height: 4.65em; font-size: .9375rem; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
+  .bowl__now { margin: 0; min-height: 3.1em; font-size: .9375rem; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
   .bowl__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; margin-top: .4rem; }
   .bowl__bar[hidden] { display: none; }
   .bowl__pick svg { width: 1rem; height: 1rem; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .bowl__pick:hover svg { animation: pick-turn .7s var(--ease); }
   @keyframes pick-turn { to { transform: rotate(-360deg); } }
-  .bowl__progress { font-size: .8125rem; color: var(--ink-soft); }
+  .bowl__progress { font-size: .875rem; color: var(--ink-soft); }
   .bowl__progress b { color: var(--ink); }
-  .bowl__talk { margin: .5rem 0 0; min-height: 3em; font-size: .8125rem; line-height: 1.5; color: var(--ink-soft); }
+  .bowl__talk { margin: .5rem 0 0; min-height: 2.6em; font-size: .875rem; line-height: 1.5; color: var(--ink-soft); }
   .bowl__talk .crew-line { font-size: 1rem; color: var(--ink); }
   .bowl__talk .crew-line__who { color: var(--gold); }
   .bowl__key { display: block; }
 
   @media (prefers-reduced-motion: reduce) {
     .bowl.grow .shard, .shard.set .shard__seam, .shard.gilding .shard__seam,
-    .bowl__card.in, .bowl__card.away, .bowl__pick:hover svg { animation: none; }
-    .bowl__peek { transition: none; }
+    .bowl__card.in, .bowl__card.away, .bowl__pick:hover svg, .bowl__action--pick:hover svg { animation: none; }
+    .bowl__peek, .bowl__tab, .bowl__action { transition: none; }
   }
 </style>

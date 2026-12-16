@@ -38,7 +38,7 @@ const STARTS = [
     <label class="cs__label" for={id}>Ask about AI, or about anything on this site</label>
     <div class="cs__box">
       <span class="cs__prompt" aria-hidden="true">
-        <svg viewBox="0 0 12 22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter">
+        <svg viewBox="0 0 12 22" fill="none" stroke="url(#kintsugi-gold-v)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="7,1 3,8 9,14 4,21" />
         </svg>
       </span>
@@ -78,7 +78,7 @@ const STARTS = [
       <p class="sr" id={`${id}-title`}>Search janmejai.in</p>
       <div class="cs__box">
         <span class="cs__prompt" aria-hidden="true">
-          <svg viewBox="0 0 12 22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter">
+          <svg viewBox="0 0 12 22" fill="none" stroke="url(#kintsugi-gold-v)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="7,1 3,8 9,14 4,21" />
           </svg>
         </span>
@@ -119,15 +119,16 @@ const STARTS = [
 
 <style is:global>
   /* The console is an editorial ledger: open inked baseline, gold fracture mark, numbered index. */
-  .cs { --cs-ink: var(--tldr-ink); --cs-dim: var(--tldr-dim); --cs-hair: var(--tldr-hair); color: var(--cs-ink); }
+  .cs { --cs-ink: var(--tldr-ink); --cs-dim: var(--tldr-dim); --cs-hair: var(--tldr-hair); color: var(--cs-ink); color-scheme: dark; }
   .cs__label {
     display: block; font: 500 .9375rem/1.4 var(--font); color: var(--cs-dim); margin-bottom: .5rem;
   }
   .cs__box {
     position: relative; display: flex; align-items: center; gap: .85rem;
-    border: 0; border-bottom: 1.5px solid var(--cs-hair); border-radius: 0;
-    background: transparent; padding: .2rem 0;
-    transition: border-color var(--dur-fast, .2s) ease;
+    border: 0; border-bottom: 1.5px solid var(--cs-hair); border-radius: 3px 3px 0 0;
+    background: color-mix(in srgb, var(--tldr-bg) 92%, var(--tldr-ink));
+    padding: .25rem .75rem;
+    transition: border-color var(--dur-fast, .2s) ease, background-color var(--dur-fast, .2s) ease;
   }
   .cs__box::after {
     content: ''; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 2px;
@@ -144,6 +145,7 @@ const STARTS = [
   .cs__prompt svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .cs__in {
     flex: 1; min-width: 0; min-height: 44px; border: 0; outline: 0; background: transparent; color: var(--cs-ink);
+    caret-color: var(--ochre);
     font: 400 clamp(1.35rem, 2.8vw, 2.05rem)/1.25 var(--serif); padding: .55rem 0;
     -webkit-appearance: none; appearance: none;
   }
@@ -175,10 +177,10 @@ const STARTS = [
   .cs__starts button {
     position: relative; width: 100%; min-height: 44px;
     display: grid; grid-template-columns: 1.85rem minmax(0, 1fr); align-items: baseline; gap: .65rem;
-    padding: .65rem .25rem .65rem 0;
+    padding: .65rem .6rem .65rem .5rem;
     font: 400 1rem/1.35 var(--serif); text-align: left;
     color: var(--cs-ink); background: transparent; border: 0; border-radius: 0; cursor: pointer;
-    transition: color var(--dur-fast, .18s) ease, padding-left var(--dur-fast, .18s) var(--ease, ease);
+    transition: color var(--dur-fast, .18s) ease, padding-left var(--dur-fast, .18s) var(--ease, ease), background-color var(--dur-fast, .18s) ease;
   }
   .cs__starts button::before {
     content: counter(cs-idx, decimal-leading-zero);
@@ -191,13 +193,18 @@ const STARTS = [
     transition: height var(--dur-fast, .18s) var(--ease, ease);
   }
   .cs__starts button:hover, .cs__starts button:focus-visible {
-    color: var(--ochre); padding-left: .55rem; outline: 0;
+    color: var(--ochre); padding-left: .95rem;
+    background: color-mix(in srgb, var(--tldr-ink) 5%, transparent); outline: 0;
   }
   .cs__starts button:hover::before, .cs__starts button:focus-visible::before { color: var(--ochre); }
   .cs__starts button:hover::after, .cs__starts button:focus-visible::after { height: 60%; }
   .cs--typed .cs__starts { display: none; }
 
-  .cs__list { list-style: none; margin: .85rem 0 0; padding: 0; border-top: 1px solid var(--cs-hair); }
+  .cs__list {
+    list-style: none; margin: .85rem 0 0; padding: 0;
+    border-top: 1px solid var(--cs-hair);
+    background: color-mix(in srgb, var(--tldr-bg) 94%, var(--tldr-ink));
+  }
   .cs__list[hidden] { display: none; }
   .cs__row > a {
     display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: baseline;
@@ -238,7 +245,7 @@ const STARTS = [
   .cs-dlg {
     width: min(46rem, calc(100vw - 1.5rem)); max-height: min(78vh, 46rem); margin: 10vh auto auto;
     padding: 1.35rem 1.4rem; border: 1px solid var(--tldr-hair); border-radius: 4px;
-    background: var(--tldr-bg); color: var(--tldr-ink); overflow: auto;
+    background: var(--tldr-bg); color: var(--tldr-ink); color-scheme: dark; overflow: auto;
     box-shadow: 0 30px 80px -20px var(--shadow);
   }
   .cs-dlg::backdrop { background: color-mix(in srgb, var(--tldr-bg) 55%, transparent); backdrop-filter: blur(2px); }

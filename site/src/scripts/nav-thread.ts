@@ -4,17 +4,17 @@
  * that page left it, so the header reads as one thing that never reloads.
  */
 const KEY = 'waibi:nav-thread';
-const STEP = 11;
-/** The same small wobble at the same place, always: a thread, not noise. */
-const wobble = (i: number) => Math.sin(i * 12.9898) * 1.1 + Math.sin(i * 4.1) * 0.7;
+const STEP = 7;
+/** The same small organic wobble at the same place, always: a fine gold filament, not noise. */
+const wobble = (i: number) => Math.sin(i * 7.13) * 0.68 + Math.sin(i * 2.31) * 0.38;
 
 export function mountNavThread() {
   const nav = document.querySelector<HTMLElement>('.topnav');
   const svg = nav?.querySelector<SVGSVGElement>('.topnav__thread');
-  const line = svg?.querySelector('polyline');
-  const bead = svg?.querySelector('path');
+  const lines = svg ? [...svg.querySelectorAll('polyline')] : [];
+  const beads = svg ? [...svg.querySelectorAll('path')] : [];
   const name = nav?.querySelector<HTMLElement>('.topnav__name');
-  if (!nav || !line || !bead || !name) return;
+  if (!nav || !lines.length || !beads.length || !name) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const links = [...nav.querySelectorAll<HTMLAnchorElement>('a:not(.topnav__name)')];
   const current = links.find((a) => a.hasAttribute('aria-current'));
@@ -37,13 +37,17 @@ export function mountNavThread() {
     const end = Math.max(startX, x);
     const pts: string[] = [];
     for (let i = 0, q = startX; q < end - 0.5; i++, q += STEP) {
-      // Taper the wobble near the moving tip so knots emerge smoothly instead of popping every STEP px.
-      const fade = Math.min(1, Math.max(0, (end - q) / (STEP * 1.5)));
+      // Taper the wobble cleanly at both ends so the filament emerges smoothly and settles into the bead.
+      const startFade = Math.min(1, Math.max(0, (q - startX) / 14));
+      const endFade = Math.min(1, Math.max(0, (end - q) / (STEP * 2.5)));
+      const fade = startFade * endFade;
       pts.push(`${q.toFixed(1)},${(6 + wobble(i) * fade).toFixed(1)}`);
     }
     if (!pts.length) pts.push(`${startX.toFixed(1)},6`);
-    line.setAttribute('points', `${pts.join(' ')} ${end.toFixed(1)},6`);
-    bead.setAttribute('transform', `translate(${end.toFixed(1)} 6)`);
+    const pointsAttr = `${pts.join(' ')} ${end.toFixed(1)},6`;
+    for (const l of lines) l.setAttribute('points', pointsAttr);
+    const xform = `translate(${end.toFixed(1)} 6)`;
+    for (const b of beads) b.setAttribute('transform', xform);
   };
   const step = (now: number) => {
     raf = 0;
