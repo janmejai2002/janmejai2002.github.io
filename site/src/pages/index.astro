@@ -414,12 +414,10 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   const saveData = Boolean(
     (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   );
-  // The plate and the edge crew run everywhere they can. On a phone the bowl
-  // stays still, to keep the page light.
+  // The plate, the edge crew and the bowl run everywhere they can.
   const skipArt = reduced || saveData;
   // Read before anything rewrites the URL: `?gl=force` runs the plate on a CPU renderer.
   const glForce = new URLSearchParams(location.search).get('gl') === 'force';
-  const lite = window.innerWidth < 768;
   const touch = matchMedia('(hover: none)').matches;
 
   /* ---------- the ledger: each number counts up and its seam draws in once ---------- */
@@ -763,40 +761,10 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     bowl?.classList.remove('hot');
   });
 
-  // Thumbnails wait until the bowl is close, and follow the theme.
   const isDark = () => {
     const t = document.documentElement.dataset.theme;
     return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   };
-  const artOf = [...document.querySelectorAll<SVGImageElement>('.shard__art')];
-  let artLoaded = false;
-  const loadArt = () => {
-    if (!artLoaded || bowl?.classList.contains('gl3d')) return;
-    const dark = isDark();
-    for (const a of artOf) {
-      const src = dark ? a.dataset.dark : a.dataset.light;
-      if (src) a.setAttribute('href', src); // a post with no art keeps its plain glaze
-    }
-  };
-  if (bowl && !saveData) {
-    new IntersectionObserver(
-      (entries, io) => {
-        if (!entries[0].isIntersecting) return;
-        io.disconnect();
-        artLoaded = true;
-        loadArt();
-        if (!reduced) {
-          // A one-off. Left on, re-stacking a hovered shard would replay it.
-          bowl.classList.add('grow');
-          setTimeout(() => bowl.classList.remove('grow'), shards.length * 26 + 800);
-        }
-      },
-      { rootMargin: '200px' }
-    ).observe(bowl);
-    new MutationObserver(loadArt).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', loadArt);
-  }
-
   more?.addEventListener('click', () => {
     state.open = true;
     render();
@@ -849,6 +817,41 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
 
   /** A chunk that fails to load (a dropped connection, a deploy mid-visit) gets one more try. */
   const load = <T,>(get: () => Promise<T>) => get().catch(() => new Promise<void>((r) => setTimeout(r, 900)).then(get));
+
+  function setupBowl(createBowl?: typeof import('../scripts/bowl').createBowl) {
+    if (!bowl || !createBowl) return null;
+    const api = createBowl({
+      root: bowl,
+      reduced,
+      isDark,
+      info(slug) {
+        const row = rowOf.get(slug);
+        if (!row) return null;
+        return {
+          ask: row.querySelector('.q__ask')?.textContent ?? '',
+          title: row.querySelector('.q__title')?.textContent ?? '',
+          track: row.dataset.track ?? '',
+          meta: row.dataset.meta ?? '',
+          href: `/blog/${slug}/`,
+          read: finished.includes(slug),
+          who: row.dataset.who,
+        };
+      },
+      preview: (slug) => {
+        preview(slug, true);
+        for (const r of rows) r.classList.toggle('q--on', r.dataset.q === slug);
+      },
+      order: () => rows.filter((r) => !shardOf.get(r.dataset.q ?? '')?.classList.contains('off')).map((r) => r.dataset.q!),
+    });
+    if (!api) return null;
+    const how = bowl.querySelector('[data-bowl-how]');
+    if (how) how.textContent = touch
+      ? ' Drag it to turn it. Tap a piece to see it, and tap its card to read it.'
+      : ' Drag it to turn it, rest on a piece to see it, and click to read it. The arrow keys work too.';
+    const bar = bowl.querySelector<HTMLElement>('[data-bowl-bar]');
+    if (bar) bar.hidden = false;
+    return api;
+  }
 
   async function initArt() {
     if (skipArt) return;
@@ -1234,46 +1237,12 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       pvWho.hidden = false;
     };
 
-    const bowlMods = bowl && !lite
+    const bowlMods = bowl
       ? await Promise.all([load(() => import('../scripts/bowl')), load(() => import('../scripts/bowl-scenes'))]).catch(() => null)
       : null;
-    const createBowl = bowlMods?.[0].createBowl;
     const createBowlScenes = bowlMods?.[1].createBowlScenes;
 
-    function setupBowl() {
-      if (!bowl || !createBowl) return null;
-      const api = createBowl({
-        root: bowl,
-        reduced,
-        isDark,
-        info(slug) {
-          const row = rowOf.get(slug);
-          if (!row) return null;
-          return {
-            ask: row.querySelector('.q__ask')?.textContent ?? '',
-            title: row.querySelector('.q__title')?.textContent ?? '',
-            track: row.dataset.track ?? '',
-            meta: row.dataset.meta ?? '',
-            href: `/blog/${slug}/`,
-            read: finished.includes(slug),
-            who: row.dataset.who,
-          };
-        },
-        preview: (slug) => {
-          preview(slug, true);
-          for (const r of rows) r.classList.toggle('q--on', r.dataset.q === slug);
-        },
-        order: () => rows.filter((r) => !shardOf.get(r.dataset.q ?? '')?.classList.contains('off')).map((r) => r.dataset.q!),
-      });
-      const how = bowl.querySelector('[data-bowl-how]');
-      if (how) how.textContent = touch
-        ? ' Drag it to turn it. Tap a piece to see it, and tap its card to read it.'
-        : ' Drag it to turn it, rest on a piece to see it, and click to read it. The arrow keys work too.';
-      const bar = bowl.querySelector<HTMLElement>('[data-bowl-bar]');
-      if (bar) bar.hidden = false;
-      return api;
-    }
-    const bowlApi = setupBowl();
+    const bowlApi = setupBowl(bowlMods?.[0].createBowl);
 
     const talk = bowl?.querySelector<HTMLElement>('[data-bowl-talk]');
     const rimEl = bowl?.querySelector<HTMLElement>('[data-bowl-stage]');
@@ -1449,6 +1418,9 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       });
     if ('requestIdleCallback' in window) window.requestIdleCallback(() => void start(), { timeout: 400 });
     else window.setTimeout(() => void start(), 200);
+  } else if (!saveData) {
+    // Less motion is not less bowl: it is still there to turn and to open.
+    load(() => import('../scripts/bowl')).then(({ createBowl }) => setupBowl(createBowl)).catch(() => {});
   }
 </script>
 

@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 // @ts-expect-error — plain .mjs registry shared across scripts and Astro pages
 import { SITE_URL, TRACKS as REGISTRY_TRACKS } from '../../harness/registry.mjs';
 import { TOPICS } from '../data/topics';
+import { projects } from '../data/projects';
 import { trackById } from '../data/tracks';
 import { newestFirst } from '../lib/posts';
 
@@ -31,10 +32,26 @@ export const GET: APIRoute = async (context) => {
     return `- [${topic.label}](${origin}/topics/${topic.id}/): ${topic.question} ${summary}`;
   });
 
+  const projectLines = projects.map((p) => {
+    const primaryHref = p.links[0]?.href ?? '/work/';
+    const url = primaryHref.startsWith('http') ? primaryHref : `${origin}${primaryHref}`;
+    return `  - [${p.name}](${url}): ${p.kind} (${p.stateLabel}). ${p.mechanism}`;
+  });
+
   const lines = [
     '# wAIbi-sabi',
     '',
     '> An applied-AI blog by Janmejai Singh Minhas. Every article answers a question a working professional actually asked, opens with an Executive TL;DR of the findings, and cites primary sources. Evidence is graded and corrections are published, not hidden.',
+    '',
+    '## Author',
+    '- **Janmejai Singh Minhas** (also published as **Janmejai Singh**): Applied-AI researcher & advisor. "I work out what AI costs, and where it breaks." Creator of wAIbi-sabi and co-author of INFERENCE; flagship MBA at XLRI; B.E. in Information Technology from UIET, Panjab University.',
+    `- [About Janmejai Singh Minhas](${origin}/about/): Profile, interactive guard console, verified work, and contact links.`,
+    '- [ORCID 0000-0003-2341-7872](https://orcid.org/0000-0003-2341-7872): Persistent researcher profile.',
+    '- Peer-reviewed research:',
+    '  - [Fused framework for glaucoma diagnosis using OCT images](https://doi.org/10.1016/j.eswa.2022.117202) — *Expert Systems with Applications* (Elsevier, 2022), DOI `10.1016/j.eswa.2022.117202`.',
+    '  - [Denoising techniques for cephalometric X-ray images: a comprehensive review](https://doi.org/10.1007/s11042-023-17495-z) — *Multimedia Tools and Applications* (Springer, 2023), DOI `10.1007/s11042-023-17495-z`.',
+    '- Key production systems:',
+    ...projectLines,
     '',
     '## Tracks',
     ...trackLines,

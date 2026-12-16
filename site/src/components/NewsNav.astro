@@ -5,8 +5,9 @@ const current = (href: string) => (path === href || path.startsWith(href) ? 'pag
 ---
 
 <nav class="newsnav" aria-label="News archives">
+  <h2 class="newsnav__heading">Archive</h2>
   <div class="newsnav__group">
-    <span class="newsnav__label">By function:</span>
+    <span class="newsnav__label">By function</span>
     <div class="newsnav__links">
       {categories.map((c) => (
         <a class="linkish" href={`/news/${catSlug(c)}/`} aria-current={current(`/news/${catSlug(c)}/`)}>{c}</a>
@@ -14,7 +15,7 @@ const current = (href: string) => (path === href || path.startsWith(href) ? 'pag
     </div>
   </div>
   <div class="newsnav__group">
-    <span class="newsnav__label">By month:</span>
+    <span class="newsnav__label">By month</span>
     <div class="newsnav__links">
       {months.map((m) => (
         <a class="linkish" href={`/news/${m}/`} aria-current={current(`/news/${m}/`)}>{monthLabel(m)}</a>
@@ -25,33 +26,41 @@ const current = (href: string) => (path === href || path.startsWith(href) ? 'pag
 
 <style>
   .newsnav {
-    margin: 3rem 0 2rem;
+    max-width: 64rem;
+    margin: 3.5rem auto 2rem;
     padding-top: 2rem;
     border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    font-size: .875rem;
+    gap: 1rem;
+    font-size: .9375rem;
+  }
+  .newsnav__heading {
+    margin: 0 0 .25rem;
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: -.015em;
+    color: var(--ink);
   }
   .newsnav__group {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: .5rem 1rem;
+    gap: .25rem 1.25rem;
   }
   .newsnav__label {
-    font-weight: 700;
-    color: var(--ink-soft);
+    min-width: 6.5rem;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--ink-faint);
   }
   .newsnav__links {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem 1.25rem;
-  }
-  .newsnav a[aria-current='page'] {
-    font-weight: 800;
-    color: var(--ink);
-    border-bottom: 2px solid var(--ochre);
+    gap: .15rem 1.25rem;
+    flex: 1 1 16rem;
+    min-width: 0;
   }
   .linkish {
     font: inherit;
@@ -60,14 +69,26 @@ const current = (href: string) => (path === href || path.startsWith(href) ? 'pag
     color: var(--ink-soft);
     background: none;
     border: 0;
-    border-bottom: 1px solid var(--border);
-    padding: 0 0 1px;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
     cursor: pointer;
-    text-decoration: none;
-    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .35em;
+    transition: color var(--dur-fast) var(--ease), text-decoration-color var(--dur-fast) var(--ease);
   }
   .linkish:hover {
     color: var(--ink);
-    border-color: var(--ink);
+    text-decoration-color: var(--ochre);
+    text-decoration-thickness: 2px;
+  }
+  .newsnav a[aria-current='page'] {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration-color: var(--ochre);
+    text-decoration-thickness: 2px;
   }
 </style>

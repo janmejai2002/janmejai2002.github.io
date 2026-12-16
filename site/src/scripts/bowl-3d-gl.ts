@@ -277,6 +277,8 @@ export function createBowl3dGL(
     /** Each written piece's glaze colour, 0..1 rgb. */
     glaze(i: number): [number, number, number];
     reduced: boolean;
+    /** The bowl is on the canvas, artwork and all. */
+    onReady(): void;
   }
 ): Bowl3dGL | null {
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, depth: true });
@@ -417,6 +419,10 @@ export function createBowl3dGL(
   gl.uniform2f(U.uAtlasGrid, opts.atlas.cols, Math.ceil(n / opts.atlas.cols));
   gl.uniform1f(U.uAtlasReady, 0);
   let atlasTheme = '';
+  let atlasIn = false;
+  let told = false;
+  /** The context went away: everything made above is gone, and a new bowl replaces this one. */
+  let dead = false;
   const loadAtlas = () => {
     const theme = opts.isDark() ? 'dark' : 'light';
     if (theme === atlasTheme) return;
@@ -424,7 +430,7 @@ export function createBowl3dGL(
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => {
-      if (atlasTheme !== theme) return;
+      if (dead || atlasTheme !== theme) return;
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, atlasTex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -434,6 +440,12 @@ export function createBowl3dGL(
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.uniform1f(U.uAtlasReady, 1);
+      atlasIn = true;
+      api.draw();
+    };
+    // Plain glaze is still the real bowl.
+    img.onerror = () => {
+      atlasIn = true;
       api.draw();
     };
     img.src = theme === 'dark' ? opts.atlas.dark : opts.atlas.light;
@@ -510,6 +522,7 @@ export function createBowl3dGL(
 
   const frame = (now: number) => {
     raf = 0;
+    if (dead) return;
     const busy = upload();
     gl.uniform1f(U.uAngle, angle);
     gl.uniform2f(U.uPointer, pointer.x, pointer.y);
@@ -518,13 +531,17 @@ export function createBowl3dGL(
     gl.viewport(0, 0, canvas.width, canvas.height);
     render(false);
     pickDirty = true;
+    if (atlasIn && !told) {
+      told = true;
+      opts.onReady();
+    }
     if (busy && !opts.reduced) raf = requestAnimationFrame(frame);
   };
 
   const api: Bowl3dGL = {
     n,
     draw() {
-      if (!raf) raf = requestAnimationFrame(frame);
+      if (!raf && !dead) raf = requestAnimationFrame(frame);
     },
     setAngle(r) {
       angle = r;
@@ -535,6 +552,7 @@ export function createBowl3dGL(
       api.draw();
     },
     pick(px, py) {
+      if (dead) return -1;
       const w = canvas.width;
       const h = canvas.height;
       if (pickDirty || pickW !== w || pickH !== h) {
@@ -565,6 +583,7 @@ export function createBowl3dGL(
       return id >= 0 && id < n ? id : -1;
     },
     readPalette() {
+      if (dead) return;
       const host = canvas.parentElement ?? canvas;
       const v = (name: string) => resolveColor(host, `var(${name})`);
       const dark = opts.isDark();
@@ -604,6 +623,9 @@ export function createBowl3dGL(
     size();
     api.draw();
   }).observe(canvas);
-  canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault(); // asks the browser to give it back
+    dead = true;
+  }, { once: true });
   return api;
 }

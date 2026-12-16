@@ -31,10 +31,11 @@ under both the OS setting and the theme toggle.
 
 ## Type
 
-- **Inter**: headings, interface, data, tables, captions. Headings are 800 with tight tracking.
+- **Inter** (`--font`): interface, data, tables, captions, metadata.
 - **Newsreader** (`--serif`): questions, prose, and anything spoken by the crew.
+- **Shippori Antique B1** (`--display`, defined in `site/src/styles/thread.css` as `'Shippori Antique B1', var(--serif)`): editorial display voice at weight `400` for page/section headings, `.topnav__mark`, and Console inputs (`.cs__in`).
+- `site/scripts/check-design.mjs` still enforces only `var(--font)`, `var(--serif)`, `inherit`, or `monospace` inside `src/pages/**` and `src/components/**`; keep `--display` rules in `thread.css`.
 - Minimum 13px on screen. No new letter-spaced uppercase labels; use sentence case, weight 600 or 700.
-- The site's questions are always serif. Titles are always Inter.
 
 ## Layout
 
@@ -55,6 +56,9 @@ under both the OS setting and the theme toggle.
 | Solid button | `.more` |
 | Gold marker | a 6px square rotated 45deg in `--ochre` |
 | Read and New flags | `.q__flag` |
+| Editorial inputs & tabs | Open inked baselines (`.cs__box`, `.find`), hairline tabs (`.kinds`, `.fn-tabs`), numbered index rows (`Console.astro`) — never pill buttons (`border-radius: 999px`) or SaaS search boxes; use sentence-case labels. |
+| Header gold nav thread | `site/src/scripts/nav-thread.ts` + `.topnav__thread` in `thread.css`; tracks the active room and pointer across pages (`waibi:nav-thread` in `sessionStorage`). |
+| News dual-lens | `site/src/components/NewsBrowser.astro`: calm daily business brief by default (`data-lens="brief"`), native `<details class="story__angle">` for "The question behind it", and an opt-in "Interview practice" switch persisted in `waibi:news-lens`. |
 | Device-only reader memory | `store` in `pages/index.astro`. Keys start `waibi:`. Always try/catch. |
 
 ## Motion
@@ -68,11 +72,15 @@ then one company claim per hub, once through, and rests. Typing in the console m
 light to the caret, picking a question strikes the plate there, and focusing the box stops
 the pass. Seams thin out behind small print (`data-quiet-zone`).
 
+- **Living page seam** (`site/src/scripts/seam.ts`): a per-route right-edge crack that fills with `--gold` as the reader scrolls, lights section branches, and pulses on `kiln:note`.
+- **Cross-document crack transition** (`site/public/thread.js`): pointer taps spark briefly and mend; following a link extends a gold crack from the click point across `pageswap`/`pagereveal` view transitions (`waibi:passage`), switched off under `prefers-reduced-motion`.
+- **Article SVG play** (`site/src/scripts/art-play.ts`): on article plates (`Post.astro`), `.p` parts assemble on arrival and cycle through 3 steps via `[data-art-break]`: *Break it apart* (`loose`, draggable/drift), *Sort the pieces* (`tray`), and *Put it back together* (`home`). Skipped under `prefers-reduced-motion`.
+
 ## The archive bowl
 
 The archive is a kintsugi bowl built from its articles, not a bowl holding them. Each article is one piece of the wall (`site/src/lib/bowl-wall.ts`): the oldest at the foot, each new one added at the rim, so the rim is always the newest work and is left as raw clay until the next pieces join it. The faint dashed outline above is where the bowl grows next. The joins are the site's gold; a piece the reader has finished gets a heavier seam and a breath of gold leaf.
 
-- Drawn in 3D by `scripts/bowl-3d-gl.ts` (one draw, on demand), handled by `scripts/bowl-3d.ts`. Without WebGL2 the flat bowl (`scripts/bowl-svg.ts`) takes over through the same interface.
+- Always the real 3D bowl (`site/src/scripts/bowl-3d.ts` + `site/src/scripts/bowl-3d-gl.ts`, one draw on demand). The flat SVG bowl (`bowl-svg.ts`) is removed; hidden SVG shards in `Bowl.astro` remain solely as DOM state (`read`, `off`, `gilding`). Before WebGL2 is ready or where it is unavailable, pre-rendered still photos (`/bowl-still-light.webp`, `/bowl-still-dark.webp`) stand in.
 - Rest on a piece: it eases out of the wall, its own live drawing (`/bowl-art/<slug>.txt`, from `lib/art.ts`) bursts out of it and reassembles as its card. Click the piece or the card: the drawing rises to the centre, a gold seam crosses the page, the article's crew member arrives, and the article opens (`scripts/bowl-warp.ts`), carried on by a cross-document view transition into the article's plate.
 - The minibowl at the foot of every article is the same bowl, turned so that article's piece faces the reader.
 - Each piece's art comes from one atlas per theme (`/bowl/atlas-light.webp`, `/bowl/atlas-dark.webp`), built from `site/src/assets/art/`.

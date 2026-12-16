@@ -115,41 +115,41 @@ async function buildCards(): Promise<PageCard[]> {
     }),
     {
       key: 'news',
-      label: 'BSchool news',
-      title: 'The business news your panel will ask about.',
-      hook: 'Each story comes with the angle an interviewer is primed to push on.',
+      label: 'Daily business & AI brief',
+      title: 'Business and AI, distilled for a three-minute read.',
+      hook: 'What moved across five functions, plus optional follow-up angles for B-school interview prep.',
       meta: plural(allNews.length, 'story', 'stories'),
       accent: 'ochre',
       visual: { kind: 'lines', items: headlines(allNews) },
       cast: { who: 'kiki', mood: 'listen' },
-      footer: 'For Indian B-school interviews',
+      footer: 'Daily brief · B-school interview prep',
     },
     ...categories.map((c) => {
       const items = allNews.filter((i) => i.category === c);
       return {
         key: `news-${catSlug(c)}`,
-        label: `BSchool news: ${c}`,
-        title: `${c} news, read the way an interviewer reads it.`,
-        hook: 'Each story with the follow-up question a panel is primed to ask.',
+        label: `Daily business & AI brief: ${c}`,
+        title: `${c} brief, read the way practitioners and panels read it.`,
+        hook: 'Calm daily summaries with an optional follow-up question for B-school interview prep.',
         meta: plural(items.length, 'story', 'stories'),
         accent: NEWS_ACCENT[c] ?? 'ochre',
         visual: { kind: 'lines' as const, items: headlines(items) },
         cast: { who: 'kiki' as const, mood: 'listen' as const },
-        footer: 'For Indian B-school interviews',
+        footer: 'Daily brief · B-school interview prep',
       };
     }),
     ...months.map((m) => {
       const items = allNews.filter((i) => i.date.startsWith(m));
       return {
         key: `news-${m}`,
-        label: 'BSchool news',
-        title: `${monthLabel(m)}: the business news worth knowing cold.`,
-        hook: 'Each story with the angle an interviewer is likely to push on.',
+        label: 'Daily business & AI brief',
+        title: `${monthLabel(m)}: business and AI stories worth knowing.`,
+        hook: 'Calm daily summaries across five functions, with optional angles for interview prep.',
         meta: plural(items.length, 'story', 'stories'),
         accent: 'ochre',
         visual: { kind: 'lines' as const, items: headlines(items) },
         cast: { who: 'kiki' as const, mood: 'listen' as const },
-        footer: 'For Indian B-school interviews',
+        footer: 'Daily brief · B-school interview prep',
       };
     }),
     {

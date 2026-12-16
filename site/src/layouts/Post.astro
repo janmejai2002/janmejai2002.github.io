@@ -270,7 +270,6 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
   sources={sources}
   about={aboutEntity}
   mentions={mentionEntities}
-  progress={true}
   immersive
   grain={false}
 >
@@ -492,6 +491,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
 </Base>
 
 <script>
+  import { mountArtPlay } from '../scripts/art-play';
   import { createCast } from '../lib/crew-actor';
   import { createDirector, fill, choose } from '../lib/crew-director';
   import { linesFor, type Moment } from '../lib/crew-lines';
@@ -514,127 +514,12 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     (e.currentTarget as HTMLElement).remove();
   });
 
-  // ---- break the drawing apart, and let it come back together
+  // ---- the drawing as a box of parts (scripts/art-play.ts)
   const live = document.querySelector<SVGSVGElement>('[data-liveart]');
   const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
-  const plateArt = live?.closest<HTMLElement>('.plateart');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const SETTLE_AFTER = 3300;
-  let breaking = 0;
-  let settling = 0;
-
-  // ---- at rest, the marks shift away from the cursor. Where each one sits is
-  // measured once it has landed. A split ring's pieces are the same element, so
-  // each is placed by the middle of the stretch of line it draws.
-  type Mark = { el: SVGGElement; x: number; y: number; moved: boolean };
-  let marks: Mark[] = [];
-  const measureMarks = () => {
-    if (!live || !finePointer.matches || !motionOK.matches) return;
-    const toRoot = live.getScreenCTM()?.inverse();
-    if (!toRoot) return;
-    marks = [...live.querySelectorAll<SVGGElement>('.p')].flatMap((el) => {
-      const shape = el.firstElementChild as SVGGeometryElement | null;
-      const toScreen = shape?.getScreenCTM();
-      if (!shape || !toScreen) return [];
-      let at: { x: number; y: number };
-      const dash = shape.getAttribute('stroke-dasharray');
-      if (dash && shape.getAttribute('pathLength') === '1') {
-        const stretch = parseFloat(dash);
-        const from = -parseFloat(shape.getAttribute('stroke-dashoffset') ?? '0');
-        at = shape.getPointAtLength(shape.getTotalLength() * (from + stretch / 2));
-      } else {
-        const b = shape.getBBox();
-        at = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
-      }
-      const p = new DOMPoint(at.x, at.y).matrixTransform(toScreen).matrixTransform(toRoot);
-      return [{ el, x: p.x, y: p.y, moved: false }];
-    });
-  };
-  const releaseMarks = () => {
-    for (const m of marks) {
-      if (m.moved) m.el.style.transform = '';
-      m.moved = false;
-    }
-  };
-  const REACH = 250;
-  const PUSH = 52;
-  let pointer: DOMPoint | null = null;
-  let frame = 0;
-  const pushMarks = () => {
-    frame = 0;
-    if (!pointer) return;
-    for (const m of marks) {
-      const dx = m.x - pointer.x;
-      const dy = m.y - pointer.y;
-      const d = Math.hypot(dx, dy) || 1;
-      if (d > REACH) {
-        if (m.moved) m.el.style.transform = '';
-        m.moved = false;
-        continue;
-      }
-      const k = (1 - d / REACH) ** 2 * PUSH;
-      m.el.style.transform = `translate(${((dx / d) * k).toFixed(1)}px,${((dy / d) * k).toFixed(1)}px) rotate(${(k * 0.12 * (dx < 0 ? -1 : 1)).toFixed(1)}deg)`;
-      m.moved = true;
-    }
-  };
-  plateArt?.addEventListener('pointermove', (e) => {
-    if (!live?.classList.contains('is-settled') || !marks.length) return;
-    const toRoot = live.getScreenCTM()?.inverse();
-    if (!toRoot) return;
-    pointer = new DOMPoint(e.clientX, e.clientY).matrixTransform(toRoot);
-    if (!frame) frame = requestAnimationFrame(pushMarks);
-  });
-  plateArt?.addEventListener('pointerleave', () => {
-    pointer = null;
-    releaseMarks();
-  });
-
-  const settleSoon = () => {
-    clearTimeout(settling);
-    settling = window.setTimeout(() => {
-      live?.classList.add('is-settled');
-      measureMarks();
-    }, SETTLE_AFTER);
-  };
-
-  const breakApart = () => {
-    if (!live || !motionOK.matches || breaking) return;
-    clearTimeout(settling);
-    pointer = null;
-    releaseMarks();
-    live.classList.remove('is-settled');
-    live.classList.add('is-breaking');
-    breaking = window.setTimeout(() => {
-      // Dropping the class restarts the assemble animation from scattered.
-      live.classList.remove('is-breaking');
-      breaking = 0;
-      settleSoon();
-    }, 520);
-  };
-  plateArt?.addEventListener('click', breakApart);
-
-  // Starts when it comes on screen, and the glow stops when it leaves.
-  if (live) {
-    let started = false;
-    const start = () => {
-      if (started) return;
-      started = true;
-      live.classList.add('is-inview');
-      if (motionOK.matches) settleSoon();
-    };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(
-        (entries) => {
-          const on = entries.some((e) => e.isIntersecting);
-          live.classList.toggle('is-away', !on);
-          if (on) start();
-        },
-        { threshold: 0.25 }
-      ).observe(live);
-    } else {
-      start();
-    }
-  }
+  // A clean copy for the contents column, taken before anything moves.
+  const still = live?.cloneNode(true) as SVGSVGElement | undefined;
+  if (live && motionOK.matches) mountArtPlay(live);
 
   // ---- cookieless Umami engagement events (guarded so dev / blocked scripts are silent no-ops)
   type UmamiWindow = Window & {
@@ -786,7 +671,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
         const holder = document.createElement('div');
         holder.className = 'toc__art';
         holder.setAttribute('aria-hidden', 'true');
-        const copy = live.cloneNode(true) as SVGSVGElement;
+        const copy = still!.cloneNode(true) as SVGSVGElement;
         copy.removeAttribute('data-liveart');
         copy.removeAttribute('role');
         copy.removeAttribute('aria-label');

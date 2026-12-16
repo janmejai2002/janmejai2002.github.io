@@ -1,0 +1,61 @@
+---
+/** A week of the journal, kept. Built from lib/weeks.ts, which writes no prose of its own. */
+import Base from '../../layouts/Base.astro';
+import WeekSheet from '../../components/WeekSheet.astro';
+import Crew from '../../components/Crew.astro';
+import { getWeeks, type Week } from '../../lib/weeks';
+
+export async function getStaticPaths() {
+  const weeks = await getWeeks();
+  return weeks.map((week, i) => ({
+    params: { week: week.id },
+    props: { week, newer: weeks[i - 1], older: weeks[i + 1] },
+  }));
+}
+interface Props { week: Week; newer?: Week; older?: Week }
+const { week, newer, older } = Astro.props;
+const n = week.posts.length;
+---
+
+<Base
+  card="blog"
+  title={`AI this week: ${week.label} — wAIbi-sabi`}
+  description={`The week of ${week.label} on one page: ${n} pieces on applied AI, the company claims they checked, and the business news around them.`}
+  pageType="CollectionPage"
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Writing', path: '/blog/' }, { name: week.label }]}
+  schema={{
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: n,
+      itemListElement: week.posts.map((p, i) => ({
+        '@type': 'ListItem', position: i + 1, name: p.data.title, url: new URL(`/blog/${p.id}/`, Astro.site).href,
+      })),
+    },
+  }}
+>
+  <header class="wk">
+    <div>
+      <h1>{week.label}</h1>
+      <p>{n} pieces{week.claims.length > 0 && `, ${week.claims.length} ${week.claims.length === 1 ? 'claim' : 'claims'} checked`}{week.newsCount > 0 && ', and the business news around them'}.</p>
+    </div>
+    <Crew who="fude" mood="sip" class="wk__crew" />
+  </header>
+  <WeekSheet week={week} />
+  <nav class="wk__turn" aria-label="Other weeks">
+    {older ? <a href={`/week/${older.id}/`}><small>The week before</small>{older.label}</a> : <span />}
+    {newer ? <a href={`/week/${newer.id}/`}><small>The week after</small>{newer.label}</a> : <a href="/blog/"><small>You are up to date</small>Back to the reading room</a>}
+  </nav>
+</Base>
+
+<style>
+  .wk { display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3.5rem); }
+  .wk h1 { margin: 0; font: 500 clamp(2.25rem, 5vw, 4rem)/1.08 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+  .wk p { margin: 1rem 0 0; max-width: 36rem; font-size: 1.125rem; line-height: 1.6; color: var(--ink-soft); }
+  .wk :global(.wk__crew) { width: 7rem; height: 7rem; flex: none; }
+  .wk__turn { display: flex; justify-content: space-between; gap: 2rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .wk__turn a { font: 500 1.1875rem/1.35 var(--serif); text-decoration: none; padding-block: .5rem; }
+  .wk__turn a:last-child { text-align: right; }
+  .wk__turn small { display: block; font: 500 .9375rem/1.5 var(--font); color: var(--ink-soft); }
+  .wk__turn a:hover { text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 4px; }
+  @media (max-width: 40rem) { .wk :global(.wk__crew) { width: 4.5rem; height: 4.5rem; } }
+</style>

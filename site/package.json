@@ -18,6 +18,7 @@
     "@astrojs/sitemap": "^3.2.1",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/newsreader": "^5.3.0",
+    "@fontsource/shippori-antique-b1": "^5.3.1",
     "astro": "^5.1.1",
     "d3-delaunay": "6.0.4",
     "satori": "^0.63.2",

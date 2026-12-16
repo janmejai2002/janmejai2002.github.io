@@ -105,6 +105,10 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
     {/* The bowl built from its pieces, in 3D (scripts/bowl-3d.ts). When it runs,
         the flat bowl below is only the state the page reads. */}
     <div class="bowl__table" aria-hidden="true"></div>
+    {/* The same bowl, photographed (scripts/make-bowl-still.mjs). It is what shows
+        before the 3D one arrives, and wherever that cannot run. */}
+    <img class="bowl__still art--light" src="/bowl-still-light.webp" width="1320" height="1032" alt="The kintsugi archive bowl, its glazed ceramic pieces joined in gold" loading="lazy" decoding="async" />
+    <img class="bowl__still art--dark" src="/bowl-still-dark.webp" width="1320" height="1032" alt="The kintsugi archive bowl on a dark glaze, its ceramic pieces joined in gold" loading="lazy" decoding="async" />
     <canvas
       class="bowl__3d"
       data-bowl-3d
@@ -411,19 +415,20 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
   .bowl { position: relative; margin: 0; --glaze-in: var(--bowl-in); }
 
   /* ---------- the bowl built from its pieces (3D) ---------- */
-  .bowl__3d, .bowl__table { display: none; }
-  .bowl.gl3d .bowl__body { aspect-ratio: 220 / 172; border-radius: 30%; }
-  .bowl.gl3d .bowl__3d { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
-  .bowl.gl3d .bowl__outside, .bowl.gl3d .bowl__inside, .bowl.gl3d .bowl__rimplane { display: none; }
-  .bowl.gl3d .bowl__table {
-    display: block; position: absolute; left: 22%; right: 22%; bottom: 7%; height: 9%;
+  .bowl__3d, .bowl__still { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bowl__3d { touch-action: pan-y; opacity: 0; transition: opacity .5s ease; }
+  .bowl__still { pointer-events: none; transition: opacity .3s ease .5s; }
+  .bowl.live3d .bowl__3d { opacity: 1; }
+  .bowl.live3d .bowl__still { opacity: 0; }
+  /* The flat pieces only hold state (read, off, gilded) for the page. Never shown. */
+  .bowl .bowl__outside, .bowl .bowl__inside, .bowl .bowl__rimplane { display: none; }
+  .bowl__table {
+    position: absolute; left: 22%; right: 22%; bottom: 7%; height: 9%;
     border-radius: 50%; pointer-events: none;
     background: radial-gradient(closest-side, color-mix(in srgb, var(--bowl-shadow) 38%, transparent), transparent);
   }
-  html.js .bowl.gl3d { padding-top: 2%; }
-  /* Room above the far rim for whoever stands on it. */
-  html.js .bowl { padding-top: 9%; }
-  .bowl__body { position: relative; aspect-ratio: 1000 / 840; outline: none; border-radius: 40% 40% 30% 30%; }
+  html.js .bowl { padding-top: 2%; }
+  .bowl__body { position: relative; aspect-ratio: 220 / 172; outline: none; border-radius: 30%; }
   .bowl__body:focus-visible { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--gold); }
   .bowl svg { display: block; overflow: visible; }
   .bowl__outside { position: absolute; inset: 0; width: 100%; height: 100%; }

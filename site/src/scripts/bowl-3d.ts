@@ -14,7 +14,7 @@
  */
 import { createBowl3dGL, type Bowl3dGL } from './bowl-3d-gl';
 import { warpTo } from './bowl-warp';
-import type { Bowl, BowlOptions } from './bowl-svg';
+import type { Bowl, BowlOptions } from './bowl';
 import { FRAME } from '../lib/bowl-form';
 import { resolveColor } from '../lib/gold';
 
@@ -67,9 +67,9 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   let hovered = -1;
   let opened: string | null = null;
 
-  let g: Bowl3dGL | null = null;
-  try {
-    g = createBowl3dGL(canvas, {
+  let angle = 0; // degrees
+  const build = () =>
+    createBowl3dGL(canvas, {
       n: pieces.length,
       counts: canvas.dataset.wallCounts ?? '',
       data: canvas.dataset.wall ?? '',
@@ -87,14 +87,27 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
           gild: from === undefined ? -1 : Math.min(1, (performance.now() - from) / 1600),
         };
       },
+      // The still of the bowl sits behind the canvas until the canvas has the bowl on it.
+      onReady: () => root.classList.add('live3d'),
     });
+  let g: Bowl3dGL | null = null;
+  try {
+    g = build();
   } catch (e) {
     console.warn('bowl: 3D unavailable', e);
-    return null;
   }
   if (!g) return null;
-  const gl3 = g;
-  root.classList.add('gl3d');
+  let gl3 = g;
+  // A busy graphics card can take the canvas away. Show the still, then start again.
+  canvas.addEventListener('webglcontextlost', () => root.classList.remove('live3d'));
+  canvas.addEventListener('webglcontextrestored', () => {
+    try {
+      gl3 = build() ?? gl3;
+      gl3.setAngle((angle * Math.PI) / 180);
+    } catch (e) {
+      console.warn('bowl: 3D did not come back', e);
+    }
+  });
 
   const handlers: Record<string, ((...a: never[]) => void)[]> = {};
   const emit = (ev: string, ...a: unknown[]) => handlers[ev]?.forEach((f) => (f as (...x: unknown[]) => void)(...a));
@@ -139,7 +152,6 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', repalette);
 
   /* ---------- turning ---------- */
-  let angle = 0; // degrees
   let coast = 0;
   let tween = 0;
   let vel = 0;

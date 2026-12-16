@@ -28,6 +28,8 @@ line on the page.
 | Homepage question list, beside the bowl | Each piece's cast character | Previewing a question (hover or keyboard focus) shows who is on it: "With Uso, who doubts." The same character the reader then meets inside |
 | Article, "Next question" | The next piece's cast character | Static, beside the link: the reader is handed from one character to the next |
 | Article, contents seam | The piece's character | Following "Pick up where you left off": "Right where you left it." |
+| Writing reading room (`/blog/`), stage turn row | Kiki (`mood="listen"`) | Calm in-layout presence beside "Not this, another" as the reader cycles pieces |
+| Daily brief (`/news/`), plate aside | Kiki (`mood="listen"`) | Calm in-layout presence beside the masthead with a static morning note (never floating over text) |
 
 ## Scenes on the edge (homepage)
 
@@ -55,6 +57,18 @@ someone new. Reduced motion hides the stage's actors entirely.
 
 Cue buttons, auto-play, keyboard use and reduced motion never leave a claim
 broken. Only a pointer click on the plate does.
+
+## The kiln radio
+
+`site/src/scripts/kiln-radio.ts` + `site/src/components/KilnRadio.astro`. Five generative Web Audio pieces, one composed per crew member, synthesized live from partials and room reverb with no downloaded audio:
+
+- **Tsugi** — *Slow gold* (`bowl`)
+- **Kiki** — *Rain on the lid* (`drop`, with rain noise)
+- **Fude** — *Ink, drying* (`felt`)
+- **Oops** — *Sorry about the shelf* (`clay`)
+- **Uso** — *Probably in tune* (`glass`, slightly detuned)
+
+Off by default until the reader chooses a piece. The active piece is stored per tab in `sessionStorage` (`waibi:kiln`), and beats/note choices are computed from the wall clock (`Date.now() / 1000`), so every listener hears the same bar at the same moment and turning pages continues in place rather than restarting. Dispatches `kiln:note` on each sounded note so the playlist row nods and the page seam (`seam.ts`) glows.
 
 ## Casting
 

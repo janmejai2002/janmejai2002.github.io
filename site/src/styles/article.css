@@ -101,42 +101,35 @@
 .plateart__break { display: none; }
 
 .p { transform-box: fill-box; transform-origin: center; }
-@keyframes art-assemble {
-  from { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(var(--s)); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes art-shatter {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(var(--s)); }
-}
-/* Molten on the way in, cooling to its own colour once it has landed. The end
-   state is left unset, so each mark settles back to whatever it was drawn in. */
-@keyframes art-cool { from { stroke: var(--ochre); } }
-@keyframes art-cool-fill { from { stroke: var(--ochre); fill: var(--ochre); } }
-@keyframes art-heat { to { stroke: var(--ochre); } }
 /* Only the mark that carries the argument breathes. */
 @keyframes art-breathe {
   0%, 100% { filter: drop-shadow(0 0 3px var(--glow)); }
   50% { filter: drop-shadow(0 0 30px var(--glow)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .liveart .p { animation: art-assemble 1.05s var(--ease) calc(var(--d) + .12s) both; }
-  .liveart .p > * { animation: art-cool .95s ease-out calc(var(--d) + .85s) both; }
-  .liveart .p > [fill]:not([fill='none']):not([fill*='paper']):not([fill^='url']) { animation-name: art-cool-fill; }
-  /* Held until it is on screen: on a phone the drawing starts below the fold. */
-  html.js .liveart:not(.is-inview) .p, html.js .liveart:not(.is-inview) .p > * { animation-play-state: paused; }
-  .liveart.is-breaking .p { animation: art-shatter .46s cubic-bezier(.5, 0, .9, .4) calc(var(--d) * .05) both; }
-  .liveart.is-breaking .p > * { animation: art-heat .28s ease-in both; }
-  /* At rest: animations off, so the cursor can move the marks. */
-  .liveart.is-settled .p, .liveart.is-settled .p > * { animation: none; }
-  .liveart.is-settled .p { transition: transform .55s var(--ease); }
+  /* Moved by scripts/art-play.ts. If that never runs, the drawing shows itself.
+     Carried art stays visible from first paint so the cross-document view transition
+     never fades to an empty box before art-play mounts. */
+  html.js:not(.carried) .liveart:not(.is-live) .p { animation: art-wait 2.5s step-end both; }
+  @keyframes art-wait { from { opacity: 0; } to { opacity: 1; } }
+  .liveart .p > * { transition: stroke .8s var(--ease); }
+  .liveart .p.is-hot > * { stroke: var(--gold); transition: stroke .14s ease-out; }
+  /* While the parts are out, the plate is theirs: the words step back. */
+  .ahead__text { position: relative; z-index: 1; transition: opacity .5s var(--ease); }
+  .ahead[data-art='loose'] .ahead__text, .ahead[data-art='tray'] .ahead__text { opacity: .22; pointer-events: none; }
+  .ahead[data-art='loose'] .ahead__top { cursor: grab; }
+  .ahead[data-art='loose'] .liveart, .ahead[data-art='loose'] .liveart .p { touch-action: none; }
+  .ahead[data-art='loose'] .liveart .p { cursor: grab; }
+  .ahead.is-grabbing .ahead__top,
+  .ahead.is-grabbing .liveart,
+  .ahead.is-grabbing .liveart .p { cursor: grabbing; }
   .liveart.is-settled .p--key { animation: art-breathe 4.8s ease-in-out infinite; }
   .liveart.is-away .p--key { animation-play-state: paused; }
-  .buildart .p > * { transition: stroke .7s ease-out; }
-  .buildart .p.is-hot > * { stroke: var(--ochre); transition: none; }
+  .buildart .p > * { transition: stroke .7s var(--ease); }
+  .buildart .p.is-hot > * { stroke: var(--ochre); transition: stroke .14s ease-out; }
   .toc__art.is-whole .buildart:not(.buildart--ghost) .p--key { animation: art-breathe 2.6s ease-in-out 2; }
   html.js .plateart__break {
-    display: block; position: absolute; right: 2.5rem; bottom: -.35rem; min-height: 44px; padding: 0 .1rem;
+    display: block; z-index: 2; position: absolute; right: 2.5rem; bottom: -.35rem; min-height: 44px; padding: 0 .1rem;
     background: none; border: 0; cursor: pointer; font: inherit; font-size: .875rem; font-weight: 600; color: var(--tldr-dim);
     text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 4px;
   }
@@ -382,9 +375,13 @@ html:not(.js) .aend__crew { display: none; }
 @media (max-width: 64rem) {
   html.js .dock {
     display: block; position: fixed; z-index: 45; left: 50%; bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
-    width: min(calc(100% - 1.5rem), 30rem); translate: -50% calc(100% + 1.5rem); transition: translate var(--dur-fast) var(--ease); visibility: hidden;
+    width: min(calc(100% - 1.5rem), 30rem); translate: -50% calc(100% + 1.5rem);
+    transition: translate var(--dur-fast) var(--ease), visibility 0s linear var(--dur-fast); visibility: hidden;
   }
-  html.js .dock.is-up { translate: -50% 0; visibility: visible; }
+  html.js .dock.is-up {
+    translate: -50% 0; visibility: visible;
+    transition: translate var(--dur-fast) var(--ease), visibility 0s;
+  }
   .dock__open {
     display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; align-items: center; gap: .7rem; width: 100%; min-height: 56px; padding: .35rem .85rem .35rem .55rem;
     background: var(--tldr-bg); color: var(--tldr-ink); border: 1px solid color-mix(in srgb, var(--ochre) 45%, transparent); border-radius: 14px 14px 14px 4px;
