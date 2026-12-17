@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Cosine Similarity: Direction Over Length</title>
+<desc>A short ink vector and a much longer plum vector share the same angle from the origin, showing cosine similarity of 1.0 despite a large straight-line tip-to-tip gap across concentric arcs.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<line x1="240" y1="740" x2="1420" y2="740" stroke="{{border}}" stroke-width="2"/>
+<line x1="240" y1="740" x2="240" y2="120" stroke="{{border}}" stroke-width="2"/>
+<path d="M 480 740 A 240 240 0 0 0 240 500" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<path d="M 720 740 A 480 480 0 0 0 240 260" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<path d="M 960 740 A 720 720 0 0 0 240 20" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line x1="240" y1="740" x2="1120" y2="300" stroke="{{plum}}" stroke-width="4"/>
+<line x1="240" y1="740" x2="460" y2="630" stroke="{{ink}}" stroke-width="4"/>
+<line x1="240" y1="740" x2="120" y2="500" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M 380 670 A 156 156 0 0 0 396 740" fill="none" stroke="{{plum}}" stroke-width="2.5"/>
+<line x1="460" y1="630" x2="1120" y2="300" stroke="{{ink}}" stroke-width="1.5" stroke-dasharray="4 6"/>
+<rect x="240" y="718" width="22" height="22" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<circle cx="240" cy="740" r="8" fill="{{ink}}"/>
+<circle cx="460" cy="630" r="8" fill="{{ink}}"/>
+<circle cx="1120" cy="300" r="10" fill="{{plum}}"/>
+<circle cx="120" cy="500" r="6" fill="{{ink}}"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

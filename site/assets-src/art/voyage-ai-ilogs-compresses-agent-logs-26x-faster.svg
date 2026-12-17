@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>ilogs: 13-Layer Integer Pruning and Parallel Segment Compression</title>
+<desc>A 28-layer stack pruned to 13 active layers feeds four parallel lanes into a tight mizu archive block, while a separate square beneath marks the excluded 405 MB model weight file.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="200" y="130" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="152" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="174" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="196" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="218" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="240" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="262" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="284" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="306" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="328" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="350" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="372" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="394" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="416" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="438" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="460" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="482" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="504" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="526" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="548" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="570" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="592" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="614" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="636" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="658" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="680" width="180" height="16" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="200" y="702" width="180" height="16" fill="{{ink}}"/>
+<rect x="200" y="724" width="180" height="16" fill="{{ink}}"/>
+<line x1="420" y1="260" x2="980" y2="260" stroke="{{ink}}" stroke-width="2" stroke-dasharray="10 6"/>
+<line x1="420" y1="360" x2="980" y2="360" stroke="{{ink}}" stroke-width="2" stroke-dasharray="10 6"/>
+<line x1="420" y1="460" x2="980" y2="460" stroke="{{ink}}" stroke-width="2" stroke-dasharray="10 6"/>
+<line x1="420" y1="560" x2="980" y2="560" stroke="{{ink}}" stroke-width="2" stroke-dasharray="10 6"/>
+<rect x="610" y="210" width="220" height="400" fill="none" stroke="{{border}}" stroke-width="2"/>
+<line x1="665" y1="210" x2="665" y2="610" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="720" y1="210" x2="720" y2="610" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="775" y1="210" x2="775" y2="610" stroke="{{border}}" stroke-width="1.5"/>
+<rect x="1030" y="340" width="190" height="140" fill="{{mizu}}"/>
+<line x1="980" y1="260" x2="1030" y2="365" stroke="{{ink}}" stroke-width="2"/>
+<line x1="980" y1="360" x2="1030" y2="395" stroke="{{ink}}" stroke-width="2"/>
+<line x1="980" y1="460" x2="1030" y2="425" stroke="{{ink}}" stroke-width="2"/>
+<line x1="980" y1="560" x2="1030" y2="455" stroke="{{ink}}" stroke-width="2"/>
+<rect x="1030" y="575" width="320" height="165" fill="none" stroke="{{mizu}}" stroke-width="3" stroke-dasharray="8 6"/>
+<circle cx="1125" cy="410" r="9" fill="{{paper}}"/>
+<circle cx="1190" cy="658" r="8" fill="{{mizu}}"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
