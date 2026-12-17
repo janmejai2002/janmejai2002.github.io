@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Amazon shuts India Kindle Store in 2027 as smartphone reading wins",
+    "date": "2026-12-17",
+    "category": "Marketing",
+    "summary": "Amazon will close its India Kindle Store and end Kindle Unlimited and Prime Reading on February 27, 2027, shifting future e-book purchases to Amazon.com without UPI support. Euromonitor data shows India's dedicated e-reader sales dropped from 161,300 units in 2018 to 78,300 in 2023 as readers moved to smartphones.",
+    "angle": "A marketing panel will ask why a 15-year push with Prime bundling still failed to build a habit for dedicated e-readers in India. Be ready to compare Kindle's hardware-first model with mobile-first vernacular platforms like Pratilipi on pricing, local content, and payment friction.",
+    "source": "https://brandequity.economictimes.indiatimes.com/news/business-of-brands/kindles-india-retreat/136771086"
+  },
+  {
+    "headline": "Anthropic finds internal AI agent teams waste cycles on busywork",
+    "date": "2026-12-17",
+    "category": "Product Management",
+    "summary": "Anthropic reported running 43,000 internal AI agents alongside 5,300 full-time staff in October, with over 99% of public channel messages involving agents. One agent team asked another for permission 61,435 times in a single day and spawned 11 extra paperwork agents, while software-development swarms hit scaling factors of 0.38 to 0.69.",
+    "angle": "A product panel will ask why adding more agents to a workflow can slow delivery and burn tokens without raising output. Be ready to explain how you design permission gates, cap swarm size, and pick outcome metrics over activity proxies.",
+    "source": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/"
+  },
+  {
+    "headline": "FedEx scales trailer robots after unloading nearly 1M hub packages",
+    "date": "2026-12-17",
+    "category": "Operations",
+    "summary": "FedEx's Dexterity trailer-unloading robots at its Hagerstown, Maryland hub have handled nearly 1 million packages since October and will expand to 30 units after the holiday peak. The carrier plans to deploy automated loading and unloading arms across thousands of dock doors in more than 20 US hubs over the next few years.",
+    "angle": "An operations panel will ask why trailer loading stayed manual long after sorting belts were automated and what KPIs justify the capex. Be ready to discuss dock-door throughput, equipment reliability during peak season, and how AI vision handles mixed parcel sizes.",
+    "source": "https://www.supplychaindive.com/news/fedexs-peak-season-operations-receive-a-helping-hand-from-robots/885927/"
+  },
+  {
+    "headline": "Only 9% of firms redesign talent systems for AI, Bain survey finds",
+    "date": "2026-12-17",
+    "category": "Consulting",
+    "summary": "A Bain & Company survey of over 600 executives at large enterprises shows 83% have deployed AI across functions, yet only 9% have overhauled their talent systems and operating models to capture 1.5x higher value. While 69% track AI licensing costs, just 26% assess employee judgment, even as executives expect AI-assisted or automated work to rise from 44% today to 72% in three years.",
+    "angle": "A consulting panel will ask how a firm should sell organizational redesign when clients still buy AI licenses first and cut junior roles. Expect follow-ups on Bain's \"expertise ROI\" idea and how companies rebuild apprenticeship pipelines when AI automates entry-level tasks.",
+    "source": "https://www.bain.com/about/media-center/press-releases/2026/po-survey-on-ai-and-the-workforce/"
+  },
+  {
+    "headline": "RBI replaces bank Business Facilitators with two BC models by April",
+    "date": "2026-12-17",
+    "category": "Finance",
+    "summary": "The Reserve Bank of India ordered banks to replace the separate Business Facilitator category and shift all Business Correspondents into fixed-point BC-Banking Outlets or digital BC-Banking Touchpoints by April 1, 2027. Outlets must run at least four hours a day for five days a week, pay operators a fixed plus customer-satisfaction variable fee, and get IIBF certification within nine months.",
+    "angle": "A finance panel will press you on how mandatory fixed pay and satisfaction-linked variable pay change rural branch economics for banks. Expect follow-ups on why the RBI banned volume-only commissions and barred BCs from operating inside employee-manned branches.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/rbi-mandates-two-operating-models-for-business-correspondents-asks-banks-to-realign-networks/136767520"
+  },
+  {
     "headline": "Amazon expands 30-minute rapid delivery to over 300 US cities",
     "date": "2026-12-16",
     "category": "Operations",
