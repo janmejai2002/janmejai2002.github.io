@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Etsy Three-Tier LLM Distillation Cascade</title>
+  <desc>Three shrinking stages step down from left to right representing offline annotation, teacher distillation, and a compact live student gate, with a lower offset bar marking the engagement drop paradox.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="80" y="80" width="1440" height="740" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <line x1="560" y1="80" x2="560" y2="820" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1040" y1="80" x2="1040" y2="820" stroke="{{border}}" stroke-width="1"/>
+  <rect x="170" y="170" width="300" height="560" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="210" y1="240" x2="430" y2="240" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="210" y1="300" x2="430" y2="300" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="210" y1="360" x2="390" y2="360" stroke="{{border}}" stroke-width="1.5"/>
+  <circle cx="320" cy="520" r="85" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <circle cx="320" cy="520" r="32" fill="{{ink}}" fill-opacity="0.1" stroke="{{ink}}" stroke-width="1.5"/>
+  <line x1="470" y1="450" x2="650" y2="450" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6,6"/>
+  <rect x="650" y="290" width="300" height="320" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="680" y="320" width="110" height="75" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="810" y="320" width="110" height="75" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="680" y="412" width="110" height="75" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="810" y="412" width="110" height="75" fill="{{ink}}" fill-opacity="0.08" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="680" y="505" width="110" height="75" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="810" y="505" width="110" height="75" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="950" y1="450" x2="1120" y2="450" stroke="{{moss}}" stroke-width="2" stroke-dasharray="6,6"/>
+  <rect x="1120" y="385" width="120" height="130" fill="{{moss}}" fill-opacity="0.16" stroke="{{moss}}" stroke-width="2.5"/>
+  <rect x="1265" y="385" width="120" height="130" fill="{{moss}}" fill-opacity="0.16" stroke="{{moss}}" stroke-width="2.5"/>
+  <line x1="1240" y1="450" x2="1265" y2="450" stroke="{{moss}}" stroke-width="2"/>
+  <line x1="1120" y1="590" x2="1420" y2="590" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="4,6"/>
+  <rect x="1120" y="555" width="225" height="24" fill="{{moss}}" fill-opacity="0.24" stroke="{{moss}}" stroke-width="1.5"/>
+  <rect x="1120" y="610" width="175" height="24" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <circle cx="1345" cy="567" r="5" fill="{{moss}}"/>
+  <circle cx="1295" cy="622" r="5" fill="{{ink}}"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
