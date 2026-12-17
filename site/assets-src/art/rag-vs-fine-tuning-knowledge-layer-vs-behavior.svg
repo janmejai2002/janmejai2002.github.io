@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>RAG Knowledge Layer vs. Fine-Tuning Weight Matrix</title>
+<desc>External document slabs feed a swappable plum retrieval slot at inference time, contrasted with a 5x5 internal weight matrix where one offset node shows brittle factual memorization.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="180" y="190" width="250" height="120" fill="none" stroke="{{border}}" stroke-width="2"/>
+<rect x="180" y="370" width="250" height="120" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="180" y="550" width="250" height="120" fill="none" stroke="{{border}}" stroke-width="2"/>
+<line x1="210" y1="235" x2="380" y2="235" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="210" y1="415" x2="395" y2="415" stroke="{{ink}}" stroke-width="2"/>
+<line x1="210" y1="445" x2="345" y2="445" stroke="{{ink}}" stroke-width="1.5"/>
+<line x1="210" y1="595" x2="370" y2="595" stroke="{{border}}" stroke-width="1.5"/>
+<line x1="430" y1="250" x2="580" y2="400" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line x1="430" y1="430" x2="580" y2="430" stroke="{{plum}}" stroke-width="3"/>
+<line x1="430" y1="610" x2="580" y2="460" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<rect x="580" y="250" width="110" height="360" fill="none" stroke="{{plum}}" stroke-width="3"/>
+<line x1="605" y1="310" x2="665" y2="310" stroke="{{plum}}" stroke-width="2"/>
+<line x1="605" y1="430" x2="665" y2="430" stroke="{{plum}}" stroke-width="3"/>
+<line x1="605" y1="550" x2="665" y2="550" stroke="{{plum}}" stroke-width="2"/>
+<line x1="780" y1="150" x2="780" y2="750" stroke="{{border}}" stroke-width="2"/>
+<circle cx="930" cy="230" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1040" cy="230" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1150" cy="230" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1260" cy="230" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1370" cy="230" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="930" cy="340" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1040" cy="340" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1150" cy="340" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1260" cy="340" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1370" cy="340" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="930" cy="450" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1040" cy="450" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1168" cy="466" r="24" fill="none" stroke="{{plum}}" stroke-width="2.5" stroke-dasharray="5 5"/>
+<circle cx="1260" cy="450" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1370" cy="450" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="930" cy="560" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1040" cy="560" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1150" cy="560" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1260" cy="560" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1370" cy="560" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="930" cy="670" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1040" cy="670" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1150" cy="670" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1260" cy="670" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1370" cy="670" r="22" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

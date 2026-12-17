@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Manufacturing AI Scaling Paradox: Pilot Margin vs. Multi-Site Cost</title>
+<desc>Plant One clears the horizontal hurdle line, but growing ochre recurring-cost blocks push Plants Three through Five below the investment threshold.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<line x1="160" y1="700" x2="1440" y2="700" stroke="{{ink}}" stroke-width="2.5"/>
+<line x1="160" y1="360" x2="1440" y2="360" stroke="{{ink}}" stroke-width="2" stroke-dasharray="10 8"/>
+<rect x="240" y="210" width="160" height="430" fill="none" stroke="{{ink}}" stroke-width="3"/>
+<rect x="240" y="640" width="160" height="60" fill="{{ochre}}"/>
+<rect x="480" y="300" width="160" height="270" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="480" y="570" width="160" height="130" fill="{{ochre}}"/>
+<rect x="720" y="375" width="160" height="135" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<rect x="720" y="510" width="160" height="190" fill="{{ochre}}"/>
+<g transform="rotate(2.5 1040 480)">
+<rect x="960" y="420" width="160" height="70" fill="none" stroke="{{border}}" stroke-width="2"/>
+</g>
+<rect x="960" y="490" width="160" height="210" fill="{{ochre}}"/>
+<rect x="1200" y="445" width="160" height="35" fill="none" stroke="{{border}}" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="1200" y="480" width="160" height="220" fill="{{ochre}}"/>
+<line x1="320" y1="210" x2="1280" y2="445" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<circle cx="320" cy="210" r="6" fill="{{ink}}"/>
+<circle cx="1040" cy="420" r="6" fill="{{ochre}}"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
