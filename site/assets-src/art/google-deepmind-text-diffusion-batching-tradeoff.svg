@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Text Diffusion Parallel Block vs Batch Throughput Crossover</title>
+  <desc>Geometric diagram contrasting a narrow sequential column of autoregressive passes on the left with a wide grid of parallel denoising blocks accented in hanko on the right, resting above a crossover curve where the hanko line drops beneath the ink line at higher batch sizes.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="110" y="90" width="1380" height="720" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <line x1="110" y1="560" x2="1490" y2="560" stroke="{{border}}" stroke-width="1"/>
+  <line x1="430" y1="90" x2="430" y2="560" stroke="{{border}}" stroke-width="1" stroke-dasharray="6,6"/>
+  <rect x="180" y="160" width="180" height="330" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <line x1="205" y1="190" x2="335" y2="190" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="205" y1="215" x2="335" y2="215" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="240" x2="335" y2="240" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="265" x2="335" y2="265" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="290" x2="335" y2="290" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="315" x2="335" y2="315" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="340" x2="335" y2="340" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="365" x2="335" y2="365" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="390" x2="335" y2="390" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="415" x2="335" y2="415" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="440" x2="335" y2="440" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="205" y1="465" x2="335" y2="465" stroke="{{border}}" stroke-width="1.5"/>
+  <circle cx="205" cy="190" r="4" fill="{{ink}}"/>
+  <rect x="520" y="160" width="880" height="330" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <line x1="520" y1="215" x2="1400" y2="215" stroke="{{border}}" stroke-width="1"/>
+  <line x1="520" y1="270" x2="1400" y2="270" stroke="{{border}}" stroke-width="1"/>
+  <line x1="520" y1="325" x2="1400" y2="325" stroke="{{border}}" stroke-width="1"/>
+  <line x1="520" y1="380" x2="1400" y2="380" stroke="{{border}}" stroke-width="1"/>
+  <line x1="520" y1="435" x2="1400" y2="435" stroke="{{border}}" stroke-width="1"/>
+  <line x1="630" y1="160" x2="630" y2="490" stroke="{{border}}" stroke-width="1"/>
+  <line x1="740" y1="160" x2="740" y2="490" stroke="{{border}}" stroke-width="1"/>
+  <line x1="850" y1="160" x2="850" y2="490" stroke="{{border}}" stroke-width="1"/>
+  <line x1="960" y1="160" x2="960" y2="490" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1070" y1="160" x2="1070" y2="490" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1180" y1="160" x2="1180" y2="490" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1290" y1="160" x2="1290" y2="490" stroke="{{border}}" stroke-width="1"/>
+  <rect x="528" y="168" width="94" height="39" fill="{{hanko}}" opacity="0.22"/>
+  <rect x="638" y="168" width="94" height="39" fill="{{hanko}}" opacity="0.35"/>
+  <rect x="748" y="168" width="94" height="39" fill="{{hanko}}" opacity="0.50"/>
+  <rect x="858" y="168" width="94" height="39" fill="{{hanko}}" opacity="0.65"/>
+  <rect x="968" y="168" width="94" height="39" fill="{{hanko}}" opacity="0.78"/>
+  <rect x="1078" y="168" width="94" height="39" fill="{{hanko}}" opacity="0.88"/>
+  <rect x="1188" y="168" width="94" height="39" fill="{{hanko}}" opacity="0.95"/>
+  <rect x="1298" y="168" width="94" height="39" fill="{{hanko}}" opacity="0.95"/>
+  <rect x="638" y="223" width="94" height="39" fill="{{hanko}}" opacity="0.22"/>
+  <rect x="748" y="223" width="94" height="39" fill="{{hanko}}" opacity="0.45"/>
+  <rect x="858" y="223" width="94" height="39" fill="{{hanko}}" opacity="0.70"/>
+  <rect x="968" y="223" width="94" height="39" fill="{{hanko}}" opacity="0.85"/>
+  <rect x="1078" y="223" width="94" height="39" fill="{{hanko}}" opacity="0.92"/>
+  <rect x="1188" y="223" width="94" height="39" fill="{{hanko}}" opacity="0.95"/>
+  <rect x="748" y="278" width="94" height="39" fill="{{hanko}}" opacity="0.30"/>
+  <rect x="858" y="278" width="94" height="39" fill="{{hanko}}" opacity="0.55"/>
+  <rect x="968" y="278" width="94" height="39" fill="{{hanko}}" opacity="0.78"/>
+  <rect x="1078" y="278" width="94" height="39" fill="{{hanko}}" opacity="0.90"/>
+  <rect x="858" y="333" width="94" height="39" fill="{{hanko}}" opacity="0.40"/>
+  <rect x="968" y="333" width="94" height="39" fill="{{hanko}}" opacity="0.65"/>
+  <rect x="1298" y="443" width="94" height="39" fill="none" stroke="{{hanko}}" stroke-width="2" transform="rotate(-7 1345 462)"/>
+  <line x1="180" y1="755" x2="1400" y2="755" stroke="{{ink}}" stroke-width="1.5"/>
+  <line x1="180" y1="600" x2="180" y2="755" stroke="{{ink}}" stroke-width="1.5"/>
+  <path d="M180,740 C420,730 680,685 1000,635 L1400,610" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <path d="M180,630 C440,638 690,655 950,675" fill="none" stroke="{{hanko}}" stroke-width="3"/>
+  <path d="M985,680 L1400,722" fill="none" stroke="{{hanko}}" stroke-width="2.5" stroke-dasharray="10,7"/>
+  <circle cx="808" cy="662" r="7" fill="{{hanko}}"/>
+  <circle cx="968" cy="677" r="5" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="808" y1="662" x2="808" y2="755" stroke="{{border}}" stroke-width="1" stroke-dasharray="4,5"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.055"/>
+</svg>
