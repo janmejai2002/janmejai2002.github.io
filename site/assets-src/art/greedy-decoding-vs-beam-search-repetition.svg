@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Greedy Repetition Loop vs Beam Search vs Sampling Fork</title>
+<desc>Geometric decoding paths from a shared left origin: an upper greedy ray stalls into repeating loops, middle beam tracks advance in parallel, and a plum sampling fork breaks free toward the right edge.</desc>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g stroke="{{border}}" stroke-width="1" fill="none">
+<line x1="200" y1="150" x2="200" y2="750"/>
+<line x1="460" y1="150" x2="460" y2="750" stroke-dasharray="5 8"/>
+<line x1="720" y1="150" x2="720" y2="750" stroke-dasharray="5 8"/>
+<line x1="980" y1="150" x2="980" y2="750" stroke-dasharray="5 8"/>
+<line x1="1240" y1="150" x2="1240" y2="750" stroke-dasharray="5 8"/>
+<line x1="160" y1="450" x2="1440" y2="450"/>
+</g>
+<circle cx="200" cy="450" r="10" fill="{{ink}}"/>
+<g stroke="{{ink}}" stroke-width="2.5" fill="none">
+<path d="M 200 450 L 460 250 L 720 250"/>
+<circle cx="460" cy="250" r="6" fill="{{paper}}" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="720" cy="250" r="6" fill="{{ink}}"/>
+<circle cx="805" cy="250" r="85"/>
+<circle cx="805" cy="250" r="64" stroke-dasharray="14 8"/>
+<circle cx="805" cy="250" r="42"/>
+<path d="M 890 250 L 945 250"/>
+<line x1="945" y1="220" x2="945" y2="280" stroke-dasharray="4 6"/>
+</g>
+<g stroke="{{ink}}" stroke-width="1.5" fill="none" opacity="0.78">
+<path d="M 200 450 L 460 410 L 720 390 L 980 390 L 1240 410"/>
+<path d="M 200 450 L 460 490 L 720 480 L 980 460 L 1240 470"/>
+<path d="M 460 410 L 720 435 L 980 430"/>
+<path d="M 460 490 L 720 535 L 980 560"/>
+<path d="M 720 480 L 980 510 L 1160 515"/>
+<circle cx="460" cy="410" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="460" cy="490" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="720" cy="390" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="720" cy="480" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="980" cy="390" r="4" fill="{{ink}}"/>
+<circle cx="1240" cy="410" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="1240" cy="470" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+</g>
+<g stroke="{{border}}" stroke-width="1" fill="none">
+<path d="M 720 535 L 860 595"/>
+<path d="M 980 560 L 1120 605"/>
+<path d="M 460 490 L 600 580"/>
+<line x1="1240" y1="410" x2="1360" y2="410" stroke-dasharray="4 6"/>
+<line x1="1240" y1="470" x2="1360" y2="470" stroke-dasharray="4 6"/>
+</g>
+<g stroke="{{plum}}" stroke-width="3.2" fill="none">
+<path d="M 200 450 L 460 490 L 720 590 L 980 650 L 1240 620 L 1430 690"/>
+<circle cx="720" cy="590" r="7" fill="{{paper}}" stroke="{{plum}}" stroke-width="2.5"/>
+<circle cx="980" cy="650" r="7" fill="{{paper}}" stroke="{{plum}}" stroke-width="2.5"/>
+<circle cx="1240" cy="620" r="7" fill="{{paper}}" stroke="{{plum}}" stroke-width="2.5"/>
+<circle cx="1430" cy="690" r="9" fill="{{plum}}"/>
+</g>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
