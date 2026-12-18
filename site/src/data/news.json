@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Accenture hits $19.4B Q1 revenue as AI lifts consulting demand",
+    "date": "2026-12-18",
+    "category": "Consulting",
+    "summary": "Accenture posted Q1 FY27 revenue of $19.4 billion, up 5% in local currency, with consulting growing 5% to $9.8 billion on $10.8 billion in bookings and 32 client deals of $100 million or more. The firm spent $4.6 billion on acquisitions including $3 billion in operational-technology security, even as AI automation weighed on its $1 billion-plus Trust and Safety operations unit.",
+    "angle": "A consulting panel will ask how an IT and advisory firm defends gross margins when AI shrinks manual operations contracts faster than new AI-foundation work ramps up. Expect follow-ups on buy-versus-build M&A strategy, cybersecurity cross-sell, and why clients fund core data upgrades before agent rollouts.",
+    "source": "https://www.nasdaq.com/articles/3-things-long-term-investors-should-know-about-accenture-earnings"
+  },
+  {
+    "headline": "Indian FMCG brands cut seasonal ad reliance as weather shifts",
+    "date": "2026-12-18",
+    "category": "Marketing",
+    "summary": "Emami's FY26 annual report shows non-seasonal brands now contribute 56% of domestic revenue, up from 50% in FY20, as summer categories fell from 30% to 25% and winter dropped from 20% to 18%. At Zydus Wellness, seasonal brands slid 18.8% during prolonged rains while skin and hair care grew 21.9%, pushing brands to pair peak bursts with year-round quick-commerce marketing.",
+    "angle": "A marketing panel will ask how a seasonal brand like Blue Star or Dabur splits media spend between peak acquisition bursts and always-on demand generation. Be ready to explain how you separate incremental retail-media lift from organic weather-driven sales.",
+    "source": "https://brandequity.economictimes.indiatimes.com/news/research/advertising/is-seasonal-advertising-running-out-of-season/136800112"
+  },
+  {
+    "headline": "NYC passes 41-8 bill curbing Amazon control over contract drivers",
+    "date": "2026-12-18",
+    "category": "Operations",
+    "summary": "The New York City Council voted 41-8 to pass the Delivery Protection Act, barring last-mile facility operators from directing routes, collecting data, or disciplining workers employed by subcontracted delivery firms. Amazon warned the rule could add up to $5 per order and force warehouse moves outside the city, while grocery, pharmacy, and newspaper hubs are exempt.",
+    "angle": "An operations panel will ask how a last-mile network balances regulatory liability, route control, and per-parcel unit economics when subcontracted fleets must stay independent. Be ready to compare direct employment, third-party carriers, and gig models on cost, safety compliance, and peak-season flexibility.",
+    "source": "https://www.supplychaindive.com/news/new-york-city-passes-bill-tightening-oversight-on-amazon-delivery-model/886050/"
+  },
+  {
+    "headline": "Pocket hits $200M ARR on 600K devices, plans work AI agent",
+    "date": "2026-12-18",
+    "category": "Product Management",
+    "summary": "Y Combinator-backed AI note-taker Pocket has sold over 600,000 phone-attached hardware pucks, nearly five times its June total, lifting annualized run-rate revenue from $100 million to $200 million. Software generates 30% to 40% of revenue across more than 1,000 teams, and Pocket will debut an agentic tool at CES to draft emails, triage Slack messages, and manage schedules from meeting notes.",
+    "angle": "A product panel will ask how a hardware-led AI startup prevents churn when users export transcripts straight into ChatGPT or Claude. Be prepared to discuss building a system-of-record workflow moat, moving from consumer sales to enterprise seats, and pricing software above hardware margins.",
+    "source": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
+  },
+  {
+    "headline": "RBI fines 14 banks Rs 6.62 crore for KYC and service lapses",
+    "date": "2026-12-18",
+    "category": "Finance",
+    "summary": "An ETBFSI review of Reserve Bank of India penalty orders through December 17, 2026 found 14 scheduled commercial banks were fined a combined Rs 6.62 crore, ranging from Rs 10.10 lakh for City Union Bank to Rs 95.40 lakh for Union Bank of India. Violations spanned delayed Central KYC uploads, unauthorised electronic-banking refunds, excess loan interest charges, and synthetic securitisation lapses at IndusInd Bank.",
+    "angle": "A finance panel will ask why banks keep repeating basic KYC and customer-protection violations when the fines are small compared with quarterly profits. Expect follow-ups on reputational risk, operational compliance costs, and whether RBI should shift from fixed fines to business restrictions.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/rbi-imposes-rs-6-62-crore-penalties-on-14-banks-kyc-customer-service-lapses-among-violations/136821901"
+  },
+  {
     "headline": "Amazon shuts India Kindle Store in 2027 as smartphone reading wins",
     "date": "2026-12-17",
     "category": "Marketing",
