@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Inference Lifecycle Multiplier and Radix Cache Prefix Tree</title>
+  <desc>Geometric diagram contrasting a single ink training block with twelve stacked hanko serving slices on the left, beside a branching radix prefix tree on the right with one misaligned evicted leaf branch representing cache eviction and provider drift.</desc>
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="110" y="90" width="1380" height="720" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <line x1="600" y1="90" x2="600" y2="810" stroke="{{border}}" stroke-width="1" stroke-dasharray="6,6"/>
+  <rect x="190" y="705" width="120" height="45" fill="{{ink}}"/>
+  <line x1="170" y1="750" x2="530" y2="750" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="370" y="705" width="120" height="39" fill="{{hanko}}" opacity="0.28"/>
+  <rect x="370" y="659" width="120" height="39" fill="{{hanko}}" opacity="0.34"/>
+  <rect x="370" y="613" width="120" height="39" fill="{{hanko}}" opacity="0.40"/>
+  <rect x="370" y="567" width="120" height="39" fill="{{hanko}}" opacity="0.46"/>
+  <rect x="370" y="521" width="120" height="39" fill="{{hanko}}" opacity="0.52"/>
+  <rect x="370" y="475" width="120" height="39" fill="{{hanko}}" opacity="0.58"/>
+  <rect x="370" y="429" width="120" height="39" fill="{{hanko}}" opacity="0.64"/>
+  <rect x="370" y="383" width="120" height="39" fill="{{hanko}}" opacity="0.70"/>
+  <rect x="370" y="337" width="120" height="39" fill="{{hanko}}" opacity="0.78"/>
+  <rect x="370" y="291" width="120" height="39" fill="{{hanko}}" opacity="0.84"/>
+  <rect x="370" y="245" width="120" height="39" fill="{{hanko}}" opacity="0.90"/>
+  <rect x="370" y="199" width="120" height="39" fill="{{hanko}}" opacity="0.96"/>
+  <line x1="310" y1="727" x2="370" y2="727" stroke="{{border}}" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="340" y1="199" x2="340" y2="750" stroke="{{border}}" stroke-width="1"/>
+  <circle cx="340" cy="199" r="4" fill="{{hanko}}"/>
+  <rect x="670" y="160" width="750" height="430" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <line x1="740" y1="375" x2="900" y2="375" stroke="{{ink}}" stroke-width="3"/>
+  <circle cx="740" cy="375" r="9" fill="{{ink}}"/>
+  <circle cx="900" cy="375" r="8" fill="{{ink}}"/>
+  <path d="M900,375 L1020,275 L1180,275" fill="none" stroke="{{ink}}" stroke-width="2.2"/>
+  <path d="M900,375 L1020,475 L1180,475" fill="none" stroke="{{ink}}" stroke-width="2.2"/>
+  <circle cx="1020" cy="275" r="6" fill="{{ink}}"/>
+  <circle cx="1180" cy="275" r="6" fill="{{ink}}"/>
+  <circle cx="1020" cy="475" r="6" fill="{{ink}}"/>
+  <circle cx="1180" cy="475" r="6" fill="{{ink}}"/>
+  <path d="M1180,275 L1330,220" fill="none" stroke="{{hanko}}" stroke-width="2.5"/>
+  <path d="M1180,275 L1330,305" fill="none" stroke="{{hanko}}" stroke-width="2.5"/>
+  <path d="M1180,475 L1330,425" fill="none" stroke="{{hanko}}" stroke-width="2.5"/>
+  <path d="M1180,475 L1315,522" fill="none" stroke="{{hanko}}" stroke-width="2.2" stroke-dasharray="8,6"/>
+  <circle cx="1330" cy="220" r="7" fill="{{hanko}}"/>
+  <circle cx="1330" cy="305" r="7" fill="{{hanko}}"/>
+  <circle cx="1330" cy="425" r="7" fill="{{hanko}}"/>
+  <rect x="1325" y="514" width="22" height="22" fill="none" stroke="{{hanko}}" stroke-width="2" transform="rotate(14 1336 525)"/>
+  <line x1="670" y1="680" x2="1420" y2="680" stroke="{{ink}}" stroke-width="1.5"/>
+  <rect x="670" y="650" width="712" height="20" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <rect x="670" y="650" width="712" height="20" fill="{{ink}}" opacity="0.14"/>
+  <rect x="1382" y="650" width="38" height="20" fill="{{hanko}}" opacity="0.85"/>
+  <rect x="670" y="715" width="742" height="20" fill="none" stroke="{{border}}" stroke-width="1"/>
+  <rect x="670" y="715" width="742" height="20" fill="{{ink}}" opacity="0.14"/>
+  <rect x="1412" y="715" width="8" height="20" fill="{{hanko}}" opacity="0.95"/>
+  <line x1="1382" y1="640" x2="1382" y2="745" stroke="{{border}}" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="1412" y1="640" x2="1412" y2="745" stroke="{{hanko}}" stroke-width="1" stroke-dasharray="4,4"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.055"/>
+</svg>
