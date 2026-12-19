@@ -163,7 +163,7 @@ const year = new Date().getFullYear();
     {/* Blocking on purpose: it has to hear `pagereveal`, which fires before first paint. */}
     <script is:inline src="/thread.js"></script>
   </head>
-  <body>
+  <body class:list={[isHome && 'v2-home']}>
     {grain && <GrainField />}
     {/* The crew's watercolour & shared kintsugi gold gradients. Not display:none, or filters/gradients stop resolving. */}
     <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -286,17 +286,25 @@ const year = new Date().getFullYear();
       // The nav grows taller on mobile (bigger touch targets), so anything
       // sticky below it must track the real height, not a hardcoded rem value.
       // Article pages (.apage) scroll the nav away and hardcode --nav-h: 0px.
+      // Coalesced to one write per frame and only when the height changed, so the
+      // observer can never re-trigger itself ("ResizeObserver loop" errors).
       const navEl = document.querySelector('.topnav');
       if (navEl && !document.querySelector('.apage')) {
+        let navH = -1;
+        let navRaf = 0;
         const setNavH = () => {
-          document.documentElement.style.setProperty(
-            '--nav-h',
-            `${Math.round(navEl.getBoundingClientRect().height)}px`
-          );
+          navRaf = 0;
+          const h = Math.round(navEl.getBoundingClientRect().height);
+          if (h === navH) return;
+          navH = h;
+          document.documentElement.style.setProperty('--nav-h', `${h}px`);
         };
-        if ('ResizeObserver' in window) new ResizeObserver(setNavH).observe(navEl);
-        else requestAnimationFrame(setNavH);
-        addEventListener('resize', setNavH, { passive: true });
+        const queueNavH = () => {
+          if (!navRaf) navRaf = requestAnimationFrame(setNavH);
+        };
+        if ('ResizeObserver' in window) new ResizeObserver(queueNavH).observe(navEl);
+        else queueNavH();
+        addEventListener('resize', queueNavH, { passive: true });
       }
 
       const turnTheme = () => {

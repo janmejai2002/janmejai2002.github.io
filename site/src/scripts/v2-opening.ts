@@ -146,14 +146,6 @@ export function mountV2Opening(): void {
   if (!track || !svg || !holdBtn) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lenis = reducedMotion ? null : new Lenis({ lerp: 0.09, smoothWheel: true });
-  if (lenis) {
-    const tickLenis = (t: number) => {
-      lenis.raf(t);
-      requestAnimationFrame(tickLenis);
-    };
-    requestAnimationFrame(tickLenis);
-  }
 
   const haptics: V2Haptics = createV2Haptics();
   const root = document.documentElement;
@@ -171,6 +163,45 @@ export function mountV2Opening(): void {
   let bizFanOpen = false;
   let stopShowcase: (() => void) | null = null;
   let morphStage: MorphStage | null = null;
+
+  // Smooth scroll only exists while the intro is live. It used to be created once and
+  // its requestAnimationFrame loop ran (and hijacked the wheel) for the whole visit.
+  let lenis: Lenis | null = null;
+  let lenisRaf = 0;
+  const startLenis = () => {
+    if (reducedMotion || lenis) return;
+    const instance = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis = instance;
+    const tick = (t: number) => {
+      if (lenis !== instance) return;
+      instance.raf(t);
+      lenisRaf = requestAnimationFrame(tick);
+    };
+    lenisRaf = requestAnimationFrame(tick);
+  };
+  const stopLenis = () => {
+    cancelAnimationFrame(lenisRaf);
+    lenisRaf = 0;
+    lenis?.destroy();
+    lenis = null;
+  };
+  if (active) startLenis();
+
+  // The scroll range only changes when the viewport does: measure it off the frame
+  // loop (one coalesced read per resize) instead of forcing layout every frame.
+  const holdNode = svg.querySelector<SVGGElement>('[data-v2-node="c3-holdbox"]');
+  let maxScroll = getMaxScroll(track);
+  let maxRaf = 0;
+  const refreshMax = () => {
+    maxRaf = 0;
+    maxScroll = getMaxScroll(track);
+  };
+  const queueMax = () => {
+    if (!maxRaf) maxRaf = requestAnimationFrame(refreshMax);
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(queueMax).observe(track);
+  window.addEventListener('resize', queueMax, { passive: true });
+  let lastWispD = '';
 
   // Pointer ink wisp trail
   const wispPts: { x: number; y: number; t: number }[] = [];
@@ -396,6 +427,7 @@ export function mountV2Opening(): void {
     holdProgress = 0;
     haptics.holdStop();
     cancelAnimationFrame(rafId);
+    stopLenis();
     morphStage?.dispose();
     morphStage = null;
     if (morphLayer) morphLayer.hidden = true;
@@ -507,7 +539,7 @@ export function mountV2Opening(): void {
     if (morphLayer) morphLayer.hidden = true;
     holdBtn.style.setProperty('--hold-p', '0');
     holdBtn.classList.remove('holding', 'ready');
-    const c3HoldNode = svg.querySelector<SVGGElement>('[data-v2-node="c3-holdbox"]');
+    const c3HoldNode = holdNode;
     if (c3HoldNode) c3HoldNode.style.opacity = '1';
     scrollCue?.classList.remove('hidden');
 
@@ -530,8 +562,10 @@ export function mountV2Opening(): void {
     haptics.nodeSnap();
     resetSketchState();
     root.classList.add('v2-intro');
+    refreshMax();
     window.scrollTo({ top: 0, behavior: 'auto' });
     active = true;
+    startLenis();
     startLoop();
   });
 
@@ -594,7 +628,7 @@ export function mountV2Opening(): void {
     lastFrameMs = now;
     const elapsedSec = (now - arrivalStartedAt) / 1000;
 
-    const rawScroll = clamp01(window.scrollY / getMaxScroll(track));
+    const rawScroll = clamp01(window.scrollY / maxScroll);
     if (rawScroll > 0.02) userScrolled = true;
     scrollSpring = stepSpringRK4(scrollSpring, rawScroll, dtSec, CERAMIC_SPRING);
     const smoothScroll = scrollSpring.x;
@@ -616,13 +650,13 @@ export function mountV2Opening(): void {
     // Update fleeting pointer ink wisp
     if (wispPath) {
       while (wispPts.length && now - wispPts[0].t > 380) wispPts.shift();
-      if (wispPts.length >= 2) {
-        wispPath.setAttribute(
-          'd',
-          `M${wispPts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`
-        );
-      } else {
-        wispPath.setAttribute('d', '');
+      const wispD =
+        wispPts.length >= 2
+          ? `M${wispPts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`
+          : '';
+      if (wispD !== lastWispD) {
+        lastWispD = wispD;
+        wispPath.setAttribute('d', wispD);
       }
     }
 
@@ -692,7 +726,7 @@ export function mountV2Opening(): void {
       }
     }
 
-    const c3HoldNode = svg.querySelector<SVGGElement>('[data-v2-node="c3-holdbox"]');
+    const c3HoldNode = holdNode;
     const holdTopPct = ((V2_HOLD_BOX.y - camY) / V2_VIEW.height) * 100;
     holdBtn.style.top = `${holdTopPct.toFixed(2)}%`;
     holdBtn.classList.toggle('ready', smoothScroll >= 0.85);
@@ -809,6 +843,7 @@ export function mountV2Opening(): void {
     haptics.goldMend();
     inStory = false;
     active = false;
+    stopLenis();
     bowl?.setCinematicState?.({ explode: 0, mendWave: -1 });
     beginLiveShowcase(bowl);
     weaveHeaderCTA();

@@ -57,6 +57,18 @@ export function createMorphStage(svgEl: SVGSVGElement): MorphStage {
 
   let tl: gsap.core.Timeline | null = null;
   let aborted = false;
+  // Settles a pending playBowlConstruction() when the stage is reset or disposed,
+  // so awaiting callers are released instead of hanging forever.
+  let settle: ((ok: boolean) => void) | null = null;
+
+  // getTotalLength() throws on an element that is not rendered (display:none layer).
+  const lengthOf = (p: SVGPathElement): number => {
+    try {
+      return p.getTotalLength() || 1;
+    } catch {
+      return 1;
+    }
+  };
 
   const ensureBowlPaths = (): SVGPathElement[] => {
     if (!bowlGroup) return [];
@@ -76,6 +88,8 @@ export function createMorphStage(svgEl: SVGSVGElement): MorphStage {
     aborted = true;
     tl?.kill();
     tl = null;
+    settle?.(false);
+    settle = null;
     gsap.killTweensOf(svgEl);
     if (mainPath) {
       gsap.killTweensOf(mainPath);
@@ -86,7 +100,7 @@ export function createMorphStage(svgEl: SVGSVGElement): MorphStage {
     }
     for (const p of ensureBowlPaths()) {
       gsap.killTweensOf(p);
-      const len = p.getTotalLength();
+      const len = lengthOf(p);
       p.style.strokeDasharray = `${len}`;
       p.style.strokeDashoffset = `${len}`;
       p.style.opacity = '0';
@@ -113,16 +127,18 @@ export function createMorphStage(svgEl: SVGSVGElement): MorphStage {
     tl?.kill();
     const streaks = ensureBowlPaths();
     for (const p of streaks) {
-      const len = p.getTotalLength();
+      const len = lengthOf(p);
       p.style.strokeDasharray = `${len}`;
       p.style.strokeDashoffset = `${len}`;
       p.style.opacity = '1';
     }
 
     return new Promise((resolve) => {
+      settle = resolve;
       let halfwayCalled = false;
       tl = gsap.timeline({
         onComplete: () => {
+          settle = null;
           if (!aborted) resolve(true);
         },
       });

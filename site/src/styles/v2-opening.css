@@ -95,6 +95,7 @@ html:not(.v2-intro) .v2-track {
   position: relative;
   width: 100%;
   height: 340vh;
+  height: 340svh;
   background: var(--v2-void);
   z-index: 40;
 }
@@ -534,8 +535,7 @@ html.js.v2-intro .v2-morph-layer {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   border-bottom: 1px solid var(--border-soft);
 }
 
@@ -723,9 +723,7 @@ html.js.v2-intro .v2-morph-layer {
   padding: 5px 12px;
   border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--border));
   border-radius: 14px;
-  background: color-mix(in srgb, var(--paper-2) 78%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--paper-2) 92%, transparent);
   overflow: hidden;
   box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 8%, transparent);
 }
@@ -1191,9 +1189,7 @@ html.js.v2-intro .v2-morph-layer {
   border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--border));
   background:
     radial-gradient(240px circle at var(--mx, 50%) var(--my, 20%), color-mix(in srgb, var(--gold) 14%, transparent), transparent 65%),
-    color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+    color-mix(in srgb, var(--paper) 96%, transparent);
   box-shadow: 0 22px 48px -18px var(--shadow), 0 0 0 1px color-mix(in srgb, var(--gold) 14%, transparent);
   animation: v2-card-lift 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -1390,9 +1386,7 @@ body.v2-home .doors {
   border-radius: 14px;
   padding: 6px;
   margin-bottom: 32px;
-  background: color-mix(in srgb, var(--paper-2) 72%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--paper-2) 90%, transparent);
 }
 
 @media (min-width: 768px) {
@@ -1533,13 +1527,13 @@ body.v2-home .q {
   border-radius: 16px;
   background:
     radial-gradient(320px circle at var(--mx, 50%) var(--my, 18%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%),
-    color-mix(in srgb, var(--paper-2) 78%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+    color-mix(in srgb, var(--paper-2) 94%, transparent);
   box-shadow: 0 10px 30px -18px var(--shadow);
   padding: 0;
   overflow: hidden;
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  /* No resting transform: 240+ cards must not each own a 3D compositor layer.
+     The tilt only exists while a card is hovered (see :hover below). */
+  transform: none;
   transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, opacity 0.45s ease;
 }
 
@@ -1550,6 +1544,11 @@ html.js body.v2-home .q.will-reveal:not(.is-in) {
 
 html.js body.v2-home .q.will-reveal.is-in {
   opacity: 1;
+  transform: none;
+}
+
+body.v2-home .q:hover,
+html.js body.v2-home .q.will-reveal.is-in:hover {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
 

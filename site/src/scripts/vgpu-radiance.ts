@@ -1,23 +1,23 @@
 import { clock, effect, frameLoop, init, surface } from 'vgpu';
 import radianceShader from '../shaders/vgpu-radiance.wgsl';
+import { getVgpuArbiter, vgpuSupported } from './vgpu-arbiter';
+
+/** Lowest priority: ambient plate glow only runs when nothing richer is on screen. */
+export const RADIANCE_PRIORITY = 30;
+
+let radianceSeq = 0;
 
 export function mountVgpuRadiance(
   container: HTMLElement,
   accentRgb: [number, number, number] = [0.32, 0.72, 0.78]
 ): () => void {
-  if (typeof navigator === 'undefined' || !('gpu' in navigator)) return () => {};
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  // Touch, reduced motion, small / weak devices, Save-Data: keep the CSS surface, add nothing.
+  if (!vgpuSupported()) return () => {};
 
   const canvas = document.createElement('canvas');
   canvas.className = 'vgpu-radiance-canvas';
   canvas.setAttribute('aria-hidden', 'true');
   container.prepend(canvas);
-
-  let disposed = false;
-  let visible = true;
-  let stopFn: (() => void) | undefined;
-  let unsubResize: (() => void) | undefined;
-  let gpuDispose: (() => void) | undefined;
 
   let targetX = 0.72;
   let targetY = 0.34;
@@ -32,66 +32,79 @@ export function mountVgpuRadiance(
   };
   container.addEventListener('pointermove', onMove, { passive: true });
 
-  const io = new IntersectionObserver(
-    (entries) => {
-      visible = entries.some((e) => e.isIntersecting);
-    },
-    { threshold: 0.02 }
-  );
-  io.observe(container);
+  let unregister: () => void = () => {};
 
-  init()
-    .then((gpu) => {
-      if (disposed) {
-        gpu.dispose();
-        return;
-      }
-      gpuDispose = () => gpu.dispose();
-      const canvasSurface = surface(gpu, canvas, { dpr: [1, 1.5] });
-      const fx = effect(gpu, radianceShader, {
-        set: {
-          params: {
-            time: 0,
-            intensity: 0.85,
-            pointer: [curX, curY],
-            texel: canvasSurface.texelSize,
-            accent: accentRgb,
-            pad: 0,
-          },
-        },
-      });
+  const start = (): (() => void) => {
+    let dead = false;
+    let stopLoop: (() => void) | undefined;
+    let unsubResize: (() => void) | undefined;
+    let gpuDispose: (() => void) | undefined;
+    const teardown = () => {
+      dead = true;
+      canvas.classList.remove('is-active');
+      stopLoop?.();
+      unsubResize?.();
+      gpuDispose?.();
+      stopLoop = unsubResize = gpuDispose = undefined;
+    };
 
-      unsubResize = canvasSurface.onResize(() => {
-        fx.set({ params: { texel: canvasSurface.texelSize } });
-      });
-
-      const time = clock(gpu);
-      const loop = frameLoop(gpu, (frame) => {
-        if (!visible) return;
-        curX += (targetX - curX) * 0.06;
-        curY += (targetY - curY) * 0.06;
-        fx.set({
-          params: {
-            time: time.time,
-            pointer: [curX, curY],
+    init()
+      .then((gpu) => {
+        if (dead) {
+          gpu.dispose();
+          return;
+        }
+        gpuDispose = () => gpu.dispose();
+        const canvasSurface = surface(gpu, canvas, { dpr: [1, 1.5] });
+        const fx = effect(gpu, radianceShader, {
+          set: {
+            params: {
+              time: 0,
+              intensity: 0.85,
+              pointer: [curX, curY],
+              texel: canvasSurface.texelSize,
+              accent: accentRgb,
+              pad: 0,
+            },
           },
         });
-        frame.pass(canvasSurface, fx);
+        unsubResize = canvasSurface.onResize(() => {
+          fx.set({ params: { texel: canvasSurface.texelSize } });
+        });
+        const time = clock(gpu);
+        const loop = frameLoop(gpu, (frame) => {
+          curX += (targetX - curX) * 0.06;
+          curY += (targetY - curY) * 0.06;
+          fx.set({
+            params: {
+              time: time.time,
+              pointer: [curX, curY],
+            },
+          });
+          frame.pass(canvasSurface, fx);
+        });
+        stopLoop = () => loop.stop();
+        canvas.classList.add('is-active');
+      })
+      .catch(() => {
+        // No usable adapter: drop the claim for good and leave the CSS surface.
+        teardown();
+        queueMicrotask(() => unregister());
       });
-      stopFn = loop.stop;
-      canvas.classList.add('is-active');
-    })
-    .catch(() => {
-      canvas.remove();
-    });
+
+    return teardown;
+  };
+
+  unregister = getVgpuArbiter().register({
+    id: `radiance-${++radianceSeq}`,
+    priority: RADIANCE_PRIORITY,
+    el: container,
+    start,
+  });
 
   return () => {
-    disposed = true;
-    io.disconnect();
+    unregister();
     container.removeEventListener('pointermove', onMove);
-    stopFn?.();
-    unsubResize?.();
-    gpuDispose?.();
     canvas.remove();
   };
 }

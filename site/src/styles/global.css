@@ -299,8 +299,7 @@ img { max-width: 100%; height: auto; }
   border-right: 1px solid var(--border);
   padding: 2rem 0; flex-direction: column; align-items: center;
   position: sticky; top: 0; height: 100vh; z-index: 50;
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
 }
 @media (min-width: 768px) { .rail { display: flex; } }
 
@@ -384,8 +383,8 @@ main.main--wide { max-width: none; }
   padding: 1rem 0 1.5rem; border-bottom: 1px solid var(--border);
   font-size: .6875rem; font-weight: 700; letter-spacing: .15em;
   text-transform: uppercase; position: sticky; top: 0;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(12px); z-index: 40;
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
+  z-index: 40;
 }
 .topnav a {
   text-decoration: none; color: var(--ink-soft);
@@ -465,10 +464,9 @@ main.main--wide { max-width: none; }
 .d4 { animation-delay: .35s; } .d5 { animation-delay: .44s; }
 
 .scroll-reveal {
-  opacity: 0; transform: translateY(12px); filter: blur(2px);
+  opacity: 0; transform: translateY(12px);
   transition: opacity var(--dur) var(--ease),
-              transform var(--dur) var(--ease),
-              filter var(--dur) ease;
+              transform var(--dur) var(--ease);
 }
 .scroll-reveal.revealed { opacity: 1; transform: none; filter: none; }
 /* No JS means no IntersectionObserver to add .revealed — show everything rather

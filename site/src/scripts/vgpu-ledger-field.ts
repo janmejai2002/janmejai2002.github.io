@@ -1,5 +1,9 @@
 import { clock, effect, frameLoop, init, surface } from 'vgpu';
 import ledgerFieldShader from '../shaders/vgpu-ledger-field.wgsl';
+import { getVgpuArbiter, vgpuSupported } from './vgpu-arbiter';
+
+/** Second to the bowl studio: the ledger wall is the next most important surface. */
+export const LEDGER_FIELD_PRIORITY = 50;
 
 const TRACK_RGB: Record<string, [number, number, number]> = {
   technical: [0.31, 0.80, 0.85],
@@ -17,49 +21,57 @@ export function mountVgpuLedgerField(): () => void {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cards = [...shelf.querySelectorAll<HTMLElement>('.q')];
 
-  // 1. Organic scroll-reveal entrance (opt-in via .will-reveal so no-JS/SSR stays visible)
+  // 1. Organic scroll-reveal entrance (opt-in via .will-reveal so no-JS/SSR stays visible).
+  //    Only cards still below the fold are hidden: hiding what is already on screen
+  //    made the first cards blink out and back in on every cold load.
   let revealIo: IntersectionObserver | null = null;
   if (!reduced && 'IntersectionObserver' in window) {
-    cards.forEach((c) => c.classList.add('will-reveal'));
-    revealIo = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            revealIo?.unobserve(e.target);
+    const fold = window.innerHeight || 800;
+    const below = cards.filter((c) => c.getBoundingClientRect().top > fold);
+    if (below.length) {
+      revealIo = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting || e.boundingClientRect.top < 0) {
+              e.target.classList.add('is-in');
+              revealIo?.unobserve(e.target);
+            }
           }
-        }
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-    cards.forEach((c) => revealIo?.observe(c));
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+      for (const c of below) {
+        c.classList.add('will-reveal');
+        revealIo.observe(c);
+      }
+    }
   }
 
-  // 2. Per-card pointer spotlight + subtle 3D ceramic tilt on desktop
+  // 2. Per-card pointer spotlight + subtle 3D ceramic tilt (fine pointers only)
   const cleanups: Array<() => void> = [];
   let targetX = 0.5;
   let targetY = 0.25;
   let targetActive = 0;
   let targetRgb: [number, number, number] = [0.87, 0.71, 0.40];
 
-  const onShelfMove = (e: PointerEvent) => {
-    const r = shelf.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    targetX = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    targetY = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-    targetActive = 1;
-  };
-  const onShelfLeave = () => {
-    targetActive = 0;
-  };
-  shelf.addEventListener('pointermove', onShelfMove, { passive: true });
-  shelf.addEventListener('pointerleave', onShelfLeave, { passive: true });
-  cleanups.push(() => {
-    shelf.removeEventListener('pointermove', onShelfMove);
-    shelf.removeEventListener('pointerleave', onShelfLeave);
-  });
-
   if (finePointer && !reduced) {
+    const onShelfMove = (e: PointerEvent) => {
+      const r = shelf.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      targetX = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      targetY = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      targetActive = 1;
+    };
+    const onShelfLeave = () => {
+      targetActive = 0;
+    };
+    shelf.addEventListener('pointermove', onShelfMove, { passive: true });
+    shelf.addEventListener('pointerleave', onShelfLeave, { passive: true });
+    cleanups.push(() => {
+      shelf.removeEventListener('pointermove', onShelfMove);
+      shelf.removeEventListener('pointerleave', onShelfLeave);
+    });
+
     for (const card of cards) {
       const onMove = (e: PointerEvent) => {
         const r = card.getBoundingClientRect();
@@ -86,97 +98,105 @@ export function mountVgpuLedgerField(): () => void {
     }
   }
 
-  // 3. WebGPU ambient ceramic light-field behind .shelf
-  let disposed = false;
-  let visible = true;
-  let stopFn: (() => void) | undefined;
-  let unsubResize: (() => void) | undefined;
-  let gpuDispose: (() => void) | undefined;
+  // 3. WebGPU ambient ceramic light-field behind .shelf, through the single-slot arbiter.
+  //    Ineligible devices (touch, narrow, reduced motion, low-end, Save-Data) get no canvas.
   let canvas: HTMLCanvasElement | null = null;
-  let shelfIo: IntersectionObserver | null = null;
+  let unregister: () => void = () => {};
 
-  if (!reduced && typeof navigator !== 'undefined' && 'gpu' in navigator) {
-    canvas = document.createElement('canvas');
-    canvas.className = 'shelf__gpu';
-    canvas.setAttribute('aria-hidden', 'true');
-    shelf.prepend(canvas);
-
-    shelfIo = new IntersectionObserver(
-      (entries) => {
-        visible = entries.some((e) => e.isIntersecting);
-      },
-      { threshold: 0.02 }
-    );
-    shelfIo.observe(shelf);
+  if (vgpuSupported()) {
+    const gpuCanvas = document.createElement('canvas');
+    canvas = gpuCanvas;
+    gpuCanvas.className = 'shelf__gpu';
+    gpuCanvas.setAttribute('aria-hidden', 'true');
+    shelf.prepend(gpuCanvas);
 
     let curX = targetX;
     let curY = targetY;
     let curActive = 0;
     let curRgb: [number, number, number] = [...targetRgb];
 
-    init()
-      .then((gpu) => {
-        if (disposed || !canvas) {
-          gpu.dispose();
-          return;
-        }
-        gpuDispose = () => gpu.dispose();
-        const canvasSurface = surface(gpu, canvas, { dpr: [1, 1.5] });
-        const fx = effect(gpu, ledgerFieldShader, {
-          set: {
-            params: {
-              time: 0,
-              engage: 0,
-              pointer: [curX, curY],
-              texel: canvasSurface.texelSize,
-              pad0: [0, 0],
-              accent: curRgb,
-              pad1: 0,
-            },
-          },
-        });
+    const start = (): (() => void) => {
+      let dead = false;
+      let stopLoop: (() => void) | undefined;
+      let unsubResize: (() => void) | undefined;
+      let gpuDispose: (() => void) | undefined;
+      const teardown = () => {
+        dead = true;
+        gpuCanvas.classList.remove('is-active');
+        stopLoop?.();
+        unsubResize?.();
+        gpuDispose?.();
+        stopLoop = unsubResize = gpuDispose = undefined;
+      };
 
-        unsubResize = canvasSurface.onResize(() => {
-          fx.set({ params: { texel: canvasSurface.texelSize } });
-        });
-
-        const time = clock(gpu);
-        const loop = frameLoop(gpu, (frame) => {
-          if (!visible) return;
-          curX += (targetX - curX) * 0.08;
-          curY += (targetY - curY) * 0.08;
-          curActive += (targetActive - curActive) * 0.08;
-          curRgb = [
-            curRgb[0] + (targetRgb[0] - curRgb[0]) * 0.08,
-            curRgb[1] + (targetRgb[1] - curRgb[1]) * 0.08,
-            curRgb[2] + (targetRgb[2] - curRgb[2]) * 0.08,
-          ];
-          fx.set({
-            params: {
-              time: time.time,
-              engage: curActive,
-              pointer: [curX, curY],
-              accent: curRgb,
+      init()
+        .then((gpu) => {
+          if (dead) {
+            gpu.dispose();
+            return;
+          }
+          gpuDispose = () => gpu.dispose();
+          const canvasSurface = surface(gpu, gpuCanvas, { dpr: [1, 1.5] });
+          const fx = effect(gpu, ledgerFieldShader, {
+            set: {
+              params: {
+                time: 0,
+                engage: 0,
+                pointer: [curX, curY],
+                texel: canvasSurface.texelSize,
+                pad0: [0, 0],
+                accent: curRgb,
+                pad1: 0,
+              },
             },
           });
-          frame.pass(canvasSurface, fx);
+          unsubResize = canvasSurface.onResize(() => {
+            fx.set({ params: { texel: canvasSurface.texelSize } });
+          });
+          const time = clock(gpu);
+          const loop = frameLoop(gpu, (frame) => {
+            curX += (targetX - curX) * 0.08;
+            curY += (targetY - curY) * 0.08;
+            curActive += (targetActive - curActive) * 0.08;
+            curRgb = [
+              curRgb[0] + (targetRgb[0] - curRgb[0]) * 0.08,
+              curRgb[1] + (targetRgb[1] - curRgb[1]) * 0.08,
+              curRgb[2] + (targetRgb[2] - curRgb[2]) * 0.08,
+            ];
+            fx.set({
+              params: {
+                time: time.time,
+                engage: curActive,
+                pointer: [curX, curY],
+                accent: curRgb,
+              },
+            });
+            frame.pass(canvasSurface, fx);
+          });
+          stopLoop = () => loop.stop();
+          gpuCanvas.classList.add('is-active');
+        })
+        .catch(() => {
+          // No usable adapter: drop the claim for good and leave the CSS surface.
+          teardown();
+          queueMicrotask(() => unregister());
         });
-        stopFn = loop.stop;
-        canvas.classList.add('is-active');
-      })
-      .catch(() => {
-        canvas?.remove();
-      });
+
+      return teardown;
+    };
+
+    unregister = getVgpuArbiter().register({
+      id: 'ledger-field',
+      priority: LEDGER_FIELD_PRIORITY,
+      el: shelf,
+      start,
+    });
   }
 
   return () => {
-    disposed = true;
     revealIo?.disconnect();
-    shelfIo?.disconnect();
     for (const fn of cleanups) fn();
-    stopFn?.();
-    unsubResize?.();
-    gpuDispose?.();
+    unregister();
     canvas?.remove();
   };
 }

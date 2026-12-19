@@ -42,14 +42,15 @@ const artFor = (slug: string) => {
 export function createBowl3d(o: BowlOptions): Bowl | null {
   const { root, reduced } = o;
   const canvas = root.querySelector<HTMLCanvasElement>('[data-bowl-3d]');
-  if (!canvas) return null;
-  const body = root.querySelector<HTMLElement>('[data-bowl-body]')!;
-  const card = root.querySelector<HTMLElement>('[data-bowl-card]')!;
+  const body = root.querySelector<HTMLElement>('[data-bowl-body]');
+  const card = root.querySelector<HTMLElement>('[data-bowl-card]');
+  const frameBox = card?.querySelector<HTMLElement>('.bowl__frame') ?? null;
+  const artSvg = frameBox?.querySelector<SVGSVGElement>('.bowl__art') ?? null;
+  const artImg = frameBox?.querySelector<HTMLImageElement>('img') ?? null;
+  // Missing markup means the 3D bowl cannot run: hand back to the 2D bowl instead of throwing.
+  if (!canvas || !body || !card || !frameBox || !artSvg || !artImg) return null;
   const warpEl = root.querySelector<HTMLElement>('[data-warp]');
   const inCard = <T extends Element>(s: string) => card.querySelector<T>(s)!;
-  const frameBox = inCard<HTMLElement>('.bowl__frame');
-  const artSvg = frameBox.querySelector<SVGSVGElement>('.bowl__art')!;
-  const artImg = frameBox.querySelector<HTMLImageElement>('img')!;
 
   const pieces = [...root.querySelectorAll<SVGElement>('[data-shard]')].sort((a, b) => Number(a.dataset.i) - Number(b.dataset.i));
   const slugs = pieces.map((p) => p.dataset.shard!);
@@ -98,14 +99,19 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   const totalAngle = () => angle + scrollYaw;
 
   const vgpuCanvas = root.querySelector<HTMLCanvasElement>('[data-bowl-vgpu]');
+  const disposeGpu: Array<() => void> = [];
+  // The studio light and the dock glass go through the single-slot WebGPU arbiter
+  // (vgpu-arbiter.ts): at most one canvas runs, and only while it is on screen.
   if (vgpuCanvas && !reduced) {
-    void mountBowlVgpuStudio(vgpuCanvas, () => ({
-      angle: (totalAngle() * Math.PI) / 180,
-      explode: explodeMix,
-      dark: isDark(),
-      lightX: studioLightX,
-      lightY: studioLightY,
-    }));
+    disposeGpu.push(
+      mountBowlVgpuStudio(vgpuCanvas, () => ({
+        angle: (totalAngle() * Math.PI) / 180,
+        explode: explodeMix,
+        dark: isDark(),
+        lightX: studioLightX,
+        lightY: studioLightY,
+      }))
+    );
   }
   body.addEventListener(
     'pointermove',
@@ -118,9 +124,15 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
     { passive: true }
   );
   const controlsEl = root.querySelector<HTMLElement>('[data-bowl-controls]');
-  if (controlsEl && !reduced) {
-    const disposeDockGpu = mountVgpuGlassDock(controlsEl);
-    window.addEventListener('pagehide', disposeDockGpu, { once: true });
+  if (controlsEl && !reduced) disposeGpu.push(mountVgpuGlassDock(controlsEl));
+  window.addEventListener('pagehide', () => disposeGpu.forEach((fn) => fn()), { once: true });
+
+  // Is the bowl on screen? The showcase spin has no business running when it is not.
+  let onScreen = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries.some((e) => e.isIntersecting);
+    }).observe(root);
   }
 
   const hideCanvasForLoss = () => {
@@ -765,7 +777,8 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
       const here = gl3.project(u, top);
       const ahead = gl3.project(u + 0.004, top);
       const cr = canvas.getBoundingClientRect();
-      const st = root.querySelector<HTMLElement>('[data-bowl-stage]')!.getBoundingClientRect();
+      const stage = root.querySelector<HTMLElement>('[data-bowl-stage]') ?? body;
+      const st = stage.getBoundingClientRect();
       const slope = (Math.atan2(ahead.y - here.y, ahead.x - here.x) * 180) / Math.PI;
       return { x: here.x + cr.left - st.left, y: here.y + cr.top - st.top, tilt: Math.abs(slope) < 90 ? slope * 0.5 : 0 };
     },
@@ -841,6 +854,12 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
         if (stopped) return;
         if (dragging || opened) {
           yieldNow();
+          return;
+        }
+        // Off screen or tab hidden: keep the clock honest but do no work.
+        if (!onScreen || document.hidden) {
+          lastT = now;
+          scRaf = requestAnimationFrame(step);
           return;
         }
         const dt = Math.min(0.05, (now - lastT) / 1000);
