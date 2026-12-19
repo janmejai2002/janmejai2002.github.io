@@ -98,7 +98,7 @@ The following skills are configured in `.agents/skills/` and global config:
 
 ## 7. Current handoff
 
-Before doing any work, read `docs/AGY-HANDOFF.md` (current state and first tasks, 2026-11-11), then `docs/HOW-IT-WORKS.md`. For site design, `docs/DESIGN-SYSTEM.md` overrides older docs. Do not commit or push unless the owner asks in the conversation.
+Before doing any work, read `docs/AGY-HANDOFF.md` (current state and first tasks, 2026-11-11), then `docs/HOW-IT-WORKS.md`. For site design, `docs/DESIGN-SYSTEM.md` overrides older docs. For brand voice and positioning, follow `docs/BRAND-VOICE.md`; for INFERENCE's paced Google indexing waves, follow `docs/INFERENCE-INDEXING.md`. Do not commit or push unless the owner asks in the conversation.
 
 ## Resume protocol (OpenCode) — read this first
 

@@ -10,11 +10,12 @@ const edge = plateEdge('inference-read');
 const clip = `polygon(0 0, 100% 0, ${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
 const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
 
-const lockedUnits = INFERENCE_UNITS.filter((u) => !u.isFree);
+const coreEntries = freeEntries.filter((e) =>
+  ['ai-in-one-sitting', 'kinds-of-ai', 'state-of-play', 'india-briefing', 'ai-casebook-preview'].includes(e.id)
+);
 
 const FILTER_BAR = [
   { id: 'all', label: `All ${INFERENCE_UNITS.length}`, accent: 'ochre' },
-  { id: 'free', label: `Free Only (${INFERENCE_STATS.unitsFree})`, accent: 'moss' },
   { id: 'foundations', label: 'Foundations', accent: 'mizu' },
   { id: 'consulting', label: 'Consulting', accent: 'hanko' },
   { id: 'marketing', label: 'Marketing', accent: 'mizu' },
@@ -32,56 +33,48 @@ function getUnitDepth(u: InferenceUnit): string {
   if (u.id === 'interview-room') return 'Interview drills · Screening & live rubric (~15 min study)';
   return 'Core mechanism & economics · ~14 min study';
 }
-
-function getUnitTierLabel(u: InferenceUnit): string {
-  if (u.trackId === 'foundations' || u.trackId === 'inserts') {
-    return 'Full 36-Unit Edition (₹1,999 / $49) & Accelerator';
-  }
-  return `Single Domain Track (₹499 / $19) & Full Edition (₹1,999 / $49)`;
-}
 ---
 
 <Base
   card="inference-read"
-  title="INFERENCE Free Edition — 5 Complete Units & 36-Unit Syllabus"
-  description="Read 5 full units of INFERENCE free: Ch 00 AI in one sitting, Ch 01 Not all AI is ChatGPT, State of Play Nov 2026, India Briefing, and a worked Consulting Casebook case."
+  title="INFERENCE Library — 36 Applied-AI Units"
+  description="All 36 units of INFERENCE open to read: Foundations, Consulting, Finance, Product, Marketing, Operations, HR, and quarterly briefings."
   section="INFERENCE"
   pageType="CollectionPage"
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'INFERENCE', path: '/inference/' },
-    { name: 'Free Edition' },
+    { name: 'Library' },
   ]}
   immersive={true}
   wide={true}
   grain={true}
 >
-  <section class="pg-plate" style={`clip-path:${clip}`} aria-labelledby="read-hub-title">
+  <section class="pg-plate" style={`clip-path:${clip}`} aria-labelledby="read-hub-title" data-vgpu-radiance data-vgpu-accent="mizu">
     <div class="wrap pg-plate__in">
       <div class="hub-top">
-        <span class="hanko-mark">Free Edition · 5 of 36 Units</span>
-        <a class="linkish hub-back" href="/inference/">← Sales overview &amp; pricing</a>
+        <span class="hanko-mark">Open Library · {INFERENCE_UNITS.length} Units</span>
+        <a class="linkish hub-back" href="/inference/">← Back to INFERENCE overview</a>
       </div>
 
       <h1 id="read-hub-title" class="pg-plate__title">
-        Read five complete units before you decide.
+        All {INFERENCE_UNITS.length} units, open to read.
       </h1>
 
       <p class="pg-plate__desc">
         Start with the Foundations opener (Ch 00), the decision split (Ch 01), both quarterly
-        inserts (Global State of Play and India Briefing), and one full worked PE due-diligence
-        case from the Consulting Casebook.
+        briefings, or jump straight into any domain track and worked casebook below.
       </p>
 
       <div class="hub-actions">
-        <a class="inf-btn inf-btn--primary" href={`/inference/read/${freeEntries[0]?.id}/`}>
+        <a class="inf-btn inf-btn--primary" href={`/inference/read/${coreEntries[0]?.id ?? freeEntries[0]?.id}/`}>
           Start with Ch 00: AI in one sitting
         </a>
         <a class="inf-btn inf-btn--ghost" href="/inference/glossary/">
           Search 116-term glossary
         </a>
-        <a class="inf-btn inf-btn--ghost" href="/inference/#pricing">
-          Get all 36 units (from ₹499)
+        <a class="inf-btn inf-btn--ghost" href="#syllabus">
+          Jump to full 36-unit index ↓
         </a>
       </div>
     </div>
@@ -96,14 +89,14 @@ function getUnitTierLabel(u: InferenceUnit): string {
     <section class="hub-sec" aria-labelledby="free-units-heading">
       <div class="hub-sec__head">
         <div>
-          <p class="hub-kicker">Available in full · zero signup required</p>
-          <h2 id="free-units-heading">The 5 Free Edition units</h2>
+          <p class="hub-kicker">Start here · 5 entry units</p>
+          <h2 id="free-units-heading">Recommended first reads</h2>
         </div>
-        <p class="hub-sec__note">Move your pointer across any folio plate to inspect the unit brief.</p>
+        <p class="hub-sec__note">Five units that give you the full mental model before diving into a domain.</p>
       </div>
 
       <div class="free-grid">
-        {freeEntries.map((entry, idx) => (
+        {coreEntries.map((entry, idx) => (
           <a
             class="free-card"
             href={`/inference/read/${entry.id}/`}
@@ -113,7 +106,7 @@ function getUnitTierLabel(u: InferenceUnit): string {
             <div class="free-card__surface">
               <div class="free-card__meta">
                 <span class="free-card__unit">{entry.data.unitNumber} · {entry.data.track}</span>
-                <span class="free-card__folio">0{idx + 1} / 0{freeEntries.length}</span>
+                <span class="free-card__folio">0{idx + 1} / 0{coreEntries.length}</span>
               </div>
               <div class="free-card__submeta">
                 <span class="free-card__part">{entry.data.part}</span>
@@ -135,11 +128,11 @@ function getUnitTierLabel(u: InferenceUnit): string {
     <section class="hub-sec" id="syllabus" aria-labelledby="locked-roadmap-heading">
       <div class="hub-sec__head">
         <div>
-          <p class="hub-kicker">Paid Edition roadmap · {lockedUnits.length} remaining units</p>
-          <h2 id="locked-roadmap-heading">What sits in the full {INFERENCE_STATS.words}-word 2027 Edition</h2>
+          <p class="hub-kicker">Complete syllabus · {INFERENCE_UNITS.length} units across 7 tracks</p>
+          <h2 id="locked-roadmap-heading">Everything in the {INFERENCE_STATS.words}-word library</h2>
         </div>
-        <a class="inf-btn inf-btn--primary" href="/inference/#pricing">
-          Get the Full Edition (₹1,999 / $49)
+        <a class="inf-btn inf-btn--primary" href="/inference/glossary/">
+          116-term glossary →
         </a>
       </div>
 
@@ -159,7 +152,7 @@ function getUnitTierLabel(u: InferenceUnit): string {
           ))}
         </div>
         <p class="syllabus-status" id="syllabus-status" aria-live="polite">
-          Showing {INFERENCE_UNITS.length} of {INFERENCE_UNITS.length} units · Select any Paid unit to preview its scope
+          Showing {INFERENCE_UNITS.length} of {INFERENCE_UNITS.length} units · Click any unit to read
         </p>
       </div>
 
@@ -169,6 +162,7 @@ function getUnitTierLabel(u: InferenceUnit): string {
           return (
             <section
               class="roadmap-group"
+              id={`track-${g.id}`}
               data-track-group={g.id}
               style={`--group-accent:var(--${g.accent})`}
             >
@@ -182,98 +176,25 @@ function getUnitTierLabel(u: InferenceUnit): string {
               <ol class="roadmap-list">
                 {list.map((u) => (
                   <li
-                    class:list={['roadmap-item', u.isFree ? 'roadmap-item--free' : 'roadmap-item--locked']}
+                    class="roadmap-item roadmap-item--free"
                     data-syllabus-item
                     data-item-track={u.trackId}
-                    data-item-free={u.isFree ? 'true' : 'false'}
+                    data-item-free="true"
                   >
-                    {u.isFree && u.freeSlug ? (
-                      <div class="roadmap-item__row">
-                        <div class="roadmap-item__left">
-                          <span class="roadmap-item__num">{u.unitNumber}</span>
-                          <div>
-                            <strong>{u.title}</strong>
-                            <p>{u.deck}</p>
-                          </div>
-                        </div>
-                        <div class="roadmap-item__right">
-                          <a class="roadmap-badge roadmap-badge--free" href={`/inference/read/${u.freeSlug}/`}>
-                            {u.freeScope ?? 'Free'} →
-                          </a>
+                    <div class="roadmap-item__row">
+                      <div class="roadmap-item__left">
+                        <span class="roadmap-item__num">{u.unitNumber}</span>
+                        <div>
+                          <strong>{u.title}</strong>
+                          <p>{u.deck}</p>
                         </div>
                       </div>
-                    ) : (
-                      <div class="roadmap-locked-shell">
-                        <button
-                          type="button"
-                          class="roadmap-item__trigger"
-                          aria-expanded="false"
-                          aria-controls={`peek-${u.id}`}
-                          data-peek-unit={u.id}
-                        >
-                          <span class="roadmap-item__left">
-                            <span class="roadmap-item__num">{u.unitNumber}</span>
-                            <span class="roadmap-item__text">
-                              <strong>{u.title}</strong>
-                              <span class="roadmap-item__deck">{u.deck}</span>
-                            </span>
-                          </span>
-                          <span class="roadmap-item__right">
-                            <span class="roadmap-badge roadmap-badge--locked">
-                              <span class="roadmap-badge__label">Peek unit</span>
-                              <span class="roadmap-badge__chevron" aria-hidden="true">+</span>
-                            </span>
-                          </span>
-                        </button>
-
-                        <div id={`peek-${u.id}`} class="roadmap-peek" hidden>
-                          <div class="roadmap-peek__inner">
-                            <div class="roadmap-peek__grid">
-                              <div class="roadmap-peek__main">
-                                <p class="roadmap-peek__kicker">Unit brief · {u.partTitle}</p>
-                                <p class="roadmap-peek__deck">{u.deck}</p>
-                                {u.questions.length > 0 && (
-                                  <div class="roadmap-peek__questions">
-                                    <p class="roadmap-peek__qlabel">Questions this unit prepares you to answer</p>
-                                    <ul>
-                                      {u.questions.map((q) => (
-                                        <li>{q}</li>
-                                      ))}
-                                    </ul>
-                                  </div>
-                                )}
-                              </div>
-                              <dl class="roadmap-peek__meta">
-                                <div>
-                                  <dt>Track membership</dt>
-                                  <dd>{u.trackLabel} · {u.partTitle}</dd>
-                                </div>
-                                <div>
-                                  <dt>Estimated reading depth</dt>
-                                  <dd>{getUnitDepth(u)}</dd>
-                                </div>
-                                <div>
-                                  <dt>Included in</dt>
-                                  <dd>{getUnitTierLabel(u)}</dd>
-                                </div>
-                              </dl>
-                            </div>
-                            <div class="roadmap-peek__foot">
-                              <a
-                                class="inf-btn inf-btn--primary roadmap-peek__cta"
-                                href={`/inference/?track=${u.trackId}#pricing`}
-                                data-peek-cta={u.id}
-                              >
-                                Get {u.trackLabel} or Full Edition →
-                              </a>
-                              <a class="linkish roadmap-peek__glossary" href="/inference/glossary/">
-                                Inspect related glossary terms
-                              </a>
-                            </div>
-                          </div>
-                        </div>
+                      <div class="roadmap-item__right">
+                        <a class="roadmap-badge roadmap-badge--free" href={`/inference/read/${u.id}/`}>
+                          Read unit →
+                        </a>
                       </div>
-                    )}
+                    </div>
                   </li>
                 ))}
               </ol>
@@ -328,7 +249,6 @@ function getUnitTierLabel(u: InferenceUnit): string {
 
   const FILTER_LABELS: Record<string, string> = {
     all: 'all tracks',
-    free: 'Free Edition',
     foundations: 'Foundations',
     consulting: 'Consulting & Strategy',
     marketing: 'Marketing & Brand',
@@ -356,7 +276,6 @@ function getUnitTierLabel(u: InferenceUnit): string {
       for (const item of groupItems) {
         const match =
           filterId === 'all' ||
-          (filterId === 'free' && item.dataset.itemFree === 'true') ||
           item.dataset.itemTrack === filterId;
 
         item.classList.toggle('is-hidden', !match);
@@ -376,17 +295,13 @@ function getUnitTierLabel(u: InferenceUnit): string {
 
       const countBadge = group.querySelector<HTMLElement>('[data-group-count]');
       if (countBadge) {
-        const baseCount = countBadge.dataset.groupCount || String(groupItems.length);
-        countBadge.textContent =
-          filterId === 'free'
-            ? `${groupVisible} of ${baseCount} free`
-            : `${groupVisible} ${groupVisible === 1 ? 'unit' : 'units'}`;
+        countBadge.textContent = `${groupVisible} ${groupVisible === 1 ? 'unit' : 'units'}`;
       }
     }
 
     if (statusEl) {
       if (filterId === 'all') {
-        statusEl.textContent = `Showing ${totalVisible} of ${items.length} units · Select any Paid unit to preview its scope`;
+        statusEl.textContent = `Showing ${totalVisible} of ${items.length} units · Click any unit to read`;
       } else {
         const label = FILTER_LABELS[filterId] || filterId;
         statusEl.textContent = `Showing ${totalVisible} of ${items.length} units in ${label} (${visibleTracks} ${visibleTracks === 1 ? 'section' : 'sections'})`;

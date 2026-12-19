@@ -58,28 +58,50 @@
 
 .ahead__q {
   margin: clamp(1rem, 1.8vw, 1.5rem) 0 0;
-  font-family: var(--serif); font-weight: 500;
-  font-size: clamp(1.25rem, 1.8vw, 1.5625rem); line-height: 1.28; letter-spacing: -.006em;
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.24; letter-spacing: -.005em;
   color: var(--ochre); text-wrap: pretty; max-width: 42rem;
 }
+main .apage .ahead h1,
 .ahead h1 {
-  margin: .55rem 0 0;
-  font-size: clamp(2.125rem, 3.75vw, 3.375rem); font-weight: 800;
-  line-height: 1.04; letter-spacing: -.035em; text-wrap: balance;
+  margin: .5rem 0 0;
+  font-family: var(--serif); font-weight: 400;
+  font-variation-settings: "opsz" 72, "SOFT" 45, "WONK" 1;
+  font-size: clamp(2.2rem, 4.4vw, 3.85rem);
+  line-height: 1.06; letter-spacing: -.015em; text-wrap: balance;
 }
 /* The credit sits in the left column of the brief, level with the summary. */
-.ahead__crew { flex: none; width: 4.5rem; height: 4.5rem; margin-top: -.25rem; }
-.ahead__who { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
-.ahead__lens-badge { display: block; font-size: .8125rem; font-weight: 600; color: var(--tldr-dim); line-height: 1.2; }
+@keyframes crew-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+.ahead__crew {
+  flex: none; width: 4.5rem; height: 4.5rem; margin-top: -.15rem;
+  animation: crew-float 4.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ahead__crew { animation: none; }
+}
+.ahead__who { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.ahead__lens-badge {
+  display: block; font-size: .72rem; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--ochre); line-height: 1.2;
+}
 .ahead__lens-role {
-  display: block; font-size: .9375rem; font-weight: 600; color: var(--tldr-ink); line-height: 1.25;
+  display: block; font-size: .95rem; font-weight: 600; color: var(--tldr-ink); line-height: 1.25;
 }
 .ahead__who em {
-  display: block; margin-top: .15rem; font-family: var(--serif); font-size: .9375rem; font-style: italic; line-height: 1.35; color: var(--tldr-dim);
+  display: block; margin-top: .15rem; font-family: var(--serif); font-size: 1.05rem; font-style: italic; line-height: 1.32; color: var(--tldr-dim);
 }
 .ahead__by {
-  grid-column: 1; align-self: start; display: flex; gap: .75rem; text-decoration: none; font-size: .875rem; line-height: 1.4; color: var(--tldr-dim);
+  grid-column: 1; align-self: start; display: flex; align-items: center; gap: .85rem;
+  border-left: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  padding: 4px 0 4px 14px;
+  text-decoration: none; font-size: .875rem; line-height: 1.4; color: var(--tldr-dim);
+  transition: border-color .25s ease;
 }
+.ahead__by:hover { border-left-color: var(--gold); }
 .ahead__by:hover .ahead__lens-role { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- the drawing, loose on the plate ----------
@@ -89,7 +111,7 @@
    dark palette here. */
 /* Reaches into the gap and the page gutter, but stops short of the text column,
    so a wide drawing can never sit under the headline once it has settled. */
-.plateart { min-width: 0; position: relative; margin: 0 -2.5rem 0 calc(.5rem - var(--top-gap)); cursor: pointer; }
+.plateart { min-width: 0; position: relative; margin: 0 -1.5rem 0 0; cursor: pointer; }
 .liveart {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; overflow: visible; cursor: pointer;
   view-transition-name: piece-art;

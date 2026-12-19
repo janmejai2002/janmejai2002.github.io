@@ -10,6 +10,11 @@ import '@fontsource/newsreader/latin-600.css';
 import '@fontsource/newsreader/latin-700.css';
 import '@fontsource/newsreader/latin-400-italic.css';
 import '@fontsource/newsreader/latin-700-italic.css';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/shippori-antique-b1/latin-400.css';
 import inter400Woff2 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import inter800Woff2 from '@fontsource/inter/files/inter-latin-800-normal.woff2?url';
@@ -58,11 +63,11 @@ export interface Props {
 }
 const { section: _section, wide = false, immersive = false, grain = true, ...seo } = Astro.props;
 const path = Astro.url.pathname;
-// The rooms of janmejai.in. INFERENCE is a separate product with its own
-// front door: it is reached from the console, the home page and the footer,
-// not from this bar. The routes stay put so nothing already published breaks.
+// The rooms of janmejai.in: Writing (the bowl & essays), Inference (the
+// 36-unit applied-AI library), News, Work, and About.
 const nav = [
   { href: '/blog/', label: 'Writing', match: ['/blog/', '/topics/', '/tracker', '/technical/', '/business/', '/basics/', '/case-studies/', '/talks/', '/questions/', '/tools/'] },
+  { href: '/inference/', label: 'Inference', match: ['/inference/'] },
   { href: '/news/', label: 'News', match: ['/news/'] },
   { href: '/work/', label: 'Work', match: ['/work/'] },
   { href: '/about/', label: 'About', match: ['/about/'] },
@@ -321,6 +326,11 @@ const year = new Date().getFullYear();
         );
         targets.forEach((t) => io.observe(t));
       }
+    </script>
+    <script>
+      import { mountAllVgpuRadiance } from '../scripts/vgpu-radiance';
+      const disposeRadiance = mountAllVgpuRadiance();
+      window.addEventListener('pagehide', disposeRadiance, { once: true });
     </script>
   </body>
 </html>

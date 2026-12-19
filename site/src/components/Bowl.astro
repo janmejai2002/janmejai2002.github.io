@@ -140,6 +140,7 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
         before the 3D one arrives, and wherever that cannot run. */}
     <img class="bowl__still art--light" src="/bowl-still-light.webp" width="1320" height="1032" alt="The kintsugi archive bowl, its glazed ceramic pieces joined in gold" loading="lazy" decoding="async" />
     <img class="bowl__still art--dark" src="/bowl-still-dark.webp" width="1320" height="1032" alt="The kintsugi archive bowl on a dark glaze, its ceramic pieces joined in gold" loading="lazy" decoding="async" />
+    <canvas class="bowl__vgpu" data-bowl-vgpu aria-hidden="true"></canvas>
     <canvas
       class="bowl__3d"
       data-bowl-3d
@@ -383,9 +384,7 @@ const crackBranch = `M${(crackX - 6).toFixed(0)} ${(crackY + 77).toFixed(0)}l-19
     </div>
     <p class="bowl__talk" data-bowl-talk>
       <span class="bowl__key" id="bowl-help" data-quiet>
-        Each piece is one article. The oldest are at the foot, every new one goes
-        in at the rim, and the faint outline is where the bowl grows
-        next.<span class="bowl__how" data-bowl-how></span>
+        Drag to spin · Click a shard to read<span class="bowl__how" data-bowl-how></span>
       </span>
       <span class="crew-line" data-say aria-live="polite"></span>
     </p>

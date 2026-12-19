@@ -65,15 +65,52 @@ export interface InferenceSku {
 export const INFERENCE_STATS = {
   words: '150,033',
   unitsTotal: 36,
-  unitsFree: 5,
-  unitsLocked: 31,
+  unitsFree: 36,
+  unitsLocked: 0,
   domains: 7,
   glossaryTerms: 116,
   diagrams: 34,
   sources: 178,
   mediaCards: 84,
-  edition: '2027 Edition · v1.0',
+  edition: 'Open Library · 2027 Edition',
 } as const;
+
+/**
+ * Paced Google indexing rollout (see docs/INFERENCE-INDEXING.md).
+ * Wave 1 releases the 5 core openers; increment ACTIVE_INDEX_WAVE to release
+ * subsequent tracks to sitemap-0.xml and index,follow without crawl-budget spikes.
+ */
+export const ACTIVE_INDEX_WAVE = 1;
+
+export const WAVE_1_SLUGS = new Set([
+  'ai-in-one-sitting',
+  'kinds-of-ai',
+  'state-of-play',
+  'india-briefing',
+  'ai-casebook-preview',
+]);
+
+const WAVE_BY_TRACK: Record<string, number> = {
+  inserts: 1,
+  foundations: 2,
+  consulting: 3,
+  product: 4,
+  finance: 5,
+  marketing: 5,
+  operations: 6,
+  hr: 6,
+};
+
+export function getInferenceWave(slug: string): number {
+  if (WAVE_1_SLUGS.has(slug)) return 1;
+  const unit = INFERENCE_UNITS.find((u) => u.id === slug);
+  if (!unit) return 2;
+  return WAVE_BY_TRACK[unit.trackId] ?? 5;
+}
+
+export function isInferenceIndexed(slug: string): boolean {
+  return getInferenceWave(slug) <= ACTIVE_INDEX_WAVE;
+}
 
 export const INFERENCE_CHECKOUT = {
   contactEmail: 'janmejai2002@gmail.com',
@@ -2555,19 +2592,14 @@ export const INFERENCE_FAQS = [
       'Core inference economics, predictive vs generative architecture choices, base-rate math, and governance liabilities do not expire every quarter. The fast-moving model prices and Indian regulatory milestones live in Insert A (State of Play) and Insert B (India Briefing), and Full Edition owners receive quarterly Insert updates for one year.',
   },
   {
-    question: 'Can I start with one domain track and upgrade to the Full Edition later?',
+    question: 'Do I need to read the 36 units in order?',
     answer:
-      'Yes. Any Individual Domain Track purchase (₹499 / $19) includes a 100% upgrade credit toward the Full 36-Unit Edition or Placement Accelerator Bundle within 14 days of purchase.',
+      'No. If you want the whole mental model in one sitting, start with Ch 00 and Ch 01. If you have a specific question — credit underwriting, prompt caching budgets, RBI FREE-AI, or consulting due diligence — jump straight to that domain unit or look up the exact term in the 116-term glossary.',
   },
   {
-    question: 'What is included in the 5 Free Edition units before I buy?',
+    question: 'How is INFERENCE related to the wAIbi-sabi journal on janmejai.in?',
     answer:
-      'You can read five complete units in full right now: Ch 00 (AI in one sitting), Ch 01 (Not all AI is ChatGPT), Insert A (State of Play Nov 2026), Insert B (India Briefing: DPDP, RBI FREE-AI, IndiaAI), Case 01 from the Consulting Casebook (PE Due Diligence), plus all 116 glossary definitions.',
-  },
-  {
-    question: 'Do you offer institutional invoices for B-school PlaceComs or clubs?',
-    answer:
-      'Yes. Campus cohorts start at 50 seats (₹45,000) and 200 seats (₹1,40,000) with a single consolidated invoice, coordinator redemption sheet, custom club stamp, and an optional 60-minute live Q&A workshop. See /inference/campus/ for details.',
+      'The journal on the main bowl tracks daily teardowns, talks, and experiments as AI moves. INFERENCE is the structured, slower-moving reference library underneath it — 36 units and 178 primary sources organized by mechanism and business function.',
   },
 ];
 

@@ -56,7 +56,7 @@ const glossaryEntries = sortedGlossary.map((item) => {
   wide={true}
   grain={true}
 >
-  <section class="pg-plate" style={`clip-path:${clip}`} aria-labelledby="glossary-title">
+  <section class="pg-plate" style={`clip-path:${clip}`} aria-labelledby="glossary-title" data-vgpu-radiance data-vgpu-accent="ochre">
     <div class="wrap pg-plate__in">
       <div class="gl-top">
         <span class="hanko-mark">Reference · {sortedGlossary.length} Defined Terms</span>
@@ -170,15 +170,9 @@ const glossaryEntries = sortedGlossary.map((item) => {
           <p class="gl-card__def">{item.def}</p>
           <div class="gl-card__foot">
             <div class="gl-card__links">
-              {item.isFreeUnit && item.freeSlug ? (
-                <a class="linkish" href={`/inference/read/${item.freeSlug}/`}>
-                  Free unit: {item.unitTitle} →
-                </a>
-              ) : (
-                <a class="linkish" href={`/inference/?track=${item.trackId}#pricing`}>
-                  {item.unitNumber}: {item.unitTitle} →
-                </a>
-              )}
+              <a class="linkish" href={`/inference/read/${item.unitId}/`}>
+                {item.unitNumber}: {item.unitTitle} →
+              </a>
               {item.blogSlug && (
                 <a class="gl-card__blog" href={`/blog/${item.blogSlug}/`}>
                   wAIbi-sabi deep dive
