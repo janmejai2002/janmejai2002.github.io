@@ -1418,6 +1418,7 @@ body.v2-home .doors {
     display: none;
   }
   body.v2-home .door {
+    width: auto;
     flex: 0 0 auto;
     scroll-snap-align: start;
     padding: 10px 14px;
