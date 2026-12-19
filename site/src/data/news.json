@@ -1,5 +1,45 @@
 [
   {
+    "headline": "McKinsey says semantic layers bridge the 44% to 6% AI EBIT gap",
+    "date": "2026-12-19",
+    "category": "Consulting",
+    "summary": "McKinsey reports that 44% of AI-using firms in its 2026 survey are scaling AI across the enterprise, yet only 6% see significant positive EBIT impact, with eight in ten citing data limitations as a barrier. The firm advises building a shared semantic layer combining data catalogs, metric views, implied context, and ontologies before scaling autonomous agents.",
+    "angle": "A consulting panel will ask why two AI agents inside the same bank give conflicting answers on \"active customers\" even when connected to clean data lakes. Be prepared to outline a governance model where business units own definitions and IT builds the shared data layer.",
+    "source": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/tech-forward/how-to-build-business-meaning-so-ai-agents-act"
+  },
+  {
+    "headline": "NDR Warehousing InvIT opens Rs 750 crore IPO at 0.05x Day 1",
+    "date": "2026-12-19",
+    "category": "Operations",
+    "summary": "NDR InvIT Trust opened its Rs 750 crore IPO (Rs 450 crore fresh issue, Rs 300 crore OFS at Rs 144-145 per unit) after raising Rs 337.50 crore from anchors, closing Day 1 at 0.05x subscription. Its 22.97 million sq ft portfolio across 97 warehouses and 40 industrial parks posted 98.25% occupancy and an 11.30-year WALE, though FY26 PAT fell 17% to Rs 113.44 crore as borrowings rose to Rs 1,993.11 crore.",
+    "angle": "An operations and finance panel will ask how a warehousing operator grows income 29% to Rs 436.09 crore at 98.25% occupancy while profits still drop 17%. Be ready to discuss InvIT leverage, long-lease inflation escalations, and capex timing for Grade A logistics parks.",
+    "source": "https://dhan.co/blog/ipo/ndr-invit-trust-ipo-day-1/"
+  },
+  {
+    "headline": "NSE and SBI Funds lead $63.2B Indian BFSI IPO wave in 2026",
+    "date": "2026-12-19",
+    "category": "Finance",
+    "summary": "Tracxn data shows 15 Indian BFSI firms listed between January 1 and December 18, 2026, with 12 tracked debuts totaling $63.2 billion in IPO market capitalisation. NSE at $46.08 billion and SBI Funds Management at $12.14 billion accounted for over 92% of that value, while December's Rs 1,183.57 crore Veritas Finance IPO listed at a 7.4% discount.",
+    "angle": "A finance panel will press you on why market-cap headlines mask extreme concentration when two listings account for over 92% of total valuation. Expect follow-ups on valuing fee-based asset managers and exchanges versus balance-sheet NBFCs listing below issue price.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/year-ender-2026-12-bfsi-companies-go-public-in-2026-nse-sbi-funds-management-lead-ipo-valuations/136813402"
+  },
+  {
+    "headline": "The New Shop bets Rs 50 crore on owned convenience-store FMCG brands",
+    "date": "2026-12-19",
+    "category": "Marketing",
+    "summary": "Convenience chain The New Shop has put Rs 10 crore into its new FMCG house of brands, launching 10 brands and 93 SKUs priced at Rs 20 to Rs 120 across its 350-plus franchise stores, with plans to invest Rs 40-50 crore more and acquire 20 brands. Stores average Rs 15 lakh in monthly revenue at 25% gross margin, with franchisees earning Rs 1.5-2 lakh monthly profit.",
+    "angle": "A marketing panel will ask when distribution access alone can substitute for consumer ad spend, and where private-label expansion risks cannibalising national FMCG partners. Be ready to compare The New Shop's franchise unit economics with failed predecessors like 24Seven.",
+    "source": "https://brandequity.economictimes.indiatimes.com/news/marketing/new-shops-bet-on-the-missing-pieces-of-indias-fmcg-market/136830000"
+  },
+  {
+    "headline": "Wall Street projects $1T Anthropic revenue while lab paces AI",
+    "date": "2026-12-19",
+    "category": "Product Management",
+    "summary": "JPMorgan ($175 target) and Wells Fargo ($150 target) initiated coverage projecting Anthropic could top $1 trillion in annual revenue by 2031, with Wells Fargo forecasting $400 billion in yearly training and R&D compute spend. Meanwhile, CEO Dario Amodei delayed pre-training of its next frontier model by at least six weeks and four US state attorneys general sued frontier labs over safety testing.",
+    "angle": "A product panel will ask how a frontier AI lab balances gross margins and release cadence against safety delays when open-weight rivals keep shipping. Be ready to explain how product moats shift from raw benchmark leads to enterprise workflows and switching costs.",
+    "source": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+  },
+  {
     "headline": "Accenture hits $19.4B Q1 revenue as AI lifts consulting demand",
     "date": "2026-12-18",
     "category": "Consulting",
