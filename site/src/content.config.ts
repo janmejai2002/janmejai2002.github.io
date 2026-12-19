@@ -87,13 +87,14 @@ const inference = defineCollection({
     hook: z.string(),
     readingTime: z.string(),
     order: z.number(),
+    indexWave: z.number().default(1),
     nextLocked: z.object({
       id: z.string(),
       title: z.string(),
       track: z.string(),
       words: z.string(),
       outcomes: z.array(z.string()),
-    }),
+    }).optional(),
   }),
 });
 

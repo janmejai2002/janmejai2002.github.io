@@ -227,7 +227,7 @@ export const projects: WorkProject[] = [
     name: 'INFERENCE (2027 Edition)',
     kind: 'AI cost and speed preview',
     state: 'responding',
-    stateLabel: 'Live · 5 free units',
+    stateLabel: 'Live · 36 units open',
     earth: 'plum',
     question:
       'How much time and money will an AI choice cost before you build it into a product?',
@@ -237,7 +237,7 @@ export const projects: WorkProject[] = [
       'A planning preview; actual costs and latency depend on the model and request you ship.',
     interaction: 'reader-build-map',
     links: [
-      { label: 'Storefront', href: '/inference/', kind: 'live' },
+      { label: 'Library', href: '/inference/', kind: 'live' },
       { label: 'Free web reader', href: '/inference/read/', kind: 'read' },
       {
         label: 'Manuscript repo',
@@ -249,7 +249,7 @@ export const projects: WorkProject[] = [
       { k: 'Co-authors', v: 'Janmejai Singh Minhas & Chaitanya Sharma' },
       { k: 'Scale', v: '150,033 words · 36 units (Parts 0–IX) · 7 domains · 178 primary sources' },
       { k: 'Artifacts', v: '116 glossary terms, 34 vector diagrams, 84 media cards, A4 print PDFs' },
-      { k: 'Build', v: 'Node 20+ + headless Chrome/Edge PDF pipeline + Astro 5 static storefront' },
+      { k: 'Build', v: 'Node 20+ + Astro 5 static library + 34 SVG figures' },
     ],
     evidence: [
       {

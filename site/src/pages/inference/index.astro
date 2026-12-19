@@ -5,11 +5,8 @@ import {
   INFERENCE_STATS,
   INFERENCE_TRACK_GROUPS,
   INFERENCE_UNITS,
-  INFERENCE_SKUS,
-  INFERENCE_DOMAIN_OPTIONS,
   INFERENCE_AUTHORS,
   INFERENCE_FAQS,
-  getCheckoutHref,
 } from '../../data/inference';
 
 const edge = plateEdge('inference');
@@ -40,12 +37,44 @@ const EXHIBIT_CARDS = [
 
 const HERO_DOMAINS = INFERENCE_TRACK_GROUPS.filter((g) => g.id !== 'inserts');
 
-const SKU_SAVINGS: Record<string, { inr: string; usd: string }> = {
-  'domain-track': { inr: '100% 14-day upgrade credit', usd: '100% 14-day upgrade credit' },
-  'full-edition': { inr: 'Save 33% vs buying 6 tracks', usd: 'Save 57% vs buying 6 tracks' },
-  'placement-accelerator': { inr: 'Full Edition + 25 drills and audio', usd: 'Full Edition + 25 drills and audio' },
-  'campus-bulk': { inr: 'Save 55% · ₹900 per seat', usd: 'Save 49% · $25 per seat' },
-};
+const ENTRY_ROOMS = [
+  {
+    id: 'foundations',
+    badge: 'Start from zero',
+    title: 'Foundations & Token Math',
+    desc: 'Ch 00–07: next-token prediction, why hallucinations happen, RAG vs long context, and agent failure math.',
+    href: '/inference/read/ai-in-one-sitting/',
+    cta: 'Open Ch 00 →',
+    accent: 'mizu',
+  },
+  {
+    id: 'consulting',
+    badge: 'Strategy & Due Diligence',
+    title: 'Consulting & Casebooks',
+    desc: 'Why 95% of pilots stall, outcome-based fees, 10 enterprise cases, and 10 quantitative guesstimates.',
+    href: '/inference/read/ai-casebook/',
+    cta: 'Open Consulting Casebook →',
+    accent: 'hanko',
+  },
+  {
+    id: 'product',
+    badge: 'Builders & PMs',
+    title: 'Product & Inference Economics',
+    desc: 'Golden eval harnesses as PRDs, TTFT/TPS latency budgets, prompt caching, and cascade routing.',
+    href: '/inference/read/product-architecture-economics/',
+    cta: 'Open Product Economics →',
+    accent: 'plum',
+  },
+  {
+    id: 'inserts',
+    badge: 'Live Benchmarks & Policy',
+    title: 'State of Play & India Briefing',
+    desc: 'Current model ladder, API unit costs, DPDP rules, and RBI FREE-AI governance.',
+    href: '/inference/read/state-of-play/',
+    cta: 'Open State of Play →',
+    accent: 'ochre',
+  },
+] as const;
 
 const ECON_METRICS = [
   {
@@ -112,45 +141,36 @@ const RUBRIC_ROWS = [
   },
 ];
 
-const productSchema = {
-  sku: 'INFERENCE-2027-V1',
-  category: 'Educational Book / Digital Compendium',
-  brand: { '@type': 'Brand', name: 'wAIbi-sabi' },
+const librarySchema = {
+  '@type': 'CreativeWorkSeries',
+  name: 'INFERENCE — Applied AI Library',
   author: [
     { '@type': 'Person', name: 'Janmejai Singh Minhas', url: new URL('/about/', Astro.site).href },
     { '@type': 'Person', name: 'Chaitanya Sharma' },
   ],
-  offers: INFERENCE_SKUS.filter((s) => s.id !== 'campus-bulk').flatMap((s) => [
-    {
-      '@type': 'Offer', name: `${s.name} (INR)`, price: String(s.priceInr), priceCurrency: 'INR',
-      availability: 'https://schema.org/InStock', url: new URL('/inference/#pricing', Astro.site).href,
-    },
-    {
-      '@type': 'Offer', name: `${s.name} (USD)`, price: String(s.priceUsd), priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock', url: new URL('/inference/#pricing', Astro.site).href,
-    },
-  ]),
+  numberOfItems: INFERENCE_UNITS.length,
+  url: new URL('/inference/read/', Astro.site).href,
 };
 ---
 
 <Base
   card="inference"
-  title="INFERENCE (2027 Edition) — Applied AI Compendium for Business & Placements"
-  description="150,033 words across 36 units and 7 business domains, backed by 178 verified primary sources. Read 5 units free or get the complete 2027 Edition."
+  title="INFERENCE — Applied AI Library & Casebooks | janmejai.in"
+  description="36 applied-AI units, 150,033 words, and 178 primary sources — from token unit economics to six domain casebooks. Open to read on janmejai.in."
   section="INFERENCE"
-  pageType="Product"
+  pageType="CollectionPage"
   keywords={[
-    'INFERENCE AI Compendium', 'AI consulting casebook', 'MBA AI placement prep India',
+    'INFERENCE AI library', 'how AI works', 'AI consulting casebook',
     'applied AI economics', 'RBI FREE-AI DPDP AI guide', 'AI product management frameworks',
   ]}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'INFERENCE' }]}
-  schema={productSchema}
+  schema={librarySchema}
   faq={INFERENCE_FAQS}
   immersive
   wide
   grain
 >
-  <section class="plate inf-hero" style={`clip-path:${clip}`} aria-labelledby="inf-hero-title">
+  <section class="plate inf-hero" style={`clip-path:${clip}`} aria-labelledby="inf-hero-title" data-vgpu-radiance data-vgpu-accent="ochre">
     <div class="wrap plate__in inf-hero__grid">
       <div class="inf-hero__copy">
         <p class="inf-hero__byline">
@@ -160,22 +180,21 @@ const productSchema = {
         </p>
 
         <p class="inf-hero__angle" id="inf-angle-kicker">
-          Built for B-school placements, consulting case rounds, and applied-AI operators.
+          Open applied-AI reference — bring any question about how models work, cost, or break.
         </p>
 
         <h1 id="inf-hero-title">
-          The applied AI compendium for people who sit in business, product, and placement rooms.
+          How AI works in the room, from token math to domain casebooks.
         </h1>
 
         <p class="inf-hero__desc">
-          From token unit economics and causal attention to six full domain casebooks across
-          consulting, finance, product, marketing, operations, and HR. Every claim traces to a
-          verified primary source.
+          36 units across foundations, consulting, finance, product, marketing, operations, and HR.
+          Every claim traces to a primary source, written so you can open any chapter and get a real answer.
         </p>
 
         <div class="inf-hero__actions">
-          <a class="inf-btn inf-btn--gold" href="#pricing" data-umami-sku="hero-edition">Get the 2027 Edition</a>
-          <a class="inf-btn inf-btn--plate" href="/inference/read/">Read 5 free units</a>
+          <a class="inf-btn inf-btn--gold" href="/inference/read/ai-in-one-sitting/">Start reading: Ch 00</a>
+          <a class="inf-btn inf-btn--plate" href="/inference/read/">Browse all {INFERENCE_STATS.unitsTotal} units</a>
           <a class="inf-plate-link" href="/inference/glossary/">Browse {INFERENCE_STATS.glossaryTerms}-term glossary →</a>
         </div>
 
@@ -224,7 +243,7 @@ const productSchema = {
         </div>
 
         <p class="inf-monolith__note" id="inf-stage-note" aria-live="polite">
-          Foundations · 8 units, 2 free. Drag to turn, or choose a domain below.
+          Foundations · 8 units open to read. Drag to turn, or choose a domain below.
         </p>
 
         <div class="cues" role="group" aria-label="Focus 3D monolith on a domain">
@@ -290,7 +309,7 @@ const productSchema = {
           <h2 id="explorer-heading">Explore all 7 domains and quarterly inserts</h2>
         </div>
         <div class="inf-sec__links">
-          <a class="linkish" href="/inference/read/">Open Free Edition hub →</a>
+          <a class="linkish" href="/inference/read/">Open full 36-unit library →</a>
           <a class="linkish" href="/inference/glossary/">Search {INFERENCE_STATS.glossaryTerms}-term glossary →</a>
         </div>
       </div>
@@ -298,7 +317,6 @@ const productSchema = {
       <div class="doors" role="tablist" aria-label="INFERENCE domain tracks">
         {INFERENCE_TRACK_GROUPS.map((g, idx) => {
           const trackUnits = unitsByTrack[g.id] ?? [];
-          const freeCount = trackUnits.filter((u) => u.isFree).length;
           return (
             <button
               type="button"
@@ -315,7 +333,7 @@ const productSchema = {
                 <span class="door__n">{trackUnits.length}</span>
               </span>
               <span class="door__ask">
-                {TRACK_WORD_DEPTH[g.id] ?? '15,000+ words'}{freeCount > 0 ? ` · ${freeCount} free` : ''}
+                {TRACK_WORD_DEPTH[g.id] ?? '15,000+ words'}
               </span>
             </button>
           );
@@ -325,11 +343,7 @@ const productSchema = {
       <div class="inf-panels">
         {INFERENCE_TRACK_GROUPS.map((g, idx) => {
           const trackUnits = unitsByTrack[g.id] ?? [];
-          const freeUnits = trackUnits.filter((u) => u.isFree);
-          const lockedCount = trackUnits.length - freeUnits.length;
-          const firstFree = freeUnits[0];
           const wordDepth = TRACK_WORD_DEPTH[g.id] ?? '15,000+ words';
-          const isDomainOption = INFERENCE_DOMAIN_OPTIONS.some((o) => o.id === g.id);
 
           return (
             <div
@@ -341,14 +355,14 @@ const productSchema = {
             >
               <div class="status">
                 <p class="status__text">
-                  <strong>{g.label}.</strong> {g.summary} ({wordDepth} · {freeUnits.length} free, {lockedCount} in edition.)
+                  <strong>{g.label}.</strong> {g.summary} ({wordDepth} · {trackUnits.length} units, open to read.)
                 </p>
                 <div class="status__links">
-                  <a class="linkish" href={firstFree?.freeSlug ? `/inference/read/${firstFree.freeSlug}/` : '/inference/read/'}>
-                    {firstFree?.freeSlug ? 'Read free unit →' : 'Read 5 free units →'}
+                  <a class="linkish" href={`/inference/read/${trackUnits[0]?.id ?? 'ai-in-one-sitting'}/`}>
+                    Start {g.label.split(' ')[0]} →
                   </a>
-                  <a class="linkish" href="#pricing" data-unlock-track={isDomainOption ? g.id : 'full'}>
-                    {isDomainOption ? `Get ${g.label.split(' ')[0]} track →` : 'Get Full Edition →'}
+                  <a class="linkish" href={`/inference/read/#track-${g.id}`}>
+                    View all {trackUnits.length} units →
                   </a>
                 </div>
               </div>
@@ -356,31 +370,16 @@ const productSchema = {
               <ol class="qs">
                 {trackUnits.map((u) => (
                   <li class="q">
-                    {u.isFree && u.freeSlug ? (
-                      <a href={`/inference/read/${u.freeSlug}/`} class="q__row">
-                        <span class="q__ask">{u.title}</span>
-                        <span class="q__deck">{u.deck}</span>
-                        {u.questions.length > 0 && <span class="q__prompt">Room test: “{u.questions[0]}”</span>}
-                        <span class="q__meta">
-                          <span class="q__dot" aria-hidden="true"></span>
-                          {u.unitNumber} · {g.label}
-                          <span class="q__flag">{u.freeScope ?? 'Free unit'}</span>
-                        </span>
-                      </a>
-                    ) : (
-                      <div class="q__row">
-                        <span class="q__ask">{u.title}</span>
-                        <span class="q__deck">{u.deck}</span>
-                        {u.questions.length > 0 && <span class="q__prompt">Room test: “{u.questions[0]}”</span>}
-                        <span class="q__meta">
-                          <span class="q__dot" aria-hidden="true"></span>
-                          {u.unitNumber} · {g.label} · Full Edition &amp; Track ·{' '}
-                          <a class="linkish q__link" href="#pricing" data-unlock-track={isDomainOption ? g.id : 'full'}>
-                            View pricing →
-                          </a>
-                        </span>
-                      </div>
-                    )}
+                    <a href={`/inference/read/${u.id}/`} class="q__row">
+                      <span class="q__ask">{u.title}</span>
+                      <span class="q__deck">{u.deck}</span>
+                      {u.questions.length > 0 && <span class="q__prompt">Room test: “{u.questions[0]}”</span>}
+                      <span class="q__meta">
+                        <span class="q__dot" aria-hidden="true"></span>
+                        {u.unitNumber} · {g.label}
+                        <span class="q__flag">Read unit →</span>
+                      </span>
+                    </a>
                   </li>
                 ))}
               </ol>
@@ -396,7 +395,7 @@ const productSchema = {
           <p class="inf-kicker">Inside the compendium · 3 exhibits</p>
           <h2 id="inside-heading">Inspect three real exhibits before opening a chapter</h2>
         </div>
-        <a class="linkish" href="/inference/read/">Read all 5 free units in full →</a>
+        <a class="linkish" href="/inference/read/">Browse all {INFERENCE_STATS.unitsTotal} units →</a>
       </div>
 
       <div class="inf-exhibit-tabs" role="tablist" aria-label="Sample exhibits inside INFERENCE">
@@ -418,7 +417,7 @@ const productSchema = {
               <p class="inf-exhibit__kicker">Ch 01, Ch 02 &amp; Ch 19 · Architecture to unit economics</p>
               <h3>Matching the right model class and pricing every token before deployment</h3>
             </div>
-            <a class="linkish" href="/inference/read/ai-in-one-sitting/">Read Ch 00 free →</a>
+            <a class="linkish" href="/inference/read/ai-in-one-sitting/">Read Ch 00 →</a>
           </div>
 
           <figure class="diagram inf-diagram">
@@ -469,7 +468,7 @@ const productSchema = {
               <p class="inf-exhibit__kicker">Insert B &amp; Ch 24 · Statutory governance in India</p>
               <h3>India DPDP Act, RBI FREE-AI, and sector compliance matrix</h3>
             </div>
-            <a class="linkish" href="/inference/read/india-briefing/">Read Insert B free →</a>
+            <a class="linkish" href="/inference/read/india-briefing/">Read Insert B →</a>
           </div>
 
           <div class="inf-table-wrap">
@@ -502,7 +501,7 @@ const productSchema = {
               <p class="inf-exhibit__kicker">Ch 12 · Case 01 PE due diligence (AI support startup)</p>
               <h3>Interviewer scoring rubric: weak answer vs offer-ready defense</h3>
             </div>
-            <a class="linkish" href="/inference/read/ai-casebook-preview/">Read Case 01 free →</a>
+            <a class="linkish" href="/inference/read/ai-casebook-preview/">Read Case 01 →</a>
           </div>
 
           <div class="inf-rubric">
@@ -527,82 +526,30 @@ const productSchema = {
       </div>
     </section>
 
-    <section class="inf-sec" id="pricing" aria-labelledby="pricing-heading">
-      <div class="inf-sec__head inf-sec__head--row">
+    <section class="inf-sec" id="rooms" aria-labelledby="rooms-heading">
+      <div class="inf-sec__head">
         <div>
-          <p class="inf-kicker">Editions &amp; licensing</p>
-          <h2 id="pricing-heading">Choose your track or get the full 2027 Edition</h2>
-        </div>
-
-        <div class="inf-currency" role="group" aria-label="Currency selector">
-          <button type="button" class="inf-currency__btn is-active" data-currency-btn="INR" aria-pressed="true">India · ₹ INR</button>
-          <button type="button" class="inf-currency__btn" data-currency-btn="USD" aria-pressed="false">Global · $ USD</button>
+          <p class="inf-kicker">Open reading rooms</p>
+          <h2 id="rooms-heading">Where to start depending on your question</h2>
         </div>
       </div>
 
       <div class="inf-ledger">
-        {INFERENCE_SKUS.map((sku) => {
-          const saving = SKU_SAVINGS[sku.id];
-          return (
-            <article class:list={['inf-sku', sku.highlighted && 'inf-sku--hero']} data-sku-card={sku.id}>
-              <div class="inf-sku__top">
-                <p class="inf-sku__badge">{sku.badge}</p>
-                <h3>{sku.name}</h3>
-                <p class="inf-sku__tag">{sku.tagline}</p>
-              </div>
-
-              <div class="inf-sku__price">
-                <strong class="inf-sku__amount" data-price-inr={sku.priceInrLabel} data-price-usd={sku.priceUsdLabel}>
-                  {sku.priceInrLabel}
-                </strong>
-                <span class="inf-sku__cadence">{sku.cadenceLabel}</span>
-                {saving && (
-                  <span class="inf-sku__note" data-saving-inr={saving.inr} data-saving-usd={saving.usd}>
-                    {saving.inr}
-                  </span>
-                )}
-              </div>
-
-              {sku.id === 'domain-track' && (
-                <div class="inf-sku__select-wrap">
-                  <label for="domain-track-select" class="inf-sku__select-label">Domain track</label>
-                  <select id="domain-track-select" class="inf-sku__select">
-                    {INFERENCE_DOMAIN_OPTIONS.map((opt) => (
-                      <option value={opt.id}>{opt.label}</option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              <ul class="inf-sku__features">
-                {sku.features.map((f) => <li>{f}</li>)}
-              </ul>
-
-              <a
-                href={getCheckoutHref(sku.id, 'INR', sku.id === 'domain-track' ? 'consulting' : undefined)}
-                class:list={['inf-btn', sku.highlighted ? 'inf-btn--gold' : 'inf-btn--solid', 'inf-sku__cta']}
-                data-checkout-cta={sku.id}
-                data-href-inr={getCheckoutHref(sku.id, 'INR', sku.id === 'domain-track' ? 'consulting' : undefined)}
-                data-href-usd={getCheckoutHref(sku.id, 'USD', sku.id === 'domain-track' ? 'consulting' : undefined)}
-              >
-                {sku.ctaLabel}
-              </a>
-            </article>
-          );
-        })}
-      </div>
-
-      <div class="inf-guarantee">
-        <p>
-          <strong>7-day evidence-first refund guarantee.</strong> Read Chapters 00 to 05 and a full
-          domain track. If INFERENCE does not sharpen how you frame AI economics, cases, or
-          deployment decisions, reply with your order ID for a full refund.
-        </p>
-        <p>
-          <strong>14-day 100% upgrade credit.</strong> Start with any Individual Domain Track (₹499 /
-          $19) and apply 100% of what you paid toward the Full 36-Unit Edition or Accelerator Bundle
-          within 14 days.
-        </p>
+        {ENTRY_ROOMS.map((room, idx) => (
+          <article class:list={['inf-sku', idx === 0 && 'inf-sku--hero']} style={`--room-accent:var(--${room.accent})`}>
+            <div class="inf-sku__top">
+              <p class="inf-sku__badge">{room.badge}</p>
+              <h3>{room.title}</h3>
+              <p class="inf-sku__tag">{room.desc}</p>
+            </div>
+            <a
+              href={room.href}
+              class:list={['inf-btn', idx === 0 ? 'inf-btn--gold' : 'inf-btn--solid', 'inf-sku__cta']}
+            >
+              {room.cta}
+            </a>
+          </article>
+        ))}
       </div>
     </section>
   </div>
@@ -653,11 +600,8 @@ const productSchema = {
 
 <script>
   import {
-    getCheckoutHref,
     INFERENCE_TRACK_GROUPS,
     INFERENCE_UNITS,
-    type Currency,
-    type InferenceSku,
   } from '../../data/inference';
   import { createInference3DStage, type Inference3DStage } from '../../scripts/inference-3d';
 
@@ -691,8 +635,7 @@ const productSchema = {
   const updateNote = (trackId: string) => {
     const info = trackLookup.get(trackId);
     if (!info || !stageNote) return;
-    const scope = info.free > 0 ? `${info.total} units, ${info.free} free` : `${info.total} units`;
-    stageNote.textContent = `${info.label} · ${scope}. Drag to turn, or choose a domain below.`;
+    stageNote.textContent = `${info.label} · ${info.total} units open to read. Drag to turn, or choose a domain below.`;
   };
 
   const activateTrack = (trackId: string, sync3d = true) => {
@@ -744,58 +687,6 @@ const productSchema = {
     });
   }
 
-  const currencyBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-currency-btn]')];
-  const domainSelect = document.getElementById('domain-track-select') as HTMLSelectElement | null;
-  let activeCurrency: Currency = 'INR';
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    if (tz && !/Kolkata|Calcutta|Asia\/Dhaka|Asia\/Colombo/i.test(tz)) activeCurrency = 'USD';
-  } catch {}
-
-  const applyCurrency = (curr: Currency) => {
-    activeCurrency = curr;
-    for (const b of currencyBtns) {
-      const on = b.dataset.currencyBtn === curr;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    }
-    for (const el of document.querySelectorAll<HTMLElement>('.inf-sku__amount')) {
-      el.textContent = curr === 'INR' ? el.dataset.priceInr || '' : el.dataset.priceUsd || '';
-    }
-    for (const el of document.querySelectorAll<HTMLElement>('[data-saving-inr]')) {
-      el.textContent = curr === 'INR' ? el.dataset.savingInr || '' : el.dataset.savingUsd || '';
-    }
-    const selectedDomain = domainSelect?.value || 'consulting';
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-checkout-cta]')) {
-      const sku = link.dataset.checkoutCta as InferenceSku['id'];
-      link.href = getCheckoutHref(sku, curr, sku === 'domain-track' ? selectedDomain : undefined);
-    }
-  };
-
-  for (const b of currencyBtns) {
-    b.addEventListener('click', () => b.dataset.currencyBtn && applyCurrency(b.dataset.currencyBtn as Currency));
-  }
-  domainSelect?.addEventListener('change', () => applyCurrency(activeCurrency));
-  applyCurrency(activeCurrency);
-
-  for (const trigger of document.querySelectorAll<HTMLAnchorElement>('[data-unlock-track]')) {
-    trigger.addEventListener('click', () => {
-      const track = trigger.dataset.unlockTrack;
-      if (domainSelect && track && track !== 'full' && [...domainSelect.options].some((o) => o.value === track)) {
-        domainSelect.value = track;
-        applyCurrency(activeCurrency);
-      }
-    });
-  }
-
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-umami-sku], [data-checkout-cta]')) {
-    link.addEventListener('click', () => {
-      const sku = link.dataset.checkoutCta || link.dataset.umamiSku || 'unknown';
-      const w = window as unknown as { umami?: { track?: (name: string, data: Record<string, string>) => void } };
-      w.umami?.track?.('inference_cta', { sku, currency: activeCurrency });
-    });
-  }
-
   window.addEventListener('pagehide', () => stage3d?.destroy());
 </script>
 
@@ -813,18 +704,18 @@ const productSchema = {
   .plate-edge polyline { fill: none; stroke: var(--ochre); stroke-width: 1.75; stroke-linejoin: miter; }
 
   .inf-hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
-  .inf-hero__byline { margin: 0 0 .85rem; font-size: .875rem; font-weight: 600; color: var(--tldr-dim); }
-  .inf-hero__edition { color: var(--ochre); font-weight: 700; }
+  .inf-hero__byline { margin: 0 0 .85rem; font-size: .78rem; letter-spacing: .04em; color: var(--tldr-dim); }
+  .inf-hero__edition { color: var(--ochre); font-weight: 500; }
   .inf-hero__angle { margin: 0 0 .65rem; font-family: var(--serif); font-style: italic; font-size: 1.0625rem; line-height: 1.4; color: var(--ochre); }
-  .inf-hero h1 { margin: 0; max-width: 36rem; font-family: var(--font); font-size: clamp(2rem, 3.8vw, 3.25rem); font-weight: 800; line-height: 1.06; letter-spacing: -.032em; text-wrap: balance; }
+  .inf-hero h1 { margin: 0; max-width: 36rem; font-family: var(--serif); font-size: clamp(2.15rem, 4vw, 3.35rem); font-weight: 400; font-variation-settings: 'opsz' 72, 'SOFT' 45, 'WONK' 1; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
   .inf-hero__desc { margin: 1rem 0 0; max-width: 36rem; font-size: 1.03125rem; line-height: 1.6; color: var(--tldr-dim); text-wrap: pretty; }
   .inf-hero__actions { margin-top: 1.65rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
   .inf-plate-link { font-size: .9375rem; font-weight: 700; color: var(--tldr-ink); text-decoration: none; border-bottom: 1px solid var(--tldr-hair); padding-bottom: 2px; transition: border-color var(--dur-fast) var(--ease); }
   .inf-plate-link:hover { border-color: var(--ochre); }
 
   .inf-specs { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--tldr-hair); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem 1.25rem; }
-  .inf-specs dt { font-size: .8125rem; font-weight: 600; color: var(--tldr-dim); }
-  .inf-specs dd { margin: .2rem 0 0; font-size: 1.0625rem; font-weight: 800; color: var(--tldr-ink); font-variant-numeric: tabular-nums; }
+  .inf-specs dt { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--tldr-dim); }
+  .inf-specs dd { margin: .25rem 0 0; font-size: 1rem; font-weight: 500; color: var(--tldr-ink); font-variant-numeric: tabular-nums; }
 
   /* ---------- naked 3D monolith directly on .plate (matching Bowl.astro) ---------- */
   .inf-hero__vessel { display: flex; flex-direction: column; min-width: 0; }

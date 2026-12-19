@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import wgslVitePlugin from '@vgpu/wgsl/loader-vite';
 import { rehypeFigure } from './plugins/rehype-figure.mjs';
 import { rehypeInternalLinks } from './plugins/rehype-internal-links.mjs';
 import { rehypeTableSemantics } from './plugins/rehype-table-semantics.mjs';
@@ -62,6 +63,43 @@ function fileLastmod(filePath) {
     return undefined;
   }
 }
+
+const INFERENCE_ACTIVE_WAVE = 1;
+const INFERENCE_WAVE_1 = new Set([
+  'ai-in-one-sitting',
+  'kinds-of-ai',
+  'state-of-play',
+  'india-briefing',
+  'ai-casebook-preview',
+]);
+
+function inferenceIndexMap() {
+  const map = new Map();
+  let files = [];
+  try {
+    files = readdirSync(INFERENCE_DIR).filter((f) => f.endsWith('.md'));
+  } catch {
+    return map;
+  }
+  for (const file of files) {
+    const slug = file.replace(/\.md$/, '');
+    if (INFERENCE_WAVE_1.has(slug)) {
+      map.set(`/inference/read/${slug}/`, true);
+      continue;
+    }
+    try {
+      const raw = readFileSync(join(INFERENCE_DIR, file), 'utf8');
+      const fm = raw.slice(0, raw.indexOf('\n---', 3));
+      const wave = Number(/^indexWave:\s*(\d+)/m.exec(fm)?.[1] ?? 2);
+      map.set(`/inference/read/${slug}/`, wave <= INFERENCE_ACTIVE_WAVE);
+    } catch {
+      map.set(`/inference/read/${slug}/`, false);
+    }
+  }
+  return map;
+}
+
+const INFERENCE_INDEXED = inferenceIndexMap();
 
 function inferenceDates() {
   const map = new Map();
@@ -145,7 +183,16 @@ export default defineConfig({
       // /about/ is a standalone static build in public/about/ (source: janmejai2002/janmejai-about),
       // so Astro does not see it as a page; list it here.
       customPages: ['https://janmejai.in/about/'],
-      filter: (page) => !page.endsWith('/status/') && !page.endsWith('/work/'),
+      filter: (page) => {
+        if (page.endsWith('/status/') || page.endsWith('/work/') || page.endsWith('/inference/campus/')) {
+          return false;
+        }
+        const path = new URL(page).pathname;
+        if (path.startsWith('/inference/read/') && path !== '/inference/read/') {
+          return INFERENCE_INDEXED.get(path) === true;
+        }
+        return true;
+      },
       serialize(item) {
         const path = new URL(item.url).pathname;
         const lastmod = DATES.get(path);
@@ -190,5 +237,8 @@ export default defineConfig({
   markdown: {
     shikiConfig: { theme: 'github-dark-dimmed', wrap: true },
     rehypePlugins: [rehypeFigure, rehypeInternalLinks, rehypeTableSemantics, rehypeEscapeText],
+  },
+  vite: {
+    plugins: [wgslVitePlugin()],
   },
 });

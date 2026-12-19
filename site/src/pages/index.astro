@@ -13,7 +13,9 @@ import { newestFirst } from '../lib/posts';
 import { HUBS, HERO_POOLS, NEWSLETTER } from '../data/featured';
 import { ACTIVE_WORK_IDS } from '../data/projects';
 import { INFERENCE_UNITS } from '../data/inference';
+import { allNews, NEWS_ACCENT } from '../data/news-archive';
 import Console from '../components/Console.astro';
+import V2Opening from '../components/V2Opening.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   newestFirst
@@ -103,6 +105,50 @@ const castMoods = Object.fromEntries(
 const edge = plateEdge('home');
 const edgeClip = `polygon(0 0,100% 0,${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
 const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
+
+// Real article spotlights for the rotating 3D Kintsugi Bowl Hero
+const stripMdText = (raw: string) => {
+  const cleaned = raw
+    .replace(/^[-*]\s+/, '')
+    .replace(/\[([^\]]+)\]\((?:[^()]+|\([^()]*\))*\)/g, '$1')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/\(\s*\)/g, '')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/\*(.*?)\*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (cleaned.length <= 130) return cleaned;
+  return cleaned.slice(0, 129).replace(/\s+\S*$/, '') + '…';
+};
+const extractTldr = (body: string | undefined) => {
+  if (!body) return [];
+  const m = body.match(/##\s+Executive TL;DR\s*\n([\s\S]*?)(?:\n##\s|$)/i);
+  if (!m) return [];
+  return m[1]
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => /^[-*]\s+/.test(l))
+    .slice(0, 2)
+    .map(stripMdText)
+    .filter(Boolean);
+};
+const v2Spotlights = posts.slice(0, 8).map((p) => ({
+  slug: slugOf(p),
+  track: trackOf[p.data.track]?.label ?? 'Applied AI',
+  question: p.data.question ?? p.data.title,
+  title: p.data.title,
+  description: p.data.description,
+  tldr: extractTldr(p.body),
+}));
+const leadSpot = v2Spotlights[0];
+const latestNews = allNews.slice(0, 3);
+const shortNewsDate = (iso: string) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
 ---
 
 <Base
@@ -114,16 +160,138 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   wide
   immersive
 >
+  <script is:inline slot="head">
+    (() => {
+      document.documentElement.classList.add('v2-page');
+      var addV2Home = function () {
+        if (document.body) document.body.classList.add('v2-home');
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', addV2Home);
+      } else {
+        addV2Home();
+      }
+      try {
+        var qs = new URLSearchParams(location.search);
+        var force = qs.get('intro');
+        if (force === '0') return;
+        var show = force === '1';
+        if (!show) {
+          var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (rm) return;
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          var isReload = nav && nav.type === 'reload';
+          var sameOrigin = document.referrer && document.referrer.indexOf(location.origin) === 0;
+          var seen = sessionStorage.getItem('waibi:v2-seen') === '1';
+          if (sameOrigin && !isReload && seen) return;
+          show = true;
+        }
+        if (show) document.documentElement.classList.add('v2-intro');
+      } catch {
+        document.documentElement.classList.add('v2-intro');
+      }
+    })();
+  </script>
+  <V2Opening />
+
+  <header class="v2-header" aria-label="Site header">
+    <div class="v2-header__in">
+      <a class="v2-header__mark" href="/">janmejai.in</a>
+      <div class="v2-header__actions">
+        <button type="button" class="v2-header__replay" data-v2-replay>Replay sketch</button>
+        <a class="v2-cta" href="/about/">
+          <span>See what I build</span>
+          <span aria-hidden="true">↗</span>
+          <svg class="v2-cta__wire" viewBox="0 0 180 42" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="1" y="1" width="178" height="40" rx="2" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="v2-bowl-hero" aria-labelledby="bowl-stage-h" data-v2-spotlights={JSON.stringify(v2Spotlights)}>
+    <div class="bowl-stage__head">
+      <p class="v2-hero-kicker">Applied AI · Audited from primary sources</p>
+      <h2 id="bowl-stage-h">Read the crack, not the press release.</h2>
+      <p class="bowl-stage__sub">Every shard in the bowl is a primary-source AI teardown. Spin the vessel or open any fracture.</p>
+    </div>
+    <div class="v2-bowl-hero__grid">
+      <div class="v2-bowl-hero__vessel">
+        <Bowl posts={posts}>
+          <div class="pv__who" data-pv-who hidden>
+            <div class="seat__who">
+              {WHO.filter((w) => castMoods[w].length).map((w) => <CrewActor who={w} moods={castMoods[w]} />)}
+            </div>
+            <span class="pv__with" data-pv-with></span>
+          </div>
+        </Bowl>
+      </div>
+      <div class="v2-hero-rail">
+        {leadSpot && (
+          <aside class="v2-spotlight" data-v2-spotlight aria-label="Featured teardown" aria-live="polite">
+            <div class="v2-spotlight__progress" aria-hidden="true"><span data-sp-timer></span></div>
+            <div class="v2-spotlight__eyebrow">
+              <span data-sp-track>{leadSpot.track}</span>
+              <span class="v2-spotlight__nav">
+                <button type="button" data-sp-prev aria-label="Previous featured teardown">←</button>
+                <span class="v2-spotlight__idx" data-sp-idx>01 / {String(v2Spotlights.length).padStart(2, '0')}</span>
+                <button type="button" data-sp-next aria-label="Next featured teardown">→</button>
+              </span>
+            </div>
+            <div class="v2-spotlight__svgbox" data-sp-svg aria-hidden="true"></div>
+            <h3 class="v2-spotlight__q" data-sp-q>{leadSpot.question}</h3>
+            <p class="v2-spotlight__desc" data-sp-desc>{leadSpot.description}</p>
+            <ul class="v2-spotlight__tldr" data-sp-tldr>
+              {leadSpot.tldr.slice(0, 1).map((b) => <li>{b}</li>)}
+            </ul>
+            <a class="v2-spotlight__go" data-sp-go href={`/blog/${leadSpot.slug}/`}>Read the teardown →</a>
+          </aside>
+        )}
+        {latestNews.length > 0 && (
+          <aside class="v2-news-rail" aria-label="Latest AI news">
+            <div class="v2-news-rail__head">
+              <span>AI News Pulse</span>
+              <a href="/news/">All briefings →</a>
+            </div>
+            <ul class="v2-news-rail__list">
+              {latestNews.map((n) => (
+                <li>
+                  <a href="/news/" style={`--accent:var(--${NEWS_ACCENT[n.category] ?? 'gold'})`}>
+                    <span class="v2-news-rail__dot" aria-hidden="true"></span>
+                    <span class="v2-news-rail__title">{n.headline}</span>
+                    <span class="v2-news-rail__meta">{n.category} · {shortNewsDate(n.date)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+        <aside class="v2-inference-door" aria-label="INFERENCE AI library">
+          <div class="v2-inference-door__head">
+            <span>INFERENCE · 36 units</span>
+            <a href="/inference/">Open library →</a>
+          </div>
+          <p class="v2-inference-door__copy">
+            Go deeper on how AI works, costs, and breaks — from token math to six domain casebooks.
+          </p>
+        </aside>
+      </div>
+    </div>
+    <div class="v2-explore-wrap">
+      <a class="v2-explore-btn" href="#blog-start">Explore more ↓</a>
+    </div>
+  </section>
+
   {/* The front door is a console, not a masthead: it helps before it asks. */}
-  <section class="plate plate--console" aria-labelledby="thesis" style={`clip-path:${edgeClip}`}>
+  <section class="plate plate--console" id="blog-start" aria-labelledby="thesis" style={`clip-path:${edgeClip}`} data-vgpu-radiance data-vgpu-accent="ochre">
     <div class="wrap plate__in front" data-stage>
       {/* The headline is the first thing the plate breaks and mends. Real company claims follow it. */}
       <div class="claims" data-claims>
         <div class="claim claim--thesis on" data-claim="0" data-seam="44" data-track="site" data-who="site">
-          <h1 id="thesis" class="claim__said"><span class="claim__pc claim__pc--l">AI, from the basics to the hardest problems, <span data-gold>explained and checked.</span></span></h1>
+          <h1 id="thesis" class="claim__said"><span class="claim__pc claim__pc--l">Everyone feels hope, anxiety, and confusion about AI. <span data-gold>Here is what actually holds up.</span></span></h1>
           <p class="front__by">
-            I'm <a href="/about/">Janmejai Singh Minhas</a>. I build and red-team AI systems, and I write
-            down how companies build and pay for them, with the numbers. Ask it here.
+            I'm <a href="/about/">Janmejai Singh Minhas</a>. Click anywhere on the glaze to strike a claim open, or ask below.
           </p>
         </div>
         {claims.map((c, n) => (
@@ -163,6 +331,7 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
           </button>
         ))}
         <button type="button" class="cue-pause" data-pause>Play</button>
+        <button type="button" class="cue-pause cue-replay" data-v2-replay>Replay sketch</button>
         <div class="seat on-plate" data-seat hidden>
           <div class="seat__who">
             <CrewActor who="oops" moods={['idle', 'swing', 'panic', 'sideeye']} />
@@ -226,23 +395,6 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
       <span class="again__at" data-again-at></span>
     </a>
   </div>
-
-  <section class="bowl-stage wrap" aria-labelledby="bowl-stage-h">
-    <div class="bowl-stage__head">
-      <h2 id="bowl-stage-h">The archive bowl</h2>
-      <p class="bowl-stage__sub">Every piece is one article, oldest at the foot and newest at the rim. Turn it by hand, group by domain, or break it apart.</p>
-    </div>
-    <div class="bowl-stage__frame">
-      <Bowl posts={posts}>
-        <div class="pv__who" data-pv-who hidden>
-          <div class="seat__who">
-            {WHO.filter((w) => castMoods[w].length).map((w) => <CrewActor who={w} moods={castMoods[w]} />)}
-          </div>
-          <span class="pv__with" data-pv-with></span>
-        </div>
-      </Bowl>
-    </div>
-  </section>
 
   <section class="reader wrap" aria-labelledby="reader-h" id="writing">
     <div class="reader__top">
@@ -864,6 +1016,10 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
     const controls = bowl.querySelector<HTMLElement>('[data-bowl-controls]');
     if (controls) controls.hidden = false;
     api.setDomain(state.track);
+    api.on('open', (slug) => window.dispatchEvent(new CustomEvent('waibi:bowl-spotlight', { detail: slug })));
+    api.on('another', (slug) => window.dispatchEvent(new CustomEvent('waibi:bowl-spotlight', { detail: slug })));
+    (window as unknown as { __waibiV2Bowl?: Bowl | null }).__waibiV2Bowl = api;
+    window.dispatchEvent(new CustomEvent('waibi:bowl-ready', { detail: api }));
     return api;
   }
 
@@ -1429,13 +1585,22 @@ const edgeLine = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d)
   }
 
   if (!skipArt) {
-    const start = () =>
+    let artBooted = false;
+    const start = () => {
+      if (artBooted) return;
+      artBooted = true;
       initArt().catch((err) => {
         console.warn('homepage art did not start', err);
         releasePre();
       });
-    if ('requestIdleCallback' in window) window.requestIdleCallback(() => void start(), { timeout: 400 });
-    else window.setTimeout(() => void start(), 200);
+    };
+    if (document.documentElement.classList.contains('v2-intro')) {
+      window.addEventListener('waibi:v2-mount-bowl', start, { once: true });
+    } else if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => void start(), { timeout: 400 });
+    } else {
+      window.setTimeout(() => void start(), 200);
+    }
   } else if (!saveData) {
     // Less motion is not less bowl: it is still there to turn and to open.
     load(() => import('../scripts/bowl')).then(({ createBowl }) => setupBowl(createBowl)).catch(() => {});

@@ -342,24 +342,28 @@ void main(){
   float rimDiff = max(dot(N, Lrim), 0.);
   float NoV = clamp(dot(N, V), 0., 1.);
   float fresnel = pow(1. - NoV, 3.2);
-  float specBroad = pow(max(dot(N, normalize(L + V)), 0.), 26.) * (isFoot ? 0. : (uDark > .5 ? .11 : .07));
-  float specSharp = pow(max(dot(N, normalize(L + V)), 0.), 92.) * (isFoot ? 0. : uGloss * 1.4);
-  float rimSpec = pow(max(dot(N, normalize(Lrim + V)), 0.), 38.) * fresnel * (isFoot ? 0. : .24);
+  float NoH = max(dot(N, normalize(L + V)), 0.);
+  float specBroad = pow(NoH, 26.) * (isFoot ? 0. : (uDark > .5 ? .12 : .08));
+  float specSharp = pow(NoH, 92.) * (isFoot ? 0. : uGloss * 1.45);
+  // Tight kiln-fired clearcoat catchlight
+  float specClearcoat = pow(NoH, 210.) * (isFoot ? 0. : uGloss * 2.15);
+  float rimSpec = pow(max(dot(N, normalize(Lrim + V)), 0.), 42.) * fresnel * (isFoot ? 0. : .28);
 
   // Ambient occlusion: deeper into the interior well and under the foot ring.
   float ao = outside
-    ? mix(.78, 1., smoothstep(.05, .32, vW.y))
-    : mix(.54, .96, smoothstep(.02, .78, vW.y));
-  if (isFoot) ao *= mix(.62, .95, smoothstep(-.035, .10, vW.y));
+    ? mix(.76, 1., smoothstep(.05, .32, vW.y))
+    : mix(.42, .96, smoothstep(.02, .78, vW.y));
+  if (isFoot) ao *= mix(.58, .95, smoothstep(-.035, .10, vW.y));
 
   vec3 warmKey = vec3(1.04, .99, .92);
   vec3 coolRim = uDark > .5 ? vec3(.55, .68, .86) : vec3(.84, .90, .98);
   float lit = uAmbient * ao + uKey * diff;
-  if (!outside) lit *= mix(.60, .90, smoothstep(0., .75, vW.y));
-  vec3 col = base * (lit * warmKey + .15 * rimDiff * coolRim);
+  if (!outside) lit *= mix(.56, .92, smoothstep(0., .75, vW.y));
+  vec3 col = base * (lit * warmKey + .16 * rimDiff * coolRim);
   col *= isFoot ? (.88 + grain * .24) : (.97 + grain * .06);
-  vec3 sheen = mix(vec3(1.), coolRim, .45) * fresnel * (isFoot ? .03 : (uDark > .5 ? .22 : .15));
-  col += vec3(1., .98, .94) * (specBroad + specSharp + rimSpec) + sheen;
+  vec3 sheen = mix(vec3(1.), coolRim, .45) * fresnel * (isFoot ? .03 : (uDark > .5 ? .24 : .16));
+  vec3 clayScatter = vec3(.96, .76, .52) * pow(1. - NoV, 2.2) * diff * (isFoot ? .08 : .06);
+  col += vec3(1., .98, .94) * (specBroad + specSharp + specClearcoat + rimSpec) + sheen + clayScatter;
 
   if (piece) {
     col *= 1. + st.g * .09;

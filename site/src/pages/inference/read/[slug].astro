@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { plateEdge, EDGE_DEPTH } from '../../../lib/bowl';
+import { isInferenceIndexed } from '../../../data/inference';
 
 export async function getStaticPaths() {
   const entries = await getCollection('inference');
@@ -12,8 +13,10 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const allFree = (await getCollection('inference')).sort((a, b) => a.data.order - b.data.order);
-const nextFree = allFree.find((e) => e.data.order === entry.data.order + 1) ?? allFree[0];
+const allUnits = (await getCollection('inference')).sort((a, b) => a.data.order - b.data.order);
+const currentIdx = allUnits.findIndex((e) => e.id === entry.id);
+const nextUnit = allUnits[(currentIdx + 1) % allUnits.length] ?? allUnits[0];
+const shouldNoindex = !isInferenceIndexed(entry.id);
 
 const { Content } = await render(entry);
 // Astro 5 glob collection entries carry pre-rendered HTML on entry.rendered.html,
@@ -28,13 +31,13 @@ const escapeHtml = (text: string) =>
     .replace(/"/g, '&quot;');
 
 const contextualCallout = `
-<aside class="inf-midgate" aria-label="Continue this track">
+<aside class="inf-midgate" aria-label="Related INFERENCE tools">
   <span class="inf-midgate__dot" aria-hidden="true"></span>
   <div class="inf-midgate__body">
-    <p class="inf-midgate__title">Preparing for ${escapeHtml(entry.data.track)} interviews or deployment reviews?</p>
-    <p class="inf-midgate__copy">This unit is one of 5 free previews from INFERENCE (36 units total). The full edition adds ${escapeHtml(entry.data.nextLocked.title)} and all six domain casebooks.</p>
+    <p class="inf-midgate__title">Reading ${escapeHtml(entry.data.track)} in INFERENCE</p>
+    <p class="inf-midgate__copy">All 36 units are open to read. Jump to the 116-term glossary for exact definitions or browse the full track syllabus.</p>
     <div class="inf-midgate__links">
-      <a href="/inference/#pricing">Get the 2027 Edition (from ₹499 / $19)</a>
+      <a href="/inference/read/">Browse all 36 units</a>
       <a href="/inference/glossary/">Open 116-term glossary</a>
     </div>
   </div>
@@ -91,15 +94,18 @@ const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${d.toFixed(1)
 
 <Base
   card="inference-read"
-  title={`${entry.data.title} — INFERENCE Free Edition`}
+  title={`${entry.data.title} — INFERENCE`}
+  headline={entry.data.title}
   description={entry.data.deck}
+  imageAlt={`${entry.data.title} — ${entry.data.deck}`}
   section="INFERENCE"
   pageType="Article"
+  noindex={shouldNoindex}
   readingTime={entry.data.readingTime}
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'INFERENCE', path: '/inference/' },
-    { name: 'Free Edition', path: '/inference/read/' },
+    { name: 'Library', path: '/inference/read/' },
     { name: entry.data.title },
   ]}
   immersive={true}
@@ -112,12 +118,12 @@ const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${d.toFixed(1)
       <div class="wrap trackbar__in">
         <div class="trackbar__pos">
           <span class="trackbar__dot" aria-hidden="true"></span>
-          <span>{entry.data.part} · Free Preview ({entry.data.order} of {allFree.length} free units)</span>
+          <span>{entry.data.part} · Unit {currentIdx + 1} of {allUnits.length}</span>
         </div>
-        <nav class="trackbar__nav" aria-label="Free Edition units">
-          <a href="/inference/read/">All 5 free units</a>
+        <nav class="trackbar__nav" aria-label="INFERENCE navigation">
+          <a href="/inference/read/">All {allUnits.length} units</a>
           <a href="/inference/glossary/">Glossary (116)</a>
-          <a class="trackbar__cta" href="/inference/#pricing">Full 36-unit Edition →</a>
+          <a class="trackbar__cta" href="/inference/">Library overview →</a>
         </nav>
       </div>
     </div>
@@ -147,16 +153,16 @@ const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${d.toFixed(1)
         {processedHtml ? <Fragment set:html={processedHtml} /> : <Content />}
       </div>
       {!processedHtml && (
-        <aside class="inf-midgate" aria-label="Continue this track">
+        <aside class="inf-midgate" aria-label="Related INFERENCE tools">
           <span class="inf-midgate__dot" aria-hidden="true"></span>
           <div class="inf-midgate__body">
-            <p class="inf-midgate__title">Preparing for {entry.data.track} interviews or deployment reviews?</p>
+            <p class="inf-midgate__title">Reading {entry.data.track} in INFERENCE</p>
             <p class="inf-midgate__copy">
-              This unit is one of 5 free previews from INFERENCE (36 units total). The full edition
-              adds {entry.data.nextLocked.title} and all six domain casebooks.
+              All 36 units are open to read. Jump to the 116-term glossary for exact definitions or
+              browse the full track syllabus.
             </p>
             <div class="inf-midgate__links">
-              <a href="/inference/#pricing">Get the 2027 Edition (from ₹499 / $19)</a>
+              <a href="/inference/read/">Browse all 36 units</a>
               <a href="/inference/glossary/">Open 116-term glossary</a>
             </div>
           </div>
@@ -164,7 +170,7 @@ const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${d.toFixed(1)
       )}
     </article>
 
-    <!-- Dark Plate "Continue to the Full Edition" Gate -->
+    <!-- Dark Plate "Continue in INFERENCE" Footer -->
     <section class="plate inf-gate" style={`clip-path:${footClip}`} aria-labelledby="gate-heading">
       <svg class="gate-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
         <polyline points={footLine} vector-effect="non-scaling-stroke" />
@@ -172,30 +178,25 @@ const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${d.toFixed(1)
 
       <div class="wrap inf-gate__in">
         <div class="inf-gate__locked">
-          <span class="gate-kicker">Continue to the Full Edition · Next locked unit</span>
-          <h2 id="gate-heading">{entry.data.nextLocked.title}</h2>
-          <p class="gate-meta">{entry.data.nextLocked.track} · {entry.data.nextLocked.words}</p>
-          <ul class="gate-outcomes">
-            {entry.data.nextLocked.outcomes.map((o) => (
-              <li>{o}</li>
-            ))}
-          </ul>
+          <span class="gate-kicker">INFERENCE · Open Applied-AI Library</span>
+          <h2 id="gate-heading">Keep pulling the thread</h2>
+          <p class="gate-meta">{allUnits.length} units across 7 tracks · 116 defined terms · primary-source traced</p>
           <div class="gate-actions">
-            <a class="inf-btn inf-btn--primary" href="/inference/#pricing">
-              Get the Full 36-Unit Edition (₹1,999 / $49)
+            <a class="inf-btn inf-btn--primary" href="/inference/read/">
+              Browse all {allUnits.length} units
             </a>
-            <a class="inf-btn inf-btn--ghost" href="/inference/#tracks">
-              Inspect all 36 units
+            <a class="inf-btn inf-btn--ghost" href="/inference/glossary/">
+              Search 116-term glossary
             </a>
           </div>
         </div>
 
-        <aside class="inf-gate__next" aria-label="Next free unit">
-          <span class="gate-next__label">Next free unit ({nextFree.data.order} of {allFree.length})</span>
-          <a class="gate-next__card" href={`/inference/read/${nextFree.id}/`}>
-            <strong>{nextFree.data.unitNumber}: {nextFree.data.title}</strong>
-            <span>{nextFree.data.deck}</span>
-            <b>Read free unit →</b>
+        <aside class="inf-gate__next" aria-label="Next unit in sequence">
+          <span class="gate-next__label">Next unit ({((currentIdx + 1) % allUnits.length) + 1} of {allUnits.length})</span>
+          <a class="gate-next__card" href={`/inference/read/${nextUnit.id}/`}>
+            <strong>{nextUnit.data.unitNumber}: {nextUnit.data.title}</strong>
+            <span>{nextUnit.data.deck}</span>
+            <b>Read next unit →</b>
           </a>
         </aside>
       </div>

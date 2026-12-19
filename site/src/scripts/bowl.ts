@@ -69,6 +69,10 @@ export interface Bowl {
   rim(deg: number): { x: number; y: number; tilt: number };
   /** A small turn there and back, to show a first-time reader that it moves. */
   nudge(): Promise<void>;
+  /** Direct frame-accurate cinematic state for V2 assembly choreography. */
+  setCinematicState?(opts: { explode?: number; mendWave?: number; angle?: number; tilt?: number; domainMix?: number }): void;
+  /** Gentle auto-rotation & spotlight loop that yields immediately on any user touch/drag/click. */
+  startShowcase?(slugs: string[], onSpotlight: (slug: string | null) => void): () => void;
   on<K extends keyof Events>(ev: K, fn: (...a: Events[K]) => void): void;
 }
 

@@ -18,6 +18,8 @@
  * (read, off, on, gilding), so the page and the crew work the same either way.
  */
 import { createBowl3dGL, type Bowl3dGL } from './bowl-3d-gl';
+import { mountBowlVgpuStudio } from './bowl-vgpu-studio';
+import { mountVgpuGlassDock } from './vgpu-glass-dock';
 import { warpTo } from './bowl-warp';
 import type { Bowl, BowlMode, BowlOptions } from './bowl';
 import { FRAME } from '../lib/bowl-form';
@@ -91,7 +93,35 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
   let scrollTilt = 0; // degrees (scroll-coupled elevation tilt)
   let targetScrollYaw = 0;
   let targetScrollTilt = 0;
+  let studioLightX = 0;
+  let studioLightY = 0;
   const totalAngle = () => angle + scrollYaw;
+
+  const vgpuCanvas = root.querySelector<HTMLCanvasElement>('[data-bowl-vgpu]');
+  if (vgpuCanvas && !reduced) {
+    void mountBowlVgpuStudio(vgpuCanvas, () => ({
+      angle: (totalAngle() * Math.PI) / 180,
+      explode: explodeMix,
+      dark: isDark(),
+      lightX: studioLightX,
+      lightY: studioLightY,
+    }));
+  }
+  body.addEventListener(
+    'pointermove',
+    (e) => {
+      const r = body.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      studioLightX = ((e.clientX - r.left) / r.width) * 2 - 1;
+      studioLightY = ((e.clientY - r.top) / r.height) * 2 - 1;
+    },
+    { passive: true }
+  );
+  const controlsEl = root.querySelector<HTMLElement>('[data-bowl-controls]');
+  if (controlsEl && !reduced) {
+    const disposeDockGpu = mountVgpuGlassDock(controlsEl);
+    window.addEventListener('pagehide', disposeDockGpu, { once: true });
+  }
 
   const hideCanvasForLoss = () => {
     root.classList.remove('live3d');
@@ -756,6 +786,82 @@ export function createBowl3d(o: BowlOptions): Bowl | null {
         };
         tween = requestAnimationFrame(step);
       });
+    },
+    setCinematicState(opts) {
+      if (opts.explode !== undefined) {
+        explodeMix = opts.explode;
+        broken = explodeMix > 0.5;
+        gl3.setExplodeMix(explodeMix);
+      }
+      if (opts.mendWave !== undefined) {
+        mendWave = opts.mendWave;
+        gl3.setMendWave(mendWave);
+      }
+      if (opts.domainMix !== undefined) {
+        domainMix = opts.domainMix;
+        gl3.setDomainMix(domainMix);
+      }
+      if (opts.angle !== undefined) {
+        setAngle(opts.angle);
+      }
+      if (opts.tilt !== undefined) {
+        scrollTilt = opts.tilt;
+        targetScrollTilt = opts.tilt;
+        gl3.setTilt((scrollTilt * Math.PI) / 180);
+      }
+    },
+    startShowcase(slugList, onSpotlight) {
+      let stopped = false;
+      let scRaf = 0;
+      let idx = 0;
+      let lastSwitch = performance.now();
+      let lastT = lastSwitch;
+      const valid = slugList.filter((s) => index.has(s));
+      const pickHighlight = (slug: string | null) => {
+        hovered = slug ? (index.get(slug) ?? -1) : -1;
+        relift();
+        onSpotlight(slug);
+      };
+      if (valid.length) pickHighlight(valid[0]);
+
+      const yieldNow = () => {
+        if (stopped) return;
+        stopped = true;
+        cancelAnimationFrame(scRaf);
+        hovered = -1;
+        relift();
+        onSpotlight(null);
+      };
+      const evOpts = { once: true, passive: true } as const;
+      body.addEventListener('pointerdown', yieldNow, evOpts);
+      body.addEventListener('touchstart', yieldNow, evOpts);
+      body.addEventListener('wheel', yieldNow, evOpts);
+
+      const step = (now: number) => {
+        if (stopped) return;
+        if (dragging || opened) {
+          yieldNow();
+          return;
+        }
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+        setAngle(angle + dt * 9.5);
+        if (valid.length && now - lastSwitch > 4400) {
+          lastSwitch = now;
+          idx = (idx + 1) % valid.length;
+          pickHighlight(valid[idx]);
+        }
+        scRaf = requestAnimationFrame(step);
+      };
+      if (!reduced) scRaf = requestAnimationFrame(step);
+
+      return () => {
+        stopped = true;
+        cancelAnimationFrame(scRaf);
+        body.removeEventListener('pointerdown', yieldNow);
+        body.removeEventListener('touchstart', yieldNow);
+        body.removeEventListener('wheel', yieldNow);
+      };
     },
     on(ev, fn) {
       (handlers[ev] ??= []).push(fn as never);
