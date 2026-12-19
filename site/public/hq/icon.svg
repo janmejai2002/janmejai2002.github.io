@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SoloHQ">
+  <rect width="512" height="512" fill="#E9ECE6"/>
+  <rect x="136" y="96" width="240" height="320" rx="44" fill="#16211B"/>
+  <rect x="164" y="128" width="184" height="144" rx="20" fill="#E9ECE6"/>
+  <rect x="184" y="156" width="144" height="28" rx="8" fill="#CFD5CA"/>
+  <rect x="184" y="156" width="104" height="28" rx="8" fill="#F2541B"/>
+  <g fill="#16211B">
+    <rect x="184" y="208" width="6" height="40"/>
+    <rect x="202" y="222" width="6" height="26"/>
+    <rect x="220" y="222" width="6" height="26"/>
+    <rect x="238" y="208" width="6" height="40"/>
+    <rect x="256" y="222" width="6" height="26"/>
+    <rect x="274" y="222" width="6" height="26"/>
+    <rect x="292" y="208" width="6" height="40"/>
+    <rect x="310" y="222" width="6" height="26"/>
+    <rect x="322" y="208" width="6" height="40"/>
+  </g>
+  <circle cx="256" cy="348" r="38" fill="#F2541B"/>
+</svg>

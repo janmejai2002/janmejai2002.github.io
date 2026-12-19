@@ -1,0 +1,29 @@
+{
+  "updated_at": "2026-12-20T04:00:00+05:30",
+  "mode": "enterprise",
+  "shipped_overnight": 2,
+  "runway_hours": "34h 12m",
+  "runway_hours_value": 34.2,
+  "runway_capacity_hours": 48,
+  "cache_hit_pct": 83.1,
+  "verify_rate_pct": 83.3,
+  "pending_reviews": 1,
+  "battery": "6h 40m",
+  "battery_hours_value": 6.67,
+  "battery_capacity_hours": 24,
+  "shipped": [
+    { "title": "Blog build verified and queued", "when": "02:14" },
+    { "title": "Inbox sorted: 31 mails, 4 need you", "when": "05:40" }
+  ],
+  "desks": [
+    { "name": "agy-a", "tokens_hr_k": 412, "cache_pct": 86.4, "verify_pct": 88.0, "state": "live" },
+    { "name": "claude-a", "tokens_hr_k": 268, "cache_pct": 81.0, "verify_pct": 80.0, "state": "live" },
+    { "name": "codex-a", "tokens_hr_k": 190, "cache_pct": 79.9, "verify_pct": 82.5, "state": "idle" }
+  ],
+  "consumer_plans": [
+    { "name": "ChatGPT", "used_pct": 62, "resets_in": "2h 10m" },
+    { "name": "Claude", "used_pct": 74, "resets_in": "3h 25m" },
+    { "name": "Gemini", "used_pct": 38, "resets_in": "9h 05m" },
+    { "name": "Cursor", "used_pct": 81, "resets_in": "2d 4h" }
+  ]
+}

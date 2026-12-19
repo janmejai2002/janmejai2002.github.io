@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SoloHQ — founder console</title>
+  <meta name="description" content="SoloHQ: a pocket console for what shipped overnight, how much AI you have left, and what needs your thumb.">
+  <meta name="theme-color" content="#E9ECE6">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="/hq/manifest.webmanifest">
+  <link rel="icon" href="/hq/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/hq/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Public+Sans:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="/hq/app.css">
+</head>
+<body data-mode="personal" data-tab="pulse">
+  <div class="app">
+
+    <header class="top">
+      <div class="top__row">
+        <h1 class="brand">SoloHQ</h1>
+        <div class="clock" aria-label="India Standard Time">
+          <time id="clock" class="clock__time" datetime="">--:--:--</time>
+          <span class="clock__zone">IST</span>
+        </div>
+      </div>
+      <div class="seg" role="group" aria-label="Console mode">
+        <button type="button" class="seg__btn" data-set-mode="personal" aria-pressed="true">Personal</button>
+        <button type="button" class="seg__btn" data-set-mode="enterprise" aria-pressed="false">Enterprise</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+
+      <!-- PULSE -->
+      <section class="panel" id="panel-pulse" role="tabpanel" aria-labelledby="tab-pulse" data-panel="pulse">
+
+        <div data-only="personal">
+          <p class="eyebrow">Good to go</p>
+          <h2 class="title">Done while you slept</h2>
+          <div class="card">
+            <p class="bigstat"><span class="num" data-bind="shipped_overnight">2</span><span class="bigstat__unit"> things finished</span></p>
+            <ul class="rows" id="shipped-list"></ul>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">AI Battery</p>
+            <p class="bigstat"><span class="num" data-bind="battery">6h 40m</span><span class="bigstat__unit"> left</span></p>
+            <div class="meter" aria-hidden="true"><div class="meter__fill meter__fill--ok" id="battery-meter" style="width:28%"></div></div>
+            <p class="note">Across all your assistants, at today's pace.</p>
+          </div>
+
+          <h2 class="title title--sm">Plan limits</h2>
+          <ul class="card rows rows--flush" id="plans-pulse"></ul>
+        </div>
+
+        <div data-only="enterprise">
+          <p class="eyebrow">3harness Pulse</p>
+          <h2 class="title">3harness Pulse: <span class="num" data-bind="verify_rate_pct">83.3</span>% verify</h2>
+          <div class="card">
+            <dl class="stats">
+              <div class="stats__row"><dt>Shipped overnight</dt><dd class="num" data-bind="shipped_overnight">2</dd></div>
+              <div class="stats__row"><dt>Cache hit</dt><dd class="num"><span data-bind="cache_hit_pct">83.1</span>%</dd></div>
+              <div class="stats__row"><dt>Token Runway</dt><dd class="num" data-bind="runway_hours">34h 12m</dd></div>
+              <div class="stats__row"><dt>Pending reviews</dt><dd class="num" id="pending-count" data-bind="pending_reviews">1</dd></div>
+            </dl>
+          </div>
+
+          <h2 class="title title--sm">Approve Prod Deploy</h2>
+          <ul class="card rows rows--flush" id="approvals">
+            <li class="row row--switch">
+              <div class="row__text"><strong>Approve Prod Deploy</strong><span>wAIbi-sabi blog · janmejai.in</span></div>
+              <button type="button" class="switch" role="switch" aria-checked="false" aria-label="Approve Prod Deploy for the blog" data-approval="blog"><span class="switch__knob"></span></button>
+            </li>
+            <li class="row row--switch">
+              <div class="row__text"><strong>Approve Prod Deploy</strong><span>SoloHQ console · /hq/</span></div>
+              <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Approve Prod Deploy for SoloHQ" data-approval="hq"><span class="switch__knob"></span></button>
+            </li>
+          </ul>
+
+          <h2 class="title title--sm">Desks</h2>
+          <ul class="card rows rows--flush" id="desks-pulse"></ul>
+        </div>
+      </section>
+
+      <!-- REDLINE -->
+      <section class="panel" id="panel-redline" role="tabpanel" aria-labelledby="tab-redline" data-panel="redline" hidden>
+        <p class="eyebrow">Redline</p>
+        <h2 class="title"><span data-only="personal">Tell it what felt off</span><span data-only="enterprise">Capture feedback for the crew</span></h2>
+        <div class="card">
+          <label class="field__label" for="redline-input">Your note</label>
+          <textarea id="redline-input" class="field" rows="4" placeholder="Say it or type it. One thing per note."></textarea>
+          <div class="btnrow">
+            <button type="button" class="btn btn--voice" id="redline-mic" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z" fill="currentColor"/></svg>
+              <span id="redline-mic-label">Speak</span>
+            </button>
+            <button type="button" class="btn" id="redline-save">Save note</button>
+          </div>
+          <p class="note" id="redline-status" aria-live="polite"></p>
+        </div>
+
+        <div class="listhead">
+          <h2 class="title title--sm">Saved notes <span class="num" id="notes-count">0</span></h2>
+          <button type="button" class="btn btn--ghost" id="notes-clear">Clear</button>
+        </div>
+        <ul class="card rows rows--flush" id="notes-list"></ul>
+        <button type="button" class="btn btn--wide" id="copy-prompt">Copy structured prompt</button>
+      </section>
+
+      <!-- RUNWAY -->
+      <section class="panel" id="panel-runway" role="tabpanel" aria-labelledby="tab-runway" data-panel="runway" hidden>
+        <p class="eyebrow"><span data-only="personal">AI Battery</span><span data-only="enterprise">Token Runway</span></p>
+        <h2 class="title">
+          <span data-only="personal">AI Battery: <span class="num" data-bind="battery">6h 40m</span> left</span>
+          <span data-only="enterprise">Token Runway: <span class="num" data-bind="runway_hours">34h 12m</span></span>
+        </h2>
+        <div class="card">
+          <div class="gauge" role="img" id="gauge" aria-label="Runway gauge">
+            <div class="gauge__fill" id="gauge-fill" style="width:71%"></div>
+            <div class="gauge__ticks"></div>
+          </div>
+          <div class="gauge__scale num" id="gauge-scale" aria-hidden="true"></div>
+          <p class="note" id="gauge-note"></p>
+        </div>
+
+        <h2 class="title title--sm">Ledger</h2>
+        <div class="card ledgerwrap">
+          <table class="ledger" id="ledger">
+            <thead id="ledger-head"></thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- WIDGETS -->
+      <section class="panel" id="panel-widgets" role="tabpanel" aria-labelledby="tab-widgets" data-panel="widgets" hidden>
+        <p class="eyebrow">Widgets</p>
+        <h2 class="title">Put SoloHQ on your home screen</h2>
+
+        <div class="card">
+          <button type="button" class="btn btn--wide btn--install" id="install-btn" disabled>Install SoloHQ</button>
+          <p class="note" id="install-note" aria-live="polite">Checking whether this browser can install the app…</p>
+        </div>
+
+        <h2 class="title title--sm">Live preview</h2>
+        <div class="preview">
+          <div class="oneui" id="oneui" aria-label="One UI widget preview">
+            <div class="oneui__head"><span class="oneui__name">SoloHQ</span><span class="oneui__mode" id="oneui-mode">Personal</span></div>
+            <p class="oneui__big num" id="oneui-big">6h 40m</p>
+            <p class="oneui__label" id="oneui-label">AI Battery left</p>
+            <div class="mini" aria-hidden="true"><div class="mini__fill" id="oneui-fill" style="width:28%"></div></div>
+            <p class="oneui__foot num" id="oneui-foot">2 done overnight</p>
+          </div>
+        </div>
+
+        <h2 class="title title--sm">Widget feed</h2>
+        <div class="card">
+          <code class="urlbox" id="widget-url">https://janmejai.in/hq/widget.json</code>
+          <button type="button" class="btn btn--wide" id="copy-url">Copy widget URL</button>
+        </div>
+
+        <h2 class="title title--sm">Add it on your S24 FE</h2>
+        <ol class="steps">
+          <li class="steps__item">
+            <span class="steps__n num">1</span>
+            <div><strong>Home-screen icon.</strong> Tap Install above (or Chrome menu ⋮ → Add to Home screen). Open SoloHQ once so it works offline.</div>
+          </li>
+          <li class="steps__item">
+            <span class="steps__n num">2</span>
+            <div><strong>KWGT widget.</strong> Long-press home → Widgets → KWGT 2×2. In KWGT add a Text layer with <code>$wg("https://janmejai.in/hq/widget.json", json, "runway_hours")$</code>, then set the refresh to 15 minutes.</div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <div class="dock">
+      <div class="voicebar" id="voicebar">
+        <button type="button" class="holdbtn" id="hold-talk" aria-label="Hold to talk. Release to save a Redline note.">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z" fill="currentColor"/></svg>
+          <span id="hold-label">HOLD TO TALK</span>
+        </button>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" class="tab" role="tab" id="tab-pulse" data-tab="pulse" aria-selected="true" aria-controls="panel-pulse">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Pulse</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-redline" data-tab="redline" aria-selected="false" aria-controls="panel-redline" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4Zm10-13 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Redline</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-runway" data-tab="runway" aria-selected="false" aria-controls="panel-runway" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 17h18M5 17v-3M9 17v-5M13 17v-3M17 17v-5M21 17v-3M4 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Runway</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-widgets" data-tab="widgets" aria-selected="false" aria-controls="panel-widgets" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Widgets</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="/hq/app.js" defer></script>
+</body>
+</html>
