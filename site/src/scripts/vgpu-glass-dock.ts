@@ -108,3 +108,13 @@ export function mountVgpuGlassDock(dockEl: HTMLElement): () => void {
     canvas.remove();
   };
 }
+
+export function mountAllVgpuRails(): () => void {
+  const cleanups: Array<() => void> = [];
+  for (const el of document.querySelectorAll<HTMLElement>('[data-vgpu-rail]')) {
+    cleanups.push(mountVgpuGlassDock(el));
+  }
+  return () => {
+    for (const fn of cleanups) fn();
+  };
+}

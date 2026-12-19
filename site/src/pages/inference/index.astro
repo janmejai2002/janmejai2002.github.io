@@ -314,7 +314,7 @@ const librarySchema = {
         </div>
       </div>
 
-      <div class="doors" role="tablist" aria-label="INFERENCE domain tracks">
+      <div class="doors" role="tablist" aria-label="INFERENCE domain tracks" data-vgpu-rail>
         {INFERENCE_TRACK_GROUPS.map((g, idx) => {
           const trackUnits = unitsByTrack[g.id] ?? [];
           return (

@@ -329,8 +329,17 @@ const year = new Date().getFullYear();
     </script>
     <script>
       import { mountAllVgpuRadiance } from '../scripts/vgpu-radiance';
+      import { mountAllVgpuRails } from '../scripts/vgpu-glass-dock';
       const disposeRadiance = mountAllVgpuRadiance();
-      window.addEventListener('pagehide', disposeRadiance, { once: true });
+      const disposeRails = mountAllVgpuRails();
+      window.addEventListener(
+        'pagehide',
+        () => {
+          disposeRadiance();
+          disposeRails();
+        },
+        { once: true }
+      );
     </script>
   </body>
 </html>
