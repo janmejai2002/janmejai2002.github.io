@@ -534,9 +534,15 @@ html.js.v2-intro .v2-morph-layer {
 .v2-header {
   position: sticky;
   top: 0;
-  z-index: 30;
-  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  z-index: 40;
+  isolation: isolate;
+  background: var(--paper);
   border-bottom: 1px solid var(--border-soft);
+}
+
+body.v2-home #blog-start,
+body.v2-home #writing {
+  scroll-margin-top: 4.25rem;
 }
 
 .v2-header__in {
@@ -968,9 +974,6 @@ html.js.v2-intro .v2-morph-layer {
   display: grid;
   place-items: center;
   overflow: hidden;
-  --paper: var(--paper);
-  --ink: var(--ink);
-  --border: var(--border);
 }
 
 :root[data-theme='dark'] .v2-spotlight__svgbox {
@@ -1258,16 +1261,17 @@ html.js.v2-intro .v2-morph-layer {
    Deconstructed Kintsugi Lightning Stage & Editorial Magazine Wall
    ============================================================ */
 body.v2-home .plate--console {
-  min-height: 78vh;
+  min-height: 0;
   display: flex;
-  align-items: center;
-  padding-block: clamp(56px, 9vw, 112px);
+  align-items: flex-start;
+  padding-block: clamp(36px, 5vw, 72px);
   cursor: crosshair;
 }
 
 body.v2-home .plate--console .front {
   max-width: 68rem;
   width: 100%;
+  padding-block: 0 clamp(28px, 3.5vw, 40px);
 }
 
 body.v2-home .claim__said {
@@ -1389,7 +1393,7 @@ body.v2-home .doors {
   background: color-mix(in srgb, var(--paper-2) 90%, transparent);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   body.v2-home .doors {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1400,7 +1404,7 @@ body.v2-home .doors {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   body.v2-home .doors {
     display: flex;
     flex-wrap: nowrap;
@@ -1728,6 +1732,14 @@ body.v2-home .q:hover .q__go {
   }
   .v2-hud {
     bottom: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .v2-bowl-hero .bowl__ctrl-actions {
+    border-left: 0;
+    padding-left: 0;
+    margin-left: 0;
   }
 }
 

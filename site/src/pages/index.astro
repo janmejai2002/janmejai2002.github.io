@@ -2161,15 +2161,15 @@ const shortNewsDate = (iso: string) =>
   }
 
   /* ---------- the front door: the console fills the first screen ---------- */
-  .plate--console { min-height: min(88svh, 52rem); display: flex; align-items: center; }
-  .plate--console .front { width: 100%; padding-block: clamp(2.5rem, 7vh, 5rem) clamp(4.5rem, 9vh, 6.5rem); }
+  .plate--console { min-height: 0; display: flex; align-items: flex-start; }
+  .plate--console .front { width: 100%; padding-block: 0 clamp(1.75rem, 3.5vw, 2.5rem); }
   .front { display: grid; gap: clamp(1.5rem, 3.5vh, 2.5rem); }
   .front > * { max-width: 62rem; min-width: 0; }
   .front > .claims { max-width: 74rem; }
   .front__use { display: grid; gap: inherit; }
   .front__use > * { min-width: 0; }
   .front .claim__head, .front .claim__mend { width: 100%; max-width: 62rem; }
-  .front .claims { align-items: end; }
+  .front .claims { align-items: start; }
   .front .claim__said { margin: .35rem 0 0; font-size: clamp(2.125rem, 5.2vw, 4.5rem); line-height: 1.04; color: var(--tldr-ink); }
   .front .claim__said [data-gold] { color: var(--ochre); }
   .front .claim__mend { grid-template-columns: minmax(0, 1fr) auto; margin-top: 1rem; }
@@ -2213,8 +2213,8 @@ const shortNewsDate = (iso: string) =>
   @media (max-width: 40rem) {
     .rooms__row { grid-template-columns: minmax(0, 1fr); }
     .room { margin-right: 0; }
-    .plate--console { min-height: auto; }
-    .plate--console .front { padding-block: 1.75rem 5rem; }
+    .plate--console { min-height: 0; }
+    .plate--console .front { padding-block: 0 2rem; }
     .front { gap: 1.25rem; }
     .front .claim__mend { grid-template-columns: minmax(0, 1fr); margin-top: .75rem; }
     .front .cues { gap: 0 1.1rem; }
