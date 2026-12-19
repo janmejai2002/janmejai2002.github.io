@@ -330,13 +330,16 @@ const year = new Date().getFullYear();
     <script>
       import { mountAllVgpuRadiance } from '../scripts/vgpu-radiance';
       import { mountAllVgpuRails } from '../scripts/vgpu-glass-dock';
+      import { mountVgpuLedgerField } from '../scripts/vgpu-ledger-field';
       const disposeRadiance = mountAllVgpuRadiance();
       const disposeRails = mountAllVgpuRails();
+      const disposeLedger = mountVgpuLedgerField();
       window.addEventListener(
         'pagehide',
         () => {
           disposeRadiance();
           disposeRails();
+          disposeLedger();
         },
         { once: true }
       );

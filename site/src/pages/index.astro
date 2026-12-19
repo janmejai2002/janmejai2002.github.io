@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import TrackMark from '../components/TrackMark.astro';
 import Bowl from '../components/Bowl.astro';
@@ -27,6 +28,16 @@ const dateOf = (d: Date) =>
 const trackOf = Object.fromEntries(TRACKS.map((t) => [t.id, t]));
 const counts = Object.fromEntries(
   TRACKS.map((t) => [t.id, posts.filter((p) => p.data.track === t.id).length])
+);
+const ledgerThumbs = Object.fromEntries(
+  await Promise.all(
+    posts.map(async (p) => {
+      const src = p.data.heroImageDark ?? p.data.heroImage;
+      if (!src) return [slugOf(p), ''];
+      const opt = await getImage({ src, width: 640, format: 'webp', quality: 70 });
+      return [slugOf(p), opt.src];
+    })
+  )
 );
 
 /* The tracker's verdict on a piece, shown as its seal in the ledger. */
@@ -432,11 +443,13 @@ const shortNewsDate = (iso: string) =>
       <ol class="qs" data-qs>
         {posts.map((post, n) => {
           const t = trackOf[post.data.track];
+          const slug = slugOf(post);
+          const thumb = ledgerThumbs[slug];
           const hay = `${post.data.question ?? ''} ${post.data.title} ${post.data.description} ${t.label}`.toLowerCase();
           return (
             <li
               class="q"
-              data-q={slugOf(post)}
+              data-q={slug}
               data-track={post.data.track}
               data-hay={hay}
               data-d={post.data.description}
@@ -444,17 +457,28 @@ const shortNewsDate = (iso: string) =>
               data-extra={n >= INITIAL_ROWS ? '' : undefined}
               data-at={post.data.pubDate.valueOf()}
               data-meta={[t.label, post.data.readingTime?.replace(' read', ''), dateOf(post.data.pubDate)].filter(Boolean).join(' · ')}
-              data-who={castOf[slugOf(post)].who}
-              data-mood={castOf[slugOf(post)].mood}
+              data-who={castOf[slug].who}
+              data-mood={castOf[slug].mood}
             >
-              <a href={`/blog/${slugOf(post)}/`}>
-                <span class="q__ask">{post.data.question ?? post.data.title}</span>
-                <span class="q__title">{post.data.title}</span>
-                {sealOf.has(slugOf(post)) && <span class="q__seal">{sealOf.get(slugOf(post))}</span>}
-                <span class="q__meta">
-                  <span class="q__dot" aria-hidden="true"></span>{t.label}
-                  {post.data.readingTime && <span> · {post.data.readingTime.replace(' read', '')}</span>}
-                  <span> · <time datetime={post.data.pubDate.toISOString()}>{dateOf(post.data.pubDate)}</time></span>
+              <a href={`/blog/${slug}/`}>
+                {thumb && (
+                  <span class="q__art">
+                    <img src={thumb} alt={post.data.heroAlt ?? post.data.title} width="640" height="360" loading="lazy" decoding="async" />
+                    <span class="q__seam-glow" aria-hidden="true"></span>
+                  </span>
+                )}
+                <span class="q__body">
+                  <span class="q__meta">
+                    <span class="q__dot" aria-hidden="true"></span>{t.label}
+                    {post.data.readingTime && <span> · {post.data.readingTime.replace(' read', '')}</span>}
+                    <span> · <time datetime={post.data.pubDate.toISOString()}>{dateOf(post.data.pubDate)}</time></span>
+                    {sealOf.has(slug) && <span class="q__seal">{sealOf.get(slug)}</span>}
+                  </span>
+                  <span class="q__ask">{post.data.question ?? post.data.title}</span>
+                  <span class="q__title">{post.data.title}</span>
+                  <span class="q__foot">
+                    <span class="q__go">Read teardown →</span>
+                  </span>
                 </span>
               </a>
             </li>
