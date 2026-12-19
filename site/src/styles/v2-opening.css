@@ -1401,6 +1401,9 @@ body.v2-home .doors {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 4px;
   }
+  body.v2-home .door {
+    width: 100%;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1435,7 +1438,7 @@ body.v2-home .door {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 100%;
+  width: auto;
   min-height: 48px;
   border: 0;
   border-radius: 9px;
