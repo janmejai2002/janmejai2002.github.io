@@ -182,11 +182,11 @@ void main(){
     vAlong = vec2(1., 0.);
     vLocal = vec2(0.);
   } else if (aMode < 1.5) {
-    // Unglazed clay foot ring.
+    // Unglazed clay foot ring: tuck its top edge cleanly below the bowl shell at radius r.
     float th = aPos.x * ${TAU} + uAngle;
     float r = sin(${PHI0}) * .9;
-    float y0 = 1. - cos(${PHI0});
-    p = vec3(r * cos(th), mix(y0 + .01, -.035, aPos.y), r * sin(th));
+    float yTop = 1. - sqrt(1. - r * r) - .002;
+    p = vec3(r * cos(th), mix(yTop, -.035, aPos.y), r * sin(th));
     n = vec3(cos(th), 0., sin(th));
     vUP = aPos;
     vA = vB = vP = vQ = vec3(0.);
