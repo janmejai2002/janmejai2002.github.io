@@ -82,5 +82,6 @@ Disallow: /
 # Everyone else
 User-agent: *
 Allow: /
+Disallow: /hq/
 
 Sitemap: https://janmejai.in/sitemap-index.xml
