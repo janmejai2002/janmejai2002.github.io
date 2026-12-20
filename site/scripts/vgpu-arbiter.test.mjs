@@ -299,3 +299,25 @@ test('.bowl__3d absolute inset rule is intact', () => {
 test('home body class is server-rendered (no flash of unstyled home on cold load)', () => {
   assert.match(src('layouts/Base.astro'), /<body class:list=\{\[isHome && 'v2-home'\]\}>/);
 });
+
+test('vgpu-radiance stacking rule does not override .plate__gl absolute positioning', () => {
+  const globalCss = src('styles/global.css');
+  assert.match(
+    globalCss,
+    /:where\(\[data-vgpu-radiance\]\s*>\s*:not\(\.vgpu-radiance-canvas\):not\(\.plate__gl\)\)/,
+    'radiance child stacking rule keeps low specificity and excludes .plate__gl'
+  );
+  const indexHtml = src('pages/index.astro');
+  assert.match(indexHtml, /\.plate__gl\s*\{\s*position:\s*absolute;\s*inset:\s*0;/);
+});
+
+test('homepage mobile layout clips horizontal overflow and hides .seam rail below 768px', () => {
+  const globalCss = src('styles/global.css');
+  const v2Css = src('styles/v2-opening.css');
+  const threadCss = src('styles/thread.css');
+  assert.match(globalCss, /html\s*\{[^}]*overflow-x:\s*clip;/);
+  assert.match(v2Css, /html\.v2-page\s*\{[^}]*overflow-x:\s*clip;/);
+  assert.match(v2Css, /body\.v2-home\s*\{[^}]*overflow-x:\s*clip;/);
+  assert.match(v2Css, /body\.v2-home \.plate--console\s*\{[^}]*overflow-x:\s*clip;/);
+  assert.match(threadCss, /@media\s*\(max-width:\s*767px\)\s*\{\s*\.seam\s*\{\s*display:\s*none;\s*\}\s*\}/);
+});

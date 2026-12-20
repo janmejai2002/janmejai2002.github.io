@@ -39,12 +39,17 @@
   --v2-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
+html.v2-page {
+  overflow-x: clip;
+}
+
 /* Override homepage typography tokens with Fraunces + DM Sans + IBM Plex Mono */
 body.v2-home {
   --font: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   overflow-x: clip;
+  max-width: 100%;
 }
 
 body.v2-home.v2-story-active .v2-spotlight {
@@ -628,7 +633,7 @@ body.v2-home #writing {
 .v2-bowl-hero {
   position: relative;
   padding: 14px clamp(16px, 3vw, 32px) 28px;
-  max-width: 88rem;
+  max-width: min(88rem, 100%);
   margin: 0 auto;
   overflow-x: clip;
 }
@@ -1264,6 +1269,8 @@ body.v2-home .plate--console {
   min-height: 0;
   display: flex;
   align-items: flex-start;
+  max-width: 100%;
+  overflow-x: clip;
   padding-block: clamp(36px, 5vw, 72px);
   cursor: crosshair;
 }
@@ -1740,6 +1747,31 @@ body.v2-home .q:hover .q__go {
     border-left: 0;
     padding-left: 0;
     margin-left: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .v2-header__in {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .v2-header__mark {
+    font-size: 1.05rem;
+  }
+  .v2-header__actions {
+    gap: 4px;
+    min-width: 0;
+  }
+  .v2-header__replay,
+  .v2-cta {
+    font-size: 10.5px;
+  }
+  .v2-header__replay {
+    padding: 4px;
+  }
+  .v2-cta {
+    padding: 5px 8px;
+    gap: 4px;
   }
 }
 

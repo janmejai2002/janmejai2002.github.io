@@ -213,7 +213,7 @@ svg.toc__seam--gold polyline { stroke: url(#kintsugi-gold-v); stroke-width: 2.35
 }
 /* An article has its own seam beside the contents where there is room for it. */
 @media (min-width: 64.01rem) { body:has(.apage) .seam { display: none; } }
-@media (max-width: 40rem) { .seam { right: 0; width: 9px; } .seam i { width: 4px; } .seam i.lit { width: 8px; } }
+@media (max-width: 767px) { .seam { display: none; } }
 @media print { .seam { display: none; } }
 
 /* ---------- pictures arrive as gold and cool (scripts/live-art.ts) ---------- */

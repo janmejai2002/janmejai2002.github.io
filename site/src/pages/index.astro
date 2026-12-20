@@ -1693,7 +1693,7 @@ const shortNewsDate = (iso: string) =>
   }
   /* Once the shader is running it paints the whole band, headline included. The
      DOM headline keeps its layout and stays in the accessibility tree. */
-  .plate__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .plate__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
   .plate.gl { cursor: crosshair; background: var(--tldr-bg); }
   .plate.gl::before { display: none; }
   .plate.gl .claim__pc, .plate.gl .claim__seam { visibility: hidden; }
@@ -2161,7 +2161,7 @@ const shortNewsDate = (iso: string) =>
   }
 
   /* ---------- the front door: the console fills the first screen ---------- */
-  .plate--console { min-height: 0; display: flex; align-items: flex-start; }
+  .plate--console { min-height: 0; display: flex; align-items: flex-start; max-width: 100%; overflow-x: clip; }
   .plate--console .front { width: 100%; padding-block: 0 clamp(1.75rem, 3.5vw, 2.5rem); }
   .front { display: grid; gap: clamp(1.5rem, 3.5vh, 2.5rem); }
   .front > * { max-width: 62rem; min-width: 0; }
