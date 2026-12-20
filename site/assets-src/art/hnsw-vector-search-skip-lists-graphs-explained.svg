@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>HNSW Layered Skip-List Graph Descent with Filtered Detour</title>
+<desc>Three stacked horizontal graph layers representing HNSW Layers 2, 1, and 0, with a plum greedy search path descending from long express hops to local links and detouring around one hollow filtered-out node on the bottom layer.</desc>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g stroke="{{border}}" stroke-width="1.2" fill="none">
+<polygon points="240,170 1360,170 1440,260 160,260"/>
+<polygon points="240,400 1360,400 1440,510 160,510"/>
+<polygon points="240,650 1360,650 1440,790 160,790"/>
+</g>
+<g stroke="{{ink}}" stroke-width="1.4" fill="none" opacity="0.65">
+<line x1="300" y1="215" x2="780" y2="215"/>
+<line x1="780" y1="215" x2="1280" y2="215"/>
+<circle cx="300" cy="215" r="7" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="780" cy="215" r="7" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="1280" cy="215" r="7" fill="{{paper}}" stroke="{{ink}}"/>
+</g>
+<g stroke="{{ink}}" stroke-width="1.2" fill="none" opacity="0.72">
+<line x1="280" y1="455" x2="520" y2="435"/>
+<line x1="520" y1="435" x2="780" y2="455"/>
+<line x1="780" y1="455" x2="1040" y2="440"/>
+<line x1="1040" y1="440" x2="1280" y2="470"/>
+<line x1="520" y1="435" x2="660" y2="485"/>
+<line x1="660" y1="485" x2="1040" y2="440"/>
+<line x1="780" y1="455" x2="940" y2="490"/>
+<circle cx="280" cy="455" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="520" cy="435" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="660" cy="485" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="780" cy="455" r="6" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="940" cy="490" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="1040" cy="440" r="6" fill="{{paper}}" stroke="{{ink}}"/>
+<circle cx="1280" cy="470" r="5" fill="{{paper}}" stroke="{{ink}}"/>
+</g>
+<g stroke="{{border}}" stroke-width="1" fill="none">
+<line x1="250" y1="715" x2="380" y2="690"/>
+<line x1="380" y1="690" x2="510" y2="735"/>
+<line x1="510" y1="735" x2="640" y2="695"/>
+<line x1="640" y1="695" x2="770" y2="740"/>
+<line x1="770" y1="740" x2="900" y2="700"/>
+<line x1="900" y1="700" x2="1040" y2="720"/>
+<line x1="1040" y1="720" x2="1170" y2="755"/>
+<line x1="1170" y1="755" x2="1320" y2="715"/>
+<line x1="380" y1="690" x2="640" y2="695"/>
+<line x1="640" y1="695" x2="900" y2="700"/>
+<line x1="510" y1="735" x2="770" y2="740"/>
+<line x1="770" y1="740" x2="1040" y2="720"/>
+<line x1="900" y1="700" x2="1155" y2="682"/>
+<line x1="1155" y1="682" x2="1320" y2="715"/>
+<circle cx="250" cy="715" r="4" fill="{{ink}}"/>
+<circle cx="380" cy="690" r="4" fill="{{ink}}"/>
+<circle cx="510" cy="735" r="4" fill="{{ink}}"/>
+<circle cx="640" cy="695" r="4" fill="{{ink}}"/>
+<circle cx="770" cy="740" r="4" fill="{{ink}}"/>
+<circle cx="900" cy="700" r="4" fill="{{ink}}"/>
+<circle cx="1170" cy="755" r="4" fill="{{ink}}"/>
+</g>
+<g stroke="{{plum}}" stroke-width="3.2" fill="none">
+<path d="M 300 215 Q 540 155 780 215"/>
+<line x1="780" y1="215" x2="780" y2="455" stroke-dasharray="7 6"/>
+<path d="M 780 455 L 1040 440"/>
+<line x1="1040" y1="440" x2="1040" y2="720" stroke-dasharray="7 6"/>
+<path d="M 1040 720 Q 1185 788 1320 715"/>
+</g>
+<g stroke="{{ink}}" stroke-width="1.8" fill="none">
+<line x1="1040" y1="720" x2="1155" y2="682" stroke-dasharray="4 5"/>
+<circle cx="1155" cy="682" r="10" fill="{{paper}}" stroke="{{ink}}" stroke-width="2"/>
+<line x1="1148" y1="675" x2="1162" y2="689"/>
+<line x1="1162" y1="675" x2="1148" y2="689"/>
+</g>
+<g fill="{{plum}}">
+<circle cx="300" cy="215" r="8"/>
+<circle cx="780" cy="215" r="8"/>
+<circle cx="780" cy="455" r="7"/>
+<circle cx="1040" cy="440" r="7"/>
+<circle cx="1040" cy="720" r="7"/>
+<circle cx="1320" cy="715" r="10"/>
+</g>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

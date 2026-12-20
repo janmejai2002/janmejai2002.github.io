@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Shared AI Governance Platform Lowering Marginal Per-App Cost</title>
+<desc>Architectural cost diagram showing an ochre foundational governance plinth supporting descending ink columns of marginal per-app review cost, with one detached tilted shadow-AI column slipping below the baseline on the right.</desc>
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g stroke="{{border}}" stroke-width="1" fill="none">
+<line x1="160" y1="180" x2="1440" y2="180"/>
+<line x1="160" y1="320" x2="1440" y2="320" stroke-dasharray="6 10"/>
+<line x1="160" y1="460" x2="1440" y2="460" stroke-dasharray="6 10"/>
+<line x1="160" y1="600" x2="1440" y2="600"/>
+<line x1="160" y1="150" x2="160" y2="750"/>
+</g>
+<rect x="160" y="600" width="1040" height="76" fill="{{ochre}}" fill-opacity="0.22" stroke="{{ochre}}" stroke-width="2.5"/>
+<line x1="160" y1="638" x2="1200" y2="638" stroke="{{ochre}}" stroke-width="1.2"/>
+<g stroke="{{ink}}" stroke-width="2" fill="none">
+<rect x="210" y="210" width="76" height="390"/>
+<rect x="330" y="295" width="76" height="305"/>
+<rect x="450" y="365" width="76" height="235"/>
+<rect x="570" y="422" width="76" height="178"/>
+<rect x="690" y="468" width="76" height="132"/>
+<rect x="810" y="502" width="76" height="98"/>
+<rect x="930" y="528" width="76" height="72"/>
+<rect x="1050" y="546" width="76" height="54"/>
+</g>
+<g stroke="{{border}}" stroke-width="1" fill="none">
+<line x1="248" y1="210" x2="248" y2="600"/>
+<line x1="368" y1="295" x2="368" y2="600"/>
+<line x1="488" y1="365" x2="488" y2="600"/>
+<line x1="608" y1="422" x2="608" y2="600"/>
+<line x1="728" y1="468" x2="728" y2="600"/>
+<line x1="848" y1="502" x2="848" y2="600"/>
+<line x1="968" y1="528" x2="968" y2="600"/>
+<line x1="1088" y1="546" x2="1088" y2="600"/>
+</g>
+<path d="M 248 210 Q 520 430 1088 546" fill="none" stroke="{{ochre}}" stroke-width="3.2"/>
+<g fill="{{ochre}}">
+<circle cx="248" cy="210" r="6"/>
+<circle cx="368" cy="295" r="5"/>
+<circle cx="488" cy="365" r="5"/>
+<circle cx="608" cy="422" r="5"/>
+<circle cx="728" cy="468" r="5"/>
+<circle cx="848" cy="502" r="5"/>
+<circle cx="968" cy="528" r="5"/>
+<circle cx="1088" cy="546" r="6"/>
+</g>
+<g stroke="{{ink}}" stroke-width="2" fill="none">
+<polygon points="1296,574 1368,582 1352,756 1280,748"/>
+<line x1="1250" y1="676" x2="1410" y2="676" stroke-dasharray="7 7"/>
+<circle cx="1324" cy="676" r="6" fill="{{paper}}" stroke="{{ink}}" stroke-width="2"/>
+</g>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
