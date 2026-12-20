@@ -1,0 +1,129 @@
+{
+  "$schema": "https://a2ui.org/specification/v0_9/catalog.schema.json",
+  "version": "v0.9",
+  "catalogId": "https://janmejai.in/hq/catalog.json",
+  "title": "SoloHQ A2UI v0.9 Catalog",
+  "description": "Safe declarative pocket-hardware UI catalog for SoloHQ (warm sage-stone, obsidian ink, signal tangerine).",
+  "components": {
+    "SurfaceCard": {
+      "description": "Tactile paper card container grouping metrics, tables, switches, gauges, or action buttons.",
+      "properties": {
+        "eyebrow": { "type": "string", "description": "Uppercase section micro-label." },
+        "title": { "type": "string", "description": "Card heading." },
+        "subtitle": { "type": "string", "description": "Supporting one-line context." },
+        "badge": { "type": "string", "description": "Compact status pill (e.g. LIVE, HTTP 200, READ-ONLY)." },
+        "tone": { "type": "string", "enum": ["default", "ok", "warn", "accent"] },
+        "children": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Ordered child component IDs inside this surface."
+        },
+        "actions": {
+          "type": "array",
+          "description": "Optional card-level action buttons emitting A2UI v0.9 action events.",
+          "items": {
+            "type": "object",
+            "required": ["label", "name"],
+            "properties": {
+              "label": { "type": "string" },
+              "name": { "type": "string" },
+              "style": { "type": "string", "enum": ["default", "primary", "ghost"] },
+              "context": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "MetricRow": {
+      "description": "Single tabular-numeric KPI or status row with optional meter bar and tap action.",
+      "properties": {
+        "label": { "type": "string" },
+        "value": { "type": ["string", "number"] },
+        "detail": { "type": "string" },
+        "badge": { "type": "string" },
+        "status": { "type": "string", "enum": ["neutral", "ok", "warn", "capped"] },
+        "meterPct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "action": {
+          "type": "object",
+          "properties": {
+            "label": { "type": "string" },
+            "event": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": { "type": "string" },
+                "context": { "type": "object" }
+              }
+            }
+          }
+        }
+      },
+      "required": ["label", "value"]
+    },
+    "LedgerTable": {
+      "description": "Fixed-layout tabular-numeric ledger for multi-desk or funnel telemetry.",
+      "properties": {
+        "caption": { "type": "string" },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "label"],
+            "properties": {
+              "key": { "type": "string" },
+              "label": { "type": "string" },
+              "align": { "type": "string", "enum": ["left", "right"] }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "highlightColumn": { "type": "string" },
+        "emptyText": { "type": "string" }
+      },
+      "required": ["columns", "rows"]
+    },
+    "ApprovalSwitch": {
+      "description": "Bidirectional hardware toggle switch emitting an A2UI v0.9 action event on change.",
+      "properties": {
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "checked": { "type": "boolean" },
+        "checkedPath": { "type": "string", "description": "JSON pointer path updated locally when toggled." },
+        "disabled": { "type": "boolean" },
+        "action": {
+          "type": "object",
+          "properties": {
+            "event": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": { "type": "string" },
+                "context": { "type": "object" }
+              }
+            }
+          }
+        }
+      },
+      "required": ["label"]
+    },
+    "RunwayGauge": {
+      "description": "Hardware tick-scale gauge showing remaining token capacity or efficiency ratio.",
+      "properties": {
+        "label": { "type": "string" },
+        "value": { "type": ["string", "number"] },
+        "unit": { "type": "string" },
+        "pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "scaleLabels": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "note": { "type": "string" },
+        "status": { "type": "string", "enum": ["ok", "warn", "capped"] }
+      },
+      "required": ["label", "value", "pct"]
+    }
+  }
+}

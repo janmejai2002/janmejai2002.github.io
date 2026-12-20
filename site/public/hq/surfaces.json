@@ -1,0 +1,437 @@
+{
+  "version": "v0.9",
+  "catalogId": "https://janmejai.in/hq/catalog.json",
+  "generated_at": "2026-12-20T06:30:00+05:30",
+  "telemetry": {
+    "window": "7d",
+    "jobs": 502,
+    "verify_passed": 226,
+    "verify_total": 271,
+    "verify_pass_pct": 83.4,
+    "cache_ratio_pct": 83.3,
+    "tokens_offloaded_m": 288.3,
+    "active_desks": 4,
+    "total_desks": 6,
+    "desks": [
+      {
+        "name": "agy-a",
+        "avg_label": "344k/job",
+        "avg_k": 344,
+        "status": "active",
+        "status_label": "Active",
+        "reset_note": "Rolling quota"
+      },
+      {
+        "name": "agy-b",
+        "avg_label": "350k-490k/job",
+        "avg_k": 420,
+        "range_k": [350, 490],
+        "status": "active",
+        "status_label": "Active",
+        "reset_note": "Rolling quota"
+      },
+      {
+        "name": "agy-c",
+        "avg_label": "350k-490k/job",
+        "avg_k": 420,
+        "range_k": [350, 490],
+        "status": "active",
+        "status_label": "Active",
+        "reset_note": "Rolling quota"
+      },
+      {
+        "name": "agy-d",
+        "avg_label": "350k-490k/job",
+        "avg_k": 420,
+        "range_k": [350, 490],
+        "status": "active",
+        "status_label": "Active",
+        "reset_note": "Rolling quota"
+      },
+      {
+        "name": "claude-a",
+        "avg_label": "2.79M/job",
+        "avg_k": 2790,
+        "status": "limited",
+        "status_label": "Resets Dec 22",
+        "reset_note": "Resets Dec 22"
+      },
+      {
+        "name": "codex-a",
+        "avg_label": "4.66M/job",
+        "avg_k": 4660,
+        "status": "capped",
+        "status_label": "Cap reached",
+        "reset_note": "Cap reached"
+      }
+    ]
+  },
+  "bharat": {
+    "title": "Brand Bharat 2035",
+    "read_only": true,
+    "registrations": 1062,
+    "unstop_views": 18040,
+    "conversion_pct": 5.89,
+    "brand_emails_sent": 61,
+    "brand_emails_total": 61,
+    "wave1_sent": 40,
+    "wave2_sent": 21,
+    "failed_emails": 0,
+    "r1_cutoff": "2026-12-20T23:59:00+05:30",
+    "r2_cutoff": "2026-12-24T23:59:00+05:30",
+    "checklist": [
+      { "label": "Registrations verified on Unstop", "detail": "1,062 regs from 18,040 views (5.89% conv)", "state": "ok" },
+      { "label": "Brand outreach freeze verified", "detail": "61/61 emails sent (40 Wave 1 + 21 Wave 2, 0 failed)", "state": "ok" },
+      { "label": "Reg & R1 Quiz cutoff window", "detail": "Closes 2026-12-20 23:59 IST", "state": "watch" },
+      { "label": "R2 submission cutoff window", "detail": "Closes 2026-12-24 23:59 IST", "state": "queued" }
+    ],
+    "links": [
+      { "label": "Unstop Competition Hub", "url": "https://unstop.com/", "note": "Read-only funnel source" },
+      { "label": "wAIbi-sabi Journal", "url": "https://janmejai.in/", "note": "Public site root" },
+      { "label": "UndoRun Production", "url": "https://undorun.com/", "note": "Wave 2C HTTP 200" }
+    ]
+  },
+  "undorun": {
+    "live_wave": "Wave 2C (2da07c3)",
+    "url": "https://undorun.com/",
+    "http_status": 200,
+    "queued_wave": "Wave 3A /personal/ zero-scroll WebGPU",
+    "queued_status": "queued"
+  },
+  "schedules": [
+    {
+      "id": "sched-undorun-3a",
+      "title": "UndoRun Wave 3A /personal/ WebGPU",
+      "cadence": "Queued",
+      "kind": "live",
+      "desk": "agy-a",
+      "state": "live",
+      "detail": "Zero-scroll WebGPU build · follows Wave 2C (2da07c3)"
+    },
+    {
+      "id": "sched-waibi-publish",
+      "title": "wAIbi-sabi Daily Notion Publish",
+      "cadence": "Daily IST",
+      "kind": "live",
+      "desk": "agy-b",
+      "state": "live",
+      "detail": "publish-from-notion -> janmejai.in"
+    },
+    {
+      "id": "sched-harness-sweep",
+      "title": "3harness 6-Desk Verify Sweep",
+      "cadence": "7d · 502 jobs",
+      "kind": "live",
+      "desk": "agy-c",
+      "state": "live",
+      "detail": "83.4% verify (226/271) · 83.3% cache"
+    },
+    {
+      "id": "sched-bharat-watch",
+      "title": "Brand Bharat R1 Cutoff Watch",
+      "cadence": "23:59 IST today",
+      "kind": "live",
+      "desk": "read-only",
+      "state": "held",
+      "detail": "Read-only monitor · 1,062 regs · 61/61 sent"
+    }
+  ],
+  "presets": {
+    "pulse": {
+      "label": "3harness 7d Pulse",
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "solohq-pulse",
+            "catalogId": "https://janmejai.in/hq/catalog.json"
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "solohq-pulse",
+            "components": [
+              {
+                "id": "root",
+                "component": "SurfaceCard",
+                "eyebrow": "3HARNESS 7-DAY TELEMETRY",
+                "title": "502 jobs · 288.3M offloaded",
+                "subtitle": "Real verified fleet metrics across 6 desks",
+                "badge": "LIVE",
+                "tone": "ok",
+                "children": ["m-verify", "m-cache", "m-undorun", "sw-wave3a"],
+                "actions": [
+                  { "label": "Refresh Telemetry", "name": "refresh_pulse", "style": "primary", "context": { "window": "7d", "jobs": { "path": "/jobs" } } },
+                  { "label": "Export Brief", "name": "export_brief", "style": "ghost", "context": { "source": "solohq-pulse" } }
+                ]
+              },
+              {
+                "id": "m-verify",
+                "component": "MetricRow",
+                "label": "Verify pass rate",
+                "value": "${/verify_pct}%",
+                "detail": "226 / 271 verified runs",
+                "meterPct": { "path": "/verify_pct" },
+                "status": "ok"
+              },
+              {
+                "id": "m-cache",
+                "component": "MetricRow",
+                "label": "Prompt cache ratio",
+                "value": "${/cache_pct}%",
+                "detail": "288.3M tokens offloaded over 7d",
+                "meterPct": { "path": "/cache_pct" },
+                "status": "ok"
+              },
+              {
+                "id": "m-undorun",
+                "component": "MetricRow",
+                "label": "UndoRun Wave 2C (2da07c3)",
+                "value": "HTTP 200",
+                "detail": "https://undorun.com/ · Wave 3A /personal/ WebGPU queued",
+                "badge": "LIVE",
+                "status": "ok",
+                "action": {
+                  "label": "Inspect Wave 3A",
+                  "event": { "name": "inspect_undorun", "context": { "liveWave": "2da07c3", "nextWave": "Wave 3A /personal/" } }
+                }
+              },
+              {
+                "id": "sw-wave3a",
+                "component": "ApprovalSwitch",
+                "label": "Queue UndoRun Wave 3A /personal/",
+                "description": "Zero-scroll WebGPU release gate",
+                "checked": { "path": "/approvals/wave3a" },
+                "checkedPath": "/approvals/wave3a",
+                "action": {
+                  "event": { "name": "toggle_wave3a_gate", "context": { "target": "undorun.com/personal/" } }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateDataModel": {
+            "surfaceId": "solohq-pulse",
+            "path": "/",
+            "value": {
+              "jobs": 502,
+              "verify_pct": 83.4,
+              "cache_pct": 83.3,
+              "approvals": { "wave3a": true }
+            }
+          }
+        }
+      ]
+    },
+    "runway": {
+      "label": "Runway · 6 Real Desks",
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "solohq-runway",
+            "catalogId": "https://janmejai.in/hq/catalog.json"
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "solohq-runway",
+            "components": [
+              {
+                "id": "root",
+                "component": "SurfaceCard",
+                "eyebrow": "MULTI-DESK QUOTA FLIGHT DECK",
+                "title": "4 active · 1 resets Dec 22 · 1 capped",
+                "subtitle": "Real per-job token averages (7d / 502 jobs)",
+                "badge": "288.3M",
+                "children": ["g-runway", "t-desks"],
+                "actions": [
+                  { "label": "Route 5 Jobs to agy-a", "name": "route_batch", "style": "primary", "context": { "desk": "agy-a", "jobs": 5, "estTokens": "1.72M" } }
+                ]
+              },
+              {
+                "id": "g-runway",
+                "component": "RunwayGauge",
+                "label": "Active Agy Pool Share",
+                "value": "4 / 6",
+                "unit": "desks clear",
+                "pct": { "path": "/pool_pct" },
+                "scaleLabels": ["0", "25%", "50%", "75%", "100%"],
+                "note": "agy-a..d handle 344k-490k/job; codex-a cap reached; claude-a resets Dec 22.",
+                "status": "ok"
+              },
+              {
+                "id": "t-desks",
+                "component": "LedgerTable",
+                "columns": [
+                  { "key": "desk", "label": "Desk", "align": "left" },
+                  { "key": "avg", "label": "Avg/job", "align": "right" },
+                  { "key": "state", "label": "State", "align": "right" }
+                ],
+                "rows": { "path": "/desks" },
+                "highlightColumn": "state"
+              }
+            ]
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateDataModel": {
+            "surfaceId": "solohq-runway",
+            "path": "/",
+            "value": {
+              "pool_pct": 66.7,
+              "desks": [
+                { "desk": "agy-a", "avg": "344k/job", "state": "Active", "status": "ok" },
+                { "desk": "agy-b", "avg": "350k-490k", "state": "Active", "status": "ok" },
+                { "desk": "agy-c", "avg": "350k-490k", "state": "Active", "status": "ok" },
+                { "desk": "agy-d", "avg": "350k-490k", "state": "Active", "status": "ok" },
+                { "desk": "claude-a", "avg": "2.79M/job", "state": "Resets Dec 22", "status": "warn" },
+                { "desk": "codex-a", "avg": "4.66M/job", "state": "Cap reached", "status": "capped" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "bharat": {
+      "label": "Brand Bharat 2035 (RO)",
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "solohq-bharat",
+            "catalogId": "https://janmejai.in/hq/catalog.json"
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "solohq-bharat",
+            "components": [
+              {
+                "id": "root",
+                "component": "SurfaceCard",
+                "eyebrow": "COMPETITION OPERATIONS",
+                "title": "Brand Bharat 2035",
+                "subtitle": "Read-only mirror · R1 cutoff Dec 20 23:59 IST · R2 Dec 24 23:59 IST",
+                "badge": "READ-ONLY",
+                "tone": "accent",
+                "children": ["m-regs", "m-conv", "m-mail"]
+              },
+              {
+                "id": "m-regs",
+                "component": "MetricRow",
+                "label": "Registrations",
+                "value": { "path": "/regs" },
+                "detail": "18,040 Unstop views",
+                "status": "ok"
+              },
+              {
+                "id": "m-conv",
+                "component": "MetricRow",
+                "label": "View-to-reg conversion",
+                "value": "${/conv}%",
+                "detail": "1,062 / 18,040",
+                "meterPct": { "path": "/conv" },
+                "status": "ok"
+              },
+              {
+                "id": "m-mail",
+                "component": "MetricRow",
+                "label": "Brand outreach",
+                "value": "61 / 61",
+                "detail": "40 Wave 1 + 21 Wave 2 · 0 failed",
+                "meterPct": 100,
+                "status": "ok"
+              }
+            ]
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateDataModel": {
+            "surfaceId": "solohq-bharat",
+            "path": "/",
+            "value": {
+              "regs": "1,062",
+              "conv": 5.89
+            }
+          }
+        }
+      ]
+    },
+    "undorun": {
+      "label": "UndoRun Wave 2C -> 3A",
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "solohq-undorun",
+            "catalogId": "https://janmejai.in/hq/catalog.json"
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "solohq-undorun",
+            "components": [
+              {
+                "id": "root",
+                "component": "SurfaceCard",
+                "eyebrow": "DEPLOYMENT STATUS",
+                "title": "UndoRun Production",
+                "subtitle": "https://undorun.com/",
+                "badge": "HTTP 200",
+                "tone": "ok",
+                "children": ["m-w2c", "m-w3a", "sw-hold"],
+                "actions": [
+                  { "label": "Verify HTTP 200", "name": "verify_undorun_http", "style": "primary", "context": { "url": "https://undorun.com/", "commit": "2da07c3" } }
+                ]
+              },
+              {
+                "id": "m-w2c",
+                "component": "MetricRow",
+                "label": "Wave 2C (2da07c3)",
+                "value": "LIVE",
+                "detail": "Serving HTTP 200 on undorun.com",
+                "status": "ok"
+              },
+              {
+                "id": "m-w3a",
+                "component": "MetricRow",
+                "label": "Wave 3A /personal/",
+                "value": "QUEUED",
+                "detail": "Zero-scroll WebGPU canvas",
+                "status": "neutral"
+              },
+              {
+                "id": "sw-hold",
+                "component": "ApprovalSwitch",
+                "label": "Hold Wave 3A dispatch",
+                "description": "Pause WebGPU /personal/ rollout until Redline passes",
+                "checked": { "path": "/hold_3a" },
+                "checkedPath": "/hold_3a",
+                "action": {
+                  "event": { "name": "toggle_hold_wave3a", "context": { "wave": "3A" } }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateDataModel": {
+            "surfaceId": "solohq-undorun",
+            "path": "/",
+            "value": { "hold_3a": false }
+          }
+        }
+      ]
+    }
+  }
+}
