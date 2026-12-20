@@ -9,8 +9,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { createRequire } from 'node:module';
+import esbuild from 'esbuild';
 
 import { createVgpuArbiter, vgpuSupported } from '../src/scripts/vgpu-arbiter.ts';
+import { PHI0, PHI1 } from '../src/lib/bowl-form.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = (p) => readFileSync(join(here, '..', 'src', p), 'utf8');
@@ -320,4 +323,53 @@ test('homepage mobile layout clips horizontal overflow and hides .seam rail belo
   assert.match(v2Css, /body\.v2-home\s*\{[^}]*overflow-x:\s*clip;/);
   assert.match(v2Css, /body\.v2-home \.plate--console\s*\{[^}]*overflow-x:\s*clip;/);
   assert.match(threadCss, /@media\s*\(max-width:\s*767px\)\s*\{\s*\.seam\s*\{\s*display:\s*none;\s*\}\s*\}/);
+});
+
+test('bowlWall tiles [PHI0, PHI1] with zero circumferential gaps and foot ring stays below interior floor', () => {
+  const built = esbuild.buildSync({
+    entryPoints: [join(here, '..', 'src', 'lib', 'bowl-wall.ts')],
+    bundle: true,
+    write: false,
+    platform: 'node',
+    format: 'cjs',
+  });
+  const mod = { exports: {} };
+  const req = createRequire(import.meta.url);
+  new Function('require', 'module', 'exports', built.outputFiles[0].text)(req, mod, mod.exports);
+  const { bowlWall, packWall } = mod.exports;
+
+  for (const n of [20, 100, 244]) {
+    const w = bowlWall(n);
+    assert.equal(w.cells.length, w.capacity);
+    for (const phi of [PHI0 + 0.002, PHI0 + 0.015, PHI0 + 0.05, (PHI0 + PHI1) / 2, PHI1 - 0.015, PHI1 - 0.002]) {
+      let covered = 0;
+      const BINS = 180;
+      for (let b = 0; b < BINS; b++) {
+        const u = (b + 0.5) / BINS;
+        let hit = false;
+        for (const poly of w.cells) {
+          for (const shift of [-1, 0, 1]) {
+            const uu = u + shift;
+            let inside = false;
+            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+              const [xi, yi] = poly[i];
+              const [xj, yj] = poly[j];
+              if (((yi > phi) !== (yj > phi)) && (uu < (xj - xi) * (phi - yi) / (yj - yi) + xi)) {
+                inside = !inside;
+              }
+            }
+            if (inside) { hit = true; break; }
+          }
+          if (hit) break;
+        }
+        if (hit) covered++;
+      }
+      assert.equal(covered, BINS, `n=${n} phi=${phi.toFixed(4)} has ${BINS - covered} uncovered bins`);
+    }
+    const packed = packWall(w);
+    assert.equal(packed.counts.split(',').length, w.capacity);
+  }
+
+  const gl = src('scripts/bowl-3d-gl.ts');
+  assert.match(gl, /float yTop = 1\. - sqrt\(1\. - r \* r\) - \.002;/, 'foot ring top sits cleanly below bowl shell');
 });
