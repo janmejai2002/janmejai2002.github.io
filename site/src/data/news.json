@@ -1,5 +1,45 @@
 [
   {
+    "headline": "BookMyShow Plugs Ticket Booking Into Meta's AI Agent Muse on iOS",
+    "date": "2026-12-20",
+    "category": "Product Management",
+    "summary": "BookMyShow has linked its movie, concert, and live-event ticket flows to Meta's personal AI agent Muse as part of Muse's India rollout on iOS. Phase 1 uses browser-based navigation to pick seats with user approval, while Phase 2 will add a direct backend BookMyShow Connector for authentication and payments in the coming weeks.",
+    "angle": "A product panel will press you on the distribution trade-off of letting Meta's AI agent own discovery and checkout while BookMyShow risks losing direct app habit, cross-sell real estate, and first-party session data. They will also ask why shipping a browser-automation Phase 1 before a backend API Connector is a smart or risky launch sequence.",
+    "source": "https://brandequity.economictimes.indiatimes.com/news/digital/bookmyshow-integrates-with-metas-ai-agent-muse-for-ticket-discovery-and-booking/136848535"
+  },
+  {
+    "headline": "Essar Ports Wins Rs 8,000 Cr Dadri Multi-Modal Logistics Hub Deal",
+    "date": "2026-12-20",
+    "category": "Operations",
+    "summary": "Essar Ports won a Letter of Award from DMIC IITGNL to build and run an Rs 8,000 crore multi-modal logistics hub across 769 acres at Dadri in Greater Noida, its first inland project. The site sits where the Eastern and Western Dedicated Freight Corridors meet and is planned for 1.44 million TEUs of container capacity, 7.8 million tonnes of bulk cargo, 5.5 million sq ft of warehousing, and 0.5 million sq ft of cold storage.",
+    "angle": "Operations panelists will probe why a coastal port operator is committing Rs 8,000 crore to an inland terminal over adding sea-port berths. Expect questions on container dwell time, rail-versus-road modal shift along the Dedicated Freight Corridors, and how customs clearance inside a hinterland hub cuts working-capital tie-up for NCR exporters.",
+    "source": "https://supplychain.economictimes.indiatimes.com/news/logistics-and-transport/essar-ports-wins-8000-crore-dadri-logistics-hub-contract-in-its-first-inland-foray/136876509"
+  },
+  {
+    "headline": "Gartner Finds 35% of Firms Confine AI to Limited Production Areas",
+    "date": "2026-12-20",
+    "category": "Consulting",
+    "summary": "A Gartner survey of 298 senior infrastructure and AI leaders shows 35% of organisations restrict AI to a few production areas, and 31% cite the inability to prove clear ROI as the main barrier to scaling. Gartner projects that 70% of enterprises will use agentic AI in IT infrastructure operations by 2029, up from under 5% in 2025, if they redesign human-centric operating models and decision governance.",
+    "angle": "Consulting interviewers will ask how you diagnose a client whose AI pilots stall in production and why Gartner frames this as an operating-model problem. Be prepared to structure a governance and KPI redesign that tracks decision speed and operational resilience alongside hard P&L payback.",
+    "source": "https://cio.economictimes.indiatimes.com/news/artificial-intelligence/35-of-organisations-limit-ai-to-a-few-production-areas-as-scaling-lags/136867474"
+  },
+  {
+    "headline": "Quick-Commerce Ad Spend Hits Rs 6,000 Cr as South Tier-2 Orders Jump",
+    "date": "2026-12-20",
+    "category": "Marketing",
+    "summary": "Quick-commerce ad spending in India rose from Rs 1,325 crore in 2024 to Rs 4,000 crore in 2025, and the Madison Advertising Report projects it will reach Rs 6,000 crore by the end of 2026. Instamart's annual report shows orders grew 176% year-on-year in Madurai and 160% in Kottayam, while Emkay estimates a tier-2 dark store breaks even at roughly 800 daily orders against 1,300 in metros.",
+    "angle": "An IIM or XLRI marketing panel will ask why lower CPC auction rates in tier-2 cities often fail to lower total customer acquisition cost when brands must still fund awareness and trial. Expect them to press you on how to judge non-metro retail media spend by cost per repeat buyer once initial essential-led orders dip average order values.",
+    "source": "https://www.exchange4media.com/marketing-news/why-q-comm-players-are-placing-bets-on-south-indias-tier-cities-161484.html"
+  },
+  {
+    "headline": "RBI Starts Fit-and-Proper Review of Fairfax's Rs 52,878 Cr IDBI Bid",
+    "date": "2026-12-20",
+    "category": "Finance",
+    "summary": "The RBI is conducting fit-and-proper due diligence on Fairfax Financial Holdings' subsidiary for its Rs 52,878 crore acquisition of a 60.72% stake in IDBI Bank, priced at Rs 81 per share against a Rs 75.99 benchmark fair value. The government is selling 30.48% for about Rs 26,500 crore alongside LIC's 30.24% exit, and Fairfax faces a 5-year promoter lock-in, a 15-year glide path to RBI's 26% cap, and a requirement to merge or exit its 40% stake in CSB Bank.",
+    "angle": "A finance panel will ask how to value a controlling bank stake priced at Rs 81 when the listed stock trades near Rs 74.75 and the buyer must dilute from 60.72% down to 26% over 15 years. Be ready to explain how forced dilution, a possible SEBI open offer, and the CSB Bank overlap affect Fairfax's internal rate of return.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/rbi-conducting-due-diligence-on-idbi-banks-potential-buyer-fairfax/136868074"
+  },
+  {
     "headline": "McKinsey says semantic layers bridge the 44% to 6% AI EBIT gap",
     "date": "2026-12-19",
     "category": "Consulting",
