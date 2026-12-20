@@ -4,16 +4,16 @@ Bing Webmaster served the site **185 impressions and 6 clicks over 94 days** (20
 
 ## The ranked opportunity table
 
-| # | Query cluster | Impressions | Clicks | Avg position | Landing page | Diagnosis |
-|---|---|---|---|---|---|---|
-| 1 | uber text to sql / querygpt | 64 | 4 | 5.45 | `/blog/uber-querygpt-text-to-sql-case-study/` | title does not match the query wording |
-| 2 | ai temperature / randomness | 24 | 0 | 6.88 | `/blog/what-is-temperature-in-ai/` | title does not match the query wording |
-| 3 | mcp stateless sessions | 19 | 0 | 5.84 | `/blog/mcp-stateless-spec-2026-migration-guide/` | title does not match the query wording |
-| 4 | claude cache across tiers | 13 | 0 | 4.85 | `/blog/claude-model-tiers-opus-sonnet-haiku/` | the page answers a different intent |
-| 5 | mckinsey billable hours | 6 | 0 | 6.33 | `/blog/mckinsey-outcome-based-pricing-billable-hour/` | title does not match the query wording |
-| 6 | feynman loop in a prompt | 3 | 0 | 3.00 | `/blog/feynman-technique-prompt-engineering-mental-models/` | the answer is not in the first 60 words |
-| 7 | block / goose champions | 3 | 0 | 5.67 | `/blog/block-ai-champions-program-goose/` | title does not match the query wording |
-| 8 | agent memory filesystem | 2 | 0 | 2.50 | `/blog/agent-memory-filesystem/` | title does not match the query wording |
+| # | Query cluster | Impressions | Clicks | Avg position | Landing page | Diagnosis | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | uber text to sql / querygpt | 64 | 4 | 5.45 | `/blog/uber-querygpt-text-to-sql-case-study/` | title does not match the query wording | Applied in repo (2026-12-01; verified 2026-12-20; Notion sync unverified) |
+| 2 | ai temperature / randomness | 24 | 0 | 6.88 | `/blog/what-is-temperature-in-ai/` | title does not match the query wording | Applied in repo (2026-12-01; verified 2026-12-20; Notion sync unverified) |
+| 3 | mcp stateless sessions | 19 | 0 | 5.84 | `/blog/mcp-stateless-spec-2026-migration-guide/` | title does not match the query wording | Applied in repo (2026-12-01; verified 2026-12-20; Notion sync unverified) |
+| 4 | claude cache across tiers | 13 | 0 | 4.85 | `/blog/claude-model-tiers-opus-sonnet-haiku/` | the page answers a different intent | Applied in repo (2026-12-01; verified 2026-12-20; Notion sync unverified) |
+| 5 | mckinsey billable hours | 6 | 0 | 6.33 | `/blog/mckinsey-outcome-based-pricing-billable-hour/` | title does not match the query wording | Applied in repo (2026-12-01; verified 2026-12-20; Notion sync unverified) |
+| 6 | feynman loop in a prompt | 3 | 0 | 3.00 | `/blog/feynman-technique-prompt-engineering-mental-models/` | the answer is not in the first 60 words | Applied in repo (2026-12-01; verified 2026-12-20; Notion sync unverified) |
+| 7 | block / goose champions | 3 | 0 | 5.67 | `/blog/block-ai-champions-program-goose/` | title does not match the query wording | Applied in repo (2026-12-01; verified 2026-12-20; Notion sync unverified) |
+| 8 | agent memory filesystem | 2 | 0 | 2.50 | `/blog/agent-memory-filesystem/` | title does not match the query wording | Applied in repo (2026-12-01; verified 2026-12-20; Notion sync unverified) |
 
 Positions are impression-weighted from the per-query rows (`AvgImpressionPosition × Impressions ÷ Impressions`) across all dates. The same fixture's page rows agree to within two impressions: uber page 65 imp / 4 clk / 5.34, temperature page 26 / 0 / 6.81, MCP page 18 / 0 / 5.78, Claude tiers page 12 / 0 / 5.17. The fixture has no query→page join, so the mapping above is by slug.
 
@@ -40,6 +40,7 @@ Positions are impression-weighted from the per-query rows (`AvgImpressionPositio
 - Direct answer paragraph to place under the H1 (50 words): `Uber's QueryGPT turns plain-English questions into SQL by narrowing the problem first: an intent agent routes each question to a curated workspace of seven core tables and twenty sample queries, not Uber's whole warehouse. Uber reports query authoring dropping from about ten minutes to three, and publishes no accuracy rate.`
 - Why: this is the only article on the site that has ever earned a click, and it still converts badly where it ranks best. On 2026-11-20 the cluster collected 9 impressions at an average position of 3.6 and produced zero clicks; seven of the ten sampled weeks did the same. The title spends its first 17 characters on `Uber's QueryGPT:` — an internal product name most of the 40 queries never use — then writes `text-to-SQL` hyphenated and mid-sentence. The exact string `Uber text to SQL` — the top query, 8 impressions on its own — appears nowhere in the title. The four clicks that did happen came at positions 5, 2, 9 and 2, and the three of those four queries that name `uber` plus `sql` or `querygpt` outright (`uber text to sql`, `case study uber text to sql`, `uber text to sql eval`) are the ones this rewrite is modelled on.
 - Apply in Notion field: Title, Meta Description, Reader Question.
+- Status: Applied in `site/src/content/blog/uber-querygpt-text-to-sql-case-study.md` (`af2e6dc` / `9cece7b`, 2026-12-01; verified 2026-12-20; title 68/70, meta 149/160, question 94/120). Notion mirror sync unverified (`NOTION_TOKEN` unavailable in worker).
 
 ## Fix 2 — ai temperature / randomness
 
@@ -53,6 +54,7 @@ Positions are impression-weighted from the per-query rows (`AvgImpressionPositio
 - Direct answer paragraph to place under the H1 (52 words): `Temperature is a dial that scales randomness at the token level. Higher values flatten the probability distribution so less likely words can be chosen; lower values sharpen it. At temperature 0 the model is greedy, always taking the likeliest next token, yet identical inputs can still return different outputs across API calls.`
 - Why: 26 impressions, zero clicks, and ten of the 21 queries are definition questions — `meaning of`, `what is`, `jelentese`, `what does temperature actually change` — with the rest asking what a given value produces. The title answers none of them; it makes a claim instead ("And Why Zero Isn't Safe"), and the words `what`, `explained` and `setting` appear nowhere in it, so there is nothing for Bing to bold against `what is temperature 0 ai`. The body contains the answer but buries it behind a metaphor ("Temperature is a dial") and never uses the word `greedy` that one query asks for by name.
 - Apply in Notion field: Title, Meta Description, Reader Question.
+- Status: Applied in `site/src/content/blog/what-is-temperature-in-ai.md` (`af2e6dc` / `9cece7b`, 2026-12-01; verified 2026-12-20; title 69/70, meta 160/160, question 84/120). Notion mirror sync unverified (`NOTION_TOKEN` unavailable in worker).
 
 ## Fix 3 — mcp stateless sessions
 
@@ -66,6 +68,7 @@ Positions are impression-weighted from the per-query rows (`AvgImpressionPositio
 - Direct answer paragraph to place under the H1 (48 words): `The 2026-07-28 MCP spec removes protocol-level sessions and the initialize handshake. There is no Mcp-Session-Id header; every request carries its own protocol version and capabilities in _meta. Stateless describes the protocol core, not your server, so any cross-call state becomes a handle you mint and pass back yourself.`
 - Why: the strongest single data point in the fixture. The page ranks **number one** for `mcp sessions removed` and for `mcp spec no sessions`, and gets zero clicks on both, because the title chooses a magazine register — "Just Deleted Its Own Session Model" — over the four tokens the searcher typed. It contains no `mcp-session-id`, no `stateless`, no `spec`, no date. The meta description is the shortest of the eight at 133 characters and so the least of the snippet budget is used. The body already carries the exact dates, SEP numbers and header names the queries want; none of them reach the SERP.
 - Apply in Notion field: Title, Meta Description, Reader Question.
+- Status: Applied in `site/src/content/blog/mcp-stateless-spec-2026-migration-guide.md` (`af2e6dc` / `9cece7b`, 2026-12-01; verified 2026-12-20; title 67/70, meta 149/160, question 90/120). Notion mirror sync unverified (`NOTION_TOKEN` unavailable in worker).
 
 ## Fix 4 — claude cache across tiers
 
@@ -79,6 +82,7 @@ Positions are impression-weighted from the per-query rows (`AvgImpressionPositio
 - Direct answer paragraph to place under the H1 (52 words): `A prompt cache belongs to one model. The same prefix sent to Haiku and then to Sonnet is two separate entries, so the second tier starts cold and pays the cache write again. Within a model the entry lasts five minutes, refreshed free on each hit, or one hour at extra cost.`
 - Why: three of the eleven queries ask the same narrow question almost word for word — `can sonnet use haiku cache`, `why cant sonnet use the cache that haiku already has`, `if i change model from sonnet to haiku, will my cache prompt still be available?` — and the page opens by telling the reader that question is the wrong one to ask ("often optimizing the wrong variable"). It never answers it: the only cross-tier statement in the body is that the discount percentage is the same across Opus, Sonnet and Haiku. Position 1 for two of those queries with zero clicks is what a snippet that answers a different question looks like. This is the one fix that needs new copy in the body as well as a new title, because the requested answer is genuinely absent.
 - Apply in Notion field: Title, Meta Description, Reader Question.
+- Status: Applied in `site/src/content/blog/claude-model-tiers-opus-sonnet-haiku.md` (`af2e6dc` / `9cece7b`, 2026-12-01; verified 2026-12-20; title 63/70, meta 157/160, question 88/120). Notion mirror sync unverified (`NOTION_TOKEN` unavailable in worker).
 
 ## Fix 5 — mckinsey billable hours
 
@@ -92,6 +96,7 @@ Positions are impression-weighted from the per-query rows (`AvgImpressionPositio
 - Direct answer paragraph to place under the H1 (53 words): `McKinsey has not ended the billable hour, but roughly a quarter of its global fees now come from outcome-based pricing, where the fee is tied to a measured result instead of hours worked. Straight strategy advice is under 20% of the firm's work. The shift predates AI, and AI is speeding it up.`
 - Why: all five queries contain `billable`, four of them as `billable hours` or `billable hour` about a change in progress, and the title answers with a verdict instead: "The Billable Hour Is Breaking at McKinsey. The Fix Is Messier." It spends its second sentence on an opinion rather than the fact the query is asking for. One query is German, one misspells McKinsey, and both still land, which says the page is being found on the entity rather than the phrase. Volume is 6 impressions, so this fix is cheap rather than urgent, but the honest question mark matters: several searchers assume McKinsey has already ended the billable hour, and the page says a quarter of fees moved, not the model.
 - Apply in Notion field: Title, Meta Description, Reader Question.
+- Status: Applied in `site/src/content/blog/mckinsey-outcome-based-pricing-billable-hour.md` (`af2e6dc` / `9cece7b`, 2026-12-01; verified 2026-12-20; title 68/70, meta 158/160, question 100/120). Notion mirror sync unverified (`NOTION_TOKEN` unavailable in worker).
 
 ## Fix 6 — feynman loop in a prompt
 
@@ -105,6 +110,7 @@ Positions are impression-weighted from the per-query rows (`AvgImpressionPositio
 - Direct answer paragraph to place under the H1 (46 words): `Run the Feynman Technique as a prompting loop: ask the model for a plain-language explanation, find the sentence where it goes vague or leans on an undefined term, then prompt again at that exact gap. Two or three passes surface more than one carefully worded prompt.`
 - Why: all three queries sit at positions 2–4 and all three are asking for a procedure ("explanation of feynman loop in a prompt"), and the first sixty words of visible text deliver none of it — they are the article rail ("Break it apart", "On this piece", "Tsugi mends", "Small words. Big cracks.") followed by a paragraph about how the job changed between 2023 and 2026. The four steps appear as TL;DR bullets and again further down the body, but no opening sentence names them. The title also never uses the word `loop`, which is the one word all three queries share.
 - Apply in Notion field: Title, Meta Description, Reader Question.
+- Status: Applied in `site/src/content/blog/feynman-technique-prompt-engineering-mental-models.md` (`af2e6dc` / `9cece7b`, 2026-12-01; verified 2026-12-20; title 68/70, meta 155/160, question 95/120). Notion mirror sync unverified (`NOTION_TOKEN` unavailable in worker).
 
 ## Fix 7 — block / goose champions
 
@@ -118,6 +124,7 @@ Positions are impression-weighted from the per-query rows (`AvgImpressionPositio
 - Direct answer paragraph to place under the H1 (50 words): `In August 2025 Block picked 50 engineers whose repos covered about 60% of its codebase and gave each 30% of their week to make that code legible to AI agents. Three months later AI-authored code was up 69%, self-reported time savings 37%, and automated pull requests 21x across those repos.`
 - Why: two of the three queries name Goose, Block's coding agent, and the title names neither Goose nor `block.xyz`. The title also never reaches the SERP intact: at 67 raw characters with one apostrophe, `fitTitle` in `components/SEO.astro` sees 71 escaped characters, drops trailing words and appends an ellipsis, so Bing indexes `Block's AI Champions Program: How 50 Engineers scaled AI…` — the word `internally` is gone and the claim reads as unfinished. Removing the apostrophe is part of the fix, not cosmetics.
 - Apply in Notion field: Title, Meta Description, Reader Question.
+- Status: Applied in `site/src/content/blog/block-ai-champions-program-goose.md` (`af2e6dc` / `9cece7b`, 2026-12-01; verified 2026-12-20; title 64/70, meta 159/160, question 100/120). Notion mirror sync unverified (`NOTION_TOKEN` unavailable in worker).
 
 ## Fix 8 — agent memory filesystem
 
@@ -131,6 +138,7 @@ Positions are impression-weighted from the per-query rows (`AvgImpressionPositio
 - Direct answer paragraph to place under the H1 (46 words): `LongMemEval-V2, a UCLA benchmark from May 2026, asked memory systems 451 questions about web environments an agent had already worked in. Pure retrieval averaged 48.5%. A coding agent handed the same trajectories as plain files averaged 69.3%; with workflow docs, a manifest and helper scripts, 72.5%.`
 - Why: at position 2–3 the page is a hedge where the query is a test — "is a filesystem all you need?" — and the title answers "Might Just Want to Be", dropping the benchmark name and the two numbers the searcher is asking for. Two impressions is too little to prove a CTR problem, so treat this as the cheapest experiment in the file rather than a diagnosis: if the title change moves nothing in four weeks, the topic is simply too thin in Bing and belongs in the "leave alone" pile.
 - Apply in Notion field: Title, Meta Description, Reader Question.
+- Status: Applied in `site/src/content/blog/agent-memory-filesystem.md` (`af2e6dc` / `9cece7b`, 2026-12-01; verified 2026-12-20; title 60/70, meta 157/160, question 97/120). Notion mirror sync unverified (`NOTION_TOKEN` unavailable in worker).
 
 ## What not to change
 
