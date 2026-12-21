@@ -1,8 +1,21 @@
 {
   "date": "2026-12-21",
-  "generatedAt": "2026-12-21T13:42:32.163Z",
+  "generatedAt": "2026-12-21T14:59:48.338Z",
   "sources": {
     "bing": {
+      "present": true,
+      "properties": [
+        "https://janmejai.in/",
+        "https://janmejai2002.github.io/"
+      ],
+      "window": "2026-08-27 .. 2026-12-19 (115 days)",
+      "impressions": 293,
+      "clicks": 6,
+      "ctr": 2.0478,
+      "distinctQueries": 188,
+      "distinctPages": 41
+    },
+    "gsc": {
       "present": false,
       "properties": [],
       "window": null,
@@ -11,25 +24,13 @@
       "ctr": 0,
       "distinctQueries": 0,
       "distinctPages": 0
-    },
-    "gsc": {
-      "present": true,
-      "properties": [
-        "sc-domain:janmejai.in"
-      ],
-      "window": "2026-09-22 .. 2026-12-21",
-      "impressions": 63,
-      "clicks": 0,
-      "ctr": 0,
-      "distinctQueries": 25,
-      "distinctPages": 0
     }
   },
   "totals": {
-    "impressions": 63,
-    "clicks": 0,
-    "ctr": 0,
-    "distinctQueries": 25,
-    "distinctPages": 0
+    "impressions": 293,
+    "clicks": 6,
+    "ctr": 2.0478,
+    "distinctQueries": 188,
+    "distinctPages": 41
   }
 }
