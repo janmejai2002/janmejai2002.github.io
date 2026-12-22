@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Anthropic Keeps Claude Opus 5.6 Rates Flat as Agent Effort Sets Bills",
+    "date": "2026-12-22",
+    "category": "Product Management",
+    "summary": "Anthropic launched Claude Opus 5.6 at unchanged API rates of $4 per million input tokens and $20 per million output tokens, with cache reads at $0.20 and Managed Agents sessions billed at $0.08 per running hour on top of tokens. Finout's benchmark breakdown shows total cost per task swings from $1.42 at low effort to $11.37 at max effort, while 95% prompt-cache hit rates cut a 5,000-task coding-agent bill from $68,000 to $11,040 a month.",
+    "angle": "A product panel will test how a B2B SaaS PM prices an AI agent feature when identical per-token list prices can yield a 6x to 8x bill swing depending on reasoning effort and cache invalidation. Expect them to ask whether you would monetize via hybrid seat-plus-usage tiers like Anthropic's $20 Enterprise seat or outcome-based pricing per resolved ticket.",
+    "source": "https://www.finout.io/blog/claude-opus-5-6-pricing"
+  },
+  {
+    "headline": "Goldman Sachs Sees Indian IT Shifting Into Global AI Integrators",
+    "date": "2026-12-22",
+    "category": "Consulting",
+    "summary": "A Goldman Sachs Global Institute report says AI threatens routine work at Indian IT services firms, whose software exports grew 8.2% to $221.4 billion in FY26 with the US at 54.1%, yet their client ties position them as global AI workflow and deployment partners. The report calls India an AI \"demand maker\" backed by the Rs 10,372 crore IndiaAI Mission, while warning that dependence on foreign models and compute could cap domestic economic gains.",
+    "angle": "Consulting interviewers will ask how a traditional Indian IT or advisory firm transitions from headcount-linked maintenance contracts to AI workflow redesign without cannibalizing its $221.4 billion export revenue base. Be prepared to structure a partner-level pricing and capability roadmap that addresses client lock-in to US frontier models.",
+    "source": "https://cfo.economictimes.indiatimes.com/news/strategy-operations/ai-disruption-could-turn-indian-it-firms-into-global-ai-deployment-partners/136909577"
+  },
+  {
+    "headline": "India M&A Climbs 27% to $68 Billion as Outbound Buyouts Accelerate",
+    "date": "2026-12-22",
+    "category": "Finance",
+    "summary": "Bloomberg data shows Indian M&A value climbed 27% year-on-year to about $68 billion in 2026, India's second-highest haul behind nearly $100 billion in 2022, even as broader Asia-Pacific dealmaking fell by double digits. Headline transactions include Sun Pharma's $12 billion buyout of US-based Organon, Adani Ports' $2.9 billion deal for Europe's Evos BV, and a $1.8 billion consortium buyout of Royal Challengers Bengaluru, with Citi projecting another 25% jump in M&A and ECM volumes in 2027.",
+    "angle": "A finance panel will probe why Indian corporates are paying for big-ticket US and European acquisitions like Sun Pharma's $12 billion Organon deal despite antitrust and cross-border integration risks. Be ready to compare debt-funded outbound M&A against domestic private-equity succession deals as funds like EQT plan $50 billion in India spending by 2030.",
+    "source": "https://www.business-standard.com/economy/news/india-s-68-billion-m-a-surge-sets-stage-for-stronger-dealmaking-in-2027-126122100075_1.html"
+  },
+  {
+    "headline": "Indian Beauty Brands Put 20-25% of Digital Ad Spend Into Q-Commerce",
+    "date": "2026-12-22",
+    "category": "Marketing",
+    "summary": "Indian beauty and personal care brands are putting 20% to 25% of their digital media budgets into quick-commerce ads, while TAM AdEx data for January to July 2026 shows skincare digital impressions rose 13% with Instagram taking a 69% share. Hindustan Unilever's SASSY framework runs on 30,000 creators and over 60% digital media spend alongside Rs 3,138 crore in April to September ad spend, while L'Oreal India awarded Zenith an Rs 1,100-1,200 crore media mandate.",
+    "angle": "An IIM or XLRI marketing panel will ask how a beauty CMO splits spend between Instagram for upper-funnel discovery and Blinkit or Zepto for point-of-sale conversion when attribution is murky. Expect them to press you on why HUL trimmed six-month ad spend 2.8% to Rs 3,138 crore while shifting over 60% of its mix to digital and creator studios.",
+    "source": "https://www.exchange4media.com/marketing-news/2026inreview-how-indias-beauty-and-personal-care-brands-reshaped-their-advertising-playbook-161513.html"
+  },
+  {
+    "headline": "UPS Orders 20 Boeing Freighters to Pivot Toward Healthcare Air Cargo",
+    "date": "2026-12-22",
+    "category": "Operations",
+    "summary": "UPS ordered 20 long-range Boeing freighters, eight 107-tonne B777Fs for delivery in 2028 to 2029 and twelve 118-tonne B777-8Fs thereafter, to expand capacity for healthcare, high-tech, manufacturing, and automotive shippers. In Q3, UPS's international revenue rose 7.1%, intra-Asia export volume grew 8.4%, and healthcare revenue topped $3 billion for a third straight quarter after $48 million in cold-chain cross-dock investments.",
+    "angle": "Operations panelists will ask why UPS and FedEx are both ordering wide-body Boeing 777 freighters and moving away from low-yield, short-distance e-commerce parcels toward cold-chain healthcare and high-tech cargo. Expect questions on fleet utilization, fixed capital payback over a 19-year air cargo cycle, and how specialized cross-docks raise switching costs.",
+    "source": "https://www.supplychaindive.com/news/ups-targets-healthcare-tech-air-freight-volumes-with-20-new-freighters/886332/"
+  },
+  {
     "headline": "FMCG Brands Cut Biscuit Pack Weights 17% as Input Costs Climb",
     "date": "2026-12-21",
     "category": "Marketing",
