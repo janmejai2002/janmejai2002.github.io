@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>RoPE: How LLMs Track Word Order by Rotating Vectors</title>
+<desc>Three rotary dials of increasing radius show query and key hands rotated by position while maintaining a constant shaded plum relative angle, with an extended notched outer arc on the largest dial for context scaling and a straight unrotated value vector on the right.</desc>
+<defs>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<line x1="120" y1="450" x2="1240" y2="450" stroke="{{border}}" stroke-width="1.2" stroke-dasharray="6 8"/>
+<g fill="none" stroke="{{border}}" stroke-width="1.2">
+<circle cx="290" cy="450" r="110"/>
+<circle cx="290" cy="450" r="76" stroke-dasharray="4 6"/>
+<circle cx="620" cy="450" r="160"/>
+<circle cx="620" cy="450" r="115" stroke-dasharray="4 6"/>
+<circle cx="1020" cy="450" r="215"/>
+<circle cx="1020" cy="450" r="158" stroke-dasharray="4 6"/>
+</g>
+<g fill="none" stroke="{{ink}}" stroke-width="1.8">
+<circle cx="290" cy="450" r="110"/>
+<circle cx="620" cy="450" r="160"/>
+<path d="M 1020 235 A 215 215 0 1 1 834 558"/>
+</g>
+<path d="M 834 558 A 215 215 0 0 1 1004 236" fill="none" stroke="{{plum}}" stroke-width="2.6" stroke-dasharray="10 8"/>
+<line x1="816" y1="546" x2="854" y2="572" stroke="{{plum}}" stroke-width="3.4"/>
+<circle cx="834" cy="558" r="5" fill="{{plum}}"/>
+<path d="M 290 450 L 368 372 A 110 110 0 0 1 400 450 Z" fill="{{plum}}" fill-opacity="0.22" stroke="none"/>
+<line x1="290" y1="450" x2="368" y2="372" stroke="{{ink}}" stroke-width="2.4"/>
+<line x1="290" y1="450" x2="400" y2="450" stroke="{{plum}}" stroke-width="2.8"/>
+<circle cx="290" cy="450" r="6" fill="{{ink}}"/>
+<path d="M 620 450 L 620 290 A 160 160 0 0 1 733 337 Z" fill="{{plum}}" fill-opacity="0.22" stroke="none"/>
+<line x1="620" y1="450" x2="620" y2="290" stroke="{{ink}}" stroke-width="2.4"/>
+<line x1="620" y1="450" x2="733" y2="337" stroke="{{plum}}" stroke-width="2.8"/>
+<circle cx="620" cy="450" r="6" fill="{{ink}}"/>
+<path d="M 1020 450 L 1172 298 A 215 215 0 0 1 1235 450 Z" fill="{{plum}}" fill-opacity="0.22" stroke="none"/>
+<line x1="1020" y1="450" x2="1172" y2="298" stroke="{{ink}}" stroke-width="2.4"/>
+<line x1="1020" y1="450" x2="1235" y2="450" stroke="{{plum}}" stroke-width="2.8"/>
+<circle cx="1020" cy="450" r="7" fill="{{ink}}"/>
+<g stroke="{{ink}}" stroke-width="2" fill="none">
+<line x1="1380" y1="220" x2="1380" y2="680"/>
+<rect x="1364" y="290" width="32" height="320" fill="{{paper}}"/>
+<line x1="1364" y1="370" x2="1396" y2="370" stroke="{{border}}" stroke-width="1.4"/>
+<line x1="1364" y1="450" x2="1396" y2="450" stroke="{{border}}" stroke-width="1.4"/>
+<line x1="1364" y1="530" x2="1396" y2="530" stroke="{{border}}" stroke-width="1.4"/>
+</g>
+<circle cx="1380" cy="220" r="4" fill="{{ink}}"/>
+<circle cx="1380" cy="680" r="4" fill="{{ink}}"/>
+<line x1="180" y1="740" x2="1235" y2="740" stroke="{{border}}" stroke-width="1.2"/>
+<circle cx="290" cy="740" r="4" fill="{{plum}}"/>
+<circle cx="620" cy="740" r="4" fill="{{plum}}"/>
+<circle cx="1020" cy="740" r="4" fill="{{plum}}"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>vLLM Semantic Router Ships 9 Agent Recipes and 18 Models</title>
+<desc>Incoming agent turns on the left pass through a central octagonal decision gate onto five horizontal model-tier rails, with a broken mid-tier path stepping upward in mizu for retry escalation and a flat housekeeping bypass on the lowest rail.</desc>
+<defs>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g stroke="{{border}}" stroke-width="1.4" fill="none">
+<line x1="680" y1="210" x2="1440" y2="210"/>
+<line x1="680" y1="330" x2="1440" y2="330"/>
+<line x1="680" y1="450" x2="1440" y2="450"/>
+<line x1="680" y1="570" x2="1440" y2="570"/>
+<line x1="680" y1="690" x2="1440" y2="690"/>
+<line x1="860" y1="170" x2="860" y2="730" stroke-dasharray="4 8"/>
+<line x1="1060" y1="170" x2="1060" y2="730" stroke-dasharray="4 8"/>
+<line x1="1260" y1="170" x2="1260" y2="730" stroke-dasharray="4 8"/>
+</g>
+<g stroke="{{ink}}" stroke-width="1.8" fill="none">
+<line x1="220" y1="210" x2="220" y2="690"/>
+<line x1="220" y1="450" x2="460" y2="450"/>
+<polygon points="460,410 510,360 590,360 640,410 640,490 590,540 510,540 460,490"/>
+<polygon points="484,420 520,384 580,384 616,420 616,480 580,516 520,516 484,480" stroke="{{border}}" stroke-width="1.2"/>
+<line x1="640" y1="410" x2="680" y2="330"/>
+<line x1="640" y1="450" x2="680" y2="450"/>
+<line x1="640" y1="490" x2="680" y2="570"/>
+<line x1="620" y1="510" x2="680" y2="690"/>
+<line x1="620" y1="390" x2="680" y2="210"/>
+</g>
+<g fill="{{paper}}" stroke="{{ink}}" stroke-width="2">
+<circle cx="220" cy="250" r="10"/>
+<circle cx="220" cy="350" r="10"/>
+<circle cx="220" cy="450" r="12"/>
+<circle cx="220" cy="550" r="10"/>
+<circle cx="220" cy="650" r="10"/>
+</g>
+<circle cx="550" cy="450" r="26" fill="{{mizu}}" fill-opacity="0.16" stroke="{{mizu}}" stroke-width="2.2"/>
+<circle cx="550" cy="450" r="7" fill="{{mizu}}"/>
+<g fill="none" stroke="{{mizu}}" stroke-width="3">
+<line x1="680" y1="450" x2="940" y2="450"/>
+<line x1="964" y1="450" x2="964" y2="330"/>
+<line x1="964" y1="330" x2="1160" y2="330"/>
+<line x1="1184" y1="330" x2="1184" y2="210"/>
+<line x1="1184" y1="210" x2="1410" y2="210"/>
+</g>
+<line x1="932" y1="436" x2="952" y2="464" stroke="{{mizu}}" stroke-width="3.2"/>
+<line x1="1152" y1="316" x2="1172" y2="344" stroke="{{mizu}}" stroke-width="3.2"/>
+<rect x="750" y="438" width="24" height="24" fill="{{mizu}}" fill-opacity="0.2" stroke="{{mizu}}" stroke-width="1.8"/>
+<rect x="830" y="438" width="24" height="24" fill="{{mizu}}" fill-opacity="0.2" stroke="{{mizu}}" stroke-width="1.8"/>
+<rect x="1040" y="318" width="24" height="24" fill="{{mizu}}" fill-opacity="0.2" stroke="{{mizu}}" stroke-width="1.8"/>
+<rect x="1280" y="198" width="28" height="24" fill="{{mizu}}" fill-opacity="0.28" stroke="{{mizu}}" stroke-width="2"/>
+<line x1="680" y1="690" x2="1410" y2="690" stroke="{{ink}}" stroke-width="2.2"/>
+<rect x="946" y="678" width="36" height="24" fill="{{paper}}" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="964" cy="690" r="4" fill="{{mizu}}"/>
+<circle cx="1410" cy="210" r="6" fill="{{mizu}}"/>
+<circle cx="1410" cy="690" r="5" fill="{{ink}}"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
