@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Egress Proxy Token Swap and Confused-Deputy Exfiltration</title>
+<desc>Geometric diagram of an isolated agent sandbox sending three paths to a central egress proxy wall; the top path stops at a blocked gate, the middle path swaps a dashed placeholder for a solid trusted request, and the bottom path exits through a valid red-accented gate toward an off-axis destination.</desc>
+<defs>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g stroke="{{border}}" stroke-width="1" fill="none">
+<line x1="120" y1="120" x2="1480" y2="120"/>
+<line x1="120" y1="780" x2="1480" y2="780"/>
+<line x1="120" y1="120" x2="120" y2="780"/>
+<line x1="1480" y1="120" x2="1480" y2="780"/>
+<line x1="120" y1="300" x2="1480" y2="300" stroke-dasharray="4 10"/>
+<line x1="120" y1="450" x2="1480" y2="450" stroke-dasharray="4 10"/>
+<line x1="120" y1="600" x2="1480" y2="600" stroke-dasharray="4 10"/>
+<line x1="460" y1="120" x2="460" y2="780" stroke-dasharray="4 10"/>
+<line x1="1140" y1="120" x2="1140" y2="780" stroke-dasharray="4 10"/>
+</g>
+<rect x="200" y="210" width="240" height="480" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<rect x="236" y="250" width="168" height="400" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="8 6"/>
+<circle cx="320" cy="300" r="18" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="320" cy="450" r="18" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="320" cy="600" r="18" fill="none" stroke="{{hanko}}" stroke-width="2.5" stroke-dasharray="5 5"/>
+<g stroke="{{ink}}" stroke-width="2" fill="none">
+<line x1="780" y1="140" x2="780" y2="760"/>
+<line x1="820" y1="140" x2="820" y2="760"/>
+<line x1="780" y1="180" x2="820" y2="180"/>
+<line x1="780" y1="220" x2="820" y2="220"/>
+<line x1="780" y1="360" x2="820" y2="360"/>
+<line x1="780" y1="400" x2="820" y2="400"/>
+<line x1="780" y1="500" x2="820" y2="500"/>
+<line x1="780" y1="540" x2="820" y2="540"/>
+<line x1="780" y1="680" x2="820" y2="680"/>
+<line x1="780" y1="720" x2="820" y2="720"/>
+</g>
+<rect x="768" y="274" width="64" height="52" fill="{{paper}}" stroke="{{ink}}" stroke-width="3"/>
+<line x1="782" y1="286" x2="818" y2="314" stroke="{{ink}}" stroke-width="2.5"/>
+<line x1="818" y1="286" x2="782" y2="314" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="768" y="424" width="64" height="52" fill="{{ink}}"/>
+<circle cx="800" cy="450" r="9" fill="{{paper}}"/>
+<rect x="768" y="574" width="64" height="52" fill="{{hanko}}"/>
+<circle cx="800" cy="600" r="9" fill="{{paper}}"/>
+<line x1="338" y1="300" x2="768" y2="300" stroke="{{ink}}" stroke-width="2" stroke-dasharray="10 8"/>
+<line x1="338" y1="450" x2="768" y2="450" stroke="{{ink}}" stroke-width="2" stroke-dasharray="10 8"/>
+<line x1="338" y1="600" x2="768" y2="600" stroke="{{hanko}}" stroke-width="2.5" stroke-dasharray="10 8"/>
+<line x1="832" y1="300" x2="1120" y2="300" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="3 10"/>
+<rect x="1160" y="256" width="180" height="88" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line x1="832" y1="450" x2="1160" y2="450" stroke="{{ink}}" stroke-width="2.5"/>
+<rect x="1160" y="406" width="180" height="88" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+<circle cx="1250" cy="450" r="14" fill="{{ink}}"/>
+<line x1="832" y1="600" x2="1040" y2="600" stroke="{{hanko}}" stroke-width="3"/>
+<line x1="1040" y1="600" x2="1160" y2="600" stroke="{{ink}}" stroke-width="2"/>
+<rect x="1160" y="556" width="180" height="88" fill="none" stroke="{{ink}}" stroke-width="2"/>
+<circle cx="1250" cy="600" r="10" fill="{{ink}}"/>
+<line x1="1040" y1="600" x2="1220" y2="718" stroke="{{hanko}}" stroke-width="3"/>
+<circle cx="1238" cy="728" r="24" fill="none" stroke="{{hanko}}" stroke-width="3"/>
+<circle cx="1238" cy="728" r="7" fill="{{hanko}}"/>
+<g stroke="{{ink}}" stroke-width="1.5">
+<line x1="740" y1="160" x2="740" y2="740" stroke="{{border}}" stroke-dasharray="2 8"/>
+<line x1="860" y1="160" x2="860" y2="740" stroke="{{border}}" stroke-dasharray="2 8"/>
+<line x1="440" y1="210" x2="460" y2="210"/>
+<line x1="440" y1="690" x2="460" y2="690"/>
+<line x1="1040" y1="582" x2="1040" y2="618" stroke="{{hanko}}" stroke-width="2"/>
+</g>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
