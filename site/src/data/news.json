@@ -1,5 +1,45 @@
 [
   {
+    "headline": "CCI probes Meta over WhatsApp ban on rival AI agents",
+    "date": "2026-12-23",
+    "category": "Product Management",
+    "summary": "India's Competition Commission is examining a December 19 complaint by Together We Fight Society alleging Meta abused WhatsApp's reach of over 500 million Indian users by banning rival general-purpose AI agents on December 14, two days before launching its own agent Muse. The filing seeks an interim lift of the ban, mirroring Britain's competition regulator ordering Meta last week to restore rival access during its probe.",
+    "angle": "A PM panel will ask whether a messaging platform with 500 million users should be regulated like an open distribution rail or allowed to restrict third-party AI bots to protect its own product roadmap. Be ready to discuss how an Indian AI startup builds retention and low-cost distribution if WhatsApp cuts off API access overnight.",
+    "source": "https://enterpriseai.economictimes.indiatimes.com/news/industry/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-of-rival-ai-agents/136945290"
+  },
+  {
+    "headline": "CG Foods puts 15% of ad spend into quick commerce",
+    "date": "2026-12-23",
+    "category": "Marketing",
+    "summary": "CG Foods India directs about 15% of its ad budget to quick commerce, reporting 5.1% average ROAS and over 80% customer retention for Wai Wai noodles on these apps. Instamart's 2026 order report also shows carts moving past groceries into high-ticket items like a Rs 1,64,900 iPhone 18 Pro, a Rs 72,536 gold coin, and a 455% jump in matcha orders.",
+    "angle": "An IIM or XLRI panel will ask how a brand separates truly incremental quick-commerce sales from paid visibility spent just to defend existing market share. Be ready to compare how a legacy FMCG firm uses these apps for distribution against how a D2C brand pays for discovery when dark-store stockouts can waste ad money.",
+    "source": "https://www.exchange4media.com/marketing-news/2026inreview-quick-commerce-the-rising-cost-of-being-seen-161558.html"
+  },
+  {
+    "headline": "DHL expands North America robot fleet 43% for peak season",
+    "date": "2026-12-23",
+    "category": "Operations",
+    "summary": "DHL Supply Chain temporarily expanded its North America warehouse robot fleet by 43% for the holiday peak, keeping seasonal hiring steady at just over 7,000 workers compared with over 10,000 during COVID. The company has deployed more than 9,000 robots globally across 1.5 billion picks, mixing owned machines with short-term peak rentals.",
+    "angle": "Panels will ask you to evaluate the rent-versus-buy trade-off for warehouse automation when retail demand spikes sharply for only a few weeks a year. Expect follow-ups on how operations managers shift from tracking worker steps per hour to optimizing human-robot throughput.",
+    "source": "https://www.supplychaindive.com/news/dhl-supply-chain-ramps-up-robot-use-during-peak-season/886470/"
+  },
+  {
+    "headline": "Proposed 17% US tariff splits India's $87.3B export basket",
+    "date": "2026-12-23",
+    "category": "Consulting",
+    "summary": "Under the proposed India-US interim trade deal cutting extra tariffs from 25% to 17%, GTRI estimates 40% of India's $87.31 billion US export basket will stay exempt while 53%, including textiles, garments, leather, and gems, will face 17% stacked on standard MFN duties. Even at 17%, Indian garment exporters ($5.19 billion in 2025) would face steeper US duties than 52 competing economies, including 10% for Mexico, Pakistan, and Sri Lanka and 15% for the EU.",
+    "angle": "Consulting panels will treat this as a live policy-translation case and ask how you would advise an Indian apparel exporter facing a 7-percentage-point tariff gap against Pakistan or Sri Lanka. Walk through concrete levers across product-mix shifts toward exempt categories, nearshore finishing, and margin-sharing with US retail buyers.",
+    "source": "https://supplychain.economictimes.indiatimes.com/news/policy-and-trade/india-export-sectors-split-as-us-tariff-plan-shifts-to-17-per-cent/136951272"
+  },
+  {
+    "headline": "SEBI scraps extra FPI disclosures and halves SME IPO lot",
+    "date": "2026-12-23",
+    "category": "Finance",
+    "summary": "SEBI's board abolished India's extra disclosure framework for foreign portfolio investors and cut the minimum SME IPO application size from Rs 2 lakh to Rs 1 lakh. It also allowed voluntary mainboard migration for SME firms valued between Rs 1,000 crore and Rs 4,000 crore, mandated migration above Rs 4,000 crore, and tightened managing director tenure limits at exchanges, clearing corporations, and depositories.",
+    "angle": "Interviewers will test whether halving the SME IPO ticket size expands retail liquidity or pulls smaller investors into riskier, lightly tracked stocks. You should also weigh how dropping India-specific FPI disclosure rules affects foreign capital inflows against surveillance risks.",
+    "source": "https://bfsi.economictimes.indiatimes.com/articles/sebi-board-clears-easier-fpi-disclosure-rules-cuts-sme-ipo-application-size-to-rs-1-lakh/136952176"
+  },
+  {
     "headline": "Anthropic Keeps Claude Opus 5.6 Rates Flat as Agent Effort Sets Bills",
     "date": "2026-12-22",
     "category": "Product Management",
