@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>10,000 Fake skills.sh Agent Skills Shipped a Stealer</title>
+<desc>Inflated leaderboard bars on the left feed into a half-erased skill document in the center, routing a bold mizu infostealer rail past three partial scanner columns into a faceted Ethereum C2 diamond on the right.</desc>
+<defs>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g stroke="{{border}}" stroke-width="1.2" fill="none">
+<line x1="140" y1="220" x2="1460" y2="220" stroke-dasharray="4 8"/>
+<line x1="140" y1="700" x2="1460" y2="700"/>
+<rect x="160" y="610" width="120" height="36"/>
+<rect x="160" y="554" width="160" height="36"/>
+<rect x="160" y="498" width="205" height="36"/>
+<rect x="160" y="442" width="250" height="36"/>
+</g>
+<rect x="160" y="386" width="295" height="36" fill="{{mizu}}" fill-opacity="0.18" stroke="{{mizu}}" stroke-width="2"/>
+<rect x="160" y="330" width="340" height="36" fill="{{mizu}}" fill-opacity="0.3" stroke="{{mizu}}" stroke-width="2.2"/>
+<line x1="500" y1="348" x2="600" y2="348" stroke="{{ink}}" stroke-width="1.8"/>
+<line x1="455" y1="404" x2="600" y2="404" stroke="{{mizu}}" stroke-width="2"/>
+<g fill="none" stroke="{{ink}}" stroke-width="2">
+<path d="M 600 480 L 600 280 L 790 280 L 790 480"/>
+<line x1="636" y1="330" x2="754" y2="330" stroke="{{border}}" stroke-width="1.6"/>
+<line x1="636" y1="366" x2="730" y2="366" stroke="{{border}}" stroke-width="1.6"/>
+<line x1="636" y1="402" x2="754" y2="402" stroke="{{mizu}}" stroke-width="2.2"/>
+</g>
+<path d="M 600 480 L 600 610 L 790 610 L 790 480" fill="none" stroke="{{border}}" stroke-width="1.6" stroke-dasharray="8 8"/>
+<line x1="790" y1="348" x2="1280" y2="348" stroke="{{ink}}" stroke-width="1.6" stroke-dasharray="6 6"/>
+<circle cx="1280" cy="348" r="5" fill="{{ink}}"/>
+<line x1="790" y1="520" x2="1250" y2="520" stroke="{{mizu}}" stroke-width="3.4"/>
+<g stroke="{{ink}}" stroke-width="2" fill="none">
+<line x1="920" y1="260" x2="920" y2="660" stroke="{{border}}" stroke-width="2.2"/>
+<line x1="1010" y1="260" x2="1010" y2="660" stroke="{{border}}" stroke-width="2.2"/>
+<line x1="1100" y1="260" x2="1100" y2="496"/>
+<line x1="1100" y1="544" x2="1100" y2="660"/>
+</g>
+<line x1="1084" y1="504" x2="1116" y2="536" stroke="{{mizu}}" stroke-width="3.2"/>
+<circle cx="1100" cy="520" r="6" fill="{{mizu}}"/>
+<circle cx="920" cy="520" r="4" fill="{{border}}"/>
+<circle cx="1010" cy="520" r="4" fill="{{border}}"/>
+<g fill="none" stroke="{{mizu}}" stroke-width="2.4">
+<polygon points="1340,400 1420,520 1340,640 1260,520" fill="{{mizu}}" fill-opacity="0.16"/>
+<line x1="1260" y1="520" x2="1420" y2="520"/>
+<line x1="1340" y1="400" x2="1340" y2="640" stroke-width="1.6"/>
+</g>
+<polygon points="1340,446 1384,520 1340,594 1296,520" fill="none" stroke="{{ink}}" stroke-width="1.6"/>
+<circle cx="1340" cy="520" r="5" fill="{{ink}}"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>

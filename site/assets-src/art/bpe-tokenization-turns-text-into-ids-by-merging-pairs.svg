@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>BPE Tokenization Turns Text Into IDs by Merging Pairs</title>
+<desc>Four horizontal compression tiers merge 16 raw unit cells down into wide plum subword tokens, with an unmerged four-byte fallback cluster at the lower right representing emojis or rare scripts without unknown tokens.</desc>
+<defs>
+<filter id="grain" x="0%" y="0%" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g stroke="{{border}}" stroke-width="1.4" fill="none">
+<rect x="160" y="160" width="70" height="64"/>
+<rect x="240" y="160" width="70" height="64"/>
+<rect x="320" y="160" width="70" height="64"/>
+<rect x="400" y="160" width="70" height="64"/>
+<rect x="480" y="160" width="70" height="64"/>
+<rect x="560" y="160" width="70" height="64"/>
+<rect x="640" y="160" width="70" height="64"/>
+<rect x="720" y="160" width="70" height="64"/>
+<rect x="800" y="160" width="70" height="64"/>
+<rect x="880" y="160" width="70" height="64"/>
+<rect x="960" y="160" width="70" height="64"/>
+<rect x="1040" y="160" width="70" height="64"/>
+<rect x="1120" y="160" width="70" height="64"/>
+<rect x="1200" y="160" width="70" height="64"/>
+<rect x="1280" y="160" width="70" height="64"/>
+<rect x="1360" y="160" width="70" height="64"/>
+</g>
+<g stroke="{{border}}" stroke-width="1.2" fill="none">
+<path d="M 195 224 L 195 268 L 275 268 L 275 224"/>
+<line x1="235" y1="268" x2="235" y2="316"/>
+<path d="M 355 224 L 355 268 L 435 268 L 435 224"/>
+<line x1="395" y1="268" x2="395" y2="316"/>
+<path d="M 515 224 L 515 268 L 595 268 L 595 224"/>
+<line x1="555" y1="268" x2="555" y2="316"/>
+<path d="M 675 224 L 675 268 L 755 268 L 755 224"/>
+<line x1="715" y1="268" x2="715" y2="316"/>
+<path d="M 835 224 L 835 268 L 915 268 L 915 224"/>
+<line x1="875" y1="268" x2="875" y2="316"/>
+<path d="M 995 224 L 995 268 L 1075 268 L 1075 224"/>
+<line x1="1035" y1="268" x2="1035" y2="316"/>
+</g>
+<g stroke="{{ink}}" stroke-width="1.8" fill="none">
+<rect x="160" y="316" width="150" height="72"/>
+<rect x="320" y="316" width="150" height="72"/>
+<rect x="480" y="316" width="150" height="72"/>
+<rect x="640" y="316" width="150" height="72"/>
+<rect x="800" y="316" width="150" height="72"/>
+<rect x="960" y="316" width="150" height="72"/>
+</g>
+<g stroke="{{border}}" stroke-width="1.4" fill="none" stroke-dasharray="6 4">
+<rect x="1120" y="316" width="70" height="72"/>
+<rect x="1200" y="316" width="70" height="72"/>
+<rect x="1280" y="316" width="70" height="72"/>
+<rect x="1360" y="316" width="70" height="72"/>
+</g>
+<g stroke="{{ink}}" stroke-width="1.4" fill="none">
+<path d="M 235 388 L 235 436 L 395 436 L 395 388"/>
+<line x1="315" y1="436" x2="315" y2="484"/>
+<path d="M 555 388 L 555 436 L 715 436 L 715 388"/>
+<line x1="635" y1="436" x2="635" y2="484"/>
+<path d="M 875 388 L 875 436 L 1035 436 L 1035 388"/>
+<line x1="955" y1="436" x2="955" y2="484"/>
+</g>
+<g fill="{{plum}}" fill-opacity="0.16" stroke="{{plum}}" stroke-width="2.2">
+<rect x="160" y="484" width="310" height="80"/>
+<rect x="480" y="484" width="310" height="80"/>
+<rect x="800" y="484" width="310" height="80"/>
+</g>
+<g stroke="{{ink}}" stroke-width="1.6" fill="none">
+<path d="M 315 564 L 315 612 L 635 612 L 635 564"/>
+<line x1="475" y1="612" x2="475" y2="660"/>
+<line x1="955" y1="564" x2="955" y2="660"/>
+</g>
+<rect x="160" y="660" width="630" height="88" fill="{{plum}}" fill-opacity="0.28" stroke="{{plum}}" stroke-width="2.6"/>
+<rect x="800" y="660" width="310" height="88" fill="{{ink}}" fill-opacity="0.1" stroke="{{ink}}" stroke-width="2.2"/>
+<g stroke="{{plum}}" stroke-width="2.2" fill="{{paper}}">
+<rect x="1120" y="672" width="66" height="66"/>
+<rect x="1202" y="672" width="66" height="66"/>
+<rect x="1284" y="672" width="66" height="66"/>
+<rect x="1366" y="672" width="66" height="66"/>
+</g>
+<g fill="{{plum}}">
+<circle cx="1153" cy="705" r="5"/>
+<circle cx="1235" cy="705" r="5"/>
+<circle cx="1317" cy="705" r="5"/>
+<circle cx="1399" cy="705" r="5"/>
+</g>
+<line x1="1155" y1="224" x2="1155" y2="672" stroke="{{border}}" stroke-width="1.2" stroke-dasharray="4 8"/>
+<line x1="1235" y1="224" x2="1235" y2="672" stroke="{{border}}" stroke-width="1.2" stroke-dasharray="4 8"/>
+<line x1="1315" y1="224" x2="1315" y2="672" stroke="{{border}}" stroke-width="1.2" stroke-dasharray="4 8"/>
+<line x1="1395" y1="224" x2="1395" y2="672" stroke="{{border}}" stroke-width="1.2" stroke-dasharray="4 8"/>
+<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
