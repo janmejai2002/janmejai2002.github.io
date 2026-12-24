@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punchcard: your 2026 with AI, on one card</title>
+<meta name="description" content="See the hours you spent prompting Claude Code, Codex and Antigravity this year. Free, nothing to install, and your chats stay on your laptop.">
+<meta name="theme-color" content="#ffc42e">
+<link rel="canonical" href="https://janmejai.in/punchcard/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janmejai.in/punchcard/">
+<meta property="og:title" content="What did your 2026 with AI look like?">
+<meta property="og:description" content="Every hour you spent prompting, punched into one card. Free, nothing to install, and your chats stay on your laptop.">
+<meta property="og:image" content="https://janmejai.in/punchcard/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blue punch card titled Night shift, with yellow holes for every hour spent prompting">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<!-- Counts visits, without cookies. auto-track is off so a card's link is never sent: see count() in index.js. make.html, which reads files, has no counter. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="df2f7d8f-549a-412b-a2d5-be4d82ab4426" data-domains="janmejai.in" data-auto-track="false"></script>
+</head>
+<body>
+<main>
+  <div class="two">
+    <canvas id="card" width="1080" height="1350" role="img" aria-label="Example punch card"></canvas>
+    <div class="words">
+      <h1 id="title">Your year of prompting, on one card</h1>
+      <p id="lead">Every hole is an hour you spent asking an AI for something. Hours go across, weeks go down. This one is a made-up example.</p>
+      <div class="row" id="mine" hidden>
+        <button type="button" class="b main" id="share" hidden>Share picture</button>
+        <button type="button" class="b main" id="save">Save picture</button>
+        <button type="button" class="b" id="copypic" hidden>Copy picture</button>
+      </div>
+      <div class="row"><a class="b main" id="make" href="make.html">Make mine</a>
+        <button type="button" class="b main" id="tolaptop" hidden>Send this to my laptop</button></div>
+      <p class="small" id="phone" hidden>Your history is on the laptop you code on, so that’s where the card gets made. It takes about a minute.</p>
+      <p class="small" id="said" role="status"></p>
+      <p class="small">Works with Claude Code, Codex and Antigravity. Free, nothing to install. Your chats are counted on your own laptop and never uploaded.</p>
+    </div>
+  </div>
+  <footer>Made by <a href="https://janmejai.in">Janmejai</a>. Not connected to Anthropic, OpenAI or Google. This page counts visits. The page that reads your files doesn’t.</footer>
+</main>
+<noscript><p>The card is drawn in your browser, so this page needs JavaScript switched on.</p></noscript>
+<script type="module" src="index.js"></script>
+</body>
+</html>
