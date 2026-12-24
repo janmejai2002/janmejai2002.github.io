@@ -19,6 +19,7 @@ import { normalizeProse, liftArtworkSvg } from '../scripts/lib/prose.mjs';
 import { gateSheetDraft } from '../scripts/lib/gate.mjs';
 import { verifyRepair, rejectedAttempts, detectAndRepairRowShift, detectStarvedTracks, preFlightSheetSchema } from '../scripts/lib/repair.mjs';
 import { parseHeader } from '../scripts/lib/header.mjs';
+import { unsafeHtml } from '../scripts/lib/html-safety.mjs';
 import {
   cadenceStatus,
   hoursSince,
@@ -586,3 +587,56 @@ test('Sheet malformed-row fixture: column-shift recovery, Draft status guard, an
   assert.deepEqual(codes(gated.findings), [], explain(gated.findings));
 });
 
+
+test('a draft cannot carry code, forms, frames, hidden text or unsafe links onto the site', () => {
+  const unsafe = [
+    '<script>x=1</script>',
+    '<img src="x.png" alt="chart" onerror="x=1">',
+    '<div><img/src=x onerror=x=1></div>',
+    '<svg onload="x=1"><title>t</title></svg>',
+    '<svg><a xlink:href="javascript:x"><text>t</text></a></svg>',
+    '<svg><foreignObject><p>t</p></foreignObject></svg>',
+    '<svg><animate attributeName="href" to="javascript:x"/></svg>',
+    '<iframe src="https://example.com"></iframe>',
+    '<form action="https://example.com"><input name="card"></form>',
+    '<style>body{display:none}</style>',
+    '<p style="display:none">hidden</p>',
+    '<p hidden>hidden</p>',
+    '<div class="checkout">fake</div>',
+    '<base href="https://example.com/">',
+    '<meta http-equiv="refresh" content="0;url=https://example.com">',
+    '[a](javascript:x)',
+    '[a](JaVa&#115;cript:x)',
+    '<a href="java&#10;script:x">a</a>',
+    '[a][r]\n\n[r]: javascript:x',
+    '<javascript:x>',
+    '[a](data:text/html,x)',
+    '![pixel](https://example.com/p.png)',
+    // Looks like code to a simple pattern, but the backticks are escaped.
+    '\\`<script>x=1</script>\\`',
+    '<!-- note --><script>x=1</script>',
+  ];
+  for (const s of unsafe) assert.ok(unsafeHtml(`Text.\n\n${s}\n`).length, `not caught: ${s}`);
+
+  const safe = [
+    'Plain **bold**, `<script>` in code, a < b and 5 > 3.',
+    '```html\n<script>x=1</script>\n```',
+    '[site](/blog/x/), [web](https://example.com/a?b=c:d), [mail](mailto:a@example.com), [part](#one)',
+    '| a | b |\n|---|---|\n| 1 | 2 |',
+    '- [x] done\n- [ ] not done',
+    'A note.[^1]\n\n[^1]: The note.',
+    '<div class="tldr">\n\n## Executive TL;DR\n\n- One\n\n</div>',
+    '<figure class="diagram"><svg viewBox="0 0 9 9" role="img" aria-labelledby="t"><title id="t">T</title><text x="1" y="1" font-size="2" fill="var(--ink)">a</text></svg><figcaption>c</figcaption></figure>',
+  ];
+  for (const s of safe) assert.deepEqual(unsafeHtml(s), [], s);
+});
+
+test('the publish gate blocks unsafe HTML and names the section', () => {
+  const draft = ORIGINAL.replace(/^## Sources/m, '<script>x=1</script>\n\n## Sources');
+  assert.notEqual(draft, ORIGINAL);
+  const f = gateSheetDraft(draft, DEFAULTS).findings.find((x) => x.code === 'G-HTML');
+  assert.equal(f?.class, 'block');
+  assert.match(f.message, /<script>/);
+  assert.notEqual(f.instances[0].section, '(opening)');
+  assert.ok(!codes(gateSheetDraft(ORIGINAL, DEFAULTS).findings).includes('G-HTML'));
+});

@@ -14,6 +14,7 @@
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { unsafeHtml } from './lib/html-safety.mjs';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const failures = [];
@@ -40,6 +41,15 @@ function check(path, html) {
 
   // Redirect stubs are not pages; none of the content assertions apply.
   if (/http-equiv="refresh"/i.test(html.slice(0, 500))) return;
+
+  // 0. The gate checks a draft before it is written; this checks the file that
+  // was built, so nothing added after the gate can bring in scripts or forms.
+  if (slug) {
+    let source = null;
+    try { source = readFileSync(join(dist, '..', 'src', 'content', 'blog', `${slug}.md`), 'utf8'); } catch {} // a redirect or index, not an article
+    const unsafe = source ? unsafeHtml(source.replace(/^---\r?\n[\s\S]*?\n---\r?\n/, '')) : [];
+    if (unsafe.length) fail(`HTML that articles may not contain: ${[...new Set(unsafe.map((u) => u.what))].join(', ')}`, 'G-HTML');
+  }
 
   const body = html.slice(html.indexOf('<div class="body">'));
 

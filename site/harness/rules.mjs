@@ -91,7 +91,7 @@ export function findingsJson(findings, maxInstances = 40) {
 }
 
 /** The section heading in force at character `index` of `text`. */
-function sectionAt(text, index) {
+export function sectionAt(text, index) {
   let heading = '(opening)';
   for (const m of text.slice(0, index).matchAll(/^##\s+(.+?)\s*$/gm)) heading = m[1];
   return heading;

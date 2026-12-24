@@ -7,9 +7,10 @@
  * markdown → Notion blocks → markdown round trip in memory, so the findings are
  * what the real publish run would report.
  */
-import { checkArticle } from '../../harness/rules.mjs';
+import { checkArticle, sectionAt } from '../../harness/rules.mjs';
 import { markdownToBlocks } from '../../harness/md-to-notion.mjs';
 import { parseDraft } from '../import-draft.mjs';
+import { unsafeHtml } from './html-safety.mjs';
 import { toMarkdown, plain } from './notion.mjs';
 import { liftArtworkBrief, liftArtworkSvg, normalizeProse, stripLeadingH1, wrapTldr } from './prose.mjs';
 
@@ -23,6 +24,14 @@ export function gateBody(renderedBody, meta = {}, { slug = null } = {}) {
   const art = liftArtworkSvg(lifted.markdown, (r) => artWarnings.push(r), slug);
   const markdown = normalizeProse(wrapTldr(stripLeadingH1(art.markdown)));
   const findings = checkArticle(markdown, meta);
+  const unsafe = unsafeHtml(markdown);
+  if (unsafe.length)
+    findings.push({
+      code: 'G-HTML',
+      class: 'block',
+      message: `HTML that articles may not contain: ${[...new Set(unsafe.map((u) => u.what))].slice(0, 5).join(', ')}.`,
+      instances: unsafe.map((u) => ({ section: sectionAt(markdown, u.offset), excerpt: u.what })),
+    });
   if (artWarnings.length) findings.push({ code: 'G-ART', class: 'warn', message: artWarnings.join(' '), instances: [{ section: 'Artwork SVG', excerpt: '' }] });
   return { markdown, findings, brief: lifted.brief, svg: art.svg, alt: art.alt, artWarnings };
 }
