@@ -41,6 +41,15 @@ jobs:
           name: bing-telemetry
           path: site/reports/bing-telemetry-*.json
 
+      # Both Monday jobs write the same dated summary. Each reads both engines, so
+      # the later job no longer replaces the earlier one with "missing".
+      - name: Run Search Console telemetry script
+        continue-on-error: true
+        working-directory: site
+        env:
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+        run: node scripts/search-telemetry.mjs --days=90
+
       - name: Generate telemetry summary
         run: node site/scripts/telemetry-summary.mjs
 

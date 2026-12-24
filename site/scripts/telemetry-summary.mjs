@@ -368,6 +368,27 @@ export function parseBingReports(bingEntries) {
   };
 }
 
+/** Clicks and impressions per week (Monday to Sunday), oldest first. */
+export function weeksFromDateRows(dateRows, endDate) {
+  const weeks = new Map();
+  for (const row of dateRows ?? []) {
+    const day = new Date(`${row?.keys?.[0]}T00:00:00Z`);
+    if (Number.isNaN(day.getTime())) continue;
+    day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+    const weekStart = day.toISOString().slice(0, 10);
+    const cur = weeks.get(weekStart) ?? { weekStart, impressions: 0, clicks: 0 };
+    cur.impressions += Number(row.impressions) || 0;
+    cur.clicks += Number(row.clicks) || 0;
+    weeks.set(weekStart, cur);
+  }
+  // Google's figures run two to three days late, so a week is only final once
+  // three days have passed since its Sunday.
+  const end = Date.parse(`${endDate}T00:00:00Z`);
+  return [...weeks.values()]
+    .sort((a, b) => a.weekStart.localeCompare(b.weekStart))
+    .map((w) => ({ ...w, complete: end - Date.parse(`${w.weekStart}T00:00:00Z`) >= 9 * 86_400_000 }));
+}
+
 export function parseGscReports(gscEntries) {
   if (!gscEntries || gscEntries.length === 0) {
     return {
@@ -395,6 +416,8 @@ export function parseGscReports(gscEntries) {
 
   let impressions = 0;
   let clicks = 0;
+  let weeks = [];
+  let posWeightedSum = 0;
 
   for (const entry of gscEntries) {
     const data = entry.data ?? {};
@@ -414,12 +437,22 @@ export function parseGscReports(gscEntries) {
       windows.push(`fetched ${String(data.fetchedAt).slice(0, 10)}`);
     }
 
+    // Google withholds rare searches from the query rows, so they never add up
+    // to the real total. Use the property total; sum rows only when it is absent.
     const rows = Array.isArray(data.rows) ? data.rows : [];
+    const sum = (key) => rows.reduce((s, r) => s + (Number(r?.[key]) || 0), 0);
+    const siteImpressions = data.totals ? Number(data.totals.impressions) || 0 : sum('impressions');
+    impressions += siteImpressions;
+    clicks += data.totals ? Number(data.totals.clicks) || 0 : sum('clicks');
+    posWeightedSum += (Number(data.totals?.position) || 0) * siteImpressions;
+    if (Array.isArray(data.dateRows)) weeks = weeksFromDateRows(data.dateRows, data.endDate);
+    for (const row of data.pageRows ?? []) {
+      addPageMetric(pageMap, row?.keys?.[0], row?.impressions, row?.clicks, 'GSC');
+    }
+
     for (const row of rows) {
       const imp = Number(row?.impressions) || 0;
       const clk = Number(row?.clicks) || 0;
-      impressions += imp;
-      clicks += clk;
 
       const keys = Array.isArray(row?.keys) ? row.keys : [];
       if (keys[0]) {
@@ -446,6 +479,8 @@ export function parseGscReports(gscEntries) {
     impressions,
     clicks,
     ctr,
+    position: posWeightedSum > 0 ? posWeightedSum / impressions : null,
+    weeks,
     distinctQueries: queries.length,
     distinctPages: pages.length,
     queries,
@@ -649,6 +684,11 @@ export function buildSummaryJson(merged) {
         ctr: roundCtr(merged.gsc?.ctr),
         distinctQueries: merged.gsc?.distinctQueries ?? 0,
         distinctPages: merged.gsc?.distinctPages ?? 0,
+        position: merged.gsc?.position ? Number(merged.gsc.position.toFixed(1)) : null,
+        weeks: merged.gsc?.weeks ?? [],
+        pages: (merged.gsc?.pages ?? [])
+          .slice(0, 100)
+          .map(({ page, impressions, clicks }) => ({ page, impressions, clicks })),
       },
     },
     totals: {
@@ -717,6 +757,17 @@ export function formatSummaryMarkdown(merged, deltas = null) {
     `| **Combined** | **${t.impressions}** | **${t.clicks}** | **${t.ctr.toFixed(2)}%** | **${t.distinctQueries}** | **${t.distinctPages}** |`,
   );
 
+  if (merged.gsc?.weeks?.length > 0) {
+    lines.push('');
+    lines.push('## Google Clicks per Week');
+    lines.push('');
+    lines.push('| Week starting | Clicks | Impressions | |');
+    lines.push('|---|---:|---:|---|');
+    for (const w of merged.gsc.weeks) {
+      lines.push(`| ${w.weekStart} | ${w.clicks} | ${w.impressions} | ${w.complete ? '' : 'not final'} |`);
+    }
+  }
+
   lines.push('');
   lines.push('## Week-over-Week Deltas');
   lines.push('');
@@ -760,11 +811,11 @@ export function formatSummaryMarkdown(merged, deltas = null) {
   if (merged.rankingButInvisible.length === 0) {
     lines.push('_No queries matched avg position <= 10 with 0 clicks._');
   } else {
-    lines.push(`${merged.rankingButInvisible.length} queries rank in positions 1–10 with 0 clicks:`);
+    lines.push(`${merged.rankingButInvisible.length} queries rank in positions 1–10 with 0 clicks (top 40 shown):`);
     lines.push('');
     lines.push('| Query | Impressions | Clicks | Avg Impression Position | Sources |');
     lines.push('|---|---:|---:|---:|---|');
-    for (const q of merged.rankingButInvisible) {
+    for (const q of merged.rankingButInvisible.slice(0, 40)) {
       lines.push(
         `| ${escapeMdCell(q.query)} | ${q.impressions} | ${q.clicks} | ${q.avgPosition.toFixed(1)} | ${q.sources.join(', ')} |`,
       );
