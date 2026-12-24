@@ -13,54 +13,51 @@
 }
 
 :root {
-  /* Tells the UA which canvas + form controls to paint. Without this the
-     browser keeps a dark canvas under an explicitly-light document. */
+  /* Look C (Dec 2026): white paper, black ink, greys only. The site is
+     light-only; Base.astro pins data-theme="light", so the dark blocks
+     below never apply. The accent names are kept so every page still
+     resolves them, but they are all inks now. */
   color-scheme: light;
 
   /* ground + ink */
-  --paper: #F6F4EF;
-  --paper-2: #EFEBE3;
-  --ink: #1A2639;
-  --ink-soft: rgba(26, 38, 57, 0.72);
-  --ink-faint: rgba(26, 38, 57, 0.66);
-  --border: #DCD4C7;
-  --border-soft: rgba(26, 38, 57, 0.09);
-  --stone: #E8E3D9;
-  --card: #EDE9E0;
+  --paper: #FFFFFF;
+  --paper-2: #F5F5F4;
+  --ink: #0B0B0B;
+  --ink-soft: rgba(11, 11, 11, 0.72);
+  --ink-faint: rgba(11, 11, 11, 0.6);
+  --border: #E4E4E2;
+  --border-soft: rgba(11, 11, 11, 0.08);
+  --stone: #EDEDEC;
+  --card: #F3F3F2;
 
-  /* the five earths — dusty, never neon. wabi-sabi is faded pigment. */
-  --mizu: #00A9B8;   /* water — primary accent */
-  --hanko: #D2543F;  /* seal red */
-  --moss: #6E8C63;   /* moss green */
-  --ochre: #C2913A;  /* clay ochre */
-  --plum: #8A6690;   /* aubergine */
-  --indigo: #4E6E9C; /*藍 indigo */
+  /* former accents, now inks */
+  --mizu: #0B0B0B;
+  --hanko: #0B0B0B;
+  --moss: #2A2A2A;
+  --ochre: #4A4A4A;
+  --plum: #2A2A2A;
+  --indigo: #1A1A1A;
 
-  /* tinted washes for card grounds */
-  --wash-mizu: rgba(0, 169, 184, 0.09);
-  --wash-hanko: rgba(210, 84, 63, 0.09);
-  --wash-moss: rgba(110, 140, 99, 0.11);
-  --wash-ochre: rgba(194, 145, 58, 0.11);
-  --wash-plum: rgba(138, 102, 144, 0.10);
-  --wash-indigo: rgba(78, 110, 156, 0.10);
+  --wash-mizu: rgba(11, 11, 11, 0.04);
+  --wash-hanko: rgba(11, 11, 11, 0.04);
+  --wash-moss: rgba(11, 11, 11, 0.04);
+  --wash-ochre: rgba(11, 11, 11, 0.04);
+  --wash-plum: rgba(11, 11, 11, 0.04);
+  --wash-indigo: rgba(11, 11, 11, 0.04);
 
-  --noise-opacity: 0.04;
-  --shadow: rgba(26, 38, 57, 0.10);
-  /* Fixed in both themes, so the fracture is the same gold everywhere. */
-  --gold: #C2913A;
+  --noise-opacity: 0;
+  --shadow: rgba(11, 11, 11, 0.08);
+  --gold: #0B0B0B;
   --solid: var(--ink);
   --on-solid: var(--paper);
-  /* Pre-rendered by scripts/make-paper-noise.mjs. An inline SVG turbulence filter here
-     re-rasterised across the page on every animated frame and made it stutter. */
-  --noise-colour: url('/textures/paper-noise.webp');
-  /* Colour noise reads as speckle on a dark ground, so dark gets it in grey. */
-  --noise-mono: url('/textures/paper-noise-mono.webp');
-  --paper-noise: var(--noise-colour);
+  --noise-colour: none;
+  --noise-mono: none;
+  --paper-noise: none;
 
-  --font: 'DM Sans Variable', 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif: 'Fraunces Variable', 'Fraunces', 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+  --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
   --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --measure: 44rem;
+  --measure: 40rem;
   --gutter: 1.25rem;
 }
 
@@ -633,10 +630,10 @@ html:not(.js) .scroll-reveal { opacity: 1; transform: none; filter: none; }
    what a naive var(--ink)/var(--paper) inversion produced. Its own tokens, so
    both themes are a deliberate choice rather than a by-product. */
 :root {
-  --tldr-bg: #141E2E;
-  --tldr-ink: #F6F4EF;
-  --tldr-dim: rgba(246, 244, 239, 0.60);
-  --tldr-hair: rgba(246, 244, 239, 0.16);
+  --tldr-bg: #F3F3F2;
+  --tldr-ink: #0B0B0B;
+  --tldr-dim: rgba(11, 11, 11, 0.6);
+  --tldr-hair: rgba(11, 11, 11, 0.12);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {

@@ -25,7 +25,7 @@ Audits run against three representative routes from `site/dist`:
 |---|---|---|---|
 | `categories:accessibility` | `>= 0.90` | `error` | Catch semantic, landmark, alt-text, and contrast regressions early without blocking on minor edge cases on day one. |
 | `categories:seo` | `>= 0.95` | `error` | Enforces crawlability, meta tags, canonical URLs, and link hygiene alongside `check-schema.mjs`. |
-| `categories:best-practices` | `>= 0.85` | `warn` | Flags console/browser issues and third-party script quirks without failing PRs while analytics scripts (`cloud.umami.is`, `clarity.ms`) settle. |
+| `categories:best-practices` | `>= 0.85` | `warn` | Flags console/browser issues and third-party script quirks without failing PRs while analytics scripts (`cloud.umami.is`) settle. |
 | `categories:performance` | `>= 0.70` | `warn` | Establishes a baseline for static HTML + self-hosted fonts before tuning, avoiding false failures from noisy CI CPUs. |
 | `first-contentful-paint` | `<= 2500 ms` | `warn` | Tracks initial render speed across cold local static serving and self-hosted `@fontsource` loading. |
 | `cumulative-layout-shift` | `<= 0.10` | `error` | Prevents layout jumps from fonts, images, or inline script initialization; deterministic enough to enforce as an error. |
@@ -46,7 +46,7 @@ On Windows PowerShell or Linux CI, `@lhci/cli` serves `site/dist` via its built-
 
 - **CPU/I/O variance (`numberOfRuns: 1`)**: Shared `ubuntu-latest` VMs experience noisy-neighbor CPU throttling, which causes run-to-run swings in `performance`, `first-contentful-paint`, and `total-blocking-time`.
 - **Cold cache**: Each CI job starts with an empty browser cache and fresh local HTTP server, so font files and third-party analytics scripts are fetched cold on every run.
-- **External network variance**: Production HTML includes Umami (`cloud.umami.is`) and Microsoft Clarity (`clarity.ms`) tags, whose network latency or third-party warnings can vary independently of repo changes.
+- **External network variance**: Production HTML includes the Umami (`cloud.umami.is`) tag, whose network latency or third-party warnings can vary independently of repo changes.
 
 ## Tightening Budgets
 

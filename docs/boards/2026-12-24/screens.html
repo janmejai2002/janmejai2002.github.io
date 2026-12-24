@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Screens</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(fonts/inter-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:900;src:url(fonts/inter-latin-900-normal.woff2)}
+@font-face{font-family:Instrument;font-style:normal;src:url(fonts/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:Instrument;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:Fraunces;font-weight:100 900;font-style:normal;src:url(fonts/fraunces-latin-full-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:100 900;font-style:italic;src:url(fonts/fraunces-latin-full-italic.woff2)}
+:root{--w:#fff;--k:#0b0b0b;--g:#6b6b6b;--l:#e6e6e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;overflow:hidden;background:var(--w);color:var(--k);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.s{display:none;position:relative;width:390px;height:844px;overflow:hidden}
+.s.on{display:block}
+img{display:block;filter:grayscale(1) contrast(1.08)}
+.mono{font:500 11px/1 Inter;letter-spacing:.14em;text-transform:uppercase}
+.rule{height:1px;background:var(--k)}
+.hair{height:1px;background:var(--l)}
+
+/* ---------- A: Front page ---------- */
+.A .top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 12px}
+.A .wm{font:900 17px/1 Inter;letter-spacing:-.03em}
+.A1 .q{position:absolute;left:20px;right:16px;top:210px;font:900 56px/.93 Inter;letter-spacing:-.05em}
+.A1 .q em{font-style:normal;color:var(--g)}
+.A1 .foot{position:absolute;left:20px;right:20px;bottom:34px;display:flex;justify-content:space-between;align-items:center}
+.A1 .bar{position:absolute;left:20px;right:20px;bottom:78px;height:2px;background:var(--l)}
+.A1 .bar i{display:block;width:40%;height:2px;background:var(--k)}
+.A2 .date{padding:0 20px 10px;display:flex;justify-content:space-between}
+.A2 .lead img{width:390px;height:250px;object-fit:cover}
+.A2 .lead .k{padding:14px 20px 6px}
+.A2 .lead h1{padding:0 20px;font:900 38px/.96 Inter;letter-spacing:-.045em}
+.A2 .lead p{padding:10px 20px 14px;font:400 15px/1.4 Inter;color:#333}
+.A2 ol{list-style:none;padding:0 20px}
+.A2 li{display:grid;grid-template-columns:44px 1fr;gap:4px;padding:13px 0;border-top:1px solid var(--k)}
+.A2 li b{font:900 22px/1 Inter;letter-spacing:-.04em}
+.A2 li span{font:800 17px/1.15 Inter;letter-spacing:-.02em}
+.A3 .k{padding:10px 20px 10px}
+.A3 h1{padding:0 20px;font:900 44px/.93 Inter;letter-spacing:-.05em}
+.A3 .dek{padding:14px 20px;font:500 17px/1.35 Inter;color:#333}
+.A3 img{width:390px;height:230px;object-fit:cover}
+.A3 .cap{padding:8px 20px 0;font:400 11px/1.3 Inter;color:var(--g)}
+.A3 .body{padding:16px 20px;font:400 17px/1.55 Inter}
+.A3 .body p:first-child::first-letter{font:900 54px/.8 Inter;float:left;margin:6px 8px 0 0}
+
+/* ---------- B: Gallery ---------- */
+.B{background:#000;color:#fff}
+.B .full{position:absolute;inset:0;width:390px;height:844px;object-fit:cover}
+.B .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.1) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.88) 100%)}
+.B .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px}
+.B .wm{font:italic 400 24px/1 Instrument}
+.B1 .q{position:absolute;left:24px;right:24px;bottom:150px;font:italic 400 52px/1 Instrument;letter-spacing:-.01em}
+.B1 .q span{font-style:normal}
+.B1 .foot{position:absolute;left:24px;right:24px;bottom:40px;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.8)}
+.B2 .dots{position:absolute;top:64px;left:20px;right:20px;display:flex;gap:4px}
+.B2 .dots i{flex:1;height:2px;background:rgba(255,255,255,.35)}
+.B2 .dots i.f{background:#fff}
+.B2 .card{position:absolute;left:24px;right:24px;bottom:120px}
+.B2 .card h1{font:400 46px/1 Instrument;margin:12px 0 14px}
+.B2 .card p{font:400 15px/1.45 Inter;color:rgba(255,255,255,.85)}
+.B2 .cta{position:absolute;left:24px;right:24px;bottom:36px;display:flex;justify-content:space-between;align-items:center}
+.B2 .btn{background:#fff;color:#000;border-radius:999px;padding:15px 22px;font:600 15px/1 Inter}
+.B3{background:#fff;color:var(--k)}
+.B3 .hero{position:relative;height:470px;color:#fff}
+.B3 .hero img{width:390px;height:470px;object-fit:cover}
+.B3 .hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 30%,rgba(0,0,0,.85))}
+.B3 .hero h1{position:absolute;left:22px;right:22px;bottom:26px;font:400 42px/1 Instrument}
+.B3 .hero .mono{position:absolute;left:22px;top:22px}
+.B3 .body{padding:22px;font:400 20px/1.5 Instrument}
+.B3 .body .lede{font:italic 400 24px/1.3 Instrument;margin-bottom:14px}
+
+/* ---------- C: The Question ---------- */
+.C .top{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 0}
+.C .wm{font:600 15px/1 Inter;letter-spacing:-.01em}
+.C .wm i{font:italic 400 18px/1 Instrument}
+.C1 .small{position:absolute;left:24px;top:220px;font:italic 400 26px/1 Instrument;color:var(--g)}
+.C1 .q{position:absolute;left:22px;right:18px;top:262px;font:380 66px/.95 Fraunces;letter-spacing:-.035em;font-variation-settings:"opsz" 144,"SOFT" 0}
+.C1 .q em{font-style:italic;font-weight:300}
+.C1 .ghost{color:#c9c9c9}
+.C1 .foot{position:absolute;left:24px;right:24px;bottom:36px;display:flex;justify-content:space-between;align-items:center}
+.C1 .steps{display:flex;gap:6px}.C1 .steps i{width:18px;height:2px;background:var(--l)}.C1 .steps i.f{background:var(--k)}
+.C2 .day{padding:22px 22px 0;display:flex;justify-content:space-between;color:var(--g)}
+.C2 h1{padding:14px 22px 0;font:400 39px/1.02 Fraunces;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+.C2 h1 em{font-style:italic}
+.C2 .ph{margin:18px 22px 0;position:relative}
+.C2 .ph img{width:346px;height:210px;object-fit:cover}
+.C2 .ph .cr{position:absolute;right:8px;bottom:8px;background:#fff;padding:4px 6px;font:500 9px/1 Inter;letter-spacing:.08em;text-transform:uppercase}
+.C2 .go{margin:14px 22px 0;display:flex;align-items:center;justify-content:space-between;background:var(--k);color:#fff;border-radius:14px;padding:17px 18px;font:600 16px/1 Inter}
+.C2 .also{padding:22px 22px 0}
+.C2 .also .mono{color:var(--g);margin-bottom:6px}
+.C2 .also div.i{display:grid;grid-template-columns:1fr 46px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--l);font:400 18px/1.18 Fraunces;letter-spacing:-.01em}
+.C2 .also img{width:46px;height:46px;object-fit:cover;border-radius:6px}
+.C3 .crumb{padding:18px 22px 0;color:var(--g)}
+.C3 h1{padding:12px 22px 0;font:400 36px/1.04 Fraunces;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+.C3 .ans{margin:18px 22px 0;border-left:3px solid var(--k);padding:2px 0 2px 14px}
+.C3 .ans .mono{margin-bottom:8px}
+.C3 .ans p{font:500 17px/1.42 Inter}
+.C3 img{margin:20px 0 0;width:390px;height:220px;object-fit:cover}
+.C3 .cap{padding:8px 22px 0;font:400 11px/1.3 Inter;color:var(--g)}
+.C3 .body{padding:16px 22px;font:400 19px/1.55 Fraunces;font-variation-settings:"opsz" 14}
+.C4 .end{padding:40px 22px 0}
+.C4 .end .mono{color:var(--g)}
+.C4 .end h2{margin-top:14px;font:400 42px/1 Fraunces;letter-spacing:-.03em}
+.C4 .end h2 em{font-style:italic}
+.C4 .streak{margin:22px 22px 0;padding:16px;border:1px solid var(--k);border-radius:14px;display:flex;gap:14px;align-items:center}
+.C4 .streak .n{font:400 44px/1 Fraunces}
+.C4 .streak p{font:500 14px/1.35 Inter}
+.C4 .streak .wk{display:flex;gap:4px;margin-top:8px}.C4 .streak .wk i{width:22px;height:6px;border-radius:3px;background:var(--l)}.C4 .streak .wk i.f{background:var(--k)}
+.C4 .opt{margin:14px 22px 0;border-radius:16px;overflow:hidden;position:relative}
+.C4 .opt img{width:346px;height:200px;object-fit:cover}
+.C4 .opt .t{position:absolute;inset:auto 0 0 0;padding:16px;color:#fff;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.92) 45%)}
+.C4 .opt .t b{display:block;font:400 24px/1.1 Fraunces;margin-top:6px}
+.C4 .me{margin:12px 22px 0;padding:18px;border-radius:16px;background:#f1f1f1;display:flex;justify-content:space-between;align-items:center}
+.C4 .me b{display:block;font:400 22px/1.1 Fraunces;margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- A1 -->
+<section class="s A A1" id="A1">
+  <div class="top"><span class="wm">JANMEJAI</span><span class="mono">Skip</span></div>
+  <div class="q">What is intelligence?<br><em>And what is artificial?</em></div>
+  <div class="bar"><i></i></div>
+  <div class="foot"><span class="mono">2 / 5</span><span class="mono">Tap to go on</span></div>
+</section>
+
+<!-- A2 -->
+<section class="s A A2" id="A2">
+  <div class="top"><span class="wm">JANMEJAI</span><span class="mono">Menu</span></div>
+  <div class="date"><span class="mono">Thursday 24 Dec</span><span class="mono">No. 247</span></div>
+  <div class="rule" style="margin:0 20px 0"></div>
+  <div class="lead">
+    <div class="k mono" style="padding-top:12px">Talks · 7 min</div>
+    <h1>More AI agents, worse answers.</h1>
+    <p>A Stanford lecture shows teams of agents losing 30% accuracy on shared coding.</p>
+    <img src="img/eniac-beck-snyder.jpg" alt="">
+  </div>
+  <ol>
+    <li><b>02</b><span>Stripe's test: AI coders score 78%, then 29%</span></li>
+    <li><b>03</b><span>Why AI trained on AI doesn't fall apart</span></li>
+    <li><b>04</b><span>The rule that stops your words overriding an AI's instructions</span></li>
+  </ol>
+</section>
+
+<!-- A3 -->
+<section class="s A A3" id="A3">
+  <div class="top"><span class="wm">JANMEJAI</span><span class="mono">Aa</span></div>
+  <div class="k mono">Case study · 8 min</div>
+  <h1>AI coders score 78% on Stripe's test. Then 29%.</h1>
+  <div class="dek">The average looks fine. The strict score is the one a payments company has to live with.</div>
+  <img src="img/eniac-two-women.jpg" alt="">
+  <div class="cap">ENIAC operators, about 1946. U.S. Army photo, public domain.</div>
+  <div class="body"><p>Stripe cut payment integrations from six months to between two and six weeks. The catch sits in its own test results: fourteen models, graded two ways.</p><p>Averaged across checks, they look ready. Graded the way money has to be graded, every check passing, most of them are not.</p></div>
+</section>
+
+<!-- B1 -->
+<section class="s B B1" id="B1">
+  <img class="full" src="img/eniac-classic.jpg" alt="" style="object-position:30% 50%">
+  <div class="shade"></div>
+  <div class="top"><span class="wm">Janmejai</span><span class="mono">Skip</span></div>
+  <div class="q">“So, Janmejai. What is intelligence? <span>And what is artificial?”</span></div>
+  <div class="foot"><span class="mono">From an MBA interview</span><span class="mono">2 / 5</span></div>
+</section>
+
+<!-- B2 -->
+<section class="s B B2" id="B2">
+  <img class="full" src="img/eniac-beck-snyder.jpg" alt="" style="object-position:62% 50%">
+  <div class="shade"></div>
+  <div class="top"><span class="wm">Janmejai</span><span class="mono">Today</span></div>
+  <div class="dots"><i class="f"></i><i></i><i></i><i></i><i></i></div>
+  <div class="card">
+    <span class="mono">Talks · 7 min</span>
+    <h1>More AI agents, worse answers</h1>
+    <p>Teams of agents lost 30% accuracy on shared coding, and burned up to 15× the tokens.</p>
+  </div>
+  <div class="cta"><span class="btn">Read it</span><span class="mono">Swipe for next →</span></div>
+</section>
+
+<!-- B3 -->
+<section class="s B B3" id="B3">
+  <div class="hero">
+    <img src="img/eniac-two-women.jpg" alt="">
+    <div class="shade" style="position:absolute;inset:0"></div>
+    <span class="mono">Case study · 8 min</span>
+    <h1>AI coders score 78% on Stripe's test. Then 29%.</h1>
+  </div>
+  <div class="body">
+    <p class="lede">The average looks fine. The strict score is the one a payments company has to live with.</p>
+    <p>Stripe cut payment integrations from six months to between two and six weeks. The catch sits in its own test results: fourteen models, graded two ways.</p><p>Averaged across checks, they look ready. Graded strictly, most are not.</p>
+  </div>
+</section>
+
+<!-- C1 -->
+<section class="s C C1" id="C1">
+  <div class="top"><span class="wm">Janmejai <i>on AI</i></span><span class="mono">Skip</span></div>
+  <div class="small">“So, Janmejai.</div>
+  <div class="q">What is intelligence?<br><em>And what is</em> <span class="ghost"><em>artificial?”</em></span></div>
+  <div class="foot"><div class="steps"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div><span class="mono">Tap</span></div>
+</section>
+
+<!-- C2 -->
+<section class="s C C2" id="C2">
+  <div class="top"><span class="wm">Janmejai <i>on AI</i></span><span class="mono">For you</span></div>
+  <div class="day"><span class="mono">Today's question</span><span class="mono">Thu 24 Dec</span></div>
+  <h1>Do more AI agents make <em>better</em> answers?</h1>
+  <div class="ph"><img src="img/eniac-beck-snyder.jpg" alt=""><span class="cr">ENIAC, 1946</span></div>
+  <div class="go"><span>Read the answer</span><span>7 min →</span></div>
+  <div class="also">
+    <div class="mono">Also asked this week</div>
+    <div class="i"><span>Why do AI coders score 78% on Stripe's test, then 29%?</span><img src="img/eniac-two-women.jpg" alt=""></div>
+    <div class="i"><span>If AI learns from AI, why doesn't it fall apart?</span><img src="img/punched-card.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- C3 -->
+<section class="s C C3" id="C3">
+  <div class="top"><span class="wm">Janmejai <i>on AI</i></span><span class="mono">Aa</span></div>
+  <div class="crumb mono">Case study · 8 min</div>
+  <h1>Why do AI coders score 78% on Stripe's test, then 29%?</h1>
+  <div class="ans">
+    <div class="mono">The short answer</div>
+    <p>78% is an average across checks. Graded strictly, where every check must pass, as payments demand, the score falls to 29%.</p>
+  </div>
+  <img src="img/eniac-two-women.jpg" alt="">
+  <div class="cap">ENIAC operators, about 1946. U.S. Army photo, public domain.</div>
+  <div class="body"><p>Stripe cut payment integrations from six months to between two and six weeks. The catch sits in its own test results: fourteen models, graded two ways.</p><p>Averaged across checks, they look ready. Graded strictly, most are not.</p></div>
+</section>
+
+<!-- C4 -->
+<section class="s C C4" id="C4">
+  <div class="top"><span class="wm">Janmejai <i>on AI</i></span><span class="mono">End</span></div>
+  <div class="end"><div class="mono">You finished it</div><h2>Where <em>next?</em></h2></div>
+  <div class="streak"><span class="n">3</span><div><p>days in a row. Tomorrow's question lands at 8 am.</p><div class="wk"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="opt"><img src="img/punched-card.jpg" alt=""><div class="t"><span class="mono">Next question · 5 min</span><b>If AI learns from AI, why doesn't it fall apart?</b></div></div>
+  <div class="me"><div><span class="mono" style="color:var(--g)">Who writes this</span><b>Meet Janmejai</b></div><span style="font:600 20px Inter">→</span></div>
+</section>
+
+<script>
+var id=(location.hash||'#C2').slice(1);var el=document.getElementById(id);if(el)el.classList.add('on');
+</script>
+</body>
+</html>

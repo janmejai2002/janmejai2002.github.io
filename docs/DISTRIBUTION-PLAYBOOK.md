@@ -112,7 +112,6 @@ Measure whether distribution worked using **only the telemetry already wired in 
      - **Referrers:** Look for real traffic from `news.ycombinator.com`, `reddit.com`, `linkedin.com`, `dev.to`, `hashnode.com`, `t.co`, and AI referrers (`chatgpt.com`, `perplexity.ai`, `claude.ai`).
      - **Pages:** Check whether visits to `/blog/<slug>/` flow onward to `/tracker/` or `/tools/prompt-caching-calculator/`.
      - **Custom engagement events** (wired in `site/src/layouts/Post.astro`): `outbound_source_click` (with `{ host }`) proves a human reader clicked through to check primary sources; `share_click` measures reader sharing.
-   - *(Optional companion: Microsoft Clarity via `CLARITY_PROJECT_ID` in `site/src/seo.ts` / `site/src/components/SEO.astro` for scroll depth on flagship pages.)*
 
 3. **GEO citation log**
    - **`docs/geo-benchmark-prompts.csv`** (frozen benchmark prompt set `p01`–`p31`) and **`docs/geo-citations.csv`** (updated by `site/scripts/geo-probe.mjs` / `.github/workflows/geo-probe.yml` and manual citation checks).
