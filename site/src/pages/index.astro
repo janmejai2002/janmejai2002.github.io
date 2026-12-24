@@ -65,22 +65,6 @@ const opening = [
     })();
   </script>
 
-  <div class="lc-open" data-open role="dialog" aria-label="Opening" aria-live="polite">
-    <div class="lc-open__top">
-      <span class="lc-name">Janmejai <i>on AI</i></span>
-      <button class="lc-open__skip" type="button" data-open-skip>Skip</button>
-    </div>
-    <div class="lc-open__stage">
-      {opening.map((l) => (
-        <p class:list={['lc-open__line', l.small && 'lc-open__line--small']} data-open-line set:html={l.text} />
-      ))}
-    </div>
-    <div class="lc-open__foot">
-      <div class="lc-open__steps" aria-hidden="true">{opening.map(() => <i />)}</div>
-      <span class="lc-k">Tap</span>
-    </div>
-  </div>
-
   <div class="lc-home">
     <div class="lc-home__intro">
       <h1 class="lc-k">Plain answers to questions about AI</h1>
@@ -167,6 +151,22 @@ const opening = [
         </div>
       )}
     </section>
+  </div>
+
+  <div class="lc-open" data-open role="dialog" aria-label="Opening" aria-live="polite">
+    <div class="lc-open__top">
+      <span class="lc-name">Janmejai <i>on AI</i></span>
+      <button class="lc-open__skip" type="button" data-open-skip>Skip</button>
+    </div>
+    <div class="lc-open__stage">
+      {opening.map((l) => (
+        <p class:list={['lc-open__line', l.small && 'lc-open__line--small']} data-open-line set:html={l.text} />
+      ))}
+    </div>
+    <div class="lc-open__foot">
+      <div class="lc-open__steps" aria-hidden="true">{opening.map(() => <i />)}</div>
+      <span class="lc-k">Tap</span>
+    </div>
   </div>
 </Base>
 
