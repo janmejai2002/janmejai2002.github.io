@@ -43,8 +43,8 @@ flowchart TD
 | Who | Where it lives | What it does | When (IST) |
 |---|---|---|---|
 | **Case Studies writer** | Gemini (Scheduled) | Picks a company's real AI rollout and writes a 4-part autopsy | 1:00 AM |
-| **Radar** | Gemini (Scheduled) | Finds 3 fresh topics (Technical, Business, Basics) with a research brief each | 3:35 AM |
-| **Article Writer** | Gemini (Scheduled) | Writes full articles for the 3 radar topics | 4:15 AM |
+| **Radar** | Gemini (Scheduled) | Finds the 1 strongest topic of the day, with a research brief (3 a day until 25 Dec 2026) | 3:35 AM |
+| **Article Writer** | Gemini (Scheduled) | Writes the full article for that topic | 4:15 AM |
 | **News curator** | Gemini (Scheduled) | Picks 5 business stories for MBA interview prep | 6:00 AM |
 | **Repairer** | Gemini (Scheduled) | Fixes the parts of articles the checks rejected | 9:00 AM and 7:00 PM (or run it by hand) |
 | **Talks writer** | Gemini (Scheduled) | Breaks down one recent tech talk or keynote | 1:00 PM |
