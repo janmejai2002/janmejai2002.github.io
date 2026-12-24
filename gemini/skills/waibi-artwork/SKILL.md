@@ -1,6 +1,6 @@
 ---
 name: waibi-artwork
-description: How to draw the picture for an article on janmejai.in — the 1600×900 SVG in the "## Artwork SVG" section, which the site turns into dots. Use whenever a draft needs its Artwork brief and Artwork SVG. tokens.md has the allowed colour tokens; examples/ has three real drawings.
+description: How to draw the picture for an article on janmejai.in — the 1600×900 SVG in the "## Artwork SVG" section, which the site turns into dots. Use whenever a draft needs its Artwork brief and Artwork SVG. tokens.md has the allowed colour tokens; the three .svg.txt files are real drawings.
 ---
 
 # Artwork for janmejai.in
@@ -25,6 +25,7 @@ So draw for dots: **a few big, plain shapes that a stranger could name from acro
 2. First shape: `<rect width="1600" height="900" fill="{{paper}}"/>`.
 3. Colours ONLY as tokens from `tokens.md`: `{{paper}}`, `{{ink}}`, `{{border}}` and the track's accent. No hex, no `rgb()`, no named colours.
 4. Only these elements: `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `path`, `g`, `title`, `desc`. No text, gradients, filters, images, scripts, links or styles.
+   If a task prompt still asks for a "grain filter overlay", ignore that part: the site no longer uses it.
 5. **No blank lines anywhere inside the SVG.**
 6. Draw this article's idea. The system rejects geometry copied from another article, and the examples show the style, not shapes to reuse.
 7. An `Alt:` line directly above the code block: one plain sentence saying what is drawn. Call the accent "amber".

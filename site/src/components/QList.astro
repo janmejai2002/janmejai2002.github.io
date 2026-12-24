@@ -26,7 +26,7 @@ const dateOf = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', mont
             {p.data.readingTime && ` · ${parseInt(p.data.readingTime, 10)} min`}
           </span>
         </span>
-        <img src={`/dots/small/${slugOf(p.id)}.webp`} alt="" width="288" height="288" loading={i < eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={`/dots/small/${slugOf(p.id)}.webp`} alt={p.data.heroAlt ?? "A drawing of this answer, in dots"} aria-hidden="true" width="288" height="288" loading={i < eager ? 'eager' : 'lazy'} decoding="async" />
       </a>
     </li>
   ))}

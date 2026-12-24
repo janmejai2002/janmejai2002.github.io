@@ -1,21 +1,17 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { plateEdge, EDGE_DEPTH } from '../../../lib/bowl';
+import Opening from '../_Opening.astro';
 import {
   INFERENCE_CAMPUS_TIERS,
   INFERENCE_TRACK_GROUPS,
   INFERENCE_UNITS,
   INFERENCE_CHECKOUT,
 } from '../../../data/inference';
-
-const edge = plateEdge('inference-campus');
-const clip = `polygon(0 0, 100% 0, ${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
-const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
 ---
 
 <Base
   card="inference-campus"
-  title="INFERENCE Campus & Cohort Notes — wAIbi-sabi"
+  title="INFERENCE Campus & Cohort Notes | janmejai.in"
   description="All 36 units of INFERENCE are now open to read directly on janmejai.in."
   section="INFERENCE"
   pageType="WebPage"
@@ -27,237 +23,110 @@ const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toF
   ]}
   immersive={true}
   wide={true}
-  grain={true}
 >
-  <section class="pg-plate" style={`clip-path:${clip}`} aria-labelledby="campus-title">
-    <div class="wrap pg-plate__in">
-      <div class="campus-top">
-        <span class="hanko-mark">Campus &amp; PlaceCom Licensing</span>
-        <a class="linkish campus-back" href="/inference/">← Back to INFERENCE Edition</a>
-      </div>
+  <Opening id="campus-title" title="Equip your entire placement cohort with one institutional license." back={{ href: '/inference/', label: 'The library' }}>
+    Built for Indian and global B-school placement committees, Consulting &amp; ProdMan clubs,
+    and corporate analyst cohorts. Single invoice, coordinator seat distribution, custom club
+    stamp, and optional live case workshop.
+    <Fragment slot="acts">
+      <a class="lc-go" href="#cohort-calculator"><span>Work out the cost</span><span aria-hidden="true">↓</span></a>
+      <a class="lc-link" href={INFERENCE_CHECKOUT.campusInquiry.fiftySeats} data-campus-sku="campus-50">Request 50-seat pack (₹45,000)</a>
+      <a class="lc-link" href={INFERENCE_CHECKOUT.campusInquiry.twoHundredSeats} data-campus-sku="campus-200">Request 200-seat batch (₹1,40,000)</a>
+    </Fragment>
+  </Opening>
 
-      <h1 id="campus-title" class="pg-plate__title">
-        Equip your entire placement cohort with one institutional license.
-      </h1>
+  <div class="lc-home">
+    <section class="lc-sec" id="cohort-calculator" aria-labelledby="calc-heading">
+      <div class="lc-sec__head"><h2 id="calc-heading">Live Campus Cohort &amp; ROI Calculator</h2></div>
 
-      <p class="pg-plate__desc">
-        Built for Indian and global B-school placement committees, Consulting &amp; ProdMan clubs,
-        and corporate analyst cohorts. Single invoice, coordinator seat distribution, custom club
-        stamp, and optional live case workshop.
-      </p>
-
-      <div class="campus-actions">
-        <a
-          class="inf-btn inf-btn--primary"
-          href="#cohort-calculator"
-        >
-          Configure cohort &amp; ROI
-        </a>
-        <a
-          class="inf-btn inf-btn--ghost"
-          href={INFERENCE_CHECKOUT.campusInquiry.fiftySeats}
-          data-campus-sku="campus-50"
-        >
-          Request 50-seat pack (₹45,000)
-        </a>
-        <a
-          class="inf-btn inf-btn--ghost"
-          href={INFERENCE_CHECKOUT.campusInquiry.twoHundredSeats}
-          data-campus-sku="campus-200"
-        >
-          Request 200-seat batch (₹1,40,000)
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <svg class="pg-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-    <polyline points={line} class="pg-edge__glow" vector-effect="non-scaling-stroke" />
-    <polyline points={line} class="pg-edge__gold" vector-effect="non-scaling-stroke" />
-  </svg>
-
-  <div class="wrap campus-body">
-    <!-- Interactive Live Campus Cohort & ROI Calculator -->
-    <section class="campus-sec" id="cohort-calculator" aria-labelledby="calc-heading">
-      <p class="campus-kicker">Interactive cohort configurator</p>
-      <h2 id="calc-heading">Live Campus Cohort &amp; ROI Calculator</h2>
-
-      <div class="calc-shell">
-        <div class="calc-controls">
-          <div class="calc-head">
-            <div>
-              <label for="campus-seats-slider" class="calc-label">Cohort size (seats)</label>
-              <p class="calc-sub">Slide from 30 to 600 seats to compute volume rate, B2C savings, and founder AMA eligibility.</p>
-            </div>
-            <div class="calc-seat-readout">
-              <strong id="calc-seats-value">200</strong>
-              <span>seats</span>
-            </div>
+      <div class="calc">
+        <div>
+          <label class="name" for="campus-seats-slider">Cohort size (seats)</label>
+          <p class="lc-fig seats"><span id="calc-seats-value">200</span></p>
+          <input id="campus-seats-slider" type="range" min="30" max="600" step="5" value="200" aria-describedby="calc-tier-note" />
+          <div class="lc-k ends" aria-hidden="true"><span>30</span><span>600</span></div>
+          <div class="lc-chips" role="group" aria-label="Preset cohort sizes">
+            <button type="button" class="lc-btn" data-preset-seats="50" aria-pressed="false">50 · Club Pack</button>
+            <button type="button" class="lc-btn" data-preset-seats="150" aria-pressed="false">150 · Full Batch + AMA</button>
+            <button type="button" class="lc-btn" data-preset-seats="200" aria-pressed="true">200 · Standard Batch</button>
+            <button type="button" class="lc-btn" data-preset-seats="400" aria-pressed="false">400 · Full PGP</button>
           </div>
 
-          <div class="calc-slider-wrap">
-            <input
-              id="campus-seats-slider"
-              class="calc-slider"
-              type="range"
-              min="30"
-              max="600"
-              step="5"
-              value="200"
-              aria-describedby="calc-tier-note"
-            />
-            <div class="calc-ticks" aria-hidden="true">
-              <span>30</span>
-              <span>150 (AMA threshold)</span>
-              <span>300</span>
-              <span>600</span>
-            </div>
-          </div>
-
-          <div class="calc-presets" role="group" aria-label="Preset cohort sizes">
-            <button type="button" class="calc-preset" data-preset-seats="50">50 · Club Pack</button>
-            <button type="button" class="calc-preset" data-preset-seats="150">150 · Full Batch + AMA</button>
-            <button type="button" class="calc-preset is-active" data-preset-seats="200">200 · Standard Batch</button>
-            <button type="button" class="calc-preset" data-preset-seats="400">400 · Full PGP</button>
-          </div>
-
-          <div class="calc-org-row">
-            <label for="calc-org-input" class="calc-org-label">Club or PlaceCom name (optional, customises proposal)</label>
-            <input
-              id="calc-org-input"
-              class="calc-org-input"
-              type="text"
-              placeholder="e.g. Consulting Club / Academic Committee"
-              maxlength="80"
-              autocomplete="organization"
-            />
-          </div>
-
-          <div class="calc-compare" role="group" aria-label="Institutional price versus individual B2C comparison">
-            <div class="calc-compare__head">
-              <span>Institutional cohort cost vs individual B2C (₹1,999/student)</span>
-              <strong id="calc-discount-pct">65% lower</strong>
-            </div>
-            <div class="calc-bar-track">
-              <div class="calc-bar-fill" id="calc-bar-fill" style="--fill-pct:35%"></div>
-            </div>
-            <div class="calc-compare__foot">
-              <span>Institutional total: <strong id="calc-compare-inst">₹1,40,000</strong></span>
-              <span>B2C equivalent: <strong id="calc-compare-b2c">₹3,99,800</strong></span>
-            </div>
-          </div>
+          <label class="name org" for="calc-org-input">Club or PlaceCom name (optional, customises proposal)</label>
+          <input id="calc-org-input" type="text" placeholder="e.g. Consulting Club" maxlength="80" autocomplete="organization" />
         </div>
 
-        <div class="calc-summary">
-          <div class="calc-tier-banner">
-            <span class="calc-tier-pill" id="calc-tier-badge">Full Batch</span>
-            <span class="calc-tier-note" id="calc-tier-note">Volume batch licensing for PlaceCom cohorts</span>
-          </div>
-
-          <dl class="calc-metrics">
-            <div class="calc-metric">
-              <dt>Per-seat rate</dt>
-              <dd id="calc-per-seat">₹700</dd>
-            </div>
-            <div class="calc-metric">
-              <dt>Total investment</dt>
-              <dd id="calc-total">₹1,40,000</dd>
-            </div>
-            <div class="calc-metric calc-metric--accent">
-              <dt>Savings vs B2C (₹1,999/seat)</dt>
-              <dd id="calc-savings">₹2,59,800</dd>
-            </div>
-            <div class="calc-metric">
-              <dt>Live 90-min Founder AI/Case AMA</dt>
-              <dd id="calc-ama-status" class="is-included">Included (150+ seats)</dd>
-            </div>
+        <div>
+          <p class="name" id="calc-tier-badge">Full Batch</p>
+          <p class="lc-k" id="calc-tier-note">Volume batch licensing for PlaceCom cohorts</p>
+          <dl class="rows">
+            <div><dt>Per-seat rate</dt><dd id="calc-per-seat">₹700</dd></div>
+            <div><dt>Total investment</dt><dd id="calc-total">₹1,40,000</dd></div>
+            <div><dt>Savings vs B2C (₹1,999/seat)</dt><dd id="calc-savings">₹2,59,800</dd></div>
+            <div><dt>Live 90-min Founder AI/Case AMA</dt><dd id="calc-ama-status">Included (150+ seats)</dd></div>
           </dl>
 
-          <div class="calc-actions">
-            <button type="button" class="inf-btn inf-btn--primary calc-copy-btn" id="calc-copy-proposal">
-              Copy PlaceCom Proposal Summary
-            </button>
-            <a
-              class="inf-btn inf-btn--secondary calc-mail-btn"
-              id="calc-mail-cta"
-              href={INFERENCE_CHECKOUT.campusInquiry.twoHundredSeats}
-            >
-              Email invoice request →
-            </a>
+          <div class="versus" role="group" aria-label="Institutional price versus individual B2C comparison">
+            <p>Institutional total: <strong id="calc-compare-inst">₹1,40,000</strong>, <span id="calc-discount-pct">65% lower</span></p>
+            <div class="bar" id="calc-bar-fill" style="--fill-pct:35%"></div>
+            <p>B2C equivalent: <strong id="calc-compare-b2c">₹3,99,800</strong></p>
+            <div class="bar"></div>
           </div>
 
-          <p class="calc-copy-status" id="calc-copy-status" aria-live="polite">
+          <div class="lc-chips">
+            <button type="button" class="lc-btn lc-btn--solid" id="calc-copy-proposal">Copy proposal</button>
+            <a class="lc-btn" id="calc-mail-cta" href={INFERENCE_CHECKOUT.campusInquiry.twoHundredSeats}>Email invoice request</a>
+          </div>
+          <p class="lc-k" id="calc-copy-status" aria-live="polite">
             Copies a clean, ready-to-paste WhatsApp or email brief for your Placement Committee.
           </p>
-
-          <details class="calc-preview-details">
-            <summary>Inspect generated proposal text</summary>
-            <pre class="calc-preview-pre" id="calc-proposal-preview"></pre>
+          <details>
+            <summary class="lc-link">See the proposal text</summary>
+            <p class="proposal" id="calc-proposal-preview"></p>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="campus-sec" aria-labelledby="campus-tiers-heading">
-      <p class="campus-kicker">Cohort pricing</p>
-      <h2 id="campus-tiers-heading">Institutional &amp; student club packs</h2>
-
-      <div class="campus-grid">
+    <section class="lc-sec" aria-labelledby="campus-tiers-heading">
+      <div class="lc-sec__head"><h2 id="campus-tiers-heading">Institutional &amp; student club packs</h2></div>
+      <div class="packs">
         {INFERENCE_CAMPUS_TIERS.map((tier) => (
-          <article class:list={['campus-card', tier.highlighted && 'campus-card--hero']}>
-            <span class="campus-card__badge">{tier.badge}</span>
-            <h3>{tier.name}</h3>
-            <div class="campus-card__price">
-              <strong>{tier.priceInr}</strong>
-              <span>{tier.perSeatInr} · Global: {tier.priceUsd}</span>
-            </div>
-            <ul>
-              {tier.features.map((f) => (
-                <li>{f}</li>
-              ))}
-            </ul>
-            <a
-              href={tier.ctaHref}
-              class:list={['inf-btn', tier.highlighted ? 'inf-btn--primary' : 'inf-btn--secondary', 'campus-card__cta']}
-              data-campus-sku={tier.id}
-            >
-              {tier.ctaLabel}
-            </a>
+          <article>
+            <p class="lc-k">{tier.badge}</p>
+            <h3 class="lc-h3">{tier.name}</h3>
+            <p class="lc-fig">{tier.priceInr}</p>
+            <p class="lc-k">{tier.perSeatInr} · Global: {tier.priceUsd}</p>
+            <div class="prose"><ul>{tier.features.map((f) => <li>{f}</li>)}</ul></div>
+            <a class:list={['lc-btn', tier.highlighted && 'lc-btn--solid']} href={tier.ctaHref} data-campus-sku={tier.id}>{tier.ctaLabel}</a>
           </article>
         ))}
       </div>
     </section>
 
-    <section class="campus-sec" aria-labelledby="campus-syllabus-heading">
-      <p class="campus-kicker">Included syllabus packet</p>
-      <h2 id="campus-syllabus-heading">All 36 units across 7 placement domains</h2>
-      <p class="campus-lead">
+    <section class="lc-sec" aria-labelledby="campus-syllabus-heading">
+      <div class="lc-sec__head"><h2 id="campus-syllabus-heading">All 36 units across 7 placement domains</h2></div>
+      <p class="lc-p">
         Every seat receives all 36 units (150,033 words, 34 vector diagrams, 178 primary sources)
         plus both quarterly India and Global model inserts. Preview five full units immediately in
-        the <a class="linkish" href="/inference/read/">Free Edition hub</a>.
+        the <a class="lc-link" href="/inference/read/">Free Edition hub</a>.
       </p>
-
-      <div class="campus-tracks">
-        {INFERENCE_TRACK_GROUPS.map((g) => {
-          const list = INFERENCE_UNITS.filter((u) => u.trackId === g.id);
-          return (
-            <article class="campus-track" style={`--track-accent:var(--${g.accent})`}>
-              <div class="campus-track__head">
-                <h3>{g.label}</h3>
-                <span>{list.length} units</span>
-              </div>
-              <p>{g.summary}</p>
-            </article>
-          );
-        })}
+      <div class="packs">
+        {INFERENCE_TRACK_GROUPS.map((g) => (
+          <article>
+            <h3 class="lc-h3">{g.label}</h3>
+            <p class="lc-k">{INFERENCE_UNITS.filter((u) => u.trackId === g.id).length} units</p>
+            <p class="lc-p">{g.summary}</p>
+          </article>
+        ))}
       </div>
     </section>
 
-    <section class="campus-sec campus-contact" aria-labelledby="campus-contact-heading">
-      <h2 id="campus-contact-heading">Direct coordinator rollout</h2>
-      <p>
+    <section class="lc-sec" aria-labelledby="campus-contact-heading">
+      <div class="lc-sec__head"><h2 id="campus-contact-heading">Direct coordinator rollout</h2></div>
+      <p class="lc-p">
         Send your club name, batch size, and preferred delivery date to{' '}
-        <a href={`mailto:${INFERENCE_CHECKOUT.contactEmail}`}>{INFERENCE_CHECKOUT.contactEmail}</a>.
+        <a class="lc-link" href={`mailto:${INFERENCE_CHECKOUT.contactEmail}`}>{INFERENCE_CHECKOUT.contactEmail}</a>.
         We issue a consolidated invoice, a single PlaceCom license-key sheet, and watermarked A4
         copies within 24 hours of confirmation.
       </p>
@@ -372,10 +241,7 @@ const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toF
     latestQuote = q;
 
     if (seatsValEl) seatsValEl.textContent = String(q.seats);
-    if (tierBadgeEl) {
-      tierBadgeEl.textContent = q.tier;
-      tierBadgeEl.classList.toggle('is-batch', q.tier === 'Full Batch');
-    }
+    if (tierBadgeEl) tierBadgeEl.textContent = q.tier;
     if (tierNoteEl) tierNoteEl.textContent = q.tierNote;
     if (perSeatEl) perSeatEl.textContent = money(q.perSeat);
     if (totalEl) totalEl.textContent = money(q.total);
@@ -385,7 +251,6 @@ const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toF
       amaEl.textContent = q.amaIncluded
         ? 'Included (90-min live AMA)'
         : 'Not included (150+ seats)';
-      amaEl.classList.toggle('is-included', q.amaIncluded);
     }
 
     if (discountPctEl) discountPctEl.textContent = `${q.discountPct}% lower`;
@@ -398,7 +263,7 @@ const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toF
 
     for (const btn of presetBtns) {
       const active = Number(btn.dataset.presetSeats) === q.seats;
-      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
     }
 
     const org = orgInput?.value || '';
@@ -449,15 +314,13 @@ const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toF
     const proposal = buildProposalText(latestQuote, orgInput?.value || '');
     const ok = await copyText(proposal);
     if (ok && copyBtn) {
-      const original = 'Copy PlaceCom Proposal Summary';
-      copyBtn.textContent = 'Copied PlaceCom Proposal';
-      copyBtn.classList.add('is-copied');
+      const original = 'Copy proposal';
+      copyBtn.textContent = 'Copied';
       if (copyStatusEl) {
         copyStatusEl.textContent = `Copied ${latestQuote.seats}-seat ${latestQuote.tier} proposal (${money(latestQuote.total)}) to clipboard.`;
       }
       window.setTimeout(() => {
         copyBtn.textContent = original;
-        copyBtn.classList.remove('is-copied');
       }, 2200);
     }
     const w = window as unknown as {
@@ -481,587 +344,34 @@ const line = edge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toF
 </script>
 
 <style>
-  .pg-plate {
-    position: relative;
-    color: var(--tldr-ink);
-    background:
-      radial-gradient(50rem 26rem at 88% 10%, color-mix(in srgb, var(--ochre) 16%, transparent), transparent 70%),
-      radial-gradient(42rem 22rem at 6% 110%, color-mix(in srgb, var(--moss) 14%, transparent), transparent 70%),
-      var(--tldr-bg);
-    overflow: hidden;
-  }
-  .pg-plate::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: var(--paper-noise);
-    opacity: 0.7;
-    pointer-events: none;
-  }
-  .pg-plate__in {
-    position: relative;
-    z-index: 1;
-    padding-block: clamp(2.25rem, 4vw, 3.5rem) calc(22px + clamp(2rem, 3vw, 2.75rem));
-  }
-  .campus-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: .75rem 1.25rem;
-    margin-bottom: 1.15rem;
-  }
-  .hanko-mark {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--font);
-    font-size: .6875rem;
-    font-weight: 800;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--hanko);
-    background: color-mix(in srgb, var(--hanko) 14%, transparent);
-    border: 1.25px solid color-mix(in srgb, var(--hanko) 65%, transparent);
-    padding: .24rem .65rem;
-    border-radius: 4px;
-  }
-  .campus-back {
-    color: var(--tldr-dim);
-    font-size: .9375rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .campus-back:hover {
-    color: var(--tldr-ink);
-  }
-  .pg-plate__title {
-    margin: 0;
-    max-width: 54rem;
-    font-family: var(--font);
-    font-size: clamp(2rem, 4.2vw, 3.2rem);
-    font-weight: 800;
-    line-height: 1.07;
-    letter-spacing: -.03em;
-    color: var(--tldr-ink);
-  }
-  .pg-plate__desc {
-    margin: 1rem 0 0;
-    max-width: 44rem;
-    font-size: 1.0625rem;
-    line-height: 1.62;
-    color: var(--tldr-dim);
-  }
-  .campus-actions {
-    margin-top: 1.65rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: .85rem;
-  }
-  .inf-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: .7rem 1.35rem;
-    border-radius: 10px;
-    font-family: var(--font);
-    font-size: .9375rem;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    border: 1.5px solid transparent;
-    transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-  }
-  .inf-btn:hover {
-    transform: translateY(-1px);
-  }
-  .inf-btn--primary {
-    background: var(--ochre);
-    color: var(--tldr-bg);
-    border-color: var(--ochre);
-  }
-  .inf-btn--ghost {
-    background: transparent;
-    color: var(--tldr-ink);
-    border-color: var(--tldr-hair);
-  }
-  .inf-btn--ghost:hover {
-    border-color: var(--tldr-ink);
-  }
-  .inf-btn--secondary {
-    background: var(--solid);
-    color: var(--on-solid);
-    border-color: var(--border);
-  }
+  #cohort-calculator { scroll-margin-top: 2rem; }
+  .calc { display: grid; gap: 3rem; font: 400 var(--t-body)/1.5 var(--font); }
+  .calc p { margin: 0; }
+  .name { display: block; font: 600 var(--t-body)/1.4 var(--font); }
+  .seats { margin: .75rem 0 .5rem !important; }
+  .org { margin: 2rem 0 .6rem; }
+  input[type='range'] { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+  input[type='text'] { width: 100%; min-height: 3.25rem; padding: 0 1.25rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: 400 var(--t-body) var(--font); }
+  .ends { display: flex; justify-content: space-between; margin-bottom: 1.25rem; }
+  .rows { margin: 1.25rem 0 0; }
+  .rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: .8rem 0; border-top: 1px solid var(--lc-hair); }
+  .rows dt { color: var(--ink-soft); }
+  .rows dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .versus { display: grid; gap: .5rem; margin-bottom: 1.75rem; padding: 1.25rem 0 0; border-top: 1px solid var(--lc-hair); }
+  .versus strong { font-weight: 600; }
+  /* Two rows of dots, one as long as the other is dear. */
+  .bar { width: var(--fill-pct, 100%); height: 6px; margin-bottom: .5rem; background: radial-gradient(circle, currentColor 2.4px, transparent 2.9px) 0 50% / 9px 6px repeat-x; transition: width .25s var(--ease); }
+  .calc .lc-chips + .lc-k { margin-top: 1rem; }
+  .calc summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; }
+  .proposal { padding-top: .75rem; font-size: var(--t-small); white-space: pre-wrap; overflow-wrap: anywhere; }
 
-  .pg-edge {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: 22px;
-    margin-top: -22px;
-    overflow: visible;
-    pointer-events: none;
-  }
-  .pg-edge__glow {
-    fill: none;
-    stroke: color-mix(in srgb, var(--ochre) 40%, transparent);
-    stroke-width: 4;
-    filter: blur(1.5px);
-  }
-  .pg-edge__gold {
-    fill: none;
-    stroke: var(--ochre);
-    stroke-width: 1.75;
-    stroke-linejoin: miter;
-  }
-
-  .campus-body {
-    padding-top: clamp(2.25rem, 4vw, 3.5rem);
-    padding-bottom: 4.5rem;
-  }
-  .campus-sec {
-    margin-top: 3.5rem;
-  }
-  .campus-sec:first-child {
-    margin-top: 0;
-  }
-  .campus-kicker {
-    margin: 0 0 .35rem;
-    font-size: .8125rem;
-    font-weight: 700;
-    color: var(--ochre);
-  }
-  .campus-sec h2 {
-    margin: 0 0 1.25rem;
-    font-size: clamp(1.5rem, 2.6vw, 2rem);
-    font-weight: 800;
-    letter-spacing: -.02em;
-  }
-  .campus-lead {
-    margin: 0 0 1.5rem;
-    max-width: 48rem;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-
-  /* Live Cohort & ROI Calculator */
-  .calc-shell {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 1.25rem;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--ochre);
-    border-radius: 18px;
-    padding: clamp(1.2rem, 2.5vw, 1.8rem);
-  }
-  .calc-controls {
-    display: grid;
-    gap: 1.15rem;
-    align-content: start;
-  }
-  .calc-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-  .calc-label {
-    display: block;
-    font-size: 1.0625rem;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .calc-sub {
-    margin: .25rem 0 0;
-    font-size: .875rem;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-  .calc-seat-readout {
-    display: flex;
-    align-items: baseline;
-    gap: .35rem;
-    background: var(--paper-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: .5rem .85rem;
-    white-space: nowrap;
-  }
-  .calc-seat-readout strong {
-    font-size: 1.75rem;
-    font-weight: 800;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: var(--ochre);
-  }
-  .calc-seat-readout span {
-    font-size: .8125rem;
-    font-weight: 700;
-    color: var(--ink-faint);
-  }
-
-  .calc-slider-wrap {
-    display: grid;
-    gap: .4rem;
-  }
-  .calc-slider {
-    width: 100%;
-    min-height: 44px;
-    accent-color: var(--ochre);
-    cursor: pointer;
-  }
-  .calc-ticks {
-    display: flex;
-    justify-content: space-between;
-    gap: .5rem;
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .calc-presets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .45rem;
-  }
-  .calc-preset {
-    appearance: none;
-    min-height: 44px;
-    padding: .4rem .8rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--paper-2);
-    color: var(--ink-soft);
-    font-family: var(--font);
-    font-size: .8125rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  }
-  .calc-preset:hover {
-    color: var(--ink);
-    border-color: var(--ochre);
-  }
-  .calc-preset.is-active {
-    background: var(--solid);
-    color: var(--on-solid);
-    border-color: var(--solid);
-  }
-
-  .calc-org-row {
-    display: grid;
-    gap: .35rem;
-  }
-  .calc-org-label {
-    font-size: .8125rem;
-    font-weight: 700;
-    color: var(--ink-soft);
-  }
-  .calc-org-input {
-    width: 100%;
-    min-height: 44px;
-    padding: .55rem .85rem;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: .9375rem;
-  }
-
-  .calc-compare {
-    padding: .95rem 1rem;
-    border-radius: 12px;
-    background: var(--paper-2);
-    border: 1px solid var(--border-soft);
-    display: grid;
-    gap: .55rem;
-  }
-  .calc-compare__head,
-  .calc-compare__foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: .5rem;
-    font-size: .8125rem;
-    color: var(--ink-soft);
-    font-variant-numeric: tabular-nums;
-  }
-  .calc-compare__head strong {
-    color: var(--moss);
-  }
-  .calc-compare__foot strong {
-    color: var(--ink);
-  }
-  .calc-bar-track {
-    position: relative;
-    height: 10px;
-    border-radius: 999px;
-    background: var(--stone);
-    overflow: hidden;
-  }
-  .calc-bar-fill {
-    height: 100%;
-    width: var(--fill-pct, 35%);
-    border-radius: inherit;
-    background: linear-gradient(90deg, var(--moss), var(--ochre));
-    transition: width .25s var(--ease);
-  }
-
-  .calc-summary {
-    display: grid;
-    gap: 1rem;
-    align-content: start;
-    background: var(--paper-2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.2rem;
-  }
-  .calc-tier-banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .6rem;
-  }
-  .calc-tier-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: .25rem .7rem;
-    border-radius: 999px;
-    font-size: .8125rem;
-    font-weight: 800;
-    background: color-mix(in srgb, var(--mizu) 16%, transparent);
-    color: var(--mizu);
-    border: 1px solid color-mix(in srgb, var(--mizu) 45%, transparent);
-  }
-  .calc-tier-pill.is-batch {
-    background: color-mix(in srgb, var(--ochre) 18%, transparent);
-    color: var(--ochre);
-    border-color: color-mix(in srgb, var(--ochre) 50%, transparent);
-  }
-  .calc-tier-note {
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-  }
-
-  .calc-metrics {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem;
-  }
-  .calc-metric {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: .85rem .95rem;
-  }
-  .calc-metric--accent {
-    border-color: color-mix(in srgb, var(--moss) 48%, var(--border));
-    background: color-mix(in srgb, var(--moss) 8%, var(--card));
-  }
-  .calc-metric dt {
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-  }
-  .calc-metric dd {
-    margin: .3rem 0 0;
-    font-size: 1.25rem;
-    font-weight: 800;
-    line-height: 1.2;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-  #calc-ama-status {
-    font-size: .9375rem;
-    font-weight: 700;
-  }
-  #calc-ama-status.is-included {
-    color: var(--moss);
-  }
-
-  .calc-actions {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: .65rem;
-  }
-  .calc-copy-btn.is-copied {
-    background: var(--moss);
-    border-color: var(--moss);
-    color: var(--tldr-bg);
-  }
-  .calc-copy-status {
-    margin: 0;
-    font-size: .8125rem;
-    line-height: 1.45;
-    color: var(--ink-faint);
-  }
-  .calc-preview-details {
-    border-top: 1px solid var(--border);
-    padding-top: .75rem;
-  }
-  .calc-preview-details summary {
-    font-size: .8125rem;
-    font-weight: 700;
-    color: var(--ink-soft);
-    cursor: pointer;
-    min-height: 32px;
-  }
-  .calc-preview-pre {
-    margin: .65rem 0 0;
-    padding: .85rem;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--paper);
-    color: var(--ink-soft);
-    font-family: monospace;
-    font-size: .8125rem;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    word-break: break-word;
-    max-height: 15rem;
-    overflow: auto;
-  }
-
-  @media (max-width: 58rem) {
-    .calc-shell {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 34rem) {
-    .calc-metrics {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .inf-btn,
-    .calc-preset,
-    .calc-bar-fill {
-      transition: none;
-    }
-    .inf-btn:hover {
-      transform: none;
-    }
-  }
-
-  .campus-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    gap: 1rem;
-  }
-  .campus-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.4rem;
-  }
-  .campus-card--hero {
-    border: 2px solid var(--ochre);
-    background: color-mix(in srgb, var(--ochre) 7%, var(--card));
-  }
-  .campus-card__badge {
-    font-size: .8125rem;
-    font-weight: 700;
-    color: var(--ochre);
-    margin-bottom: .4rem;
-  }
-  .campus-card h3 {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 800;
-  }
-  .campus-card__price {
-    margin: 1rem 0;
-    padding: .9rem 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .campus-card__price strong {
-    display: block;
-    font-size: 1.85rem;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-  }
-  .campus-card__price span {
-    display: block;
-    margin-top: .25rem;
-    font-size: .8125rem;
-    color: var(--ink-faint);
-  }
-  .campus-card ul {
-    margin: 0 0 1.25rem;
-    padding-left: 1.1rem;
-    font-size: .9375rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    flex: 1;
-  }
-  .campus-card li {
-    margin-bottom: .45rem;
-  }
-  .campus-card__cta {
-    width: 100%;
-  }
-
-  .campus-tracks {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    gap: .9rem;
-  }
-  .campus-track {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--track-accent, var(--ochre));
-    border-radius: 14px;
-    padding: 1.15rem 1.25rem;
-  }
-  .campus-track__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: .5rem;
-    margin-bottom: .45rem;
-  }
-  .campus-track__head h3 {
-    margin: 0;
-    font-size: 1.0625rem;
-    font-weight: 700;
-  }
-  .campus-track__head span {
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-  }
-  .campus-track p {
-    margin: 0;
-    font-size: .875rem;
-    line-height: 1.55;
-    color: var(--ink-soft);
-  }
-
-  .campus-contact {
-    background: var(--stone);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.4rem;
-  }
-  .campus-contact h2 {
-    margin-bottom: .6rem;
-    font-size: 1.25rem;
-  }
-  .campus-contact p {
-    margin: 0;
-    font-size: .9375rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 50rem;
-  }
+  .packs { display: grid; }
+  .packs article { padding: 1.5rem 0 2rem; border-top: 1px solid var(--lc-hair); }
+  .packs .lc-h3 { margin: 0 0 .4rem; }
+  .packs .lc-k, .packs .lc-p { margin: 0; }
+  .packs .lc-k + .lc-p { margin-top: .5rem; }
+  .packs .lc-fig { margin: 1.25rem 0 .5rem; }
+  .packs .prose { margin: 1.5rem 0; }
+  @media (min-width: 768px) { .packs { grid-template-columns: 1fr 1fr; column-gap: 4rem; } }
+  @media (min-width: 1100px) { .calc { grid-template-columns: 1fr 1fr; gap: 5rem; } }
 </style>

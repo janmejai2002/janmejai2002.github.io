@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
   const origin = site.href.replace(/\/$/, '');
 
   return rss({
-    title: 'wAIbi-sabi — AI Claims Tracker',
+    title: 'AI claims tracker | janmejai.in',
     description:
       'Public claims about AI deployments compared with primary-source evidence, with a verdict and citation permalink for each.',
     site,
@@ -27,7 +27,7 @@ export async function GET(context: APIContext) {
         `<p><strong>Subject:</strong> ${escapeHtml(c.who)} · <strong>Status:</strong> ${escapeHtml(c.status)} · <strong>Verdict:</strong> ${escapeHtml(c.verdict)}</p>`,
         `<p><strong>Claim.</strong> ${escapeHtml(c.claim)}</p>`,
         `<p><strong>Evidence.</strong> ${escapeHtml(c.evidence)}</p>`,
-        `<p><a href="${origin}/blog/${escapeHtml(c.article)}/">Full analysis on wAIbi-sabi</a></p>`,
+        `<p><a href="${origin}/blog/${escapeHtml(c.article)}/">Full analysis on janmejai.in</a></p>`,
         `<ul>${sourceLinks}</ul>`,
       ].join('');
 

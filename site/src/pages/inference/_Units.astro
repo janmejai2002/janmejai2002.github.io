@@ -1,0 +1,31 @@
+---
+// Units as rows: number, title, one line about it, and a question it answers.
+interface Row { id: string; number: string; title: string; text: string; note?: string }
+const { units } = Astro.props as { units: Row[] };
+---
+
+<ol class="lc-qlist">
+  {units.map((u) => (
+    <li>
+      <a class="unit" href={`/inference/read/${u.id}/`}>
+        <span class="lc-k">{u.number}</span>
+        <span>
+          <span class="lc-qrow__q">{u.title}</span>
+          <span class="unit__text">{u.text}</span>
+          {u.note && <span class="lc-k unit__note">{u.note}</span>}
+        </span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .unit { display: grid; gap: .3rem 2rem; padding: 1.25rem 0; text-decoration: none; }
+  .unit:hover :global(.lc-qrow__q) { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .unit__text { display: block; margin-top: .4rem; max-width: 42rem; font: 400 var(--t-body)/1.5 var(--font); color: var(--ink-soft); text-wrap: pretty; }
+  .unit__note { display: block; margin-top: .5rem; max-width: 42rem; }
+  @media (min-width: 768px) {
+    .unit { grid-template-columns: 5rem 1fr; }
+    .unit > .lc-k { padding-top: .4rem; }
+  }
+</style>

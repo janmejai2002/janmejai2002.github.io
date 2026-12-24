@@ -331,7 +331,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
       {
         next && nextTrack && (
           <a class="lc-next" href={`/blog/${slugOf(next.id)}/`} data-umami-event="next-click" data-umami-event-slug={slugOf(next.id)}>
-            <Dots slug={slugOf(next.id)} alt="" />
+            <Dots slug={slugOf(next.id)} alt={next.data.heroAlt ?? "A drawing of the next answer, in dots"} />
             <span class="lc-next__t">
               <span class="lc-k">Next question · {nextTrack.label} · {next.data.readingTime ?? ''}</span>
               <b set:html={unbroken(escapeHtml(next.data.question ?? next.data.title))} />

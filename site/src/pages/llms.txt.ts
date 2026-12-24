@@ -67,9 +67,9 @@ export const GET: APIRoute = async (context) => {
     `- [How this blog runs itself](${origin}/how-it-runs/): How the site finds questions, writes, checks and publishes with scheduled Gemini tasks, a Google Sheet and GitHub, and how to make one like it.`,
     `- [Prompt Caching Cost Calculator](${origin}/tools/prompt-caching-calculator/): Interactive calculator to work out whether prompt caching saves money on your workload, monthly savings, and break-even call count.`,
     '',
-    '## INFERENCE Free Edition',
+    '## INFERENCE, the library',
     `- [INFERENCE 2027 Edition Overview](${origin}/inference/): 150,033-word applied-AI compendium across 36 units and 7 business domains by Janmejai Singh Minhas and Chaitanya Sharma.`,
-    `- [INFERENCE Free Edition Hub](${origin}/inference/read/): Five complete free units plus the 36-unit syllabus roadmap.`,
+    `- [All 36 units](${origin}/inference/read/): Every unit, open to read.`,
     ...freeInference.map(
       (u) => `- [${u.data.unitNumber}: ${u.data.title}](${origin}/inference/read/${u.id}/): ${u.data.deck}`
     ),

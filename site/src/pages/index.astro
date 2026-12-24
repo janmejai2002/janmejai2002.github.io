@@ -108,7 +108,7 @@ const opening = [
 
     {lead && (
       <section class="lc-today" aria-label="Today's question">
-        <figure class="lc-today__fig"><Dots slug={slugOf(lead)} alt="" eager /></figure>
+        <figure class="lc-today__fig"><Dots slug={slugOf(lead)} alt={lead.data.heroAlt ?? "A drawing of this answer, in dots"} eager /></figure>
         <div class="lc-today__text">
           <p class="lc-k">Today’s question · {trackById[lead.data.track].label}</p>
           <h2 class:list={['lc-today__q', (lead.data.question ?? lead.data.title).length > 90 && 'lc-today__q--long']}>
@@ -142,7 +142,7 @@ const opening = [
                 <span class="lc-qrow__q">{p.data.question ?? p.data.title}</span>
                 <span class="lc-qrow__m lc-k">{trackById[p.data.track].label} · {minutes(p)}</span>
               </span>
-              <img src={`/dots/small/${slugOf(p)}.webp`} alt="" width="288" height="288" loading="lazy" decoding="async" />
+              <img src={`/dots/small/${slugOf(p)}.webp`} alt={p.data.heroAlt ?? "A drawing of this answer, in dots"} aria-hidden="true" width="288" height="288" loading="lazy" decoding="async" />
             </a>
           </li>
         ))}

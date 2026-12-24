@@ -182,6 +182,7 @@
 }
 .inf-reader .diagram svg .t-display {
   font-family: var(--serif);
+  font-weight: 400;
 }
 .inf-reader .diagram svg .dim,
 .inf-reader .diagram svg .muted {
@@ -198,9 +199,12 @@
     min-width: 0;
   }
 }
-/* Light enough for ink labels to read on top. */
+/* The one accent in a drawing. Ink labels read on top of it. */
 .inf-reader .diagram svg .acc {
-  fill: color-mix(in srgb, var(--ink) 30%, var(--paper));
+  fill: var(--spark);
+}
+.inf-reader .diagram svg text.acc {
+  fill: var(--ink);
 }
 /* Without a fill, SVG boxes are solid black and hide their labels. */
 .inf-reader .diagram svg .paper {
@@ -213,20 +217,113 @@
   fill: var(--paper-2);
 }
 
-.inf-reader .inf-eq {
-  margin: 1.25rem 0;
-  padding: 0.85rem 1.1rem;
-  border-left: 2px solid var(--ochre);
-  background: var(--paper-2);
-  border-radius: 0 8px 8px 0;
-  overflow-x: auto;
+/* The first paragraph is not the lead here: the unit's question is. */
+.inf-reader .prose > p:first-of-type {
+  font-size: inherit;
+  line-height: inherit;
 }
-.inf-reader .inf-eq code {
-  font-family: var(--mono);
-  font-size: 0.92rem;
-  color: var(--ink);
+
+/* A heading brings its own row of dots. */
+.inf-reader .prose > hr:has(+ h2),
+.inf-reader .prose > hr:has(+ .inf-midgate) {
+  display: none;
+}
+
+/* Boxes in a unit: a hairline down the side, an amber dot where one starts. */
+.inf-reader .inf-box {
+  position: relative;
+  margin: 2.25rem 0;
+  padding-left: 1.35rem;
+  border-left: 1px solid var(--border);
+}
+.inf-reader .inf-box::before {
+  content: '';
+  position: absolute;
+  top: .4rem;
+  left: calc(-.25rem - .5px);
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--spark);
+}
+.inf-reader .inf-box > :last-child {
+  margin-bottom: 0;
+}
+.inf-reader .inf-box__label {
+  margin-bottom: .6rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.inf-reader .inf-box__stat {
+  margin-bottom: .5rem;
+  font: 400 var(--t-h3)/1.1 var(--serif);
+  font-variation-settings: var(--lc-display);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.02em;
+}
+.inf-reader .inf-mark {
   background: none;
+  color: inherit;
+  font-weight: 600;
+}
+.inf-reader .src,
+.inf-reader .lvl {
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+}
+
+.inf-reader .inf-eq,
+.inf-reader .inf-formula {
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.inf-reader .inf-eq code,
+.inf-reader .inf-formula code {
   padding: 0;
+  background: none;
+  font-size: var(--t-small);
+}
+
+.inf-reader .inf-answers {
+  margin: 2rem 0;
+  border-block: 1px solid var(--border);
+}
+.inf-reader .inf-answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.inf-reader .inf-answers summary::-webkit-details-marker {
+  display: none;
+}
+.inf-reader .inf-answers summary::after {
+  content: '+';
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+.inf-reader .inf-answers[open] summary::after {
+  content: '−';
+}
+
+.inf-reader .inf-midgate {
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.inf-reader .inf-midgate p {
+  margin: 0 0 .5rem;
+  font-size: var(--t-body);
+}
+.inf-reader .inf-midgate a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-right: 1.5rem;
+  font-weight: 600;
 }
 
 .inf-hero__byline,
@@ -574,7 +671,7 @@ footer a:hover { color: var(--mizu); }
    No rail: the wordmark moves into the nav and bands run edge to edge, centred
    on one shared measure. */
 .shell--immersive { max-width: none; display: block; }
-.main--immersive { padding: 0 0 4rem; max-width: none; }
+.main--immersive { padding: 0; max-width: none; }
 .wrap {
   --wrap-pad: max(var(--gutter), env(safe-area-inset-left, 0px));
   max-width: 88rem; margin-inline: auto; padding-inline: var(--wrap-pad);

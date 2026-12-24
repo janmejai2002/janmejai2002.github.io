@@ -32,7 +32,7 @@ const groups = TRACKS.map((t) => ({
 
 const newestPubDate = posts[0]?.data.pubDate;
 
-const title = 'Every Question Answered on Applied AI — wAIbi-sabi';
+const title = 'Every Question Answered on Applied AI | janmejai.in';
 const description = `Direct, sourced answers to ${posts.length} applied AI questions across technical systems, business, case studies, basics, and talks.`;
 
 const faq = posts.slice(0, 60).map((p) => ({
@@ -64,18 +64,16 @@ const schema = {
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Questions' }]}
   faq={faq}
   schema={schema}
+  immersive
 >
-  <section class="hero fade-up d1">
-    <span class="hanko">Questions</span>
-    <h1>Every question answered here</h1>
-    <p>
-      Every piece on wAIbi-sabi begins with a concrete question about how AI systems work, what they
-      cost, or what happened in production. Each entry below gives the direct answer first and links
-      to the full sourced analysis.
+  <div class="lc-page">
+    <h1 class="lc-page__h1">Every question answered here</h1>
+    <p class="lc-page__dek">
+      Each entry below gives the direct answer first and links to the full sourced analysis.
     </p>
     {
       newestPubDate && (
-        <p class="q-updated">
+        <p class="lc-k q-updated">
           Last updated{' '}
           <time datetime={newestPubDate.toISOString()}>{formatLongDate(newestPubDate)}</time> ·{' '}
           {posts.length} {posts.length === 1 ? 'question' : 'questions'} across {groups.length}{' '}
@@ -83,58 +81,28 @@ const schema = {
         </p>
       )
     }
-    <nav class="q-jump" aria-label="Jump to track">
-      {
-        groups.map((g) => (
-          <a
-            class="q-jump__link"
-            href={`#${g.id}`}
-            style={`--accent: var(--${g.accent}); --tint: var(--wash-${g.accent})`}
-          >
-            <span class="q-jump__dot" aria-hidden="true" />
-            <span>{g.label}</span>
-            <span class="q-jump__count">{g.posts.length}</span>
-          </a>
-        ))
-      }
+    <nav class="lc-chips" aria-label="Jump to track">
+      {groups.map((g) => <a class="lc-btn" href={`#${g.id}`}>{g.label}<span class="lc-chips__n">{g.posts.length}</span></a>)}
     </nav>
-  </section>
 
-  <div class="q-groups">
     {
       groups.map((g) => (
-        <section
-          class="q-track"
-          id={g.id}
-          aria-labelledby={`track-${g.id}`}
-          style={`--accent: var(--${g.accent}); --tint: var(--wash-${g.accent})`}
-        >
-          <header class="q-track__head">
-            <div class="q-track__row">
-              <span class="q-track__dot" aria-hidden="true" />
-              <h2 id={`track-${g.id}`}>{g.label}</h2>
-              <span class="q-track__count">
-                {g.posts.length} {g.posts.length === 1 ? 'question' : 'questions'}
-              </span>
-            </div>
-            <p class="q-track__blurb">{g.blurb}</p>
-          </header>
-
+        <section class="lc-sec q-track" id={g.id} aria-labelledby={`track-${g.id}`}>
+          <div class="lc-sec__head">
+            <h2 id={`track-${g.id}`}>{g.label}</h2>
+            <span class="lc-k">{g.posts.length} {g.posts.length === 1 ? 'question' : 'questions'}</span>
+          </div>
+          <p class="lc-p q-blurb">{g.blurb}</p>
           <ol class="q-list">
             {g.posts.map((post) => (
-              <li class="q-item">
-                <h3 class="q-item__q">{questionOf(post)}</h3>
-                <p class="q-item__a">{post.data.description}</p>
-                <div class="q-item__foot">
-                  <a class="q-item__link" href={`/blog/${slugOf(post)}/`}>
-                    Read the full answer: {post.data.title}
-                  </a>
-                  <span class="q-item__meta">
-                    <time datetime={post.data.pubDate.toISOString()}>
-                      {formatShortDate(post.data.pubDate)}
-                    </time>
-                    {post.data.readingTime && <span> · {post.data.readingTime}</span>}
-                  </span>
+              <li>
+                <h3><a href={`/blog/${slugOf(post)}/`}>{questionOf(post)}</a></h3>
+                <div>
+                  <p class="q-a">{post.data.description}</p>
+                  <p class="lc-k">
+                    <time datetime={post.data.pubDate.toISOString()}>{formatShortDate(post.data.pubDate)}</time>
+                    {post.data.readingTime && ` · ${parseInt(post.data.readingTime, 10)} min`}
+                  </p>
                 </div>
               </li>
             ))}
@@ -146,183 +114,19 @@ const schema = {
 </Base>
 
 <style>
-  .q-updated {
-    margin: 1rem 0 0;
-    font-size: .875rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-  }
-
-  .q-jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem .65rem;
-    margin-top: 1.5rem;
-  }
-
-  .q-jump__link {
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    min-height: 2.75rem;
-    padding: .4rem .85rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--ink);
-    font-size: .875rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
-  }
-
-  .q-jump__link:hover,
-  .q-jump__link:focus-visible {
-    border-color: var(--accent);
-    background: var(--tint);
-  }
-
-  .q-jump__dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .q-jump__count {
-    font-size: .8125rem;
-    font-weight: 700;
-    color: var(--ink-soft);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .q-groups {
-    max-width: var(--measure);
-    margin-top: 1.5rem;
-  }
-
-  .q-track {
-    padding-top: 2.5rem;
-    scroll-margin-top: calc(var(--nav-h, 4rem) + 1rem);
-  }
-
-  .q-track + .q-track {
-    margin-top: 2.5rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .q-track__head {
-    margin-bottom: 1.5rem;
-  }
-
-  .q-track__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .5rem .75rem;
-  }
-
-  .q-track__dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent);
-    align-self: center;
-    flex-shrink: 0;
-  }
-
-  .q-track__row h2 {
-    margin: 0;
-    font-size: clamp(1.5rem, 3.2vw, 2rem);
-    font-weight: 800;
-    letter-spacing: -.025em;
-    line-height: 1.15;
-    color: var(--ink);
-  }
-
-  .q-track__count {
-    font-size: .875rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .q-track__blurb {
-    margin: .6rem 0 0;
-    font-size: .9375rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 40rem;
-  }
-
-  .q-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .q-item {
-    padding: 1.25rem 0 1.35rem;
-    border-top: 1px solid var(--border-soft);
-  }
-
-  .q-item__q {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: clamp(1.1875rem, 2vw, 1.375rem);
-    font-weight: 500;
-    line-height: 1.35;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
-
-  .q-item__a {
-    margin: .55rem 0 0;
-    font-size: .9375rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    overflow-wrap: anywhere;
-  }
-
-  .q-item__foot {
-    margin-top: .75rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: .4rem 1rem;
-  }
-
-  .q-item__link {
-    display: inline-block;
-    padding-block: .35rem;
-    font-size: .875rem;
-    font-weight: 700;
-    line-height: 1.45;
-    color: var(--ink);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-    overflow-wrap: anywhere;
-  }
-
-  .q-item__link:hover,
-  .q-item__link:focus-visible {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  .q-item__meta {
-    font-size: .8125rem;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .q-jump__link,
-    .q-item__link {
-      transition: none;
-    }
+  .q-updated { margin: 1rem 0 1.5rem; }
+  .q-track { scroll-margin-top: 2rem; }
+  .q-blurb { margin-bottom: 1.75rem; color: var(--ink-soft); }
+  .q-list { list-style: none; margin: 0; padding: 0; }
+  .q-list li { padding: 1.35rem 0; border-top: 1px solid var(--lc-hair); }
+  .q-list h3 { margin: 0; font: 400 1.375rem/1.2 var(--serif); font-variation-settings: var(--lc-display); letter-spacing: -.015em; text-wrap: pretty; overflow-wrap: anywhere; }
+  .q-list a { text-decoration: none; }
+  .q-list a:hover { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .q-a { margin: .6rem 0 .4rem; font: 400 var(--t-body)/1.55 var(--font); color: var(--ink-soft); overflow-wrap: anywhere; }
+  .q-list .lc-k { margin: 0; }
+  @media (min-width: 768px) { .q-list h3 { font-size: var(--t-h4); } }
+  @media (min-width: 1100px) {
+    .q-list li { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; padding: 1.75rem 0; }
+    .q-a { margin-top: 0; }
   }
 </style>

@@ -5,7 +5,6 @@ import {
   LAST_REVIEWED,
   STATUS_COUNTS,
   claimsNewestFirst,
-  type ClaimStatus,
 } from '../data/agent-tracker';
 
 const sortedClaims = claimsNewestFirst();
@@ -20,13 +19,7 @@ const formatDate = (iso: string) =>
 
 const reviewed = formatDate(LAST_REVIEWED);
 
-const STATUS_ACCENT: Record<ClaimStatus, string> = {
-  holds: 'moss',
-  partly: 'ochre',
-  'walked back': 'hanko',
-  unsupported: 'plum',
-  'mechanism open': 'indigo',
-};
+const say = (status: string) => status[0].toUpperCase() + status.slice(1);
 
 const itemListSchema = {
   creator: { '@id': new URL('/#person', Astro.site).href },
@@ -56,163 +49,113 @@ const itemListSchema = {
 
 <Base
   card="tracker"
-  title="AI Deployment Claims Tracker — wAIbi-sabi"
+  title="AI Deployment Claims Tracker | janmejai.in"
   description="Public claims about AI deployments compared with the evidence behind them, with a verdict and primary source for each. Updated as new evidence appears."
   section="Tracker"
   pageType="Dataset"
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'AI claims tracker' }]}
   schema={itemListSchema}
+  immersive
 >
-  <section class="hero fade-up d1">
-    <span class="hanko">Tracker</span>
-    <h1>AI deployment claims tracker</h1>
-    <p>
+  <div class="lc-page">
+    <h1 class="lc-page__h1">AI deployment claims tracker</h1>
+    <p class="lc-page__dek">
       Which public AI success numbers survive a look at the source? Each entry records the claim,
       what the evidence supports, and where to check it yourself.
     </p>
-    <p class="meta">
+    <p class="lc-k tr-meta">
       Last reviewed {reviewed}. {sortedClaims.length} claims.{' '}
       <a href="/tracker/feed.xml">Tracker RSS</a>
     </p>
-    <ul class="status-bar">
+
+    <div class="lc-chips tr-filter" role="group" aria-label="Show claims by verdict" data-filter>
+      <button class="lc-btn" type="button" aria-pressed="true" data-show="">All<span class="lc-chips__n">{sortedClaims.length}</span></button>
       {
         CLAIM_STATUSES.map((status) => (
-          <li class="status-chip" style={`--status-accent: var(--${STATUS_ACCENT[status]})`}>
-            <span class="status-dot" aria-hidden="true" />
-            <span class="status-count">{STATUS_COUNTS[status]}</span>
-            <span class="status-label">{status}</span>
-          </li>
+          <button class="lc-btn" type="button" aria-pressed="false" data-show={status}>
+            {say(status)}<span class="lc-chips__n">{STATUS_COUNTS[status]}</span>
+          </button>
         ))
       }
-    </ul>
-  </section>
+    </div>
 
-  <div class="claims">
-    {
-      sortedClaims.map((c) => (
-        <article
-          class="claim"
-          id={c.id}
-          style={`--status-accent: var(--${STATUS_ACCENT[c.status]})`}
-        >
-          <header>
-            <h2>
-              <a href={`/tracker/claim/${c.id}/`}>{c.who}</a>
-            </h2>
-            <span class="verdict">
-              <span class="status-badge">{c.status}</span> · {c.verdict}
-            </span>
-          </header>
-          <p><strong>Claim.</strong> {c.claim}</p>
-          <p><strong>Evidence.</strong> {c.evidence}</p>
-          <p class="links">
-            <span class="reviewed">Reviewed {formatDate(c.reviewed)}</span>
-            <a href={`/tracker/claim/${c.id}/`}>Permalink &amp; citation</a>
-            <a href={`/blog/${c.article}/`}>Full analysis</a>
-            {c.sources.map(([name, url]) => (
-              <a href={url} rel="noopener">{name}</a>
-            ))}
-          </p>
-        </article>
-      ))
-    }
+    <div class="tr-list">
+      {
+        sortedClaims.map((c) => (
+          <article class="tr" id={c.id} data-status={c.status}>
+            <header>
+              <p class:list={['tr__status', c.status === 'holds' && 'tr__status--holds']}>{say(c.status)}</p>
+              <h2 class="lc-h3"><a href={`/tracker/claim/${c.id}/`}>{c.who}</a></h2>
+              <p class="tr__verdict">{c.verdict}</p>
+            </header>
+            <div>
+              <p class="lc-p"><strong>Claim.</strong> {c.claim}</p>
+              <details>
+                <summary>Evidence and sources</summary>
+                <p class="lc-p"><strong>Evidence.</strong> {c.evidence}</p>
+                <ul>
+                  {c.sources.map(([name, url]) => (
+                    <li><a class="lc-link" href={url} rel="noopener">{name}</a></li>
+                  ))}
+                </ul>
+              </details>
+              <p class="tr__links">
+                <a class="lc-link" href={`/blog/${c.article}/`}>Full analysis</a>
+                <a class="lc-link" href={`/tracker/claim/${c.id}/`}>Permalink &amp; citation</a>
+              </p>
+              <p class="lc-k">Reviewed {formatDate(c.reviewed)}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
   </div>
 </Base>
 
+<script>
+  // Show one verdict at a time. A link to a single claim opens on the full list.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-show]')];
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-status]')];
+  const show = (status: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === status)));
+    rows.forEach((r) => (r.hidden = status !== '' && r.dataset.status !== status));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.show ?? '')));
+  addEventListener('hashchange', () => {
+    const row = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!row?.hidden) return;
+    show('');
+    row.scrollIntoView();
+  });
+</script>
+
 <style>
-  .status-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem .75rem;
-    list-style: none;
-    margin: 1.25rem 0 0;
-    padding: 0;
-  }
-  .status-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    padding: .3rem .65rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    font-size: .75rem;
-    line-height: 1.2;
-    color: var(--ink-soft);
-  }
-  .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--status-accent);
-    flex-shrink: 0;
-  }
-  .status-count {
-    font-weight: 800;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .status-label {
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    font-size: .6875rem;
-  }
-  .claims { margin-top: 2rem; }
-  .claim {
-    padding: 1.4rem 0;
-    border-top: 1px solid var(--border);
-    scroll-margin-top: calc(var(--nav-h, 4rem) + 1rem);
-  }
-  .claim header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: .5rem;
-  }
-  .claim h2 { margin: 0; font-size: 1.2rem; }
-  .claim h2 a {
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  }
-  .claim h2 a:hover {
-    color: var(--mizu);
-    border-bottom-color: var(--mizu);
-  }
-  .verdict {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    font-size: .8125rem;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .verdict::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--status-accent, var(--hanko));
-    flex-shrink: 0;
-  }
-  .status-badge {
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    font-size: .6875rem;
-    color: var(--status-accent, var(--hanko));
-  }
-  .claim p { margin: .7rem 0 0; line-height: 1.6; font-size: .9375rem; }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .4rem 1rem;
-    font-size: .8125rem !important;
-  }
-  .reviewed {
-    color: var(--ink-faint);
-    font-size: .75rem;
+  .tr-meta { margin: 1rem 0 0; }
+  .tr-meta a { display: inline-block; padding: .75rem 0; color: var(--ink); text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+  /* The buttons need the script; without it the whole list is there anyway. */
+  .tr-filter { display: none; margin-top: 1.5rem; }
+  :global(html.js) .tr-filter { display: flex; }
+  .tr-list { margin-top: 2.5rem; }
+  .tr { padding: 1.75rem 0; border-top: 1px solid var(--lc-hair); scroll-margin-top: 5rem; }
+  .tr[hidden] { display: none; }
+  .tr h2 { margin: .35rem 0 0; }
+  .tr h2 a { text-decoration: none; }
+  .tr h2 a:hover { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .tr__status { margin: 0; font: 400 var(--t-small)/1.4 var(--font); color: var(--ink-soft); }
+  .tr__status--holds::before { content: ''; display: inline-block; width: .7em; height: .7em; margin-right: .5em; border-radius: 50%; background: var(--spark); }
+  .tr__verdict { margin: .35rem 0 1rem; font: 600 var(--t-body)/1.45 var(--font); }
+  .tr strong { font-weight: 600; }
+  .tr summary { display: inline-flex; align-items: center; min-height: 2.75rem; font: 400 var(--t-body)/1.3 var(--font); color: var(--ink-soft); cursor: pointer; list-style: none; }
+  .tr summary::-webkit-details-marker { display: none; }
+  .tr summary::after { content: '+'; display: inline-block; margin-left: .5rem; font-weight: 400; }
+  .tr details[open] summary::after { content: '−'; }
+  .tr details .lc-p { margin-top: .5rem; }
+  .tr ul { list-style: none; margin: 0 0 .75rem; padding: 0; }
+  .tr ul a, .tr__links a { display: inline-block; padding: .65rem 0; font-size: var(--t-body); line-height: 1.35; }
+  .tr__links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; }
+  .tr .lc-k { margin: .35rem 0 0; }
+  @media (min-width: 1100px) {
+    .tr { display: grid; grid-template-columns: 1fr 1.7fr; column-gap: 4rem; padding: 2.25rem 0; }
+    .tr__verdict { margin-bottom: 0; }
   }
 </style>

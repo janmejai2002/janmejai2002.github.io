@@ -1,11 +1,11 @@
 ---
 name: waibi-house-style
-description: The wAIbi-sabi editorial contract for any article, case study, talk note or repair. Use whenever writing or fixing a draft for janmejai2002.github.io — structure, caps, formatting the site accepts, fact discipline and voice. The exact numbers are in rules.md.
+description: The janmejai.in editorial contract for any article, case study, talk note or repair on janmejai.in. Use whenever writing or fixing a draft for janmejai.in — structure, caps, formatting the site accepts, fact discipline and voice. The exact numbers are in rules.md.
 ---
 
-# wAIbi-sabi house style
+# janmejai.in house style
 
-wAIbi-sabi is an applied-AI journal. **Every piece answers one question a working professional actually asked about AI.** That question is the Reader Question. The piece is not done until a reader would say it was answered, not circled.
+janmejai.in is where Janmejai Singh Minhas answers questions about AI. (Older files call it wAIbi-sabi; never use that name in an article.) **Every piece answers one question a working professional actually asked about AI.** That question is the Reader Question. The piece is not done until a reader would say it was answered, not circled.
 
 Nothing a task writes is read by a person before it goes live. The publishing system checks the rules below by code and rejects drafts that break them. `rules.md` has the exact caps, tracks, accents and banned words; it always wins over anything remembered.
 
