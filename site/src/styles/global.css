@@ -30,6 +30,10 @@
   --stone: #EDEDEC;
   --card: #F3F3F2;
 
+  /* The one colour. Too light to read as text on white, so it is only ever
+     a mark: a dot, an underline, a bar, a highlight. */
+  --spark: #F5A300;
+
   /* former accents, now inks */
   --mizu: #0B0B0B;
   --hanko: #0B0B0B;

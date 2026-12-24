@@ -42,12 +42,18 @@ main { min-width: 0; margin: 0 auto; }
 .lc-bar.is-scrolled { border-bottom-color: var(--lc-hair); }
 .lc-name { font: 600 1rem/1 var(--font); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
 .lc-name i, .lc-foot__name i { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
+/* One amber full stop after the name, and one on today's question. */
+.lc-name::after, .lc-foot__name::after, .lc-today .lc-k::before {
+  content: ''; display: inline-block; width: .36em; height: .36em; border-radius: 50%; background: var(--spark);
+}
+.lc-name::after, .lc-foot__name::after { margin-left: .16em; }
+.lc-today .lc-k::before { width: .8em; height: .8em; margin-right: .7em; vertical-align: -.02em; }
 .lc-nav { display: flex; align-items: center; gap: .25rem; }
 .lc-nav a {
   font: 500 .875rem/1 var(--font); text-decoration: none; color: var(--ink-soft);
   padding: .7rem .55rem; border-radius: .5rem;
 }
-.lc-nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.lc-nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-underline-offset: .35em; text-decoration-color: var(--spark); text-decoration-thickness: 2px; }
 .lc-nav a:hover { color: var(--ink); }
 .lc-search {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
@@ -138,7 +144,7 @@ html.lc-open-bye .lc-open { opacity: 0; transition: opacity .6s var(--lc-ease); 
 }
 .lc-today__q--long { font-size: clamp(1.85rem, 7.2vw, 4.1rem); }
 .lc-today__q a { text-decoration: none; }
-.lc-today__q a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.lc-today__q a:hover { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .12em; }
 .lc-today__fig { margin: 0; position: relative; }
 .lc-today__fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .lc-today__dek { margin: 0; font: 400 1rem/1.5 var(--font); color: var(--ink-soft); max-width: 36rem; }
@@ -174,7 +180,7 @@ html.lc-open-bye .lc-open { opacity: 0; transition: opacity .6s var(--lc-ease); 
 .lc-qrow__q { font: 400 1.25rem/1.2 var(--serif); font-variation-settings: var(--lc-text); letter-spacing: -.012em; }
 .lc-qrow__m { display: block; margin-top: .45rem; }
 .lc-qrow img { width: 4.25rem; height: 4.25rem; object-fit: cover; border-radius: .375rem; }
-.lc-qrow:hover .lc-qrow__q { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.lc-qrow:hover .lc-qrow__q { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .15em; }
 @media (min-width: 768px) {
   .lc-qlist--grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
   .lc-qlist--grid li:nth-child(2) { border-top: 0; }
@@ -254,7 +260,7 @@ html.js .lc-ask { display: block; }
   .lc-a__brief:not(.is-open) .tldr li:nth-child(n+3) { display: none; }
   .lc-a__more { display: inline-block; }
 }
-.lc-a__brief .tldr li::marker { color: var(--ink); }
+.lc-a__brief .tldr li::marker { color: var(--spark); }
 .lc-a__brief .tldr p { font: 400 1.0625rem/1.5 var(--font); margin: .5rem 0; }
 .lc-a__brief .tldr a { color: inherit; }
 
@@ -295,7 +301,7 @@ html.js .lc-ask { display: block; }
   letter-spacing: -.022em; margin: 2.8rem 0 .8rem; padding-top: 1.4rem; border-top: 1px solid var(--ink);
 }
 .lc-a .body h3 { font: 600 1.1875rem/1.3 var(--font); letter-spacing: -.01em; margin: 2rem 0 .5rem; }
-.lc-a .body a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.lc-a .body a { color: var(--ink); text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .lc-a .body blockquote { border-left: 3px solid var(--ink); margin: 1.8rem 0; padding: 0 0 0 1.1rem; font-style: italic; }
 .lc-a .body strong { font-weight: 640; }
 @media (min-width: 768px) { .lc-a .body { font-size: 1.25rem; } .lc-a .body > p:first-of-type { font-size: 1.4rem; } }
