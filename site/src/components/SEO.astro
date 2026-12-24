@@ -361,4 +361,5 @@ const schema = { '@context': 'https://schema.org', '@graph': graph };
 )}
 
 
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{/* "<" is escaped so a title or summary cannot close this script early. */}
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />

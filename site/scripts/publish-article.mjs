@@ -163,8 +163,13 @@ for (const page of rows) {
 
   // The routine writes the slug as a path ("/mcp-stateless-spec-..."), so strip
   // the slashes — otherwise the leading one lands in the filename and the post
-  // is written to the wrong place.
-  const slug = (header?.slug || slugify(title)).replace(/^\/+|\/+$/g, '').trim();
+  // is written to the wrong place. slugify() leaves only a-z, 0-9 and dashes,
+  // so a slug from a draft can never point outside the blog folder.
+  const slug = slugify(header?.slug ?? '') || slugify(title);
+  if (!slug) {
+    blocked(id, title, 'G-META: No usable "Slug:" line, and none can be made from the title. Use small letters, numbers and dashes.', ['G-META'], attempts, { key: sheetKey, track: trackLabel });
+    continue;
+  }
   const description = header?.description ?? '';
   const file = join(BLOG, `${slug}.md`);
 
@@ -175,7 +180,7 @@ for (const page of rows) {
 
   const keywords = plain(p['SEO Keywords']?.rich_text)
     .split(',')
-    .map((k) => k.trim())
+    .map((k) => k.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
   const pubDate = p['Publish Date']?.date?.start ?? new Date().toISOString().slice(0, 10);
 
@@ -275,7 +280,7 @@ for (const page of rows) {
     `publishedAt: ${yaml(new Date().toISOString())}`,
     `track: ${track}`,
     ...(question ? [`question: ${yaml(question)}`] : []),
-    ...(keywords.length ? ['keywords:', ...keywords.map((k) => `  - ${k}`)] : []),
+    ...(keywords.length ? ['keywords:', ...keywords.map((k) => `  - ${yaml(k)}`)] : []),
     ...heroFields,
     `readingTime: ${yaml(readingTime(words))}`,
     // The back-reference that lets close-loop.mjs find this row again.
@@ -309,8 +314,9 @@ for (const page of rows) {
 
   // The artwork brief rides along as a comment so it is visible in the PR diff,
   // right where the artwork still needs drawing, and invisible to readers.
+  // The brief never passes the gate, so it must not be able to end the comment.
   const trailer = lifted.brief
-    ? `\n<!--\nArtwork brief — from the writer routine. Draw per docs/ARTWORK.md,\nthen delete this comment.\n\n${lifted.brief}\n-->\n`
+    ? `\n<!--\nArtwork brief — from the writer routine. Draw per docs/ARTWORK.md,\nthen delete this comment.\n\n${lifted.brief.replace(/--!?>/g, ' >')}\n-->\n`
     : '';
 
   mkdirSync(BLOG, { recursive: true });
