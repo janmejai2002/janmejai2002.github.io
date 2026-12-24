@@ -1,8 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { plateEdge, EDGE_DEPTH } from '../../../lib/bowl';
-import { isInferenceIndexed } from '../../../data/inference';
+import { INFERENCE_UNITS, isInferenceIndexed } from '../../../data/inference';
 
 export async function getStaticPaths() {
   const entries = await getCollection('inference');
@@ -15,12 +14,18 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const allUnits = (await getCollection('inference')).sort((a, b) => a.data.order - b.data.order);
 const currentIdx = allUnits.findIndex((e) => e.id === entry.id);
-const nextUnit = allUnits[(currentIdx + 1) % allUnits.length] ?? allUnits[0];
 const shouldNoindex = !isInferenceIndexed(entry.id);
 
-const { Content } = await render(entry);
+const trackId = INFERENCE_UNITS.find((u) => u.id === entry.id)?.trackId;
+const nextUnit = allUnits[(currentIdx + 1) % allUnits.length];
+// The 36 units. The casebook excerpt is a page of its own but not a unit.
+const course = allUnits.filter((e) => INFERENCE_UNITS.some((u) => u.id === e.id));
+
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
+const hasContents = sections.length >= 3;
 // Astro 5 glob collection entries carry pre-rendered HTML on entry.rendered.html,
-// allowing clean static injection of the subtle mid-article contextual callout.
+// allowing clean static injection of the mid-article note.
 const renderedHtml = (entry as unknown as { rendered?: { html?: string } }).rendered?.html ?? '';
 
 const escapeHtml = (text: string) =>
@@ -32,15 +37,8 @@ const escapeHtml = (text: string) =>
 
 const contextualCallout = `
 <aside class="inf-midgate" aria-label="Related INFERENCE tools">
-  <span class="inf-midgate__dot" aria-hidden="true"></span>
-  <div class="inf-midgate__body">
-    <p class="inf-midgate__title">Reading ${escapeHtml(entry.data.track)} in INFERENCE</p>
-    <p class="inf-midgate__copy">All 36 units are open to read. Jump to the 116-term glossary for exact definitions or browse the full track syllabus.</p>
-    <div class="inf-midgate__links">
-      <a href="/inference/read/">Browse all 36 units</a>
-      <a href="/inference/glossary/">Open 116-term glossary</a>
-    </div>
-  </div>
+  <p><b>Reading ${escapeHtml(entry.data.track)} in INFERENCE.</b> All 36 units are open to read. Jump to the 116-term glossary for exact definitions or browse the full track syllabus.</p>
+  <p><a href="/inference/read/">All 36 units</a> <a href="/inference/glossary/">116-term glossary</a></p>
 </aside>`;
 
 function labelAsides(html: string): string {
@@ -83,13 +81,6 @@ function injectMidCallout(html: string): string {
 }
 
 const processedHtml = renderedHtml ? injectMidCallout(renderedHtml) : '';
-
-const headEdge = plateEdge(`inf-read-${entry.id}`);
-const footEdge = plateEdge(`inf-read-end-${entry.id}`);
-const headClip = `polygon(0 0,100% 0,${[...headEdge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
-const footClip = `polygon(${footEdge.map(([x, d]) => `${x.toFixed(1)}% ${d.toFixed(1)}px`).join(',')},100% 100%,0 100%)`;
-const headLine = headEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
-const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${d.toFixed(1)}`).join(' ');
 ---
 
 <Base
@@ -110,468 +101,89 @@ const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(0)},${d.toFixed(1)
   ]}
   immersive={true}
   wide={true}
-  grain={false}
 >
-  <div class="inf-reader" style={`--accent:var(--${entry.data.accent})`}>
-    <!-- Top Track-Map Bar -->
-    <div class="trackbar">
-      <div class="wrap trackbar__in">
-        <div class="trackbar__pos">
-          <span class="trackbar__dot" aria-hidden="true"></span>
-          <span>{entry.data.part} · Unit {currentIdx + 1} of {allUnits.length}</span>
-        </div>
-        <nav class="trackbar__nav" aria-label="INFERENCE navigation">
-          <a href="/inference/read/">All {allUnits.length} units</a>
-          <a href="/inference/glossary/">Glossary (116)</a>
-          <a class="trackbar__cta" href="/inference/">Library overview →</a>
-        </nav>
-      </div>
-    </div>
-
-    <!-- Dark Ceramic Opening Plate -->
-    <header class="pg-plate" style={`clip-path:${headClip}`}>
-      <div class="wrap pg-plate__in">
-        <div class="reader-meta">
-          <span class="reader-badge">{entry.data.unitNumber}</span>
-          <span>{entry.data.track}</span>
-          <span>·</span>
-          <span>{entry.data.readingTime}</span>
-        </div>
-        <h1>{entry.data.title}</h1>
-        <p class="reader-deck">{entry.data.deck}</p>
-        <p class="reader-hook">{entry.data.hook}</p>
-      </div>
+  <article class="lc-a inf-reader">
+    <header class="lc-a__head">
+      <p class="lc-a__meta lc-k">
+        <a href="/inference/">The library</a>
+        <span>{entry.data.unitNumber}</span>
+        <a href={trackId ? `/inference/read/#track-${trackId}` : '/inference/read/'}>{entry.data.track}</a>
+        <span>{entry.data.readingTime}</span>
+      </p>
+      <h1 class="lc-a__h1">{entry.data.title}</h1>
+      <p class="lc-a__title">{entry.data.deck}</p>
     </header>
 
-    <svg class="pg-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-      <polyline points={headLine} class="pg-edge__gold" vector-effect="non-scaling-stroke" />
-    </svg>
+    <div class="lc-a__read">
+      <div class="article">
+        <p class="hook">{entry.data.hook}</p>
+        {hasContents && (
+          <details class="lc-a__tocm">
+            <summary>In this unit</summary>
+            <ol>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.text}</a></li>)}</ol>
+          </details>
+        )}
 
-    <!-- Magazine-Grade Reading Column -->
-    <article class="wrap reader-wrap">
-      <div class="body">
-        {processedHtml ? <Fragment set:html={processedHtml} /> : <Content />}
+        <div class="body prose">{processedHtml ? <Fragment set:html={processedHtml} /> : <><Content /><Fragment set:html={contextualCallout} /></>}</div>
       </div>
-      {!processedHtml && (
-        <aside class="inf-midgate" aria-label="Related INFERENCE tools">
-          <span class="inf-midgate__dot" aria-hidden="true"></span>
-          <div class="inf-midgate__body">
-            <p class="inf-midgate__title">Reading {entry.data.track} in INFERENCE</p>
-            <p class="inf-midgate__copy">
-              All 36 units are open to read. Jump to the 116-term glossary for exact definitions or
-              browse the full track syllabus.
-            </p>
-            <div class="inf-midgate__links">
-              <a href="/inference/read/">Browse all 36 units</a>
-              <a href="/inference/glossary/">Open 116-term glossary</a>
-            </div>
-          </div>
+
+      {hasContents && (
+        <aside class="lc-a__side" aria-label="Beside this unit">
+          <nav class="lc-a__toc" aria-label="In this unit">
+            <p class="lc-k">In this unit</p>
+            <ol>{sections.map((s) => <li><a href={`#${s.slug}`} data-toc-link={s.slug}>{s.text}</a></li>)}</ol>
+          </nav>
         </aside>
       )}
-    </article>
+    </div>
 
-    <!-- Dark Plate "Continue in INFERENCE" Footer -->
-    <section class="plate inf-gate" style={`clip-path:${footClip}`} aria-labelledby="gate-heading">
-      <svg class="gate-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-        <polyline points={footLine} vector-effect="non-scaling-stroke" />
-      </svg>
-
-      <div class="wrap inf-gate__in">
-        <div class="inf-gate__locked">
-          <span class="gate-kicker">INFERENCE · Open Applied-AI Library</span>
-          <h2 id="gate-heading">Keep pulling the thread</h2>
-          <p class="gate-meta">{allUnits.length} units across 7 tracks · 116 defined terms · primary-source traced</p>
-          <div class="gate-actions">
-            <a class="inf-btn inf-btn--primary" href="/inference/read/">
-              Browse all {allUnits.length} units
-            </a>
-            <a class="inf-btn inf-btn--ghost" href="/inference/glossary/">
-              Search 116-term glossary
-            </a>
-          </div>
-        </div>
-
-        <aside class="inf-gate__next" aria-label="Next unit in sequence">
-          <span class="gate-next__label">Next unit ({((currentIdx + 1) % allUnits.length) + 1} of {allUnits.length})</span>
-          <a class="gate-next__card" href={`/inference/read/${nextUnit.id}/`}>
-            <strong>{nextUnit.data.unitNumber}: {nextUnit.data.title}</strong>
-            <span>{nextUnit.data.deck}</span>
-            <b>Read next unit →</b>
-          </a>
-        </aside>
+    <section class="lc-end" aria-labelledby="gate-heading">
+      <h2 class="lc-end__h" id="gate-heading">Where next?</h2>
+      <a class="lc-next" href={`/inference/read/${nextUnit.id}/`}>
+        <!-- One dot a unit: read this far, the next one in amber. -->
+        <svg class="course" viewBox="0 0 120 30" aria-hidden="true">
+          {course.map((u, i) => (
+            <circle cx={(i % 12) * 10 + 5} cy={Math.floor(i / 12) * 10 + 5} r="2.6" class:list={[u.data.order <= entry.data.order && 'is-past', u.id === nextUnit.id && 'is-next']} />
+          ))}
+        </svg>
+        <span class="lc-next__t">
+          <span class="lc-k">Next unit · {nextUnit.data.unitNumber}</span>
+          <b>{nextUnit.data.title}</b>
+          <span class="deck">{nextUnit.data.deck}</span>
+          <span class="lc-next__go">Read it</span>
+        </span>
+      </a>
+      <div class="lc-end__doors">
+        <a href="/inference/read/">All {course.length} units</a>
+        <a href="/inference/glossary/">116-term glossary</a>
+        <a href="/inference/">The library</a>
       </div>
     </section>
-  </div>
+  </article>
 </Base>
 
+<script>
+  // Mark where the reader is in the list beside the text.
+  const heads = [...document.querySelectorAll<HTMLElement>('.prose > h2[id]')];
+  const links = [...document.querySelectorAll<HTMLElement>('[data-toc-link]')];
+  if (links.length) {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const id = heads.filter((h) => h.getBoundingClientRect().top < innerHeight * 0.3).pop()?.id;
+      for (const l of links) l.classList.toggle('is-here', l.dataset.tocLink === id);
+    };
+    addEventListener('scroll', () => { raf ||= requestAnimationFrame(update); }, { passive: true });
+    update();
+  }
+</script>
+
 <style>
-  .trackbar {
-    background: var(--paper-2);
-    border-bottom: 1px solid var(--border);
-    font-size: .8125rem;
-  }
-  .trackbar__in {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: .5rem 1.25rem;
-    padding-block: .6rem;
-  }
-  .trackbar__pos {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .trackbar__dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ochre);
-    flex-shrink: 0;
-  }
-  .trackbar__nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .5rem 1.15rem;
-  }
-  .trackbar__nav a {
-    text-decoration: none;
-    color: var(--ink-soft);
-    font-weight: 600;
-  }
-  .trackbar__nav a:hover {
-    color: var(--ink);
-  }
-  .trackbar__cta {
-    color: var(--ochre) !important;
-    font-weight: 700 !important;
-  }
-
-  .pg-plate {
-    position: relative;
-    color: var(--tldr-ink);
-    background:
-      radial-gradient(50rem 26rem at 88% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-      var(--tldr-bg);
-  }
-  .pg-plate__in {
-    padding-block: clamp(2rem, 3.8vw, 3.25rem) calc(22px + clamp(1.75rem, 3vw, 2.5rem));
-  }
-  .reader-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .5rem;
-    font-size: .875rem;
-    font-weight: 600;
-    color: var(--tldr-dim);
-    margin-bottom: .9rem;
-  }
-  .reader-badge {
-    display: inline-flex;
-    align-items: center;
-    padding: .18rem .55rem;
-    border-radius: 4px;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-size: .75rem;
-    font-weight: 800;
-  }
-  .pg-plate h1 {
-    margin: 0;
-    max-width: 46rem;
-    font-size: clamp(2rem, 4.2vw, 3.15rem);
-    font-weight: 800;
-    line-height: 1.07;
-    letter-spacing: -.03em;
-    color: var(--tldr-ink);
-  }
-  .reader-deck {
-    margin: .85rem 0 0;
-    max-width: 44rem;
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    color: var(--tldr-dim);
-  }
-  .reader-hook {
-    margin: 1.35rem 0 0;
-    max-width: 44rem;
-    padding-left: 1rem;
-    border-left: 3px solid var(--ochre);
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.0625rem;
-    line-height: 1.55;
-    color: var(--tldr-ink);
-  }
-
-  .pg-edge {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: 22px;
-    margin-top: -22px;
-    overflow: visible;
-    pointer-events: none;
-  }
-  .pg-edge__gold {
-    fill: none;
-    stroke: var(--ochre);
-    stroke-width: 1.75;
-  }
-
-  .reader-wrap {
-    padding-top: clamp(2.25rem, 4vw, 3.25rem);
-    padding-bottom: 4rem;
-  }
-  .reader-wrap .body {
-    max-width: var(--measure);
-    margin-inline: auto;
-  }
-
-  /* Custom directive boxes inside .body */
-  :global(.reader-wrap .inf-box) {
-    margin: 2rem 0;
-    padding: 1.25rem 1.35rem;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent, var(--ochre));
-    background: var(--card);
-  }
-  :global(.reader-wrap .inf-box--stat) {
-    background: var(--stone);
-    border-left-color: var(--ochre);
-  }
-  :global(.reader-wrap .inf-box--myth) {
-    border-left-color: var(--hanko);
-  }
-  :global(.reader-wrap .inf-box--case) {
-    border-left-color: var(--moss);
-  }
-  :global(.reader-wrap .inf-box--recap) {
-    background: var(--paper-2);
-    border-left-color: var(--indigo);
-  }
-  :global(.reader-wrap .inf-box__label) {
-    margin: 0 0 .7rem !important;
-    font-size: .8125rem !important;
-    font-weight: 800;
-    color: var(--accent, var(--ochre));
-  }
-  :global(.reader-wrap .inf-box__stat) {
-    margin: 0 0 .45rem !important;
-    font-size: 1.75rem !important;
-    font-weight: 800;
-    letter-spacing: -.03em;
-    color: var(--ink);
-  }
-  :global(.reader-wrap .inf-box > p:last-child),
-  :global(.reader-wrap .inf-box > ul:last-child),
-  :global(.reader-wrap .inf-box > ol:last-child) {
-    margin-bottom: 0;
-  }
-  :global(.reader-wrap .inf-answers) {
-    margin: 1.5rem 0 2.25rem;
-    padding: 1rem 1.25rem;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--paper-2);
-  }
-  :global(.reader-wrap .inf-answers summary) {
-    font-weight: 700;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  :global(.reader-wrap .inf-mark) {
-    background: color-mix(in srgb, var(--ochre) 20%, transparent);
-    color: var(--ink);
-    padding: .05em .25em;
-    border-radius: 3px;
-  }
-  :global(.reader-wrap .inf-formula) {
-    margin: 1.25rem 0;
-    padding: .85rem 1rem;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--paper-2);
-    overflow-x: auto;
-  }
-  :global(.reader-wrap .inf-formula code) {
-    background: none;
-    border: 0;
-    padding: 0;
-    font-family: monospace;
-    font-size: .9375rem;
-    color: var(--ink);
-  }
-
-  /* Subtle mid-article contextual upgrade callout */
-  :global(.inf-midgate) {
-    margin: 2.5rem 0;
-    padding: 1.25rem 1.35rem;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: var(--stone);
-    display: flex;
-    gap: .95rem;
-    align-items: flex-start;
-  }
-  :global(.inf-midgate__dot) {
-    width: 7px;
-    height: 7px;
-    margin-top: .5rem;
-    background: var(--ochre);
-    transform: rotate(45deg);
-    flex-shrink: 0;
-  }
-  :global(.inf-midgate__title) {
-    margin: 0 0 .35rem !important;
-    font-size: 1rem !important;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  :global(.inf-midgate__copy) {
-    margin: 0 0 .75rem !important;
-    font-size: .9375rem !important;
-    line-height: 1.55;
-    color: var(--ink-soft);
-  }
-  :global(.inf-midgate__links) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1.25rem;
-    font-size: .875rem;
-    font-weight: 700;
-  }
-
-  /* Bottom dark plate gate */
-  .inf-gate {
-    position: relative;
-    color: var(--tldr-ink);
-    background:
-      radial-gradient(50rem 26rem at 88% 20%, color-mix(in srgb, var(--ochre) 16%, transparent), transparent 70%),
-      var(--tldr-bg);
-    clip-path: var(--edge);
-  }
-  .gate-edge {
-    display: block;
-    width: 100%;
-    height: 22px;
-    overflow: visible;
-    pointer-events: none;
-  }
-  .gate-edge polyline {
-    fill: none;
-    stroke: var(--ochre);
-    stroke-width: 1.75;
-  }
-  .inf-gate__in {
-    padding-block: clamp(2rem, 4vw, 3.25rem) clamp(2.5rem, 4.5vw, 3.75rem);
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 2rem 3rem;
-    align-items: start;
-  }
-  @media (max-width: 48rem) {
-    .inf-gate__in {
-      grid-template-columns: 1fr;
-    }
-  }
-  .gate-kicker {
-    display: block;
-    font-size: .8125rem;
-    font-weight: 700;
-    color: var(--ochre);
-    margin-bottom: .45rem;
-  }
-  .inf-gate h2 {
-    margin: 0 0 .45rem;
-    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-    font-weight: 800;
-    line-height: 1.15;
-    color: var(--tldr-ink);
-  }
-  .gate-meta {
-    margin: 0 0 1.15rem;
-    font-size: .9375rem;
-    color: var(--tldr-dim);
-  }
-  .gate-outcomes {
-    margin: 0 0 1.5rem;
-    padding-left: 1.2rem;
-    font-size: .9375rem;
-    line-height: 1.6;
-    color: var(--tldr-ink);
-  }
-  .gate-outcomes li {
-    margin-bottom: .45rem;
-  }
-  .gate-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .85rem;
-  }
-  .inf-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: .7rem 1.35rem;
-    border-radius: 10px;
-    font-family: var(--font);
-    font-size: .9375rem;
-    font-weight: 700;
-    text-decoration: none;
-    border: 1.5px solid transparent;
-  }
-  .inf-btn--primary {
-    background: var(--ochre);
-    color: var(--tldr-bg);
-    border-color: var(--ochre);
-  }
-  .inf-btn--ghost {
-    background: transparent;
-    color: var(--tldr-ink);
-    border-color: var(--tldr-hair);
-  }
-
-  .gate-next__label {
-    display: block;
-    font-size: .8125rem;
-    font-weight: 700;
-    color: var(--tldr-dim);
-    margin-bottom: .6rem;
-  }
-  .gate-next__card {
-    display: flex;
-    flex-direction: column;
-    gap: .45rem;
-    padding: 1.25rem;
-    border-radius: 14px;
-    border: 1px solid var(--tldr-hair);
-    background: color-mix(in srgb, var(--tldr-ink) 5%, transparent);
-    text-decoration: none;
-    color: var(--tldr-ink);
-  }
-  .gate-next__card:hover {
-    border-color: var(--ochre);
-  }
-  .gate-next__card strong {
-    font-size: 1.0625rem;
-    line-height: 1.3;
-  }
-  .gate-next__card span {
-    font-size: .875rem;
-    line-height: 1.5;
-    color: var(--tldr-dim);
-  }
-  .gate-next__card b {
-    margin-top: .25rem;
-    font-size: .875rem;
-    color: var(--ochre);
-  }
+  .hook { margin: 2.5rem 0 0; max-width: var(--measure); font: 400 var(--t-lead)/1.5 var(--font); text-wrap: pretty; }
+  .course { display: block; width: 100%; margin-bottom: 2rem; }
+  .course circle { fill: var(--night-line); }
+  .course .is-past { fill: var(--dot); }
+  .course .is-next { fill: var(--spark); }
+  .deck { font: 400 var(--t-body)/1.5 var(--font); color: var(--night-soft); }
+  @media (min-width: 768px) { .course { margin: 0; } }
 </style>

@@ -1,0 +1,34 @@
+---
+// An article's drawing, told in dots: white on black, its one accent in amber.
+// The still picture is always there; where motion is welcome the same dots
+// gather into it as it comes into view, and move out of the way of a finger.
+//
+//   <Dots slug="kv-cache-explained" alt="..." />
+import { dotData, hasDots } from '../lib/dots';
+
+interface Props {
+  slug: string;
+  alt: string;
+  /** Above the fold: load the still at once. */
+  eager?: boolean;
+  /** Dimmer, for a picture that sits behind words. */
+  quiet?: boolean;
+}
+const { slug, alt, eager = false, quiet = false } = Astro.props;
+const d = hasDots(slug) ? await dotData(slug) : undefined;
+---
+
+{
+  d && (
+    <span class:list={['dots', { 'dots--quiet': quiet }]} data-dots={d.src}>
+      <img
+        src={`/dots/${slug}.webp`} alt={alt} width="1280" height="720" decoding="async"
+        loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'}
+      />
+    </span>
+  )
+}
+
+<script>
+  import '../scripts/dots';
+</script>

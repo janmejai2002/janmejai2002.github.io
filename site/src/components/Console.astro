@@ -1,24 +1,17 @@
 ---
-/* The console: one box that answers from everything on janmejai.in.
- *
- * mode="home": the front door, drawn on the home page's dark plate.
- * mode="overlay": the same instrument as a ⌘K dialog on every other page.
+/* The search panel: one box that answers from everything on janmejai.in.
  *
  * It searches what is published and shows its verdicts. It never generates an
  * answer, so every result is something written and checked. The index loads
  * from /console.json on first use. Logic lives in scripts/console.ts. */
 export interface Props {
-  mode: 'home' | 'overlay';
-  /** Shown under the box before anyone types. */
-  counts?: { pieces: number; verdicts: number; systems: number; units: number };
+  /** The home page once had its own box; every page now opens this panel. */
+  mode?: 'overlay';
 }
-const { mode, counts } = Astro.props;
-const id = mode === 'home' ? 'cs-home' : 'cs-dlg';
+const id = 'cs-dlg';
 
-/* Starting points, written the way people ask a friend. Six show at a time,
-   rotated daily by the script, so a returning visitor sees something new
-   without anything moving on the page. `q` is what the chip searches for;
-   a `/word` is a command. */
+/* Starting points, written the way people ask a friend. `q` is what the row
+   searches for; a `/word` is a command. */
 const STARTS = [
   { label: 'What is AI doing to jobs?', q: 'jobs layoffs hiring workforce cuts roles' },
   { label: 'What does AI really cost?', q: 'cost price pricing worth roi bill' },
@@ -26,91 +19,44 @@ const STARTS = [
   { label: 'Start me at the beginning', q: 'token tokens tokenizer basics' },
   { label: 'What did I miss this week?', q: '/new' },
   { label: 'When can I trust an answer?', q: 'hallucination trust evaluation benchmark verdict' },
-  { label: 'Show me something you made', q: '/work' },
-  { label: 'Which claims held up?', q: '/verdicts' },
-  { label: 'What are agents good at?', q: 'agent agents works production roi' },
-  { label: 'Help me get ready for an interview', q: 'placement interview consulting inference' },
 ];
 ---
 
-{mode === 'home' ? (
-  <div class="cs cs--home" data-console="home" data-starts={JSON.stringify(STARTS)}>
-    <label class="cs__label" for={id}>Ask about AI, or about anything on this site</label>
+<dialog class="cs-dlg" data-console="overlay" aria-labelledby={`${id}-title`} data-starts={JSON.stringify(STARTS)}>
+  <div class="cs cs--overlay">
+    <p class="sr" id={`${id}-title`}>Search janmejai.in</p>
     <div class="cs__box">
       <span class="cs__prompt" aria-hidden="true">
-        <svg viewBox="0 0 12 22" fill="none" stroke="url(#kintsugi-gold-v)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="7,1 3,8 9,14 4,21" />
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
       </span>
       <input
         id={id}
         class="cs__in"
         type="search"
         role="combobox"
+        aria-label="Search everything on janmejai.in"
         aria-expanded="false"
         aria-controls={`${id}-list`}
         aria-autocomplete="list"
         autocomplete="off"
         spellcheck="false"
         enterkeyhint="go"
-        placeholder="Type a question, or a company"
+        placeholder="Type a question"
         data-cs-in
       />
-      <kbd class="cs__kbd" aria-hidden="true">/</kbd>
+      <button type="button" class="cs__esc" data-cs-close aria-label="Close">Esc</button>
     </div>
     <p class="sr" id={`${id}-starts`}>Or start with one of these</p>
     <ul class="cs__starts" aria-labelledby={`${id}-starts`} data-cs-starts>
       {STARTS.map((s, i) => (
-        <li data-i={i} hidden={i >= 6}><button type="button" data-cs-start={s.q}>{s.label}</button></li>
+        <li data-i={i}><button type="button" data-cs-start={s.q}>{s.label}</button></li>
       ))}
     </ul>
     <!-- [html-validate-disable-next prefer-native-element -- combobox popup: results are links, not form options] -->
     <ol id={`${id}-list`} class="cs__list" role="listbox" aria-label="Results" data-cs-list hidden></ol>
-    <p class="cs__foot" data-cs-status aria-live="polite">
-      {counts
-        ? `${counts.pieces} pieces, ${counts.verdicts} verdicts, ${counts.systems} systems and ${counts.units} course units, all searchable. Type / for shortcuts.`
-        : 'Type / for shortcuts.'}
-    </p>
+    <p class="cs__foot" data-cs-status aria-live="polite">Type / for shortcuts. Enter opens, arrows move.</p>
   </div>
-) : (
-  <dialog class="cs-dlg" data-console="overlay" aria-labelledby={`${id}-title`} data-starts={JSON.stringify(STARTS.slice(0, 6))}>
-    <div class="cs cs--overlay">
-      <p class="sr" id={`${id}-title`}>Search janmejai.in</p>
-      <div class="cs__box">
-        <span class="cs__prompt" aria-hidden="true">
-          <svg viewBox="0 0 12 22" fill="none" stroke="url(#kintsugi-gold-v)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7,1 3,8 9,14 4,21" />
-          </svg>
-        </span>
-        <input
-          id={id}
-          class="cs__in"
-          type="search"
-          role="combobox"
-          aria-label="Search everything on janmejai.in"
-          aria-expanded="false"
-          aria-controls={`${id}-list`}
-          aria-autocomplete="list"
-          autocomplete="off"
-          spellcheck="false"
-          enterkeyhint="go"
-          placeholder="Search writing, verdicts, work and INFERENCE"
-          data-cs-in
-        />
-        <button type="button" class="cs__esc" data-cs-close aria-label="Close">Esc</button>
-      </div>
-      <p class="sr" id={`${id}-starts`}>Or start with one of these</p>
-      <ul class="cs__starts" aria-labelledby={`${id}-starts`} data-cs-starts>
-        {STARTS.slice(0, 6).map((s, i) => (
-          <li data-i={i}><button type="button" data-cs-start={s.q}>{s.label}</button></li>
-        ))}
-      </ul>
-      <!-- [html-validate-disable-next prefer-native-element -- combobox popup: results are links, not form options] -->
-      <ol id={`${id}-list`} class="cs__list" role="listbox" aria-label="Results" data-cs-list hidden></ol>
-      <p class="cs__foot" data-cs-status aria-live="polite">Type / for shortcuts. Enter opens, arrows move.</p>
-    </div>
-  </dialog>
-)}
+</dialog>
 
 <script>
   import { mountConsole } from '../scripts/console';
@@ -118,145 +64,39 @@ const STARTS = [
 </script>
 
 <style is:global>
-  /* The console is an editorial ledger: open inked baseline, gold fracture mark, numbered index. */
-  .cs { --cs-ink: var(--tldr-ink); --cs-dim: var(--tldr-dim); --cs-hair: var(--tldr-hair); color: var(--cs-ink); color-scheme: dark; }
-  .cs__label {
-    display: block; font: 500 .9375rem/1.4 var(--font); color: var(--cs-dim); margin-bottom: .5rem;
+  .cs-dlg {
+    width: min(46rem, 100vw - 1.5rem); max-width: none; max-height: min(80dvh, 46rem); margin: 8vh auto auto;
+    padding: .75rem 1.25rem 1.25rem; border: 1px solid var(--ink); border-radius: 0;
+    background: var(--paper); color: var(--ink); overflow: auto;
   }
-  .cs__box {
-    position: relative; display: flex; align-items: center; gap: .85rem;
-    border: 0; border-bottom: 1.5px solid var(--cs-hair); border-radius: 3px 3px 0 0;
-    background: color-mix(in srgb, var(--tldr-bg) 92%, var(--tldr-ink));
-    padding: .25rem .75rem;
-    transition: border-color var(--dur-fast, .2s) ease, background-color var(--dur-fast, .2s) ease;
-  }
-  .cs__box::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 2px;
-    background: var(--ochre); transform: scaleX(0); transform-origin: left;
-    transition: transform .35s var(--ease, cubic-bezier(.22, .75, .24, 1));
-    pointer-events: none;
-  }
-  .cs__box:focus-within { border-bottom-color: var(--ochre); }
-  .cs__box:focus-within::after { transform: scaleX(1); }
-  .cs__prompt {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 12px; height: 22px; flex: none; color: var(--ochre);
-  }
-  .cs__prompt svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .cs-dlg::backdrop { background: color-mix(in srgb, var(--night) 60%, transparent); }
+  .cs__box { display: flex; align-items: center; gap: .75rem; border-bottom: 2px solid var(--ink); }
+  .cs__prompt { display: inline-flex; flex: none; }
+  .cs__prompt svg { width: 1.15rem; height: 1.15rem; }
   .cs__in {
-    flex: 1; min-width: 0; min-height: 44px; border: 0; outline: 0; background: transparent; color: var(--cs-ink);
-    caret-color: var(--ochre);
-    font: 400 clamp(1.35rem, 2.8vw, 2.05rem)/1.25 var(--serif); padding: .55rem 0;
-    -webkit-appearance: none; appearance: none;
+    flex: 1; min-width: 0; min-height: 3.5rem; padding: 0; border: 0; outline: 0; background: none; color: var(--ink);
+    font: 400 var(--t-lead)/1.25 var(--font); appearance: none;
   }
   .cs__in:focus, .cs__in:focus-visible { outline: 0; }
-  .cs__in::placeholder { color: var(--cs-dim); opacity: 1; }
+  .cs__in::placeholder { color: var(--ink-faint); opacity: 1; }
   .cs__in::-webkit-search-cancel-button { display: none; }
-  .cs__kbd {
-    flex: none; font: 400 .9375rem/1 var(--font); color: var(--cs-dim);
-    border: 0; border-radius: 0; padding: 0 .15rem; background: transparent;
-    transition: opacity var(--dur-fast, .15s) ease;
-  }
-  .cs__box:focus-within .cs__kbd { opacity: 0; }
-  .cs__esc {
-    flex: none; min-height: 44px; min-width: 44px; padding: 0 .25rem;
-    font: 500 .875rem/1 var(--font); color: var(--cs-dim);
-    border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: transparent; cursor: pointer;
-    transition: color var(--dur-fast, .15s) ease, border-color var(--dur-fast, .15s) ease;
-  }
-  .cs__esc:hover, .cs__esc:focus-visible { color: var(--cs-ink); border-bottom-color: var(--ochre); outline: 0; }
+  .cs__esc { flex: none; min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink-soft); font: 400 var(--t-small)/1 var(--font); cursor: pointer; }
+  .cs__esc:hover { color: var(--ink); }
 
-  .cs__starts {
-    list-style: none; margin: 1.15rem 0 0; padding: 0;
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.25rem;
-    border-top: 1px solid var(--cs-hair);
-    counter-reset: cs-idx;
-  }
-  .cs__starts li { border-bottom: 1px solid var(--cs-hair); counter-increment: cs-idx; }
-  .cs__starts li[hidden] { display: none; counter-increment: none; }
-  .cs__starts button {
-    position: relative; width: 100%; min-height: 44px;
-    display: grid; grid-template-columns: 1.85rem minmax(0, 1fr); align-items: baseline; gap: .65rem;
-    padding: .65rem .6rem .65rem .5rem;
-    font: 400 1rem/1.35 var(--serif); text-align: left;
-    color: var(--cs-ink); background: transparent; border: 0; border-radius: 0; cursor: pointer;
-    transition: color var(--dur-fast, .18s) ease, padding-left var(--dur-fast, .18s) var(--ease, ease), background-color var(--dur-fast, .18s) ease;
-  }
-  .cs__starts button::before {
-    content: counter(cs-idx, decimal-leading-zero);
-    font: 500 .8125rem/1 var(--font); font-variant-numeric: tabular-nums;
-    color: var(--cs-dim); transition: color var(--dur-fast, .18s) ease;
-  }
-  .cs__starts button::after {
-    content: ''; position: absolute; left: 0; top: 50%; width: 2px; height: 0;
-    background: var(--ochre); transform: translateY(-50%);
-    transition: height var(--dur-fast, .18s) var(--ease, ease);
-  }
-  .cs__starts button:hover, .cs__starts button:focus-visible {
-    color: var(--ochre); padding-left: .95rem;
-    background: color-mix(in srgb, var(--tldr-ink) 5%, transparent); outline: 0;
-  }
-  .cs__starts button:hover::before, .cs__starts button:focus-visible::before { color: var(--ochre); }
-  .cs__starts button:hover::after, .cs__starts button:focus-visible::after { height: 60%; }
-  .cs--typed .cs__starts { display: none; }
+  .cs__starts, .cs__list { list-style: none; margin: 0; padding: 0; }
+  .cs__starts li + li, .cs__row + .cs__row { border-top: 1px solid var(--lc-hair); }
+  .cs__starts button { width: 100%; min-height: 3rem; padding: .7rem 0; border: 0; background: none; color: var(--ink); font: 400 var(--t-body)/1.35 var(--font); text-align: left; cursor: pointer; }
+  .cs--typed .cs__starts, .cs__list[hidden] { display: none; }
 
-  .cs__list {
-    list-style: none; margin: .85rem 0 0; padding: 0;
-    border-top: 1px solid var(--cs-hair);
-    background: color-mix(in srgb, var(--tldr-bg) 94%, var(--tldr-ink));
-  }
-  .cs__list[hidden] { display: none; }
-  .cs__row > a {
-    display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: baseline;
-    min-height: 44px; padding: .8rem .6rem; color: var(--cs-ink); text-decoration: none;
-    border-bottom: 1px solid var(--cs-hair); border-left: 2px solid transparent; border-radius: 0;
-    transition: background-color var(--dur-fast, .15s) ease, border-color var(--dur-fast, .15s) ease;
-  }
-  .cs__row[aria-selected='true'] > a, .cs__row > a:hover {
-    background: color-mix(in srgb, var(--tldr-ink) 6%, transparent);
-    border-left-color: var(--ochre);
-  }
-  .cs__room { font: 600 .8125rem/1.3 var(--font); color: var(--cs-dim); display: flex; gap: .45rem; align-items: center; }
-  .cs__room::before { content: ''; width: 6px; height: 6px; background: var(--acc, var(--ochre)); transform: rotate(45deg); flex: none; }
-  .cs__t { font: 500 1.0625rem/1.35 var(--serif); }
-  .cs__s { grid-column: 2; font: 400 .875rem/1.4 var(--font); color: var(--cs-dim); }
-  .cs__seal {
-    grid-row: 1; grid-column: 3; justify-self: end; font: 700 .8125rem/1 var(--font); color: var(--ochre); white-space: nowrap;
-    border: 1px solid currentColor; border-radius: 2px; padding: .28rem .42rem; transform: rotate(-2deg);
-  }
-  .cs__m { grid-column: 3; font: 500 .8125rem/1.3 var(--font); color: var(--cs-dim); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .cs__none { padding: 1rem .6rem .4rem; font: 500 1rem/1.45 var(--serif); color: var(--cs-ink); }
-  .cs__none a { color: var(--cs-ink); }
-  .cs__foot { margin: .85rem 0 0; font: 500 .875rem/1.45 var(--font); color: var(--cs-dim); }
-  .cs__foot kbd { font: inherit; border: 0; padding: 0; color: var(--cs-ink); }
-
-  @media (max-width: 40rem) {
-    .cs__row > a { grid-template-columns: minmax(0, 1fr) auto; }
-    .cs__room { grid-column: 1 / -1; }
-    .cs__s { grid-column: 1 / -1; }
-    .cs__seal { grid-row: auto; grid-column: 2; }
-    .cs__m { grid-column: 1 / -1; text-align: left; }
-    .cs__kbd { display: none; }
-    .cs__starts { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .cs__starts button { padding-block: .6rem; }
-  }
-
-  /* ⌘K everywhere else: the same ledger, floating over the page. */
-  .cs-dlg {
-    width: min(46rem, calc(100vw - 1.5rem)); max-height: min(78vh, 46rem); margin: 10vh auto auto;
-    padding: 1.35rem 1.4rem; border: 1px solid var(--tldr-hair); border-radius: 4px;
-    background: var(--tldr-bg); color: var(--tldr-ink); color-scheme: dark; overflow: auto;
-    box-shadow: 0 30px 80px -20px var(--shadow);
-  }
-  .cs-dlg::backdrop { background: color-mix(in srgb, var(--tldr-bg) 55%, transparent); backdrop-filter: blur(2px); }
-  .cs-dlg .cs__in { font-size: clamp(1.2rem, 2.3vw, 1.65rem); }
-  @media (prefers-reduced-motion: no-preference) {
-    .cs-dlg[open] { animation: cs-in .16s ease-out; }
-    .cs__list--in .cs__row { animation: cs-row .34s var(--ease, ease-out) backwards; }
-    .cs__list--in .cs__row:nth-child(2) { animation-delay: .04s; }
-    .cs__list--in .cs__row:nth-child(3) { animation-delay: .08s; }
-    .cs__list--in .cs__row:nth-child(n+4) { animation-delay: .12s; }
-    @keyframes cs-row { from { opacity: 0; transform: translateY(8px); } }
-    @keyframes cs-in { from { opacity: 0; transform: translateY(-6px); } }
-  }
+  .cs__row > a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1.25rem; align-items: baseline; padding: .9rem 0; text-decoration: none; }
+  .cs__room, .cs__s, .cs__m { font: 400 var(--t-small)/1.4 var(--font); color: var(--ink-soft); }
+  .cs__t, .cs__s { grid-column: 1 / -1; }
+  .cs__t { font: 400 1.375rem/1.2 var(--serif); font-variation-settings: var(--lc-display); letter-spacing: -.015em; }
+  .cs__seal { grid-column: 2; grid-row: 1; font: 600 var(--t-small)/1.4 var(--font); }
+  .cs__m { grid-column: 1 / -1; }
+  .cs__starts button:hover, .cs__starts button:focus-visible,
+  .cs__row[aria-selected='true'] .cs__t, .cs__row > a:hover .cs__t { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  .cs__none { padding: 1rem 0; font: 400 var(--t-body)/1.5 var(--font); }
+  .cs__none a { text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+  .cs__foot { margin: 0; padding-top: .9rem; border-top: 1px solid var(--lc-hair); font: 400 var(--t-small)/1.45 var(--font); color: var(--ink-soft); }
 </style>

@@ -1,11 +1,11 @@
 ---
 name: waibi-house-style
-description: The wAIbi-sabi editorial contract for any article, case study, talk note or repair. Use whenever writing or fixing a draft for janmejai2002.github.io — structure, caps, formatting the site accepts, fact discipline and voice. The exact numbers are in rules.md.
+description: The janmejai.in editorial contract for any article, case study, talk note or repair on janmejai.in. Use whenever writing or fixing a draft for janmejai.in — structure, caps, formatting the site accepts, fact discipline and voice. The exact numbers are in rules.md.
 ---
 
-# wAIbi-sabi house style
+# janmejai.in house style
 
-wAIbi-sabi is an applied-AI journal. **Every piece answers one question a working professional actually asked about AI.** That question is the Reader Question. The piece is not done until a reader would say it was answered, not circled.
+janmejai.in is where Janmejai Singh Minhas answers questions about AI. (Older files call it wAIbi-sabi; never use that name in an article.) **Every piece answers one question a working professional actually asked about AI.** That question is the Reader Question. The piece is not done until a reader would say it was answered, not circled.
 
 Nothing a task writes is read by a person before it goes live. The publishing system checks the rules below by code and rejects drafts that break them. `rules.md` has the exact caps, tracks, accents and banned words; it always wins over anything remembered.
 
@@ -71,6 +71,18 @@ Before you write, keep a private ledger: `claim as you will write it | URL | the
 - No em dashes. Use periods, commas, colons or parentheses.
 - None of the banned words in `rules.md`.
 - India-market context where it genuinely applies, never bolted on.
+
+### How the page shows your words
+
+The site is plain: big headings, easy reading, one picture in dots. Write to fit it.
+
+- **The Reader Question is the headline**, in very large type. Make it a question a person would say out loud, with one clear subject.
+- **On a phone only the first two TL;DR bullets show** until the reader taps. Those two must carry the whole answer. Start each bullet with a short bold phrase of 3 to 7 words.
+- **The first paragraph is set larger than the rest.** Two or three sentences: the answer, and why it matters to this reader.
+- **H2s are large.** 10 words at most, a question or a plain statement. Four to six per article.
+- **Paragraphs of 2 to 4 sentences.** One idea each. Explain a term the first time it appears.
+- **Tables have 2 to 4 columns** with short cells, because a phone is 390 pixels wide.
+- **Give the reader one thing to do** before the Sources: a check, a number to work out, a prompt or a question to ask at work. Two to five plain steps.
 
 ## 5. Tracks and their readers
 

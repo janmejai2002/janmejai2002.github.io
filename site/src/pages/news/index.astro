@@ -2,9 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import NewsBrowser from '../../components/NewsBrowser.astro';
 import NewsNav from '../../components/NewsNav.astro';
-import Crew from '../../components/Crew.astro';
 import { allNews } from '../../data/news-archive';
-import { plateEdge, EDGE_DEPTH } from '../../lib/bowl';
 
 // The front page carries the last 30 days only. Rendering the whole archive
 // made this one HTML file 5.7 MB; Googlebot reads only the first 2 MB of a
@@ -16,10 +14,6 @@ const cutoffIso = newestIso
   ? new Date(Date.parse(newestIso + 'T00:00:00Z') - RECENT_DAYS * 86_400_000).toISOString().slice(0, 10)
   : '';
 const items = allNews.filter((i) => i.date > cutoffIso);
-
-const edge = plateEdge('news');
-const clip = `polygon(0 0, 100% 0, ${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
-const line = edge.map(([x, d]) => `${(x * 10).toFixed(1)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
 
 const todayIso = new Date().toISOString().slice(0, 10);
 const todayItems = allNews.filter((i) => i.date === todayIso);
@@ -39,39 +33,6 @@ const fullDateFmt = activeDate
     })
   : '';
 
-const CAT_ACCENTS: Record<string, string> = {
-  Consulting: 'hanko',
-  Finance: 'ochre',
-  Marketing: 'mizu',
-  Operations: 'moss',
-  'Product Management': 'plum',
-};
-
-// Dynamic topic label extractor for the latest-edition quick jump index
-function getTopicLabel(headline: string): string {
-  const clean = headline.replace(/^["'‘“]+|["'’”]+$/g, '').trim();
-
-  if (clean.includes(':')) {
-    const part = clean.split(':')[0].trim();
-    if (part.length >= 3 && part.length <= 28) return part;
-  }
-  if (clean.includes(' — ')) {
-    const part = clean.split(' — ')[0].trim();
-    if (part.length >= 3 && part.length <= 28) return part;
-  }
-
-  const words = clean.split(/\s+/);
-  let phrase = '';
-  for (const w of words) {
-    if ((phrase + ' ' + w).trim().length > 26 && phrase) break;
-    phrase = (phrase + ' ' + w).trim();
-    if (phrase.split(' ').length >= 4) break;
-  }
-  phrase = phrase.replace(/[,;:]+$/, '').replace(/\s+(?:as|with|on|in|for|to|at|and|or|by|of|from|into|across|ahead)$/i, '').trim();
-
-  return phrase || words.slice(0, 3).join(' ') || headline.slice(0, 24);
-}
-
 // Slug generator matching NewsBrowser (48 chars max)
 function toSlug(str: string): string {
   return str
@@ -81,13 +42,11 @@ function toSlug(str: string): string {
     .slice(0, 48);
 }
 
-const editionLinks = activeItems.slice(0, 5).map((item) => ({
+const edition = activeItems.slice(0, 5).map((item) => ({
   headline: item.headline,
-  label: getTopicLabel(item.headline),
-  category: item.category,
-  accent: CAT_ACCENTS[item.category] ?? 'ochre',
-  targetId: `story-${toSlug(item.headline)}`,
+  href: `#story-${toSlug(item.headline)}`,
 }));
+const [lead, ...others] = edition;
 
 // Merged into the page's CollectionPage node by SEO.astro.
 const pageSchema = {
@@ -113,7 +72,7 @@ const pageSchema = {
 
 <Base
   card="news"
-  title="Daily Business & AI Brief — wAIbi-sabi"
+  title="Daily Business & AI Brief | janmejai.in"
   description="Daily business and AI brief across finance, marketing, operations, product and consulting, with optional questions for case and B-school interviews."
   section="Business & AI"
   keywords={[
@@ -133,327 +92,48 @@ const pageSchema = {
   ]}
   pageType="CollectionPage"
   immersive
-  grain={true}
   schema={pageSchema}
 >
-  {/* Atmospheric Wabi-Sabi Kintsugi Plate Hero */}
-  <section class="pg-plate" style={`clip-path:${clip}`} aria-labelledby="news-hero-heading" data-vgpu-radiance data-vgpu-accent="hanko">
-    <div class="wrap pg-plate__in">
-      <div class="pg-plate__main">
-        {/* Calm Masthead Dateline */}
-        <div class="pg-plate__dateline">
-          <span class="dateline-lead">
-            <span class="dateline-mark" aria-hidden="true"></span>
-            Daily business &amp; AI brief
-          </span>
-          <span class="dateline-sep" aria-hidden="true">/</span>
-          <time class="dateline-date" datetime={activeDate}>{fullDateFmt}</time>
-          <span class="dateline-sep" aria-hidden="true">/</span>
-          <span class="dateline-count">{activeItems.length} {activeItems.length === 1 ? 'story' : 'stories'} in latest edition</span>
-          <span class="dateline-sep" aria-hidden="true">/</span>
-          <span class="dateline-depth">{allNews.length} archived</span>
-        </div>
+  <div class="lc-page">
+    <p class="lc-k">Daily business &amp; AI brief · <time datetime={activeDate}>{fullDateFmt}</time></p>
+    <h1 id="news-hero-heading" class="lc-page__h1">What changed in business and AI, in three minutes.</h1>
+    <p class="lc-page__dek">
+      The day's stories across finance, marketing, operations, product and consulting, in short. Open any of them for the question behind it, the one an interviewer would ask.
+    </p>
 
-        {/* Editorial Masthead Headline */}
-        <h1 id="news-hero-heading" class="pg-plate__title">
-          Business and AI, distilled for a calm morning read.
-        </h1>
-
-        {/* Refined Subtitle */}
-        <p class="pg-plate__desc">
-          What moved across finance, marketing, operations, product and consulting. Read the summary in three minutes, or open the question behind any story when you want the analytical or interview angle.
-        </p>
-
-        {/* Latest Edition Editorial Quick-Jump */}
-        {editionLinks.length > 0 && (
-          <nav class="pg-edition" aria-label="In the latest edition">
-            <span class="pg-edition__label">In the latest edition</span>
-            <ul class="pg-edition__list">
-              {editionLinks.map((item) => (
-                <li>
-                  <a
-                    href={`#${item.targetId}`}
-                    class="edition-link"
-                    data-story-anchor={item.targetId}
-                    style={`--item-accent:var(--${item.accent})`}
-                    title={`${item.category}: ${item.headline}`}
-                  >
-                    <span class="edition-link__mark" aria-hidden="true"></span>
-                    <span class="edition-link__text">{item.label}</span>
-                    <span class="edition-link__arrow" aria-hidden="true">↓</span>
-                  </a>
-                </li>
-              ))}
+    {
+      lead && (
+        <nav class="lc-night edition" aria-label="In the latest edition">
+          <p class="lc-k">In the latest edition · {activeItems.length} {activeItems.length === 1 ? 'story' : 'stories'}</p>
+          <a class="edition__lead" href={lead.href}>{lead.headline}</a>
+          {others.length > 0 && (
+            <ul>
+              {others.map((item) => <li><a href={item.href}>{item.headline}</a></li>)}
             </ul>
-          </nav>
-        )}
-      </div>
+          )}
+        </nav>
+      )
+    }
 
-      {/* Understated Kiki Presence (in-layout, never floating over text, no factual claims) */}
-      <aside class="pg-plate__crew on-plate" aria-label="Kiki's morning note">
-        <div class="kiki-slot">
-          <Crew who="kiki" mood="listen" class="kiki-pic" label="Kiki listening to the morning pages" />
-        </div>
-        <p class="kiki-note">“I read the business pages so you can pretend you did.”</p>
-      </aside>
-    </div>
-  </section>
-
-  {/* Kintsugi Gold Fracture Seam */}
-  <svg class="pg-edge kintsugi-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-    <polyline points={line} class="kintsugi-edge__shadow" vector-effect="non-scaling-stroke" />
-    <polyline points={line} class="kintsugi-edge__gold" vector-effect="non-scaling-stroke" />
-    <polyline points={line} class="kintsugi-edge__shine" vector-effect="non-scaling-stroke" />
-  </svg>
-
-  <div class="wrap pg-body">
     <NewsBrowser items={items} isLeadDay={true} />
+    <p class="lc-k kept">{allNews.length} archived</p>
     <NewsNav />
   </div>
 </Base>
 
-<script>
-  // Quick-jump anchor navigation & subtle gold highlight
-  const anchors = document.querySelectorAll<HTMLAnchorElement>('[data-story-anchor]');
-  anchors.forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const targetId = link.getAttribute('data-story-anchor');
-      if (!targetId) return;
-      const targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        if (targetEl.hidden) {
-          window.dispatchEvent(new CustomEvent('waibi:reveal-story', { detail: { id: targetId } }));
-        }
-        requestAnimationFrame(() => {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetEl.classList.remove('is-target-flash');
-          void targetEl.offsetWidth;
-          targetEl.classList.add('is-target-flash');
-          setTimeout(() => targetEl.classList.remove('is-target-flash'), 2200);
-        });
-      }
-    });
-  });
-</script>
-
 <style>
-  /* ---------- Atmospheric Kintsugi Plate ---------- */
-  .pg-plate {
-    position: relative;
-    color: var(--tldr-ink);
-    background:
-      radial-gradient(45rem 25rem at 88% 20%, color-mix(in srgb, var(--moss) 10%, transparent), transparent 70%),
-      radial-gradient(55rem 30rem at 15% -10%, color-mix(in srgb, var(--ochre) 14%, transparent), transparent 70%),
-      radial-gradient(48rem 28rem at 2% 115%, color-mix(in srgb, var(--plum) 14%, transparent), transparent 70%),
-      var(--tldr-bg);
-    overflow: hidden;
+  /* The newest edition on black: one big headline, then the rest as rows. */
+  .edition { margin-top: 2.5rem; }
+  .edition p { margin: 0 0 1rem; }
+  .edition a { text-decoration: none; }
+  .edition a:hover { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .edition__lead {
+    display: block; max-width: 18em; font: 400 var(--t-h2)/1.08 var(--serif);
+    font-variation-settings: var(--lc-display); letter-spacing: -.02em; text-wrap: balance;
   }
-  .pg-plate::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: var(--paper-noise);
-    opacity: 0.65;
-    pointer-events: none;
-  }
-
-  .pg-plate__in {
-    padding-block: clamp(2.25rem, 4vw, 3.5rem) calc(22px + clamp(1.75rem, 3vw, 2.75rem));
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: clamp(2rem, 4vw, 3.5rem);
-    position: relative;
-    z-index: 1;
-  }
-
-  .pg-plate__main {
-    max-width: 48rem;
-    min-width: 0;
-  }
-
-  /* Calm Dateline */
-  .pg-plate__dateline {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .45rem .65rem;
-    font-size: .875rem;
-    line-height: 1.45;
-    color: var(--tldr-dim);
-    margin-bottom: 1.1rem;
-  }
-  .dateline-lead {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    font-weight: 600;
-    color: var(--ochre);
-  }
-  .dateline-mark {
-    width: 6px;
-    height: 6px;
-    background: var(--ochre);
-    transform: rotate(45deg);
-    flex-shrink: 0;
-  }
-  .dateline-sep {
-    color: var(--tldr-hair);
-  }
-  .dateline-date {
-    font-weight: 600;
-    color: var(--tldr-ink);
-  }
-  .dateline-count,
-  .dateline-depth {
-    color: var(--tldr-dim);
-    font-size: .8125rem;
-  }
-
-  /* Editorial Masthead Typography (Inter 800 per design system) */
-  .pg-plate__title {
-    margin: 0;
-    font-family: var(--font);
-    font-size: clamp(2rem, 4vw, 3.15rem);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -.03em;
-    color: var(--tldr-ink);
-    text-wrap: balance;
-  }
-
-  .pg-plate__desc {
-    margin: 1rem 0 0;
-    max-width: 42rem;
-    font-size: 1.0625rem;
-    line-height: 1.62;
-    color: var(--tldr-dim);
-    text-wrap: pretty;
-  }
-
-  /* Latest Edition Hairline Quick-Jump */
-  .pg-edition {
-    margin-top: 1.65rem;
-    padding-top: 1.15rem;
-    border-top: 1px solid var(--tldr-hair);
-    display: flex;
-    flex-direction: column;
-    gap: .5rem;
-  }
-  .pg-edition__label {
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--tldr-dim);
-  }
-  .pg-edition__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1.25rem;
-  }
-  .edition-link {
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    min-height: 2.75rem;
-    padding: .25rem 0;
-    color: var(--tldr-ink);
-    font-size: .875rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid var(--tldr-hair);
-    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-  }
-  .edition-link:hover {
-    color: var(--item-accent, var(--ochre));
-    border-bottom-color: var(--item-accent, var(--ochre));
-  }
-  .edition-link__mark {
-    width: 6px;
-    height: 6px;
-    background: var(--item-accent, var(--ochre));
-    transform: rotate(45deg);
-    flex-shrink: 0;
-  }
-  .edition-link__arrow {
-    font-size: .8125rem;
-    color: var(--tldr-dim);
-    transition: transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  }
-  .edition-link:hover .edition-link__arrow {
-    transform: translateY(2px);
-    color: var(--item-accent, var(--ochre));
-  }
-
-  /* Understated Kiki Slot */
-  .pg-plate__crew {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .75rem;
-    max-width: 17.5rem;
-    padding-bottom: .25rem;
-  }
-  .kiki-slot {
-    width: 4.5rem;
-    height: 4.5rem;
-    flex-shrink: 0;
-  }
-  :global(.kiki-slot .kiki-pic) {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .kiki-note {
-    margin: 0;
-    padding-left: .85rem;
-    border-left: 2px solid var(--ochre);
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: .9375rem;
-    line-height: 1.5;
-    color: var(--tldr-dim);
-    min-width: 0;
-    flex: 1;
-  }
-
-  @media (max-width: 56rem) {
-    .pg-plate__in {
-      grid-template-columns: 1fr;
-      gap: 1.75rem;
-      padding-block: clamp(1.75rem, 5vw, 2.5rem) calc(22px + 1.5rem);
-    }
-    .pg-plate__crew {
-      max-width: none;
-      flex-direction: row;
-      align-items: center;
-      gap: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--tldr-hair);
-    }
-    .kiki-slot {
-      width: 3.75rem;
-      height: 3.75rem;
-    }
-  }
-
-  /* Kintsugi Gold Line (3-layer seam rules live in thread.css) */
-  .pg-edge {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: 22px;
-    margin-top: -22px;
-    overflow: visible;
-    pointer-events: none;
-    vertical-align: top;
-  }
-
-  .pg-body {
-    padding-top: clamp(2rem, 4vw, 3rem);
-    padding-bottom: 4rem;
-  }
+  .edition ul { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .edition li { border-top: 1px solid var(--night-line); }
+  .edition li a { display: flex; align-items: center; min-height: 2.75rem; padding: .85rem 0; font: 400 var(--t-body)/1.4 var(--font); }
+  @media (min-width: 1000px) { .edition ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; } }
+  .kept { margin: 0; padding-top: 1rem; border-top: 1px solid var(--ink); }
 </style>

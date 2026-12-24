@@ -1,3 +1,5 @@
+> **Retired, 24 December 2026.** The site now has one look (see `DESIGN-SYSTEM.md`) and this code is gone. Kept as a record.
+
 # wAIbi-sabi: Master Blog Experience Vision & Architectural Strategy
 ## The Living Terrarium, Diegetic Mascot Marginalia, and The Kintsugi Engineering Paradigm
 

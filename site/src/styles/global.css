@@ -33,6 +33,11 @@
   /* The one colour. Too light to read as text on white, so it is only ever
      a mark: a dot, an underline, a bar, a highlight. */
   --spark: #F5A300;
+  /* The black panels where pictures are told in dots. Same in every theme. */
+  --night: #000000;
+  --dot: #FFFFFF;
+  --night-soft: #B8B8B8;
+  --night-line: #333333;
 
   /* former accents, now inks */
   --mizu: #0B0B0B;
@@ -60,7 +65,7 @@
 
   --font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
-  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --measure: 40rem;
   --gutter: 1.25rem;
 }
@@ -177,6 +182,7 @@
 }
 .inf-reader .diagram svg .t-display {
   font-family: var(--serif);
+  font-weight: 400;
 }
 .inf-reader .diagram svg .dim,
 .inf-reader .diagram svg .muted {
@@ -193,9 +199,12 @@
     min-width: 0;
   }
 }
-/* Light enough for ink labels to read on top. */
+/* The one accent in a drawing. Ink labels read on top of it. */
 .inf-reader .diagram svg .acc {
-  fill: color-mix(in srgb, var(--ink) 30%, var(--paper));
+  fill: var(--spark);
+}
+.inf-reader .diagram svg text.acc {
+  fill: var(--ink);
 }
 /* Without a fill, SVG boxes are solid black and hide their labels. */
 .inf-reader .diagram svg .paper {
@@ -208,20 +217,113 @@
   fill: var(--paper-2);
 }
 
-.inf-reader .inf-eq {
-  margin: 1.25rem 0;
-  padding: 0.85rem 1.1rem;
-  border-left: 2px solid var(--ochre);
-  background: var(--paper-2);
-  border-radius: 0 8px 8px 0;
-  overflow-x: auto;
+/* The first paragraph is not the lead here: the unit's question is. */
+.inf-reader .prose > p:first-of-type {
+  font-size: inherit;
+  line-height: inherit;
 }
-.inf-reader .inf-eq code {
-  font-family: var(--mono);
-  font-size: 0.92rem;
-  color: var(--ink);
+
+/* A heading brings its own row of dots. */
+.inf-reader .prose > hr:has(+ h2),
+.inf-reader .prose > hr:has(+ .inf-midgate) {
+  display: none;
+}
+
+/* Boxes in a unit: a hairline down the side, an amber dot where one starts. */
+.inf-reader .inf-box {
+  position: relative;
+  margin: 2.25rem 0;
+  padding-left: 1.35rem;
+  border-left: 1px solid var(--border);
+}
+.inf-reader .inf-box::before {
+  content: '';
+  position: absolute;
+  top: .4rem;
+  left: calc(-.25rem - .5px);
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--spark);
+}
+.inf-reader .inf-box > :last-child {
+  margin-bottom: 0;
+}
+.inf-reader .inf-box__label {
+  margin-bottom: .6rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.inf-reader .inf-box__stat {
+  margin-bottom: .5rem;
+  font: 400 var(--t-h3)/1.1 var(--serif);
+  font-variation-settings: var(--lc-display);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.02em;
+}
+.inf-reader .inf-mark {
   background: none;
+  color: inherit;
+  font-weight: 600;
+}
+.inf-reader .src,
+.inf-reader .lvl {
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+}
+
+.inf-reader .inf-eq,
+.inf-reader .inf-formula {
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.inf-reader .inf-eq code,
+.inf-reader .inf-formula code {
   padding: 0;
+  background: none;
+  font-size: var(--t-small);
+}
+
+.inf-reader .inf-answers {
+  margin: 2rem 0;
+  border-block: 1px solid var(--border);
+}
+.inf-reader .inf-answers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.inf-reader .inf-answers summary::-webkit-details-marker {
+  display: none;
+}
+.inf-reader .inf-answers summary::after {
+  content: '+';
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+.inf-reader .inf-answers[open] summary::after {
+  content: '−';
+}
+
+.inf-reader .inf-midgate {
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.inf-reader .inf-midgate p {
+  margin: 0 0 .5rem;
+  font-size: var(--t-body);
+}
+.inf-reader .inf-midgate a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-right: 1.5rem;
+  font-weight: 600;
 }
 
 .inf-hero__byline,
@@ -489,249 +591,12 @@ main.main--wide { max-width: none; }
    than leave blank bands in a full-page screenshot, print, or a failed load. */
 html:not(.js) .scroll-reveal { opacity: 1; transform: none; filter: none; }
 
-/* ---------- Article question ---------- */
-/* The reader's question, printed above the title. It is the entry point, so it
-   gets the track accent and sits tight against the heading. */
-.article__q {
-  margin: 0 0 .5rem; font-size: 1rem; font-weight: 700; line-height: 1.45;
-  color: var(--accent, var(--mizu)); max-width: 34rem;
-}
-@media (min-width: 768px) { .article__q { font-size: 1.0625rem; } }
-
-/* The track badge doubles as a link back to that track on the index, and wears
-   that track's accent rather than the seal red — the colour is carrying
-   information here, so it has to match the index and the artwork. */
-.hanko--link {
-  text-decoration: none; background: none;
-  color: var(--accent, var(--hanko));
-  border-color: color-mix(in srgb, var(--accent, var(--hanko)) 45%, transparent);
-  transition: opacity var(--dur-fast) var(--ease);
-}
-.hanko--link:hover { opacity: .7; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-  .fade-up, .scroll-reveal { opacity: 1; transform: none; filter: none; }
-  html { scroll-behavior: auto; }
-}
-
-/* ---------- Article ---------- */
-.article { padding-top: 3rem; max-width: var(--measure); }
-.article h1 {
-  font-size: clamp(1.9rem, 5.5vw, 3.4rem); font-weight: 800; line-height: 1.06;
-  letter-spacing: -.028em; margin: 0 0 2rem; text-wrap: balance;
-}
-.byline {
-  display: flex; align-items: center; gap: 1rem; padding: 1.25rem 0;
-  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-}
-.byline__avatar {
-  width: 2.5rem; height: 2.5rem; border-radius: 999px;
-  background: var(--wash-mizu); border: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: .8rem; color: var(--mizu); flex-shrink: 0;
-}
-.byline__name { font-weight: 700; font-size: .875rem; }
-.byline__line { font-size: .8125rem; color: var(--ink-faint); margin-top: .15rem; line-height: 1.5; }
-
-.body { font-size: 1.0625rem; line-height: 1.78; color: var(--ink-soft); }
-@media (min-width: 768px) { .body { font-size: 1.125rem; } }
-.body > p { margin: 0 0 1.5rem; }
-.body > p:first-of-type { font-size: 1.2em; font-weight: 450; line-height: 1.6; margin-bottom: 2.5rem; color: var(--ink); }
-/* A serif drop cap on the opening paragraph — the one job the long-declared
-   Newsreader face finally has, coloured in the article's track accent. The
-   TL;DR plate is a div, so first-of-type still finds the first real
-   paragraph. Skipped on narrow screens, where a floated cap eats the line. */
-@media (min-width: 40rem) {
-  .body > p:first-of-type::first-letter {
-    font-family: var(--serif);
-    font-size: 3.1em; line-height: .8; font-weight: 500;
-    float: left; padding: .06em .12em 0 0;
-    color: var(--accent, var(--ink));
-  }
-}
-.body h2 {
-  font-size: 1.45rem; font-weight: 800; margin: 3.5rem 0 1.25rem;
-  letter-spacing: -.012em; color: var(--ink); text-wrap: balance;
-}
-.body h3 { font-size: 1.1rem; font-weight: 700; margin: 2.5rem 0 .9rem; color: var(--ink); }
-.body ul, .body ol { margin: 0 0 1.5rem; padding-left: 1.25rem; }
-.body li { margin-bottom: .55rem; }
-.body strong { color: var(--ink); font-weight: 700; }
-.body a {
-  color: var(--ink); font-weight: 500; text-decoration: none;
-  background-image: linear-gradient(var(--mizu), var(--mizu));
-  background-size: 100% 1.5px; background-repeat: no-repeat; background-position: 0 100%;
-  padding-bottom: 1px; transition: background-size .3s;
-}
-.body a:hover { background-size: 100% 100%; color: var(--paper); }
-.body blockquote {
-  margin: 2.25rem 0; padding: .75rem 0 .75rem 1.5rem;
-  border-left: 3px solid var(--ochre); font-size: 1.1em; font-weight: 550;
-  line-height: 1.6; color: var(--ink);
-}
-.body blockquote p { margin: 0; font-size: inherit; }
-.body code {
-  background: var(--stone); padding: .15em .4em; border-radius: 4px;
-  font-size: .875em; border: 1px solid var(--border-soft);
-}
-.body pre {
-  background: #12161C; color: #E9E5DC; padding: 1.25rem; border-radius: 12px;
-  overflow-x: auto; margin: 2rem 0; font-size: .875rem; line-height: 1.6;
-  border: 1px solid var(--border);
-}
-.body pre code { background: none; padding: 0; border: 0; }
-.body table {
-  width: 100%; border-collapse: collapse; margin: 2.25rem 0;
-  font-size: .9375rem; display: block; overflow-x: auto;
-  border-radius: 8px; border: 1px solid var(--border);
-}
-.body th, .body td { border: 1px solid var(--border); padding: .75rem 1rem; text-align: left; }
-.body th { background: var(--card); font-weight: 700; color: var(--ink); font-size: .875rem; }
-.body tr:nth-child(even) td { background: var(--paper2); }
-.body hr { border: 0; border-top: 1px solid var(--border); margin: 3rem 0; }
-
-/* ---------- Article imagery ----------
-   Figures are the only image container in article prose. Markdown's bare
-   `![alt](src)` is wrapped by the remark plugin so every picture gets the same
-   frame, and `aspect-ratio` is not needed because <Image> emits width/height. */
-.hero-figure { margin: 2.5rem 0 2.5rem; }
-.body figure { margin: 2.5rem 0; }
-.hero-figure img,
-.body figure img,
-.body > p > img {
-  display: block; width: 100%; height: auto;
-  border-radius: 14px; border: 1px solid var(--border);
-  background: var(--card);
-}
-.hero-figure figcaption,
-.body figcaption {
-  margin-top: .7rem; font-size: .8125rem; line-height: 1.55;
-  color: var(--ink-faint); text-align: left;
-}
-.body figcaption a { color: var(--ink-soft); }
-
-/* Artwork ships as a light/dark pair. The three theme states are handled the
-   same way the colour tokens are: bare :root, a guarded media query, and the
-   explicit attribute. Classes rather than [hidden], because [hidden] is only
-   (0,1,0) and loses to any author `display` rule. */
-.art--dark { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .art--light { display: none; }
-  :root:not([data-theme='light']) .art--dark { display: block; }
-}
-:root[data-theme='dark'] .art--light { display: none; }
-:root[data-theme='dark'] .art--dark { display: block; }
-:root[data-theme='light'] .art--light { display: block; }
-:root[data-theme='light'] .art--dark { display: none; }
-
-/* Diagrams are authored as inline SVG so they read the same tokens as the rest
-   of the page. They carry no background of their own — see the dark mode note
-   in the design system: nothing here may hardcode a colour. */
-.diagram {
-  margin: 2.5rem 0; padding: 1.25rem; border: 1px solid var(--border);
-  border-radius: 14px; background: var(--card); overflow-x: auto;
-}
-/* Diagrams scroll rather than scale down. Letting a 700-unit viewBox shrink to
-   a 320px screen would render 11px labels at 7px, which is unreadable — the
-   same reason `.body table` scrolls instead of wrapping. */
+/* ---------- Drawings inside a piece ---------- */
+/* They keep a readable width on phones, so the figure scrolls, not the page. */
+.diagram { margin: 2rem 0; overflow-x: auto; overscroll-behavior-x: contain; color: var(--ink); font-family: var(--font); }
 .diagram svg { display: block; width: 100%; height: auto; min-width: 42rem; }
-.diagram figcaption { padding-top: .25rem; }
-
-/* ---------- Executive TL;DR ----------
-   A plate, not a callout. In light it is a deep navy card; in dark it sinks
-   below the page rather than flipping to a washed-out light block, which is
-   what a naive var(--ink)/var(--paper) inversion produced. Its own tokens, so
-   both themes are a deliberate choice rather than a by-product. */
-:root {
-  --tldr-bg: #F3F3F2;
-  --tldr-ink: #0B0B0B;
-  --tldr-dim: rgba(11, 11, 11, 0.6);
-  --tldr-hair: rgba(11, 11, 11, 0.12);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --tldr-bg: #0E1520;
-    --tldr-ink: #E9E5DC;
-    --tldr-dim: rgba(233, 229, 220, 0.56);
-    --tldr-hair: rgba(233, 229, 220, 0.13);
-  }
-}
-:root[data-theme='dark'] {
-  --tldr-bg: #0E1520;
-  --tldr-ink: #E9E5DC;
-  --tldr-dim: rgba(233, 229, 220, 0.56);
-  --tldr-hair: rgba(233, 229, 220, 0.13);
-}
-
-.tldr {
-  position: relative;
-  overflow: hidden;
-  background: var(--tldr-bg);
-  color: var(--tldr-ink);
-  padding: 1.6rem 1.75rem 1.75rem;
-  margin: 2.5rem 0 2.75rem;
-  /* One corner left square. The whole site argues nothing is finished. */
-  border-radius: 18px 18px 18px 4px;
-  border-left: 3px solid var(--mizu);
-  box-shadow: 0 1px 2px var(--shadow), 0 12px 28px -18px var(--shadow);
-}
-
-/* Ensō watermark, clipped by the card edge. Tokenised, so it re-skins. */
-.tldr::after {
-  content: '';
-  position: absolute;
-  right: -78px; bottom: -92px;
-  width: 232px; height: 232px;
-  border: 14px solid var(--mizu);
-  border-radius: 50%;
-  border-right-color: transparent;
-  opacity: 0.09;
-  pointer-events: none;
-}
-
-.tldr h2 {
-  display: flex; align-items: center; gap: .9rem;
-  font-size: .6875rem !important; font-weight: 800;
-  text-transform: uppercase; letter-spacing: .18em;
-  margin: 0 0 1.15rem !important;
-  color: var(--mizu) !important;
-}
-.tldr h2::after {
-  content: ''; flex: 1; height: 1px; background: var(--tldr-hair);
-}
-
-.tldr ul {
-  margin: 0; padding-left: 0; list-style: none;
-  font-size: .9rem; line-height: 1.72; color: var(--tldr-dim);
-  position: relative; z-index: 1;
-}
-.tldr li { margin-bottom: .85rem; padding-left: 1.35rem; position: relative; }
-.tldr li:last-child { margin-bottom: 0; }
-/* A small tilted square instead of a disc — the same mark the rail uses. */
-.tldr li::before {
-  content: ''; position: absolute; left: 0; top: .58em;
-  width: 6px; height: 6px; background: var(--mizu);
-  transform: rotate(45deg); opacity: .85;
-}
-.tldr strong { color: var(--tldr-ink); font-weight: 700; }
-.tldr em { color: var(--tldr-ink); }
-/* The body's code chip assumes a paper ground and disappears on this one. */
-.tldr code {
-  background: var(--tldr-hair); border-color: transparent;
-  color: var(--tldr-ink); font-size: .84em;
-}
-.tldr a { color: var(--mizu); background-image: none; text-decoration: underline; }
-.tldr a:hover { color: var(--tldr-ink); background: none; }
-
-@media (max-width: 34rem) {
-  .tldr { padding: 1.35rem 1.25rem 1.4rem; }
-  .tldr::after { right: -96px; bottom: -110px; }
-}
+.diagram figcaption { position: sticky; left: 0; }
+@media (min-width: 768px) { .diagram svg { min-width: 0; } }
 
 /* ---------- Hero ---------- */
 .hero { padding: 3.5rem 0 2.5rem; max-width: var(--measure); }
@@ -743,23 +608,6 @@ html:not(.js) .scroll-reveal { opacity: 1; transform: none; filter: none; }
 @media (min-width: 768px) { .hero p { font-size: 1.125rem; } }
 .hero p + p { margin-top: 1.1rem; }
 
-/* ---------- Post list ---------- */
-.postlist { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; }
-.postlist li { margin: 0; }
-.postlist a {
-  display: block; padding: 1.6rem 1.75rem; text-decoration: none;
-  border: 1px solid var(--border); border-left: 3px solid var(--accent, var(--mizu));
-  border-radius: 16px; background: var(--tint, var(--card));
-  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s;
-}
-.postlist a:hover { transform: translateY(-3px); box-shadow: 0 14px 32px var(--shadow); }
-.postlist a:hover .postlist__title { color: var(--accent, var(--mizu)); }
-.postlist__title {
-  font-size: 1.4rem; font-weight: 800; line-height: 1.25; letter-spacing: -.018em;
-  margin: .7rem 0 .5rem; transition: color .3s; text-wrap: balance;
-}
-.postlist__desc { font-size: .9375rem; line-height: 1.65; color: var(--ink-soft); max-width: 38rem; margin: 0; }
-.postlist__head { display: flex; align-items: center; gap: .85rem; flex-wrap: wrap; }
 .empty { padding: 3rem 0; color: var(--ink-faint); font-size: .9375rem; }
 
 /* ---------- About ---------- */
@@ -773,35 +621,6 @@ html:not(.js) .scroll-reveal { opacity: 1; transform: none; filter: none; }
 .fact__k { font-size: .5625rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; color: var(--ink); margin-bottom: .45rem; }
 .fact__v { font-weight: 700; font-size: .9375rem; line-height: 1.4; color: var(--ink); }
 .fact__v span { display: block; font-weight: 400; color: var(--ink-faint); font-size: .8125rem; margin-top: .2rem; }
-
-/* ---------- End of article ---------- */
-/* The reader just gave the piece eight or fifteen minutes; the page should
-   notice. The kintsugi crack from the wordmark stands in for a rule, and the
-   next-question card keeps the thread going in that post's own accent. A
-   written sign-off used to sit between them; it read as self-congratulation
-   on every single page, which is the one thing an end-of-article note cannot
-   afford to do. The mark does the job without saying anything. */
-.endnote { margin-top: 4.5rem; }
-.endnote__crack { display: block; width: 13px; height: 40px; margin-bottom: 1.25rem; }
-.endnote__crack polyline { fill: none; stroke: var(--ochre); stroke-width: 2; }
-.endnote__next {
-  display: flex; flex-direction: column; gap: .35rem; text-decoration: none;
-  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-  padding: 1.1rem 1.3rem;
-  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
-}
-.endnote__next:hover, .endnote__next:focus-visible {
-  border-color: var(--accent, var(--ink)); transform: translateY(-2px);
-}
-.endnote__k {
-  font-size: .5625rem; font-weight: 800; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--accent, var(--ink-faint));
-}
-.endnote__t { font-weight: 700; font-size: 1rem; line-height: 1.4; color: var(--ink); }
-.endnote__q { font-size: .8125rem; line-height: 1.55; color: var(--ink-faint); }
-@media (prefers-reduced-motion: reduce) {
-  .endnote__next:hover { transform: none; }
-}
 
 /* ---------- Footer ---------- */
 footer {
@@ -852,7 +671,7 @@ footer a:hover { color: var(--mizu); }
    No rail: the wordmark moves into the nav and bands run edge to edge, centred
    on one shared measure. */
 .shell--immersive { max-width: none; display: block; }
-.main--immersive { padding: 0 0 4rem; max-width: none; }
+.main--immersive { padding: 0; max-width: none; }
 .wrap {
   --wrap-pad: max(var(--gutter), env(safe-area-inset-left, 0px));
   max-width: 88rem; margin-inline: auto; padding-inline: var(--wrap-pad);

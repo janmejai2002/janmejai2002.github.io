@@ -51,7 +51,7 @@ function check(path, html) {
     if (unsafe.length) fail(`HTML that articles may not contain: ${[...new Set(unsafe.map((u) => u.what))].join(', ')}`, 'G-HTML');
   }
 
-  const body = html.slice(html.indexOf('<div class="body">'));
+  const body = html.slice(html.search(/<div class="body[ "]/));
 
   // 1. Escaped markup leaking into prose means a raw HTML block was broken.
   for (const tag of ['svg', 'g>', 'rect', 'figure', 'div']) {

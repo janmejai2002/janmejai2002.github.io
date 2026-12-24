@@ -299,6 +299,8 @@ export function liftArtworkSvg(markdown, warn, slug = null) {
   else {
     if (!svg.includes('{{paper}}')) reasons.push('no {{paper}} ground token');
     if (/(?:fill|stroke)="#/i.test(svg)) reasons.push('hardcodes a hex colour');
+    const active = activeSvg(svg);
+    if (active) reasons.push(`may not contain ${active}`);
 
     // Anti-duplication guard: ensure an agent does not copy another article's SVG geometry
     if (slug) {
@@ -337,6 +339,19 @@ export function liftArtworkSvg(markdown, warn, slug = null) {
     return { markdown: rest, svg: null, alt: null };
   }
   return { markdown: rest, svg, alt };
+}
+
+/**
+ * A drawing is shapes. Anything that could run, load or link has no business in
+ * one, whoever wrote the text it came from. Returns the first such thing, or null.
+ */
+export function activeSvg(svg) {
+  const element = svg.match(/<\s*\/?\s*(?:[\w-]+:)?(script|foreignObject|image|use|a|iframe|object|embed|animate\w*|set|handler|audio|video|link|meta)(?=[\s\/>])/i);
+  if (element) return `<${element[1]}>`;
+  const attribute = svg.match(/[\s"'\/](on[a-z]+|(?:xlink:)?href|src)\s*=/i);
+  if (attribute) return `${attribute[1]}=`;
+  const reach = svg.match(/<!ENTITY|@import|<\?xml-stylesheet|javascript:|data:|url\(\s*['"]?(?!#)/i);
+  return reach ? reach[0] : null;
 }
 
 /**

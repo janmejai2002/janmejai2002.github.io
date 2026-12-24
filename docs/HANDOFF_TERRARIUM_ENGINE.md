@@ -1,3 +1,5 @@
+> **Retired, 24 December 2026.** The site now has one look (see `DESIGN-SYSTEM.md`) and this code is gone. Kept as a record.
+
 > **Superseded 2026-11-11.** The engine described here was removed. See `docs/CREW.md` for how the crew work now.
 
 # Handoff: wAIbi-sabi 5-Crew Machine Learning Terrarium Engine

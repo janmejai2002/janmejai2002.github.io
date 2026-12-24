@@ -1,0 +1,135 @@
+---
+// Who writes this: the plain page of facts. The story, with pictures, is /me/.
+// Every line here carried over from the page that stood at this address before.
+import Base from '../layouts/Base.astro';
+
+const out = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+
+const built = [
+  { name: 'INFERENCE', href: '/inference/', text: 'A 150,033-word book on applied AI, written with Chaitanya Sharma. 36 units and 178 primary sources, open to read.' },
+  { name: 'Runbay', href: 'https://3harness.janmejai.in', text: 'Claude, Codex and Gemini working as one coding team on a laptop. Each works in its own copy, and tests run before anything is merged. It used to be called 3harness.' },
+  { name: 'Cordis', href: 'https://cordis.janmejai.in', text: 'Catches AI-written code that passes its checks by faking the tests. It calls no AI model, and it caught 5 of 5 cheating patterns that pytest and AI reviewers missed.' },
+  { name: 'DeckPilot', href: 'https://deckpilot.janmejai.in', text: 'Four decks and live stems for DJs on a Pioneer DDJ-FLX4, beside rekordbox 7, with no new hardware.' },
+  { name: 'XLRI × CII Yi Silent Auction 2026', href: 'https://silentauction2026.vercel.app', text: 'The bidding site for a campus auction. Everything raised went to CRY.' },
+  { name: 'Mind the Pour', href: 'https://mindthepour.space', text: 'Why a drink in India costs what it does, mapped across 36 states and union territories.' },
+  { name: 'This blog', href: '/how-it-runs/', text: 'It finds its questions, writes, draws, checks and repairs itself overnight, with no server to pay for.' },
+];
+
+const path = [
+  { when: '2025 to 2027', what: 'MBA at XLRI', more: 'Admitted with a 99+ percentile in XAT.' },
+  { when: '2024', what: 'Live project at Alps Technosystems', more: 'An assistant that answers from more than 50,000 internal documents and cut repeat questions by 40%, and a market model for night-vision optics.' },
+  { when: '2023', what: 'Python developer at Marg ERP', more: 'A receipt reader that is 98% accurate.' },
+  { when: '2021 to 2022', what: 'Visiting research fellow, Nottingham Trent University', more: 'One of 2 picked from more than 1,800. Forecast the temperature of electric-car batteries.' },
+  { when: '2021 to 2022', what: 'Design Innovation Centre, Chandigarh', more: 'Led a team of more than 25 across AI and connected devices.' },
+  { when: 'Degree', what: 'B.E. Information Technology', more: 'UIET, Panjab University.' },
+];
+
+const papers = [
+  { title: 'Fused framework for glaucoma diagnosis using OCT images', where: 'Expert Systems with Applications, Elsevier, 2022', journal: 'Expert Systems with Applications', publisher: 'Elsevier', year: '2022', doi: '10.1016/j.eswa.2022.117202' },
+  { title: 'Denoising techniques for cephalometric X-ray images: a comprehensive review', where: 'Multimedia Tools and Applications, Springer, 2023', journal: 'Multimedia Tools and Applications', publisher: 'Springer', year: '2023', doi: '10.1007/s11042-023-17495-z' },
+];
+
+const faq = [
+  { question: 'Who is Janmejai Singh Minhas?', answer: 'Janmejai Singh Minhas is an MBA candidate at XLRI who writes janmejai.in. Earlier: Python developer at Marg ERP, a live project at Alps Technosystems, and visiting research fellow at Nottingham Trent University, after a B.E. in Information Technology at UIET, Panjab University.' },
+  { question: 'What does Janmejai build and write about?', answer: 'What AI costs, and where it breaks. Janmejai built Runbay (a team of coding agents), Cordis (a check against AI that fakes its tests), DeckPilot (for DJs) and the AI claims tracker, co-wrote INFERENCE, a 150,033-word book on applied AI, and writes janmejai.in, a blog that answers questions about AI.' },
+  { question: 'What research has Janmejai published?', answer: `Two peer-reviewed papers in medical imaging: ${papers.map((p) => `"${p.title}" (${p.where}, DOI ${p.doi})`).join(' and ')}.` },
+  { question: 'How can I reach Janmejai?', answer: 'LinkedIn is fastest: linkedin.com/in/janmejai. Email works too: janmejai2002@gmail.com.' },
+];
+
+const person = { '@id': 'https://janmejai.in/#person' };
+const schema = {
+  mainEntity: person,
+  hasPart: papers.map((p) => ({
+    '@type': 'ScholarlyArticle', name: p.title, sameAs: `https://doi.org/${p.doi}`, datePublished: p.year, author: person,
+    isPartOf: { '@type': 'Periodical', name: p.journal }, publisher: { '@type': 'Organization', name: p.publisher },
+  })),
+};
+---
+
+<Base
+  card="about"
+  title="Janmejai Singh Minhas: who writes this"
+  description="Janmejai Singh Minhas works out what AI costs, and where it breaks. MBA at XLRI, two published papers in medical imaging, and the projects behind janmejai.in."
+  section="About"
+  pageType="ProfilePage"
+  schema={schema}
+  faq={faq}
+  immersive
+>
+  <div class="lc-page">
+    <h1 class="lc-page__h1">I work out what AI costs, and where it breaks.</h1>
+    <p class="lc-page__dek">I'm Janmejai Singh Minhas, an MBA student at XLRI. I was an engineer and a researcher first. These are the plain facts.</p>
+    <p class="lc-chips"><a class="lc-btn lc-btn--solid" href="/me/">See the story instead</a></p>
+
+    <section class="lc-sec">
+      <h2 class="lc-h2">Built</h2>
+      <ul class="a-list">
+        {built.map((b) => (
+          <li>
+            <h3 class="lc-h3"><a href={b.href} {...out(b.href)}>{b.name}</a></h3>
+            <p class="lc-p">{b.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="lc-sec">
+      <h2 class="lc-h2">The path</h2>
+      <ol class="a-list">
+        {path.map((p) => (
+          <li>
+            <div><p class="lc-k">{p.when}</p><h3 class="lc-h3">{p.what}</h3></div>
+            <p class="lc-p">{p.more}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="lc-sec">
+      <h2 class="lc-h2">Published research</h2>
+      <ul class="a-list">
+        {papers.map((p) => (
+          <li>
+            <h3 class="lc-h3"><a href={`https://doi.org/${p.doi}`} {...out('http')}>{p.title}</a></h3>
+            <p class="lc-p">{p.where}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="lc-sec">
+      <h2 class="lc-h2">Measured by others</h2>
+      <ul class="a-list">
+        <li><h3 class="lc-h3">Breaking AI models</h3><p class="lc-p">36 unique breaks from 414 attempts in Gray Swan's arena, a global rank of 352.</p></li>
+        <li><h3 class="lc-h3">Case competitions</h3><p class="lc-p">Godrej LOUD, top 14 of 400. Campus finalist in the Accenture B-School Challenge, top 640 of 11,701, and in Airtel i-Create, top 5% nationally.</p></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="lc-night" id="hello">
+    <h2 class="lc-h2">Say hello</h2>
+    <p class="lc-page__dek">If a number here is wrong, tell me. I'll check it and publish the correction.</p>
+    <p class="a-links">
+      <a class="lc-link" href="https://www.linkedin.com/in/janmejai" {...out('http')}>LinkedIn</a>
+      <a class="lc-link" href="mailto:janmejai2002@gmail.com">Email</a>
+      <a class="lc-link" href="https://github.com/janmejai2002" {...out('http')}>GitHub</a>
+      <a class="lc-link" href="https://orcid.org/0000-0003-2341-7872" {...out('http')}>ORCID</a>
+    </p>
+    <p class="lc-k">Views and work here are my own, not endorsed by any employer.</p>
+  </section>
+</Base>
+
+<style>
+  .a-list { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .a-list > li { padding: 1.4rem 0; border-top: 1px solid var(--lc-hair); }
+  .a-list h3 { margin: 0 0 .4rem; }
+  .a-list a { color: inherit; text-decoration: none; }
+  .a-list a:hover { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .a-list .lc-p { margin: 0; }
+  .a-list .lc-k { margin: 0 0 .25rem; }
+  .a-links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 1.5rem 0; font: 400 var(--t-lead)/1.4 var(--font); }
+  .a-links a { padding: .6rem 0; }
+  @media (min-width: 900px) {
+    .a-list > li { display: grid; grid-template-columns: 1fr 1.4fr; column-gap: 4rem; }
+  }
+</style>

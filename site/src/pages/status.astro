@@ -12,11 +12,11 @@ const posts = await getCollection('blog', ({ data }) => !data.draft);
 // hasRadar: Case Studies and Talks are written directly by their own routines
 // and never pass through the radar, so "topics found" is not a number for them.
 const TRACKS = [
-  { id: 'technical', label: 'Technical', notion: 'Technical', accent: 'mizu', hasRadar: true },
-  { id: 'business', label: 'Business', notion: 'Business', accent: 'ochre', hasRadar: true },
-  { id: 'basics', label: 'Basics', notion: 'Basics', accent: 'plum', hasRadar: true },
-  { id: 'case-studies', label: 'Case Studies', notion: 'Case Studies', accent: 'moss', hasRadar: false },
-  { id: 'talks', label: 'Talks', notion: 'Talks', accent: 'hanko', hasRadar: false },
+  { id: 'technical', label: 'Technical', notion: 'Technical', hasRadar: true },
+  { id: 'business', label: 'Business', notion: 'Business', hasRadar: true },
+  { id: 'basics', label: 'Basics', notion: 'Basics', hasRadar: true },
+  { id: 'case-studies', label: 'Case Studies', notion: 'Case Studies', hasRadar: false },
+  { id: 'talks', label: 'Talks', notion: 'Talks', hasRadar: false },
 ] as const;
 
 const newestPost = posts
@@ -32,94 +32,50 @@ const fmt = (d: Date | string | null) => {
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 };
 
-// "Waiting on you" is the only number that gates the whole pipeline.
-const waiting = status.radar.unrated;
+const numbers = [
+  [status.radar.total, 'topics found', 'by the research routines, all time'],
+  [status.production.inFlight, 'being written', 'researching or drafting right now'],
+  [status.production.draftReady, 'drafts ready', 'written, waiting for the checks'],
+  [posts.length, 'published', 'live articles on this site'],
+] as const;
 ---
 
 <Base
-  title="Status — wAIbi-sabi"
-  description="The live state of the pipeline behind this blog: research found, ideas waiting to be rated, drafts in progress, and the last run of each routine."
+  title="Status | janmejai.in"
+  description="The live state of the pipeline behind this blog: research found, drafts in progress, articles published, and when each last moved."
   noindex={true}
   section="Status"
+  immersive
 >
-  <section class="hero fade-up d1" style="padding-bottom:1.5rem">
-    <span class="hanko">Status</span>
-    <h1>What the <span class="hl">machine</span> is doing</h1>
-    <p>
+  <div class="lc-page">
+    <h1 class="lc-page__h1">What the machine is doing</h1>
+    <p class="lc-page__dek">
       This blog runs on scheduled routines that find topics, draft articles and publish
       them. Rather than describe that, here is its actual state as of the last deploy.
-      Nothing here is hand-written — it is read from the same Notion databases the
-      routines use.
     </p>
-  </section>
+    <p class="lc-p st-from">
+      Nothing here is hand-written. It is read from the same Notion board the
+      writers use, and no person has to approve anything for it to move.
+    </p>
 
-  <div class="rulebar fade-up d2" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-
-  <section class="scroll-reveal" aria-labelledby="gate-h">
-    <div class="sec">
-      <h2 class="sec__t" id="gate-h">The one manual step</h2>
-      <span class="sec__r" aria-hidden="true"></span>
-    </div>
-    <div class={`gate ${waiting > 0 ? 'gate--waiting' : 'gate--clear'}`}>
-      <span class="gate__n">{waiting}</span>
-      <div>
-        <h3>{waiting === 1 ? 'idea waiting to be rated' : 'ideas waiting to be rated'}</h3>
-        <p>
-          A routine finds topics and pitches them, but nothing gets written until a human
-          rates one 4 or 5. That rating is the only input the pipeline requires, and it is
-          deliberately the one thing no routine is allowed to do.
-          {status.radar.maybeLater > 0 && ` ${status.radar.maybeLater} more are parked at "maybe later".`}
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="scroll-reveal" aria-labelledby="num-h">
-    <div class="sec">
-      <h2 class="sec__t" id="num-h">Where things stand</h2>
-      <span class="sec__r" aria-hidden="true"></span>
-    </div>
-    <ul class="stats">
-      <li style="--accent:var(--mizu)">
-        <span class="stats__n">{status.radar.total}</span>
-        <span class="stats__k">topics found</span>
-        <span class="stats__d">by the research routines, all time</span>
-      </li>
-      <li style="--accent:var(--ochre)">
-        <span class="stats__n">{status.production.inFlight}</span>
-        <span class="stats__k">being written</span>
-        <span class="stats__d">researching or drafting right now</span>
-      </li>
-      <li style="--accent:var(--plum)">
-        <span class="stats__n">{status.production.draftReady}</span>
-        <span class="stats__k">drafts ready</span>
-        <span class="stats__d">written, awaiting a read-through</span>
-      </li>
-      <li style="--accent:var(--moss)">
-        <span class="stats__n">{posts.length}</span>
-        <span class="stats__k">published</span>
-        <span class="stats__d">live articles on this site</span>
-      </li>
+    <h2 class="lc-h2" id="num-h">Where things stand</h2>
+    <ul class="st-nums">
+      {numbers.map(([n, what, note]) => (
+        <li><span class="lc-fig">{n}</span><b>{what}</b><span class="lc-k">{note}</span></li>
+      ))}
     </ul>
-  </section>
 
-  <section class="scroll-reveal" aria-labelledby="track-h">
-    <div class="sec">
-      <h2 class="sec__t" id="track-h">By theme</h2>
-      <span class="sec__r" aria-hidden="true"></span>
-    </div>
-    <div class="grid-wrap">
-      <table class="grid">
+    <section class="prose" aria-labelledby="track-h">
+      <h2 class="st-h" id="track-h">By theme</h2>
+      <table>
         <thead>
           <tr><th scope="col">Theme</th><th scope="col">Topics found</th><th scope="col">In production</th><th scope="col">Published</th></tr>
         </thead>
         <tbody>
           {
             TRACKS.map((t) => (
-              <tr style={`--accent:var(--${t.accent})`}>
-                <th scope="row"><span class="dot" aria-hidden="true" />{t.label}</th>
+              <tr>
+                <td>{t.label}</td>
                 <td>{t.hasRadar ? (status.radar.byTrack[t.notion] ?? 0) : '—'}</td>
                 <td>{status.production.byTrack[t.notion] ?? 0}</td>
                 <td>{posts.filter((p) => p.data.track === t.id).length}</td>
@@ -128,15 +84,10 @@ const waiting = status.radar.unrated;
           }
         </tbody>
       </table>
-    </div>
-  </section>
+    </section>
 
-  <section class="scroll-reveal" aria-labelledby="when-h">
-    <div class="sec">
-      <h2 class="sec__t" id="when-h">Last activity</h2>
-      <span class="sec__r" aria-hidden="true"></span>
-    </div>
-    <dl class="when">
+    <h2 class="lc-h2" id="when-h">Last activity</h2>
+    <dl class="st-when">
       <div><dt>Newest topic found</dt><dd>{fmt(status.radar.newestIdea)}</dd></div>
       <div><dt>Newest draft completed</dt><dd>{fmt(status.production.newestDraft)}</dd></div>
       <div><dt>Newest article published</dt><dd>{fmt(newestPost)}</dd></div>
@@ -144,95 +95,26 @@ const waiting = status.radar.unrated;
       <div><dt>Pipeline state read</dt><dd>{fmt(status.generated)}</dd></div>
       <div><dt>Site last built</dt><dd>{fmt(buildTime)}</dd></div>
     </dl>
-    <p class="note">
+    <p class="lc-p">
       The pipeline state is refreshed once a day and at every deploy, so these numbers can
-      trail Notion by a few hours. That is a property of a static site, not a bug — and
-      saying so is cheaper than pretending otherwise.
-      <a href="/blog/how-this-blog-builds-itself/">How the whole thing works →</a>
+      trail Notion by a few hours.
     </p>
-  </section>
+    <p class="lc-p"><a class="lc-link" href="/how-it-runs/">How the whole thing works</a></p>
+  </div>
 </Base>
 
 <style>
-  .rulebar { display: flex; gap: 3px; margin: 2rem 0 0; }
-  .rulebar span {
-    height: 3px; flex: 1; border-radius: 2px;
-    transform-origin: left; animation: stretch .8s var(--ease) both;
-  }
-  .rulebar span:nth-child(1) { background: var(--mizu); animation-delay: .15s; }
-  .rulebar span:nth-child(2) { background: var(--ochre); animation-delay: .22s; }
-  .rulebar span:nth-child(3) { background: var(--moss); animation-delay: .29s; }
-  .rulebar span:nth-child(4) { background: var(--plum); animation-delay: .36s; }
-  .rulebar span:nth-child(5) { background: var(--hanko); animation-delay: .43s; }
-  .rulebar span:nth-child(6) { background: var(--indigo); animation-delay: .5s; }
-  @keyframes stretch { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-  .sec { display: flex; align-items: center; gap: 1rem; margin: 3rem 0 1.25rem; }
-  .sec__t {
-    margin: 0; font-size: .6875rem; font-weight: 800; letter-spacing: .18em;
-    text-transform: uppercase; color: var(--ink-faint); white-space: nowrap;
-  }
-  .sec__r { flex: 1; height: 1px; background: var(--border); }
-
-  /* The gate: the number that decides whether anything moves. */
-  .gate {
-    display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;
-    padding: 1.75rem; border-radius: 18px; border: 1px solid var(--border);
-    max-width: var(--measure);
-  }
-  .gate--waiting { background: var(--wash-hanko); border-color: color-mix(in srgb, var(--hanko) 35%, var(--border)); }
-  .gate--clear { background: var(--wash-moss); border-color: color-mix(in srgb, var(--moss) 35%, var(--border)); }
-  .gate__n { font-size: 3.5rem; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
-  .gate h3 { margin: 0 0 .4rem; font-size: 1rem; font-weight: 800; }
-  .gate p { margin: 0; font-size: .875rem; line-height: 1.6; color: var(--ink-soft); max-width: 34rem; }
-
-  .stats {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; gap: 1rem; grid-template-columns: repeat(4, 1fr);
-  }
-  .stats li {
-    padding: 1.25rem; border-radius: 16px; background: var(--card);
-    border: 1px solid var(--border); border-top: 3px solid var(--accent);
-    display: flex; flex-direction: column; gap: .15rem;
-  }
-  .stats__n { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--ink); }
-  .stats__k { font-size: .8125rem; font-weight: 800; margin-top: .35rem; }
-  .stats__d { font-size: .75rem; line-height: 1.5; color: var(--ink-faint); }
-
-  .grid-wrap { width: 100%; max-width: var(--measure); overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .grid { width: 100%; border-collapse: collapse; max-width: var(--measure); font-size: .875rem; }
-  .grid th, .grid td { text-align: left; padding: .7rem .6rem; border-bottom: 1px solid var(--border); }
-  .grid thead th {
-    font-size: .625rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .grid tbody th { font-weight: 700; }
-  .grid td { font-variant-numeric: tabular-nums; }
-  .dot {
-    display: inline-block; width: 8px; height: 8px; border-radius: 999px;
-    background: var(--accent); margin-right: .55rem; vertical-align: middle;
-  }
-
-  .when { margin: 0; max-width: var(--measure); }
-  .when > div {
-    display: flex; justify-content: space-between; gap: 1rem;
-    padding: .6rem 0; border-bottom: 1px solid var(--border);
-  }
-  .when dt { font-size: .875rem; color: var(--ink-soft); }
-  .when dd { margin: 0; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-
-  .note {
-    margin-top: 1.25rem; font-size: .8125rem; line-height: 1.65;
-    color: var(--ink-faint); max-width: var(--measure);
-  }
-
-  @media (max-width: 60rem) { .stats { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 30rem) {
-    .stats { grid-template-columns: 1fr; }
-    .gate { padding: 1.35rem; }
-    .gate__n { font-size: 2.75rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .rulebar span { animation: none; transform: none; }
-  }
+  .st-from { margin-top: 1rem; }
+  .st-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; list-style: none; margin: 0; padding: 0; }
+  .st-nums li { display: grid; align-content: start; gap: .3rem; padding: 1.25rem 0; border-top: 1px solid var(--lc-hair); }
+  .st-nums b { font: 600 var(--t-body)/1.3 var(--font); }
+  .prose .st-h { margin-top: 3.5rem; padding: 0; }
+  .prose .st-h::before { display: none; }
+  .prose table { display: table; max-width: 42rem; }
+  .prose th, .prose td { min-width: 0; padding-right: .75rem; }
+  .st-when { max-width: 42rem; margin: 0 0 1.5rem; font: 400 var(--t-body)/1.45 var(--font); }
+  .st-when div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .85rem 0; border-top: 1px solid var(--lc-hair); }
+  .st-when dt { color: var(--ink-soft); }
+  .st-when dd { margin: 0; text-align: right; font-weight: 600; }
+  @media (min-width: 768px) { .st-nums { grid-template-columns: repeat(4, 1fr); } }
 </style>

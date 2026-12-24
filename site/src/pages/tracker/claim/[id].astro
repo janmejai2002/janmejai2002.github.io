@@ -30,7 +30,10 @@ const plainText = (markdown: string) =>
     .trim();
 
 const tldrMatch = linkedPost?.body.match(/## Executive TL;DR([\s\S]*?)(?:<\/div>|\n## )/i);
-const analysisSummary = tldrMatch ? plainText(tldrMatch[1]) : linkedPost?.data.description;
+const analysisBlocks = tldrMatch
+  ? tldrMatch[1].split(/\n(?=\s*(?:[-*]|\d+\.)\s)|\n\s*\n/)
+  : [linkedPost?.data.description ?? ''];
+const analysisPoints = analysisBlocks.map((b) => plainText(b.replace(/^\s*(?:[-*]|\d+\.)\s+/, ''))).filter(Boolean);
 
 const STATUS_MEANING: Record<ClaimStatus, string> = {
   holds: 'The available evidence supports the claim as stated, within the scope and limits described in the evidence summary.',
@@ -71,7 +74,7 @@ const fitPlain = (raw: string, maxLen: number): string => {
   return `${trimmed.trimEnd()}…`;
 };
 
-const SUFFIX = ' — wAIbi-sabi';
+const SUFFIX = ' | janmejai.in';
 const fullTitle = `${claim.who}: ${claim.verdict}${SUFFIX}`;
 const statusTitle = `${claim.who} (${claim.status})${SUFFIX}`;
 const pageTitle =
@@ -96,17 +99,7 @@ const reviewedLabel = new Date(`${claim.reviewed}T00:00:00Z`).toLocaleDateString
 });
 
 const accessedDate = claim.reviewed;
-const citationLine = `Minhas, J.S. — wAIbi-sabi evidence tracker, claim ${claim.id}, accessed ${accessedDate}.`;
-
-const STATUS_ACCENT: Record<ClaimStatus, string> = {
-  holds: 'moss',
-  partly: 'ochre',
-  'walked back': 'hanko',
-  unsupported: 'plum',
-  'mechanism open': 'indigo',
-};
-
-const accentToken = STATUS_ACCENT[claim.status];
+const citationLine = `Minhas, J.S. | janmejai.in evidence tracker, claim ${claim.id}, accessed ${accessedDate}.`;
 
 const claimSchema = {
   author: { '@id': new URL('/#person', Astro.site).href },
@@ -150,204 +143,69 @@ const claimSchema = {
     { name: claim.who },
   ]}
   schema={claimSchema}
+  immersive
 >
-  <article class="claim-page fade-up d1" style={`--status-accent: var(--${accentToken})`}>
-    <header class="hero claim-head">
-      <a class="hanko hanko--link" href="/tracker/">Tracker</a>
-      <h1>{claim.who}: {claim.verdict}</h1>
-      <p class="meta">
-        Status: <span class="status-label">{claim.status}</span> · Reviewed{' '}
-        <time datetime={claim.reviewed}>{reviewedLabel}</time>
-      </p>
+  <article class="lc-page">
+    <header>
+      <p class="lc-k"><a href="/tracker/">Tracker</a> · Reviewed <time datetime={claim.reviewed}>{reviewedLabel}</time></p>
+      <h1 class="lc-page__h1 cl-h1">{claim.who}: {claim.verdict}</h1>
+      <p class="lc-page__dek">Status: {claim.status}</p>
     </header>
 
-    <section class="claim-card" aria-labelledby="circulated-h">
+    <div class="prose cl">
       <h2 id="circulated-h">Claim as it circulated</h2>
-      <blockquote class="claim-quote">{claim.claim}</blockquote>
+      <blockquote>{claim.claim}</blockquote>
 
       <h2>Verdict</h2>
-      <p class="verdict-line">
-        <span class="verdict-dot" aria-hidden="true" />
-        <strong>{claim.verdict}</strong>
-        <span class="status-tag">({claim.status})</span>
-      </p>
-
-      <h2>Evidence summary</h2>
+      <p><strong>{claim.verdict}</strong> ({claim.status})</p>
+      <h3>Evidence summary</h3>
       <p>{claim.evidence}</p>
-
-      <h2>What this status means</h2>
+      <h3>What this status means</h3>
       <p>{STATUS_MEANING[claim.status]}</p>
 
-      {analysisSummary && linkedPost && (
+      <h2>Full autopsy</h2>
+      {analysisPoints.length > 0 && linkedPost && (
         <>
-          <h2>From the analysis</h2>
-          <p>
-            <a class="linkish" href={`/blog/${claim.article}/`}>{linkedPost.data.title}</a>
-          </p>
-          <p>{analysisSummary}</p>
+          <h3>From the analysis</h3>
+          <p><strong>{linkedPost.data.title}</strong></p>
+          {analysisPoints.length > 1 ? <ul>{analysisPoints.map((p) => <li>{p}</li>)}</ul> : <p>{analysisPoints[0]}</p>}
         </>
       )}
-
-      <h2>Full autopsy</h2>
-      <p>
-        <a class="linkish" href={`/blog/${claim.article}/`}>
-          Read the full analysis on wAIbi-sabi →
-        </a>
-      </p>
+      <p><a href={`/blog/${claim.article}/`}>Read the full analysis on janmejai.in</a></p>
 
       <h2>Sources</h2>
-      <ul class="source-list">
-        {
-          claim.sources.map(([name, url]) => (
-            <li>
-              <a href={url} rel="noopener">{name}</a>
-            </li>
-          ))
-        }
+      <ul>
+        {claim.sources.map(([name, url]) => <li><a href={url} rel="noopener">{name}</a></li>)}
       </ul>
 
       <h2>Related claims</h2>
       {relatedClaims.length > 0 ? (
-        <ul class="source-list">
+        <ul>
           {relatedClaims.map((related) => (
             <li>
-              <a href={`/tracker/claim/${related.id}/`} rel="noopener">
-                {related.who}: {related.verdict} ({related.status})
-              </a>
+              <a href={`/tracker/claim/${related.id}/`}>{related.who}: {related.verdict} ({related.status})</a>
             </li>
           ))}
         </ul>
       ) : <p>No related claims are currently listed.</p>}
 
       <h2>Citation</h2>
-      <p class="citation-note">Copyable citation line for this claim entry:</p>
-      <p class="citation-box">
-        <code>{citationLine}</code>
-      </p>
-    </section>
+      <p>Copyable citation line for this claim entry:</p>
+      <p><code class="cl-cite">{citationLine}</code></p>
+    </div>
 
-    <nav class="claim-nav" aria-label="Tracker navigation">
-      <a class="linkish" href="/tracker/">← All audited claims</a>
-      <a class="linkish" href={`/tracker/#${claim.id}`}>Jump to entry in table</a>
-      <a class="linkish" href="/tracker/feed.xml">Tracker RSS feed</a>
+    <nav class="lc-sec lc-chips" aria-label="Tracker navigation">
+      <a class="lc-btn" href="/tracker/">All audited claims</a>
+      <a class="lc-btn" href={`/tracker/#${claim.id}`}>Jump to entry in table</a>
+      <a class="lc-btn" href="/tracker/feed.xml">Tracker RSS feed</a>
     </nav>
   </article>
 </Base>
 
 <style>
-  .claim-page {
-    max-width: var(--measure);
-  }
-  .claim-head {
-    padding-bottom: 1.5rem;
-  }
-  .claim-head h1 {
-    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
-    margin: 1rem 0 1rem;
-  }
-  .status-label {
-    color: var(--status-accent);
-  }
-  .claim-card {
-    padding: 1.5rem 0 2rem;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .claim-card h2 {
-    margin: 1.75rem 0 .6rem;
-    font-size: .75rem;
-    font-weight: 800;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .claim-card h2:first-child {
-    margin-top: 0;
-  }
-  .claim-card p {
-    margin: 0;
-    line-height: 1.7;
-    font-size: 1rem;
-    color: var(--ink-soft);
-  }
-  .claim-quote {
-    margin: 0;
-    padding: .85rem 1.25rem;
-    border-left: 3px solid var(--status-accent);
-    background: var(--card);
-    border-radius: 0 10px 10px 0;
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    line-height: 1.55;
-    color: var(--ink);
-  }
-  .verdict-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .5rem;
-    color: var(--ink) !important;
-  }
-  .verdict-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--status-accent);
-    flex-shrink: 0;
-  }
-  .status-tag {
-    color: var(--ink-faint);
-    font-size: .875rem;
-  }
-  .source-list {
-    margin: 0;
-    padding-left: 1.2rem;
-    line-height: 1.7;
-  }
-  .source-list li + li {
-    margin-top: .35rem;
-  }
-  .source-list a {
-    color: var(--ink);
-  }
-  .source-list a:hover {
-    color: var(--mizu);
-  }
-  .citation-note {
-    font-size: .875rem !important;
-    color: var(--ink-faint) !important;
-    margin-bottom: .5rem !important;
-  }
-  .citation-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: .85rem 1rem;
-    overflow-x: auto;
-  }
-  .citation-box code {
-    font-family: monospace;
-    font-size: .875rem;
-    color: var(--ink);
-    user-select: all;
-  }
-  .claim-nav {
-    margin-top: 1.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: .75rem 1.5rem;
-    font-size: .875rem;
-  }
-  .linkish {
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 1px;
-    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  }
-  .linkish:hover {
-    color: var(--mizu);
-    border-bottom-color: var(--mizu);
-  }
+  .cl { max-width: 42rem; margin-top: 2.5rem; }
+  .cl-h1 { font-size: var(--t-h2); max-width: 20em; }
+  .cl-cite { user-select: all; }
+  header a { display: inline-block; padding: .75rem 0; color: var(--ink); text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+  header .lc-k { margin: 0; }
 </style>

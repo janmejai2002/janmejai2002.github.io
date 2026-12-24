@@ -46,9 +46,9 @@ export const GET: APIRoute = async (context) => {
 
   const makeHeader = (included: number, total: number) =>
     [
-      '# wAIbi-sabi — Full Executive TL;DR Digest',
+      '# janmejai.in: Full Executive TL;DR Digest',
       '',
-      `> Contains the title, canonical URL, description, and Executive TL;DR bullets for ${included} of ${total} published articles on wAIbi-sabi (newest first, capped at 400 KB). See ${origin}/llms.txt for the full site map.`,
+      `> Contains the title, canonical URL, description, and Executive TL;DR bullets for ${included} of ${total} published articles on janmejai.in (newest first, capped at 400 KB). See ${origin}/llms.txt for the full site map.`,
       `> Generated: ${generatedAt}`,
     ].join('\n');
 

@@ -2563,7 +2563,7 @@ export const INFERENCE_AUTHORS = [
     accent: 'mizu' as AccentKey,
     bio: 'Published clinical computer vision researcher in Elsevier (ESWA) and Springer, Gray Swan AI frontier-model red teamer (#352 global rank), and MBA candidate at XLRI.',
     linkHref: '/about/',
-    linkLabel: 'Read full background on wAIbi-sabi',
+    linkLabel: 'Read the full background',
   },
   {
     name: 'Chaitanya Sharma',
@@ -2571,7 +2571,7 @@ export const INFERENCE_AUTHORS = [
     accent: 'ochre' as AccentKey,
     bio: 'Co-architect of the 36-unit INFERENCE curriculum, domain casebooks, and quantitative guesstimate rubrics across consulting, product, marketing, operations, and people analytics.',
     linkHref: '/inference/read/',
-    linkLabel: 'Inspect the 5 free units',
+    linkLabel: 'Open the library',
   },
 ] as const;
 
@@ -2597,9 +2597,9 @@ export const INFERENCE_FAQS = [
       'No. If you want the whole mental model in one sitting, start with Ch 00 and Ch 01. If you have a specific question — credit underwriting, prompt caching budgets, RBI FREE-AI, or consulting due diligence — jump straight to that domain unit or look up the exact term in the 116-term glossary.',
   },
   {
-    question: 'How is INFERENCE related to the wAIbi-sabi journal on janmejai.in?',
+    question: 'How is INFERENCE related to the rest of janmejai.in?',
     answer:
-      'The journal on the main bowl tracks daily teardowns, talks, and experiments as AI moves. INFERENCE is the structured, slower-moving reference library underneath it — 36 units and 178 primary sources organized by mechanism and business function.',
+      'The blog answers new questions every day as AI moves. INFERENCE is the slower library beside it: 36 units and 178 primary sources organized by mechanism and business function.',
   },
 ];
 

@@ -1,37 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
-import Crew from '../components/Crew.astro';
-import { WHO, MOODS, CREW } from '../lib/crew';
+
+// The five jobs. They used to be drawn as pottery characters; the names stay because old pages and links use them.
+const jobs = [
+  { job: 'Listens', who: 'Kiki', does: 'Hears about new pieces before anyone else does.' },
+  { job: 'Writes everything down', who: 'Fude', does: 'Including what you have read.' },
+  { job: 'Doubts', who: 'Uso', does: 'Can smell a made-up number from three tabs away.' },
+  { job: 'Breaks things', who: 'Oops', does: 'Mostly claims.' },
+  { job: 'Mends things', who: 'Tsugi', does: 'The gold seams this site used to have were Tsugi’s.' },
+];
 ---
 
-<Base card="crew" title="Meet the crew — wAIbi-sabi" description="The small pieces of pottery who run this site." section="Crew" wide>
-  <section class="hero">
-    <h1>Meet the crew</h1>
-    <p>Five pieces of pottery, one good brush, no adult supervision to speak of.</p>
-  </section>
-  <section class="sheet-grid">
-    {WHO.map((who) => (
-      <div class="sheet-row">
-        <h2>{CREW[who].name}</h2>
-        <p>{CREW[who].role}</p>
-        <div class="sheet-cells">
-          {MOODS.map((mood) => (
-            <figure>
-              <Crew who={who} mood={mood} />
-              <figcaption>{mood}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    ))}
-  </section>
+<Base card="crew" title="Meet the crew | janmejai.in" description="Who does what to make this site run: the five jobs, in plain words." section="Crew" immersive>
+  <div class="lc-page">
+    <h1 class="lc-page__h1">Meet the crew</h1>
+    <p class="lc-page__dek">
+      The crew are five made-up characters, one for each kind of work this site needs. They are not real people.
+    </p>
+    <ol class="crew">
+      {jobs.map((j) => (
+        <li>
+          <h2 class="lc-h3">{j.job}</h2>
+          <p class="lc-p">{j.does}</p>
+          <p class="lc-k">{j.who}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="lc-chips">
+      <a class="lc-btn lc-btn--solid" href="/blog/how-this-blog-builds-itself/">How this blog is really made</a>
+      <a class="lc-btn" href="/me/">Who writes this</a>
+    </p>
+  </div>
 </Base>
 
 <style>
-  .sheet-grid { display: grid; gap: 2.5rem; margin-top: 1rem; }
-  .sheet-row h2 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
-  .sheet-row p { margin: .15rem 0 .75rem; color: var(--ink-soft); }
-  .sheet-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .5rem; }
-  figure { margin: 0; text-align: center; }
-  figcaption { font-size: .8125rem; color: var(--ink-soft); }
+  .crew { list-style: none; margin: 2.5rem 0 2rem; padding: 0; border-bottom: 1px solid var(--lc-hair); }
+  .crew li { padding: 1.35rem 0; border-top: 1px solid var(--lc-hair); }
+  .crew h2, .crew p { margin: 0; }
+  .crew .lc-p { margin: .35rem 0; }
+  @media (min-width: 768px) { .crew li { display: grid; grid-template-columns: 1fr 1.4fr 6rem; gap: 2rem; align-items: baseline; } }
 </style>

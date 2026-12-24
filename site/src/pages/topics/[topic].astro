@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
+import QList from '../../components/QList.astro';
 import { TOPICS } from '../../data/topics';
 
 export function getStaticPaths() {
@@ -17,7 +17,7 @@ const posts = (t.slugs as readonly string[])
 
 <Base
   card={`topic-${t.id}`}
-  title={`${t.label} — wAIbi-sabi`}
+  title={`${t.label} | janmejai.in`}
   description={t.intro.slice(0, t.intro.indexOf('.') + 1)}
   section="Topics"
   pageType="CollectionPage"
@@ -38,12 +38,19 @@ const posts = (t.slugs as readonly string[])
       })),
     },
   }}
+  immersive
 >
-  <section class="hero fade-up d1">
-    <span class="hanko">Topic</span>
-    <h1>{t.label}</h1>
-    <p><strong>{t.question}</strong></p>
-    <p>{t.intro}</p>
-  </section>
-  <PostList posts={posts} />
+  <div class="lc-page">
+    <p class="lc-k">{t.question}</p>
+    <h1 class="lc-page__h1">{t.label}</h1>
+    <p class="lc-page__dek">{t.intro}</p>
+    <div class="lc-sec"><QList posts={posts} eager={2} /></div>
+    <nav class="lc-sec" aria-label="Other topics">
+      <div class="lc-sec__head"><h2>Other topics</h2></div>
+      <div class="lc-chips">
+        {TOPICS.filter((o) => o.id !== t.id).map((o) => <a class="lc-btn" href={`/topics/${o.id}/`}>{o.label}</a>)}
+        <a class="lc-btn" href="/blog/">All questions</a>
+      </div>
+    </nav>
+  </div>
 </Base>

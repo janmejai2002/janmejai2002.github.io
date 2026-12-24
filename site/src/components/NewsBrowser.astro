@@ -1,87 +1,62 @@
 ---
-import Crew from './Crew.astro';
-
-export type NewsItem = {
-  headline: string;
-  date: string;
-  category: string;
-  summary: string;
-  angle: string;
-  source: string | null;
-};
+/**
+ * The news list: stories in groups (a day, or a week on a subject's own page),
+ * newest first. The first groups are open; older ones open in place, without scripts.
+ */
+import type { NewsItem } from '../data/news-archive';
 
 interface Props {
   items: NewsItem[];
-  totalCount?: number;
   isLeadDay?: boolean;
   initialCat?: string;
+  by?: 'day' | 'week';
 }
 
-const { items, totalCount, isLeadDay = true, initialCat = 'all' } = Astro.props;
+const { items, isLeadDay = true, initialCat = 'all', by = 'day' } = Astro.props;
 
-const CATEGORY_META: Record<string, { accent: string; label: string }> = {
-  Finance: { accent: 'ochre', label: 'Finance' },
-  Marketing: { accent: 'mizu', label: 'Marketing' },
-  Operations: { accent: 'moss', label: 'Operations' },
-  'Product Management': { accent: 'plum', label: 'Product management' },
-  Consulting: { accent: 'hanko', label: 'Consulting' },
-};
+const LABELS: Record<string, string> = { 'Product Management': 'Product management' };
+const categories = ['Finance', 'Marketing', 'Operations', 'Product Management', 'Consulting'];
+const counts = Object.fromEntries(categories.map((c) => [c, items.filter((i) => i.category === c).length]));
+const filled = categories.filter((c) => counts[c] > 0);
 
-const categories = Object.keys(CATEGORY_META);
-const counts = Object.fromEntries(
-  categories.map((c) => [c, items.filter((i) => i.category === c).length])
-);
+const DAY = 86_400_000;
+const at = (iso: string) => Date.parse(iso + 'T00:00:00Z');
+const isoOf = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+const mondayOf = (iso: string) => isoOf(at(iso) - ((new Date(at(iso)).getUTCDay() + 6) % 7) * DAY);
+const groupOf = (iso: string) => (by === 'week' ? mondayOf(iso) : iso);
 
-const byDate = items.reduce<Record<string, NewsItem[]>>((acc, i) => {
-  (acc[i.date] ??= []).push(i);
+const grouped = items.reduce<Record<string, NewsItem[]>>((acc, i) => {
+  (acc[groupOf(i.date)] ??= []).push(i);
   return acc;
 }, {});
-const dates = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
-const latestDate = dates[0] ?? '';
-const weekCutoff = latestDate
-  ? new Date(Date.parse(latestDate + 'T00:00:00Z') - 6 * 86_400_000).toISOString().slice(0, 10)
-  : '';
-
-const weekItems = weekCutoff ? items.filter((i) => i.date >= weekCutoff) : [];
-const weekDates = weekItems.map((i) => i.date).sort();
-const weekStart = weekDates[0] ?? latestDate;
-const weekEnd = weekDates[weekDates.length - 1] ?? latestDate;
-const weekCounts = Object.fromEntries(
-  categories.map((c) => [c, weekItems.filter((i) => i.category === c).length])
-);
-
-const fmtShortDate = (iso: string) =>
-  iso
-    ? new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', {
-        day: 'numeric',
-        month: 'short',
-        timeZone: 'UTC',
-      })
-    : '';
-
-const fmtDate = (iso: string) =>
-  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
+// Groups open from the top until this many stories show (the script below agrees).
+const FULL = 10;
+let before = 0;
+const groups = Object.keys(grouped)
+  .sort((a, b) => b.localeCompare(a))
+  .map((key) => {
+    const open = before < FULL;
+    before += grouped[key].length;
+    return { key, stories: grouped[key], open };
   });
 
-const fmtDay = (iso: string) =>
-  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+const latestDate = items.reduce((m, i) => (i.date > m ? i.date : m), '');
+const weekCutoff = latestDate ? isoOf(at(latestDate) - 6 * DAY) : '';
+const weekItems = items.filter((i) => i.date >= weekCutoff);
+const weekStart = weekItems.reduce((m, i) => (i.date < m ? i.date : m), latestDate);
 
-const host = (url: string | null) => {
-  if (!url) return null;
+const fmt = (iso: string, options: Intl.DateTimeFormatOptions) =>
+  new Date(at(iso)).toLocaleDateString('en-IN', { timeZone: 'UTC', ...options });
+const fmtShort = (iso: string) => fmt(iso, { day: 'numeric', month: 'short' });
+const fmtDate = (iso: string) => fmt(iso, { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtDay = (iso: string) => fmt(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const fmtWeek = (iso: string) => fmt(iso, { day: 'numeric', month: 'long', year: 'numeric' });
+
+const host = (url: string) => {
   try {
     return new URL(url).hostname.replace(/^www\./, '');
   } catch {
-    return null;
+    return url;
   }
 };
 
@@ -101,987 +76,218 @@ const toSlug = (str: string) =>
   data-week-cutoff={weekCutoff}
   data-lens="brief"
 >
-  {/* Shared icon sprite */}
-  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
-    <symbol id="nb-src-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7H8M17 7v9" /></symbol>
-    <symbol id="nb-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></symbol>
-    <symbol id="nb-check" viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7" /></symbol>
-    <symbol id="nb-chevron" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" /></symbol>
-  </svg>
+  <div class="tools" role="region" aria-label="Briefing controls">
+    <input
+      type="search"
+      id="news-q"
+      class="field"
+      aria-label="Search stories"
+      placeholder="Search stories or companies"
+      autocomplete="off"
+      spellcheck="false"
+    />
 
-  {/* 1. Editorial Hairline Function Tabs */}
-  <div class="fn-tabs-wrap">
-    <div class="fn-tabs" role="group" aria-label="Filter by function">
-      <button
-        type="button"
-        class="fn-tab"
-        data-door="all"
-        aria-pressed={initialCat === 'all' ? 'true' : 'false'}
-        style="--accent:var(--ochre);--tint:var(--wash-ochre)"
-      >
-        <span class="fn-tab__mark" aria-hidden="true"></span>
-        <span class="fn-tab__label">All</span>
-        <span class="fn-tab__n">{totalCount ?? items.length}</span>
-      </button>
-
-      {
-        categories.map((c) => {
-          const meta = CATEGORY_META[c];
-          const isSelected = initialCat === c;
-          return (
-            <button
-              type="button"
-              class="fn-tab"
-              data-door={c}
-              aria-pressed={isSelected ? 'true' : 'false'}
-              style={`--accent:var(--${meta.accent});--tint:var(--wash-${meta.accent})`}
-            >
-              <span class="fn-tab__mark" aria-hidden="true"></span>
-              <span class="fn-tab__label">{c}</span>
-              <span class="fn-tab__n">{counts[c] ?? 0}</span>
+    {
+      filled.length > 1 && (
+        <div class="lc-chips" role="group" aria-label="Filter by function">
+          {['all', ...filled].map((c) => (
+            <button type="button" class="lc-btn" data-door={c} aria-pressed={initialCat === c ? 'true' : 'false'}>
+              {c === 'all' ? 'All' : (LABELS[c] ?? c)}
+              <span class="lc-chips__n">{c === 'all' ? items.length : counts[c]}</span>
             </button>
-          );
-        })
-      }
-    </div>
-  </div>
-
-  {/* 2. Reading Stream Container */}
-  <div class="stream-shell">
-    {/* Calm Editorial Toolbar */}
-    <div class="toolbar" role="region" aria-label="Briefing controls">
-      <div class="toolbar__top">
-        {isLeadDay && (
-          <div class="range-switch" role="group" aria-label="Time window">
-            <button type="button" class="range-btn" data-range="today" aria-pressed="false">
-              Latest
-            </button>
-            <button type="button" class="range-btn" data-range="week" aria-pressed="false">
-              This week
-            </button>
-            <button type="button" class="range-btn" data-range="30d" aria-pressed="true">
-              30 days
-            </button>
-          </div>
-        )}
-
-        <div class="toolbar__lens">
-          <button
-            type="button"
-            class="lens-toggle"
-            id="news-lens-btn"
-            role="switch"
-            aria-checked="false"
-          >
-            <span class="lens-toggle__mark" aria-hidden="true"></span>
-            <span class="lens-toggle__label">Interview practice</span>
-          </button>
-          <span class="practised-tally" id="practised-tally" hidden data-lens-only></span>
+          ))}
         </div>
-      </div>
+      )
+    }
 
-      <div class="toolbar__bottom">
-        <div class="toolbar__search">
-          <label for="news-q" class="sr-only">Search stories</label>
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
-          </svg>
-          <input
-            type="search"
-            id="news-q"
-            placeholder="Search stories, companies, or questions"
-            autocomplete="off"
-            spellcheck="false"
-          />
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
-        </div>
-
-        <div class="toolbar__sort">
-          <label for="news-sort" class="sr-only">Sort stories</label>
-          <select id="news-sort">
+    <details class="more">
+      <summary>{isLeadDay ? 'Dates, order and interview practice' : 'Order and interview practice'}</summary>
+      <div class="more__in">
+        {
+          isLeadDay && (
+            <div class="lc-chips" role="group" aria-label="Time window">
+              <button type="button" class="lc-btn" data-range="today" aria-pressed="false">Latest</button>
+              <button type="button" class="lc-btn" data-range="week" aria-pressed="false">This week</button>
+              <button type="button" class="lc-btn" data-range="30d" aria-pressed="true">30 days</button>
+            </div>
+          )
+        }
+        {
+          isLeadDay && (
+            <p class="lc-k" id="week-digest" hidden>
+              {fmtShort(weekStart)} – {fmtShort(latestDate)} · {weekItems.length} {weekItems.length === 1 ? 'story' : 'stories'} this week
+            </p>
+          )
+        }
+        <div class="lc-chips">
+          <select id="news-sort" class="lc-btn" aria-label="Sort stories">
             <option value="new">Newest first</option>
             <option value="old">Oldest first</option>
             <option value="az">Headline A–Z</option>
           </select>
+          <button type="button" class="lc-btn" id="news-lens-btn" role="switch" aria-checked="false">Interview practice</button>
         </div>
+        <p class="lc-k" id="practised-tally" hidden></p>
       </div>
-    </div>
+    </details>
+  </div>
 
-    {/* Optional Week Summary Strip (visible only when "This week" is active) */}
-    {isLeadDay && weekItems.length > 0 && (
-      <section class="week-digest" id="week-digest" hidden aria-label="This week in brief">
-        <div class="week-digest__head">
-          <span class="week-digest__dates">{fmtShortDate(weekStart)} – {fmtShortDate(weekEnd)}</span>
-          <span class="week-digest__sep" aria-hidden="true">·</span>
-          <span class="week-digest__total">{weekItems.length} {weekItems.length === 1 ? 'story' : 'stories'} this week</span>
-        </div>
-        <div class="week-digest__cats" role="group" aria-label="Filter week by function">
-          {categories.map((c) => {
-            const meta = CATEGORY_META[c];
-            return (
-              <button
-                type="button"
-                class="week-cat-btn"
-                data-week-cat={c}
-                style={`--accent:var(--${meta.accent})`}
-              >
-                <span class="week-cat-btn__dot" aria-hidden="true"></span>
-                <span>{meta.label}</span>
-                <span class="week-cat-btn__n">{weekCounts[c] ?? 0}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-    )}
+  <div id="news-archive">
+    <div id="az-stream" hidden></div>
+    <button type="button" class="lc-btn" id="az-more" hidden>Show 20 more</button>
 
-    {/* 3. Date-Grouped Editorial Reading Stream */}
-    <div class="days-stream" id="news-archive">
-      <div class="az-stream" id="az-stream" hidden></div>
+    {
+      groups.map((g) => (
+        <details class="group" data-group={g.key} open={g.open}>
+          <summary>
+            <h2 class="group__h">
+              {by === 'week' ? (
+                <>Week of <time datetime={g.key}>{fmtWeek(g.key)}</time></>
+              ) : (
+                <time datetime={g.key}>{fmtDay(g.key)}</time>
+              )}
+            </h2>
+            <span class="group__n lc-k">{g.stories.length} {g.stories.length === 1 ? 'story' : 'stories'}</span>
+          </summary>
 
-      {
-        dates.map((d, dayIdx) => (
-          <section class="day-section" data-date={d}>
-            <header class="day-head">
-              <div class="day-head__dateline">
-                <span class="day-head__mark" aria-hidden="true"></span>
-                <h2 class="day-head__title">
-                  <time datetime={d}>{fmtDay(d)}</time>
-                </h2>
-                <span class="day-head__count">{byDate[d].length} {byDate[d].length === 1 ? 'story' : 'stories'}</span>
-              </div>
-              <div class="day-head__seam" aria-hidden="true"></div>
-            </header>
-
-            <div class="day-list">
-              {byDate[d].map((i, cardIdx) => {
-                const isLead = isLeadDay && dayIdx === 0 && cardIdx === 0;
-                const meta = CATEGORY_META[i.category] ?? { accent: 'ochre', label: i.category };
-                const storyId = `${i.date}:${i.headline}`;
-                return (
-                  <article
-                    id={`story-${toSlug(i.headline)}`}
-                    class:list={['story', isLead && 'story--lead']}
-                    data-cat={i.category}
-                    data-date={i.date}
-                    data-id={storyId}
-                    style={`--accent:var(--${meta.accent});--tint:var(--wash-${meta.accent})`}
-                    itemscope
-                    itemtype="https://schema.org/NewsArticle"
-                  >
-                    <div class="story__meta">
-                      <span class="story__cat" itemprop="articleSection">
-                        <span class="story__dot" aria-hidden="true"></span>
-                        <span>{meta.label}</span>
-                      </span>
-                      <span class="story__sep" aria-hidden="true">·</span>
-                      <time class="story__date" datetime={i.date} itemprop="datePublished">
-                        {fmtDate(i.date)}
-                      </time>
-                      <span class="story__practised" data-flag hidden data-lens-only>
-                        <svg class="flag-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#nb-check" /></svg>
-                        <span>Practised</span>
-                      </span>
-                    </div>
-
+          <div class="group__list">
+            {g.stories.map((i) => {
+              const storyId = `${i.date}:${i.headline}`;
+              return (
+                <article
+                  id={`story-${toSlug(i.headline)}`}
+                  class="story"
+                  data-cat={i.category}
+                  data-date={i.date}
+                  data-group={g.key}
+                  data-id={storyId}
+                  itemscope
+                  itemtype="https://schema.org/NewsArticle"
+                >
+                  <div class="story__top">
+                    <p class="story__meta lc-k">
+                      <span itemprop="articleSection">{LABELS[i.category] ?? i.category}</span>
+                      {' · '}
+                      <time datetime={i.date} itemprop="datePublished">{fmtDate(i.date)}</time>
+                      <span data-flag hidden> · Practised</span>
+                    </p>
                     <h3 class="story__headline" itemprop="headline">{i.headline}</h3>
+                  </div>
 
+                  <div class="story__body">
                     <p class="story__summary" itemprop="articleBody">{i.summary}</p>
-
-                    <details class="story__angle">
-                      <summary class="story__angle-summary">
-                        <span class="story__angle-chevron" aria-hidden="true">
-                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#nb-chevron" /></svg>
-                        </span>
-                        <span>The question behind it</span>
-                      </summary>
-                      <div class="story__angle-body">
+                    <div class="story__foot">
+                      <details class="story__angle">
+                        <summary>The question behind it</summary>
                         <p class="story__angle-text">{i.angle}</p>
-                        <div class="story__lens-actions" data-lens-only hidden>
-                          <button
-                            type="button"
-                            class="lens-btn copy-angle-btn"
-                            aria-label="Copy question for notes"
-                          >
-                            <svg class="lens-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#nb-copy" /></svg>
+                        <div class="story__lens-actions lc-chips" hidden>
+                          <button type="button" class="lc-btn copy-angle-btn" aria-label="Copy question for notes">
                             <span class="copy-label">Copy question</span>
                           </button>
-
-                          <button
-                            type="button"
-                            class="lens-btn practise-btn"
-                            data-id={storyId}
-                            aria-pressed="false"
-                          >
-                            <svg class="lens-btn__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#nb-check" /></svg>
+                          <button type="button" class="lc-btn practise-btn" data-id={storyId} aria-pressed="false">
                             <span class="practise-txt">Mark practised</span>
                           </button>
                         </div>
-                      </div>
-                    </details>
+                      </details>
+                      {/^https?:\/\//i.test(i.source ?? '') && (
+                        <a class="story__src lc-k" href={i.source} target="_blank" rel="noopener noreferrer">{host(i.source!)}</a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </details>
+      ))
+    }
+  </div>
 
-                    <footer class="story__foot">
-                      {/^https?:\/\//i.test(i.source ?? '') ? (
-                        <a class="story__src" href={i.source} target="_blank" rel="noopener noreferrer">
-                          <span>{host(i.source)}</span>
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#nb-src-arrow" /></svg>
-                        </a>
-                      ) : <span />}
-                    </footer>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        ))
-      }
-    </div>
-
-    {/* 4. Empty State */}
-    <div class="empty-news" id="noresults" hidden>
-      <Crew who="oops" mood="shrug" class="empty-news__crew" />
-      <div class="empty-news__text">
-        <h3>No stories match that filter</h3>
-        <p>
-          Try another company or topic, or <button type="button" class="reset-link" id="reset">reset filters</button>.
-        </p>
-      </div>
-    </div>
+  <div class="none" id="noresults" hidden>
+    <h2 class="lc-h3">No stories match that filter</h2>
+    <p class="lc-p">
+      Try another company or topic, or <button type="button" class="reset" id="reset">reset filters</button>.
+    </p>
   </div>
 </div>
 
 <style>
-  .news-browser {
-    width: 100%;
-    margin-bottom: 3rem;
-  }
+  .news-browser { padding-top: 2rem; }
 
-  /* ---------- 1. Editorial Hairline Function Tabs ---------- */
-  .fn-tabs-wrap {
-    max-width: 64rem;
-    margin: 0 auto 2rem;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+  /* The controls need the script, so they wait for it. */
+  .tools { display: none; gap: 1rem; margin-bottom: 2.5rem; }
+  :global(html.js) .tools { display: grid; }
+  .field {
+    width: 100%; max-width: 38rem; min-height: 3rem; padding: 0 1.1rem;
+    border: 1px solid var(--ink); border-radius: 999px; background: var(--paper);
+    font: 400 var(--t-body)/1 var(--font); color: var(--ink);
   }
-  .fn-tabs {
-    display: flex;
-    align-items: stretch;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .fn-tabs::-webkit-scrollbar {
-    display: none;
-  }
+  .field::placeholder { color: var(--ink-faint); opacity: 1; }
+  .lc-btn[aria-checked='true'] { background: var(--ink); color: var(--paper); }
 
-  .fn-tab {
-    flex: 1 0 auto;
-    font: inherit;
-    font-size: .875rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    background: none;
-    border: 0;
-    border-radius: 0;
-    min-height: 2.75rem;
-    padding: .75rem 1rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-    cursor: pointer;
-    position: relative;
-    white-space: nowrap;
-    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  }
-  .fn-tab + .fn-tab {
-    box-shadow: inset 1px 0 0 var(--border-soft);
-  }
-  .fn-tab:hover {
-    background-color: var(--tint);
-    color: var(--ink);
-  }
-  .fn-tab[aria-pressed='true'] {
-    background-color: var(--tint);
-    color: var(--ink);
-    font-weight: 700;
-  }
-  .fn-tab[aria-pressed='true']::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2.5px;
-    background: var(--accent);
-  }
-  .fn-tab__mark {
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    transform: rotate(45deg);
-    flex-shrink: 0;
-  }
-  .fn-tab__n {
-    font-size: .8125rem;
-    font-weight: 500;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
+  /* Everything that opens in place carries the same plus and minus. */
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font: 400 1.375rem/1 var(--font); }
+  details[open] > summary::after { content: '−'; }
 
-  /* ---------- 2. Centered Reading Stream Shell ---------- */
-  .stream-shell {
-    max-width: 48rem;
-    margin-inline: auto;
-    min-width: 0;
+  .more summary, .story__angle summary {
+    display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem;
+    font: 600 var(--t-small)/1.3 var(--font);
   }
+  .more__in { display: grid; gap: 1rem; padding: .5rem 0 0; }
+  .more__in p { margin: 0; }
 
-  /* ---------- 3. Calm Editorial Toolbar ---------- */
-  .toolbar {
-    display: flex;
-    flex-direction: column;
-    gap: .85rem;
-    padding-bottom: 1.35rem;
-    margin-bottom: 2rem;
-    border-bottom: 1px solid var(--border);
+  .group { border-top: 1px solid var(--ink); }
+  .group > summary {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem;
+    padding: 1.1rem 0;
   }
-  .toolbar__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem 1rem;
+  .group > summary::after { grid-column: 2; grid-row: 1 / span 2; }
+  .group__h {
+    margin: 0; font: 400 var(--t-h4)/1.15 var(--serif); font-variation-settings: var(--lc-display);
+    letter-spacing: -.02em; text-wrap: balance;
   }
+  @media (min-width: 768px) { .group[open] .group__h { font-size: var(--t-h3); } }
+  .group > summary:hover .group__h {
+    text-decoration: underline; text-decoration-color: var(--spark);
+    text-decoration-thickness: 2px; text-underline-offset: .15em;
+  }
+  .group__n { grid-column: 1; margin-top: .3rem; }
+  .group__list { padding-bottom: 1.5rem; }
 
-  .range-switch {
-    display: inline-flex;
-    align-items: stretch;
-    border: 1px solid var(--border);
-    background: var(--card);
-  }
-  .range-btn {
-    font: inherit;
-    font-size: .875rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    background: none;
-    border: 0;
-    border-radius: 0;
-    min-height: 2.75rem;
-    padding: .5rem .95rem;
-    cursor: pointer;
-    position: relative;
-    transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
-  }
-  .range-btn + .range-btn {
-    border-left: 1px solid var(--border-soft);
-  }
-  .range-btn:hover {
-    color: var(--ink);
-    background: var(--paper-2);
-  }
-  .range-btn[aria-pressed='true'] {
-    color: var(--ink);
-    background: var(--paper);
-    font-weight: 700;
-  }
-  .range-btn[aria-pressed='true']::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: var(--ochre);
-  }
-
-  .toolbar__lens {
-    display: flex;
-    align-items: center;
-    gap: .85rem;
-    margin-left: auto;
-    flex-wrap: wrap;
-  }
-  .lens-toggle {
-    font: inherit;
-    font-size: .875rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    min-height: 2.75rem;
-    padding: .5rem .95rem;
-    display: inline-flex;
-    align-items: center;
-    gap: .55rem;
-    cursor: pointer;
-    transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-  }
-  .lens-toggle:hover {
-    color: var(--ink);
-    border-color: var(--ochre);
-  }
-  .lens-toggle.is-active {
-    background: color-mix(in srgb, var(--ochre) 14%, var(--card));
-    border-color: var(--ochre);
-    color: var(--ink);
-    font-weight: 700;
-  }
-  .lens-toggle__mark {
-    width: 7px;
-    height: 7px;
-    border: 1.5px solid var(--ink-faint);
-    transform: rotate(45deg);
-    transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-  }
-  .lens-toggle.is-active .lens-toggle__mark {
-    background: var(--ochre);
-    border-color: var(--ochre);
-  }
-  .practised-tally {
-    font-size: .875rem;
-    font-weight: 600;
-    color: var(--moss);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .toolbar__bottom {
-    display: flex;
-    align-items: stretch;
-    gap: .75rem;
-    flex-wrap: wrap;
-  }
-  .toolbar__search {
-    flex: 1 1 15rem;
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-width: 0;
-  }
-  .search-icon {
-    position: absolute;
-    left: .85rem;
-    width: 16px;
-    height: 16px;
-    color: var(--ink-faint);
-    pointer-events: none;
-  }
-  .toolbar__search input {
-    font: inherit;
-    font-size: .9375rem;
-    width: 100%;
-    min-height: 2.75rem;
-    padding: .5rem 2.4rem .5rem 2.5rem;
-    color: var(--ink);
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    transition: border-color var(--dur-fast) var(--ease);
-  }
-  .toolbar__search input:focus-visible {
-    outline: none;
-    border-color: var(--ochre);
-  }
-  .search-kbd {
-    position: absolute;
-    right: .75rem;
-    font-family: inherit;
-    font-size: .8125rem;
-    font-weight: 600;
-    padding: .1rem .45rem;
-    border: 1px solid var(--border);
-    background: var(--paper-2);
-    color: var(--ink-faint);
-    pointer-events: none;
-    line-height: 1.3;
-  }
-
-  .toolbar__sort select {
-    font: inherit;
-    font-size: .875rem;
-    font-weight: 600;
-    min-height: 2.75rem;
-    padding: .5rem 1rem;
-    color: var(--ink);
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    cursor: pointer;
-  }
-  .toolbar__sort select:focus-visible {
-    outline: none;
-    border-color: var(--ochre);
-  }
-
-  /* ---------- Week Summary Strip ---------- */
-  .week-digest {
-    padding: 1rem 1.15rem;
-    margin-bottom: 2rem;
-    background: var(--card);
-    border: 1px solid var(--border-soft);
-    border-left: 2px solid var(--ochre);
-  }
-  .week-digest__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .4rem .6rem;
-    margin-bottom: .75rem;
-    font-size: .9375rem;
-  }
-  .week-digest__dates {
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .week-digest__sep {
-    color: var(--ink-faint);
-  }
-  .week-digest__total {
-    font-size: .875rem;
-    color: var(--ink-soft);
-  }
-  .week-digest__cats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1rem;
-  }
-  .week-cat-btn {
-    font: inherit;
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    background: none;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-    border-radius: 0;
-    min-height: 2.75rem;
-    padding: .25rem 0;
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    cursor: pointer;
-    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-  }
-  .week-cat-btn:hover {
-    color: var(--ink);
-    border-bottom-color: var(--accent);
-  }
-  .week-cat-btn__dot {
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    transform: rotate(45deg);
-    flex-shrink: 0;
-  }
-  .week-cat-btn__n {
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ---------- 4. Day Sections & Calm Story Stream ---------- */
-  .day-section {
-    margin-bottom: 3rem;
-    scroll-margin-top: 5rem;
-  }
-  .day-head {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-  .day-head__dateline {
-    display: inline-flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: .45rem .7rem;
-  }
-  .day-head__mark {
-    width: 6px;
-    height: 6px;
-    background: var(--ochre);
-    transform: rotate(45deg);
-    align-self: center;
-    flex-shrink: 0;
-  }
-  .day-head__title {
-    margin: 0;
-    font-family: var(--font);
-    font-size: 1.125rem;
-    font-weight: 800;
-    letter-spacing: -.018em;
-    color: var(--ink);
-  }
-  .day-head__count {
-    font-size: .8125rem;
-    font-weight: 500;
-    color: var(--ink-faint);
-  }
-  .day-head__seam {
-    height: 1px;
-    flex: 1;
-    background: var(--border);
-    min-width: 1.5rem;
-  }
-
-  .day-list,
-  .az-stream {
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* ---------- 5. Individual Editorial Story Row ---------- */
-  .story {
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--border-soft);
-    scroll-margin-top: 5.5rem;
-    transition: background-color var(--dur-fast) var(--ease);
-  }
-  .story:last-child {
-    border-bottom: 1px solid var(--border-soft);
-  }
-  .story--lead {
-    padding: 1.75rem 1.35rem;
-    background: var(--card);
-    border: 1px solid var(--border-soft);
-    border-left: 2.5px solid var(--accent);
-    margin-bottom: .5rem;
-  }
-  .story:target,
-  .story.is-target-flash {
-    background: color-mix(in srgb, var(--ochre) 8%, var(--paper));
-    box-shadow: inset 3px 0 0 var(--ochre);
-  }
-
-  .story__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .4rem .6rem;
-    margin-bottom: .55rem;
-    font-size: .8125rem;
-    line-height: 1.4;
-    color: var(--ink-faint);
-  }
-  .story__cat {
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-  }
-  .story__dot {
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    transform: rotate(45deg);
-    flex-shrink: 0;
-  }
-  .story__sep {
-    color: var(--ink-faint);
-  }
-  .story__date {
-    color: var(--ink-faint);
-  }
-  .story__practised {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: .3rem;
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--moss);
-  }
-  .flag-check {
-    width: 14px;
-    height: 14px;
-  }
-
+  .story { padding: 1.5rem 0 1rem; border-top: 1px solid var(--lc-hair); scroll-margin-top: 4.5rem; }
+  .story[hidden], .lc-btn[hidden] { display: none; }
+  .story__meta { margin: 0 0 .5rem; }
   .story__headline {
-    margin: 0 0 .6rem;
-    font-family: var(--font);
-    font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
-    font-weight: 800;
-    line-height: 1.3;
-    letter-spacing: -.018em;
-    color: var(--ink);
-    text-wrap: balance;
+    margin: 0; max-width: 24em; font: 400 var(--t-h4)/1.2 var(--serif);
+    font-variation-settings: var(--lc-display); letter-spacing: -.015em; text-wrap: pretty;
   }
-  .story--lead .story__headline {
-    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-    line-height: 1.24;
+  .story:target .story__headline {
+    text-decoration: underline; text-decoration-color: var(--spark);
+    text-decoration-thickness: 2px; text-underline-offset: .15em;
   }
-
-  .story__summary {
-    margin: 0 0 .85rem;
-    font-size: .96875rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-  }
-
-  /* Native Collapsible Analytical / Interview Angle */
-  .story__angle {
-    margin: .25rem 0 .4rem;
-  }
-  .story__angle-summary {
-    list-style: none;
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    min-height: 2.75rem;
-    padding: .25rem .1rem;
-    font-size: .875rem;
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-    border-bottom: 1px solid var(--border);
-    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-  }
-  .story__angle-summary::-webkit-details-marker {
-    display: none;
-  }
-  .story__angle-summary:hover {
-    color: var(--ochre);
-    border-bottom-color: var(--ochre);
-  }
-  .story__angle[open] .story__angle-summary {
-    border-bottom-color: var(--ochre);
-  }
-  .story__angle-chevron {
-    width: 16px;
-    height: 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--ochre);
-    transition: transform var(--dur-fast) var(--ease);
-  }
-  .story__angle-chevron svg {
-    width: 14px;
-    height: 14px;
-  }
-  .story__angle[open] .story__angle-chevron {
-    transform: rotate(180deg);
-  }
-
-  .story__angle-body {
-    margin-top: .75rem;
-    padding: .85rem 1rem .9rem 1.15rem;
-    border-left: 2px solid var(--ochre);
-    background: color-mix(in srgb, var(--ochre) 6%, var(--card));
-  }
-  .story__angle-text {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    color: var(--ink);
-    text-wrap: pretty;
-  }
-
-  .story__lens-actions {
-    margin-top: .85rem;
-    padding-top: .75rem;
-    border-top: 1px solid var(--border-soft);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .65rem;
-  }
-  .lens-btn {
-    font: inherit;
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    min-height: 2.75rem;
-    padding: .45rem .85rem;
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    cursor: pointer;
-    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
-  }
-  .lens-btn:hover {
-    color: var(--ink);
-    border-color: var(--ochre);
-  }
-  .lens-btn__icon {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-  }
-  .copy-angle-btn.is-copied {
-    background: color-mix(in srgb, var(--moss) 18%, var(--paper));
-    border-color: var(--moss);
-    color: var(--ink);
-  }
-  .practise-btn.is-practised {
-    background: color-mix(in srgb, var(--moss) 18%, var(--paper));
-    border-color: var(--moss);
-    color: var(--ink);
-  }
-
-  /* Hide all interview-lens chrome when lens is in default brief mode */
-  [data-browser][data-lens='brief'] [data-lens-only] {
-    display: none !important;
-  }
-
-  .story__foot {
-    margin-top: .25rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-  }
+  .story__summary { margin: .75rem 0 0; font: 400 var(--t-body)/1.6 var(--font); text-wrap: pretty; }
+  .story__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.25rem; margin-top: .4rem; }
+  .story__angle[open] { flex-basis: 100%; }
+  .story__angle-text { margin: .25rem 0 1rem; font: 400 var(--t-body)/1.6 var(--font); }
+  .story__lens-actions { margin-bottom: .75rem; }
+  .story__lens-actions[hidden] { display: none; }
   .story__src {
-    display: inline-flex;
-    align-items: center;
-    gap: .35rem;
-    min-height: 2.75rem;
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--ink-faint);
-    text-decoration: underline;
-    text-decoration-color: var(--border);
-    text-underline-offset: .3em;
-    transition: color var(--dur-fast) var(--ease), text-decoration-color var(--dur-fast) var(--ease);
+    display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 0; overflow-wrap: anywhere;
+    text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: .3em;
   }
-  .story__src svg {
-    width: 13px;
-    height: 13px;
-    transition: transform var(--dur-fast) var(--ease);
-  }
-  .story__src:hover {
-    color: var(--ink);
-    text-decoration-color: var(--accent);
-  }
-  .story__src:hover svg {
-    transform: translate(1.5px, -1.5px);
+  .story__src:hover { color: var(--ink); text-decoration-color: var(--spark); }
+
+  @media (min-width: 1000px) {
+    .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 4rem; padding: 2rem 0 1.25rem; }
+    .story__summary { margin-top: 0; }
   }
 
-  /* ---------- 6. Empty State ---------- */
-  .empty-news {
-    margin: 3rem 0;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 2rem;
-  }
-  .empty-news__crew {
-    width: 4.5rem;
-    height: 4.5rem;
-    flex-shrink: 0;
-  }
-  .empty-news__text h3 {
-    margin: 0 0 .35rem;
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .empty-news__text p {
-    margin: 0;
-    font-size: .9375rem;
-    color: var(--ink-soft);
-    line-height: 1.55;
-  }
-  .reset-link {
-    font: inherit;
-    font-size: .9375rem;
-    font-weight: 600;
-    color: var(--ink);
-    background: none;
-    border: 0;
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0 .15rem;
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-color: var(--ochre);
-    text-decoration-thickness: 2px;
-    text-underline-offset: .3em;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  [hidden] {
-    display: none !important;
-  }
-
-  /* ---------- Responsive Tablet / Mobile (320px safe) ---------- */
-  @media (max-width: 64rem) {
-    .fn-tab {
-      flex: 0 0 auto;
-      padding: .75rem .95rem;
-    }
-  }
-
-  @media (max-width: 48rem) {
-    .fn-tabs-wrap {
-      margin-bottom: 1.5rem;
-    }
-    .fn-tab {
-      padding: .75rem .9rem;
-    }
-    .toolbar__top {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .range-switch {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      width: 100%;
-    }
-    .range-btn {
-      padding-inline: .5rem;
-      text-align: center;
-    }
-    .toolbar__lens {
-      margin-left: 0;
-      justify-content: space-between;
-    }
-    .lens-toggle {
-      flex: 1 1 auto;
-      justify-content: center;
-    }
-    .toolbar__bottom {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .toolbar__search {
-      flex: 1 1 auto;
-      width: 100%;
-    }
-    .search-kbd {
-      display: none;
-    }
-    .toolbar__sort select {
-      width: 100%;
-    }
-    .story--lead {
-      padding: 1.25rem 1rem;
-    }
-    .empty-news {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 1.5rem;
-    }
+  .reset {
+    min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+    font: 600 var(--t-body)/1 var(--font); text-decoration: underline;
+    text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .25em;
   }
 </style>
 
@@ -1094,14 +300,14 @@ const toSlug = (str: string) =>
   const weekDigest = document.getElementById('week-digest');
   const noresults = document.getElementById('noresults');
   const resetBtn = document.getElementById('reset');
-  const doors = [...document.querySelectorAll<HTMLButtonElement>('.fn-tab')];
-  const rangeBtns = [...document.querySelectorAll<HTMLButtonElement>('.range-btn')];
-  const weekCatBtns = [...document.querySelectorAll<HTMLButtonElement>('.week-cat-btn')];
+  const doors = [...document.querySelectorAll<HTMLButtonElement>('[data-door]')];
+  const rangeBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-range]')];
   const archive = document.getElementById('news-archive');
   const azStream = document.getElementById('az-stream');
-  const days = [...document.querySelectorAll<HTMLElement>('.day-section')];
-  const dayLists = new Map(
-    days.map((d) => [d.dataset.date ?? '', d.querySelector<HTMLElement>('.day-list')] as const)
+  const azMore = document.getElementById('az-more') as HTMLButtonElement | null;
+  const groups = [...document.querySelectorAll<HTMLDetailsElement>('.group')];
+  const groupLists = new Map(
+    groups.map((g) => [g.dataset.group ?? '', g.querySelector<HTMLElement>('.group__list')] as const)
   );
   const stories = [...document.querySelectorAll<HTMLElement>('.story')];
   const angleDetails = [...document.querySelectorAll<HTMLDetailsElement>('.story__angle')];
@@ -1153,7 +359,6 @@ const toSlug = (str: string) =>
     interviewLens = on;
     if (browserEl) browserEl.dataset.lens = on ? 'interview' : 'brief';
     if (lensBtn) {
-      lensBtn.classList.toggle('is-active', on);
       lensBtn.setAttribute('aria-checked', on ? 'true' : 'false');
     }
     for (const d of angleDetails) {
@@ -1185,7 +390,6 @@ const toSlug = (str: string) =>
 
       const pBtn = story.querySelector<HTMLButtonElement>('.practise-btn');
       if (pBtn) {
-        pBtn.classList.toggle('is-practised', isPractised);
         pBtn.setAttribute('aria-pressed', isPractised ? 'true' : 'false');
         const pTxt = pBtn.querySelector('.practise-txt');
         if (pTxt) pTxt.textContent = isPractised ? 'Practised' : 'Mark practised';
@@ -1204,38 +408,52 @@ const toSlug = (str: string) =>
     if (weekDigest) weekDigest.hidden = range !== 'week';
   };
 
-  const applyFilters = () => {
+  // Open the first groups until this many stories show; the rest wait behind their heading.
+  const FULL = 10;
+
+  let azLimit = 20;
+
+  const applyFilters = (setOpen = true) => {
     const term = (q?.value ?? '').trim().toLowerCase();
     const isAz = sort?.value === 'az';
     let visibleCount = 0;
+    const perDoor: Record<string, number> = { all: 0 };
 
     for (const story of stories) {
       const cat = story.dataset.cat ?? '';
       const date = story.dataset.date ?? '';
-      const matchesCat = currentCategory === 'all' || cat === currentCategory;
       const matchesRange =
         currentRange === '30d' ||
         (currentRange === 'today' && date === latestDate) ||
         (currentRange === 'week' && (!weekCutoff || date >= weekCutoff));
-      const text = searchTextOf.get(story) ?? '';
-      const matchesSearch = !term || text.includes(term);
+      const matchesSearch = !term || (searchTextOf.get(story) ?? '').includes(term);
+      if (matchesRange && matchesSearch) {
+        perDoor.all++;
+        perDoor[cat] = (perDoor[cat] ?? 0) + 1;
+      }
 
-      const isVisible = matchesCat && matchesRange && matchesSearch;
+      const isVisible = (currentCategory === 'all' || cat === currentCategory) && matchesRange && matchesSearch;
       story.hidden = !isVisible;
       if (isVisible) visibleCount++;
     }
 
-    if (isAz) {
-      days.forEach((d) => {
-        d.hidden = true;
-      });
-      if (azStream) azStream.hidden = visibleCount === 0;
-    } else {
-      if (azStream) azStream.hidden = true;
-      for (const day of days) {
-        const dayStories = [...day.querySelectorAll<HTMLElement>('.story')];
-        day.hidden = !dayStories.some((s) => !s.hidden);
-      }
+    for (const door of doors) {
+      const n = door.querySelector('.lc-chips__n');
+      if (n) n.textContent = String(perDoor[door.dataset.door ?? ''] ?? 0);
+    }
+
+    if (azStream) azStream.hidden = !isAz || visibleCount === 0;
+    if (azMore) azMore.hidden = !isAz || visibleCount <= azLimit;
+    if (isAz) azStream?.querySelectorAll<HTMLElement>('.story:not([hidden])').forEach((s, i) => { s.hidden = i >= azLimit; });
+    let shown = 0;
+    for (const group of document.querySelectorAll<HTMLDetailsElement>('.group')) {
+      const n = isAz ? 0 : group.querySelectorAll('.story:not([hidden])').length;
+      group.hidden = n === 0;
+      if (n === 0) continue;
+      const count = group.querySelector('.group__n');
+      if (count) count.textContent = `${n} ${n === 1 ? 'story' : 'stories'}`;
+      if (setOpen) group.open = term !== '' || shown < FULL;
+      shown += n;
     }
 
     if (noresults) noresults.hidden = visibleCount > 0;
@@ -1248,16 +466,16 @@ const toSlug = (str: string) =>
     if (mode === 'new' || mode === 'old') {
       if (azStream) azStream.hidden = true;
       for (const story of stories) {
-        const list = dayLists.get(story.dataset.date ?? '');
+        const list = groupLists.get(story.dataset.group ?? '');
         if (list) list.appendChild(story);
       }
-      [...days]
+      [...groups]
         .sort((a, b) =>
           mode === 'new'
-            ? b.dataset.date!.localeCompare(a.dataset.date!)
-            : a.dataset.date!.localeCompare(b.dataset.date!)
+            ? b.dataset.group!.localeCompare(a.dataset.group!)
+            : a.dataset.group!.localeCompare(b.dataset.group!)
         )
-        .forEach((d) => archive.appendChild(d));
+        .forEach((g) => archive.appendChild(g));
       return;
     }
 
@@ -1283,14 +501,6 @@ const toSlug = (str: string) =>
     });
   });
 
-  weekCatBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.weekCat ?? 'all';
-      setActiveCategory(cat);
-      applyFilters();
-    });
-  });
-
   doors.forEach((door) => {
     door.addEventListener('click', () => {
       setActiveCategory(door.dataset.door ?? 'all');
@@ -1298,8 +508,13 @@ const toSlug = (str: string) =>
     });
   });
 
-  q?.addEventListener('input', applyFilters);
+  q?.addEventListener('input', () => applyFilters());
+  azMore?.addEventListener('click', () => {
+    azLimit += 20;
+    applyFilters();
+  });
   sort?.addEventListener('change', () => {
+    azLimit = 20;
     reorderStories();
     applyFilters();
   });
@@ -1335,11 +550,9 @@ const toSlug = (str: string) =>
     if (!textToCopy) return;
 
     const markCopied = () => {
-      btn.classList.add('is-copied');
       const label = btn.querySelector('.copy-label');
       if (label) label.textContent = 'Copied';
       setTimeout(() => {
-        btn.classList.remove('is-copied');
         if (label) label.textContent = 'Copy question';
       }, 1800);
     };
@@ -1349,15 +562,26 @@ const toSlug = (str: string) =>
     }
   });
 
-  // Ensure anchor jumps from quick-jump links can reveal filtered stories
-  window.addEventListener('waibi:reveal-story', (e) => {
-    const detail = (e as CustomEvent<{ id?: string }>).detail;
-    if (!detail?.id) return;
-    if (q) q.value = '';
-    setActiveCategory('all');
-    if (rangeBtns.length > 0) setActiveRange('30d');
-    applyFilters();
+  // A link to one story clears the filters if they hide it, and opens its group.
+  const reveal = (hash: string) => {
+    const story = hash.startsWith('#story-') ? document.getElementById(hash.slice(1)) : null;
+    if (!story) return null;
+    if (story.hidden) {
+      if (q) q.value = '';
+      if (sort) sort.value = 'new';
+      reorderStories();
+      setActiveCategory('all');
+      if (rangeBtns.length > 0) setActiveRange('30d');
+      applyFilters();
+    }
+    const group = story.closest<HTMLDetailsElement>('.group');
+    if (group) group.open = true;
+    return story;
+  };
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#story-"]').forEach((a) => {
+    a.addEventListener('click', () => reveal(a.hash));
   });
+  window.addEventListener('hashchange', () => reveal(location.hash)?.scrollIntoView());
 
   // Keyboard shortcut '/'
   window.addEventListener('keydown', (e) => {
@@ -1375,5 +599,6 @@ const toSlug = (str: string) =>
   });
 
   applyLensUI(interviewLens, false);
-  applyFilters();
+  applyFilters(false);
+  reveal(location.hash)?.scrollIntoView();
 </script>

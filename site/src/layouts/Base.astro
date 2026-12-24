@@ -4,16 +4,10 @@
 // The previous shell (grain field, seam, kiln radio, GPU rails) is in git
 // history at 3e2ff1e if it is ever wanted back.
 import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-700.css';
-import '@fontsource/inter/latin-800.css';
-import '@fontsource-variable/fraunces/opsz.css';
-import '@fontsource-variable/fraunces/opsz-italic.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/fraunces.css';
 import inter400Woff2 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-import frauncesWoff2 from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import frauncesWoff2 from '../assets/fonts/fraunces-latin-normal.woff2?url';
 import SEO from '../components/SEO.astro';
 import type { EntityRef } from '../data/entities';
 import Console from '../components/Console.astro';
@@ -60,6 +54,7 @@ const nav = [
   { href: '/blog/', label: 'Questions', match: ['/blog/', '/topics/', '/technical/', '/business/', '/basics/', '/case-studies/', '/talks/', '/questions/'] },
   { href: '/news/', label: 'News', match: ['/news/', '/week/'] },
   { href: '/inference/', label: 'Library', match: ['/inference/'] },
+  { href: '/me/', label: 'Me', match: ['/about/', '/work/'] },
 ];
 const here = (n: (typeof nav)[number]) => n.match.some((m) => path.startsWith(m));
 const isHome = path === '/';
@@ -80,7 +75,7 @@ const year = new Date().getFullYear();
   <body class:list={[isHome && 'v2-home']}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="lc-bar">
-      <a class="lc-name" href="/" aria-label="Janmejai, home">Janmejai <i>on AI</i></a>
+      <a class="lc-name" href="/" aria-label="janmejai.in, home">janmejai.in</a>
       <nav class="lc-nav" aria-label="Primary">
         {nav.map((n) => (
           <a href={n.href} aria-current={here(n) ? 'page' : undefined}>{n.label}</a>
@@ -99,7 +94,7 @@ const year = new Date().getFullYear();
 
     <footer class="lc-foot">
       <div class="lc-foot__in">
-        <p class="lc-foot__name">Janmejai <i>on AI</i></p>
+        <p class="lc-foot__name">janmejai.in</p>
         <p class="lc-foot__line">Plain answers to questions about AI, written down as I find them.</p>
         <nav class="lc-foot__cols" aria-label="Everything else">
           <div>
@@ -118,8 +113,10 @@ const year = new Date().getFullYear();
             <a href="/questions/">Question index</a>
           </div>
           <div>
-            <a href="/about/">About</a>
+            <a href="/me/">Who writes this</a>
+            <a href="/about/">The plain facts</a>
             <a href="/work/">Work</a>
+            <a href="/how-it-runs/">How this runs itself</a>
             <a href="/rss.xml">RSS</a>
             <a href="https://github.com/janmejai2002" rel="me noopener">GitHub</a>
             <a href="https://linkedin.com/in/janmejai" rel="me noopener">LinkedIn</a>
@@ -131,9 +128,6 @@ const year = new Date().getFullYear();
     <Console mode="overlay" />
 
     <script>
-      import { mountLiveArt } from '../scripts/live-art';
-      mountLiveArt();
-
       const targets = document.querySelectorAll('.scroll-reveal');
       if (targets.length) {
         const io = new IntersectionObserver(

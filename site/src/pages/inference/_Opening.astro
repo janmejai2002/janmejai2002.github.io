@@ -1,0 +1,36 @@
+---
+// The black band every library page opens with: a small line, one heading,
+// one sentence, then what to do first. A `side` slot sits beside it on a laptop.
+interface Props {
+  id: string;
+  title: string;
+  /** Where the small link above the heading goes back to. */
+  back?: { href: string; label: string };
+}
+const { id, title, back } = Astro.props;
+// "116-term" stays on one line.
+const words = title.split(/(\S+-\S+)/);
+---
+
+<header class="lc-night" aria-labelledby={id}>
+  <div class:list={['open', Astro.slots.has('side') && 'open--two']}>
+    <div>
+      {back && <p class="open__back"><a class="lc-link" href={back.href}>{back.label}</a></p>}
+      <slot name="top" />
+      <h1 id={id} class="lc-page__h1">{words.map((w, i) => (i % 2 ? <span class="nb">{w}</span> : w))}</h1>
+      <p class="lc-page__dek"><slot /></p>
+      {Astro.slots.has('acts') && <div class="open__acts"><slot name="acts" /></div>}
+    </div>
+    <slot name="side" />
+  </div>
+</header>
+
+<style>
+  .open__back { margin: 0; }
+  .open__back a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--t-body); }
+  .open__acts { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 2rem; }
+  .open__acts :global(.lc-link) { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--t-body); }
+  @media (min-width: 1100px) {
+    .open--two { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 4rem; align-items: end; }
+  }
+</style>
