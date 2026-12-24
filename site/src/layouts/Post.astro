@@ -328,6 +328,10 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     <section class="lc-end" data-end aria-label="Where to go next">
       <p class="lc-k">You finished it</p>
       <h2 class="lc-end__h">Where <em>next?</em></h2>
+      <div class="lc-week" data-week hidden>
+        <p data-week-line></p>
+        <ol aria-hidden="true">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => <li>{d}</li>)}</ol>
+      </div>
       <div class="lc-end__doors">
         {
           next && nextTrack && (
@@ -351,6 +355,8 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
 </Base>
 
 <script>
+  import { finished, load, opened, save, week } from '../lib/reader';
+
   type UmamiWindow = Window & {
     umami?: { track?: (event: string, data?: Record<string, string | number | boolean>) => void };
   };
@@ -360,6 +366,48 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
       if (data) umami.track(event, data);
       else umami.track(event);
     }
+  };
+
+  // ---- what this browser remembers, and the first-article funnel
+  // first-article then first-finish, once each per browser. The two test arms
+  // travel with them (docs/EXPERIMENTS.md).
+  const slug = location.pathname.split('/').filter(Boolean).pop() ?? '';
+  const arms = (() => {
+    try {
+      const ab = JSON.parse(localStorage.getItem('jm:ab') ?? '{}');
+      return { opening: String(ab.opening ?? 'none'), picker: String(ab.picker ?? 'none') };
+    } catch { return { opening: 'none', picker: 'none' }; }
+  })();
+  const whenReady = (event: string, data: Record<string, string>, tries = 0) => {
+    if (typeof (window as UmamiWindow).umami?.track === 'function') trackEvent(event, data);
+    else if (tries < 20) setTimeout(() => whenReady(event, data, tries + 1), 500);
+  };
+  const cameFrom = () => {
+    try {
+      const u = new URL(document.referrer);
+      return u.origin !== location.origin ? 'outside' : u.pathname === '/' ? 'home' : 'site';
+    } catch { return 'outside'; }
+  };
+  const before = load();
+  if (Object.keys(before.read).length === 0) whenReady('first-article', { from: cameFrom(), ...arms });
+  save(opened(before, slug, document.querySelector('.lc-a__h1')?.textContent?.trim() ?? document.title));
+
+  const finishPiece = () => {
+    const was = load();
+    if (!Object.values(was.read).includes(1)) whenReady('first-finish', arms);
+    const now = new Date();
+    const reader = finished(was, slug, now);
+    save(reader);
+    const box = document.querySelector<HTMLElement>('[data-week]');
+    if (!box) return;
+    const days = week(reader, now);
+    const n = days.filter((d) => d.on).length;
+    box.querySelector('[data-week-line]')!.textContent = n === 1 ? 'Your first reading day this week.' : n === 7 ? 'You’ve read every day this week.' : `You’ve read on ${n} days this week.`;
+    box.querySelectorAll('li').forEach((li, i) => {
+      li.classList.toggle('is-on', days[i].on);
+      li.classList.toggle('is-today', days[i].today);
+    });
+    box.hidden = false;
   };
 
   document.querySelector('[data-brief-more]')?.addEventListener('click', (e) => {
@@ -425,7 +473,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
       const r = body.getBoundingClientRect();
       const share = Math.max(0, Math.min(1, (innerHeight * 0.55 - r.top) / Math.max(1, r.height)));
       if (!hit50 && share >= 0.5) { hit50 = true; trackEvent('scroll_50'); }
-      if (!hit90 && share >= 0.9) { hit90 = true; trackEvent('scroll_90'); }
+      if (!hit90 && share >= 0.9) { hit90 = true; trackEvent('scroll_90'); finishPiece(); }
       if (links.length) {
         let id = '';
         for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) id = h.id;

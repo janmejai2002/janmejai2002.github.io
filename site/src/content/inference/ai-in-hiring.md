@@ -198,7 +198,6 @@ Under the EEOC Uniform Guidelines on Employee Selection Procedures (29 CFR § 16
   <!-- Title & Subtitle -->
   <text class="t-display" x="20" y="24" font-size="15">The AI Hiring Funnel: Screening Points &amp; The Bias Audit</text>
   <text x="20" y="38" font-size="8.5" fill="var(--ink-soft)">Applicant volume, feature extraction, algorithmic scoring, and regulatory audit checkpoints</text>
-
   <!-- Funnel Left Column: Top of Funnel & AI Processing -->
   <!-- Stage 1: Ingestion & Resume Parsing -->
   <rect class="paper acc-s" x="20" y="48" width="300" height="74" rx="4" stroke-width="1.5"/>
@@ -207,10 +206,8 @@ Under the EEOC Uniform Guidelines on Employee Selection Procedures (29 CFR § 16
   <text x="32" y="93" font-size="8">• NLP entity extraction: degrees, titles, skills</text>
   <text x="32" y="106" font-size="8" fill="var(--hanko)">Bias risk: Non-standard formats &amp; gendered terms</text>
   <text x="32" y="116" font-size="7.5" fill="var(--ink-soft)">Candidates use GenAI CV optimizers to game keywords</text>
-
   <!-- Arrow Down -->
   <path d="M 170 122 L 170 134 M 166 130 L 170 135 L 174 130" stroke="currentColor" fill="none" stroke-width="1.4"/>
-
   <!-- Stage 2: Algorithmic Ranking & Scoring -->
   <rect class="wash acc-s" x="20" y="136" width="300" height="84" rx="4" stroke-width="1.8"/>
   <text class="t-display" x="32" y="154" font-size="11">2. Machine Learning Resume Ranker</text>
@@ -218,10 +215,8 @@ Under the EEOC Uniform Guidelines on Employee Selection Procedures (29 CFR § 16
   <text x="32" y="181" font-size="8">• Trained on historical ten-year recruiter decisions</text>
   <text x="32" y="194" font-size="8">• Proxies: College pedigree, pin code, career gaps</text>
   <text x="32" y="207" font-size="8" fill="var(--hanko)">Severe risk: Replicating historical demographic skew</text>
-
   <!-- Arrow Down -->
   <path d="M 170 220 L 170 232 M 166 228 L 170 233 L 174 228" stroke="currentColor" fill="none" stroke-width="1.4"/>
-
   <!-- Stage 3: Asynchronous Assessment -->
   <rect class="paper acc-s" x="20" y="234" width="300" height="78" rx="4" stroke-width="1.5"/>
   <text class="t-display" x="32" y="252" font-size="11">3. Automated Skills &amp; Video Scoring</text>
@@ -229,10 +224,8 @@ Under the EEOC Uniform Guidelines on Employee Selection Procedures (29 CFR § 16
   <text x="32" y="279" font-size="8">• Psychometric game testing and technical puzzles</text>
   <text x="32" y="292" font-size="8" fill="var(--hanko)">EU AI Act: Emotion recognition banned (Art. 5(1)(f))</text>
   <text x="32" y="304" font-size="7.5" fill="var(--ink-soft)">Cutoff threshold eliminates 90% of applicant pool</text>
-
   <!-- Divider -->
   <line class="rule-s" x1="335" x2="335" y1="48" y2="314" stroke-width="1"/>
-
   <!-- Right Column: Downstream & Audit Boundary (x >= 350, max chars < 45) -->
   <!-- Stage 4: Interview & Offer -->
   <rect class="paper acc-s" x="350" y="48" width="270" height="74" rx="4" stroke-width="1.5"/>
@@ -241,7 +234,6 @@ Under the EEOC Uniform Guidelines on Employee Selection Procedures (29 CFR § 16
   <text x="362" y="93" font-size="8">• Structured behavioral panel interviews</text>
   <text x="362" y="106" font-size="8">• Copilot rubrics assist interviewers</text>
   <text x="362" y="116" font-size="7.5" fill="var(--ink-soft)">Human in the loop completes hiring loop</text>
-
   <!-- Audit Box: NYC LL144 & EEOC -->
   <rect class="wash acc-s" x="350" y="136" width="270" height="176" rx="4" stroke-width="2"/>
   <text class="t-display" x="362" y="154" font-size="11">5. The Statutory Bias Audit</text>

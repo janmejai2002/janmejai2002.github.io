@@ -93,7 +93,6 @@ Agentic interfaces exist along a continuum. As product organizations mature, the
   <!-- Panel Headers -->
   <text class="t-display" x="20" y="26" font-size="15">The Agentic Interaction Matrix</text>
   <text class="t-display" x="350" y="26" font-size="15">HITL Escalation Circuit Breaker</text>
-
   <!-- Left: The Interaction Matrix Quadrant -->
   <!-- Coordinate Axes -->
   <line class="rule-s" x1="45" x2="310" y1="230" y2="230" stroke-width="1.5"/>
@@ -104,7 +103,6 @@ Agentic interfaces exist along a continuum. As product organizations mature, the
   <!-- Axis Labels -->
   <text x="310" y="244" font-size="9" text-anchor="end" font-weight="bold">SURFACE INTERACTIVITY →</text>
   <text x="25" y="42" font-size="9" font-weight="bold" transform="rotate(-90 25 42)" text-anchor="end">AGENT AUTONOMY →</text>
-
   <!-- Quadrant 1: Bottom-Left (Chatbot / QA Bot) -->
   <rect class="paper acc-s" x="55" y="142" width="120" height="78" rx="4" stroke-width="1.2"/>
   <text x="63" y="158" font-size="10" font-weight="bold">1. Reactive Chat</text>
@@ -112,7 +110,6 @@ Agentic interfaces exist along a continuum. As product organizations mature, the
   <text x="63" y="184" font-size="8.5">• High typing friction</text>
   <text x="63" y="196" font-size="8.5">• Ephemeral history</text>
   <text x="63" y="210" font-size="8" fill="var(--ink-soft)">Cost: 94 keys · 118s</text>
-
   <!-- Quadrant 2: Bottom-Right (Copilot / Sidecar) -->
   <rect class="paper acc-s" x="185" y="142" width="120" height="78" rx="4" stroke-width="1.2"/>
   <text x="193" y="158" font-size="10" font-weight="bold">2. Copilot Sidecar</text>
@@ -120,7 +117,6 @@ Agentic interfaces exist along a continuum. As product organizations mature, the
   <text x="193" y="184" font-size="8.5">• Context-aware prompt</text>
   <text x="193" y="196" font-size="8.5">• Split visual attention</text>
   <text x="193" y="210" font-size="8" fill="var(--ink-soft)">Cost: Medium cognitive load</text>
-
   <!-- Quadrant 3: Top-Left (Background Autonomous Agent) -->
   <rect class="paper acc-s" x="55" y="52" width="120" height="78" rx="4" stroke-width="1.2"/>
   <text x="63" y="68" font-size="10" font-weight="bold">3. Background Agent</text>
@@ -128,7 +124,6 @@ Agentic interfaces exist along a continuum. As product organizations mature, the
   <text x="63" y="94" font-size="8.5">• Batch queue processing</text>
   <text x="63" y="106" font-size="8.5">• Slack/Email alerts</text>
   <text x="63" y="120" font-size="8" fill="var(--ink-soft)">Risk: Unseen drift</text>
-
   <!-- Quadrant 4: Top-Right (Ambient Canvas & Proactive HUD) -->
   <rect class="wash acc-s" x="185" y="52" width="120" height="78" rx="4" stroke-width="2"/>
   <text class="t-display" x="193" y="68" font-size="10.5">4. Ambient Canvas</text>
@@ -136,34 +131,27 @@ Agentic interfaces exist along a continuum. As product organizations mature, the
   <text x="193" y="94" font-size="8.5">• 1.2s glance rule</text>
   <text x="193" y="106" font-size="8.5">• Direct manipulation</text>
   <text x="193" y="120" font-size="8" font-weight="bold" fill="var(--indigo)">Speed: 0 keys · 4.2s</text>
-
   <!-- Left Bottom Legend / Takeaway -->
   <text x="20" y="278" font-size="9.5">Chatbots force humans to act as prompt translators.</text>
   <text x="20" y="295" font-size="9.5" font-weight="bold">Ambient canvases surface pre-computed deltas.</text>
-
   <!-- Divider -->
   <line class="rule-s" x1="335" x2="335" y1="20" y2="315" stroke-width="1"/>
-
   <!-- Right: HITL Escalation Circuit Breaker -->
   <!-- Ingress Box -->
   <rect class="paper acc-s" x="350" y="42" width="270" height="34" rx="4" stroke-width="1.5"/>
   <text x="362" y="58" font-size="10" font-weight="bold">1. Agent Trigger &amp; Proposal</text>
   <text x="362" y="70" font-size="8">Inference generates candidate state change</text>
-
   <!-- Arrow down to decision -->
   <path d="M 485 76 L 485 86 M 480 82 L 485 87 L 490 82" stroke="currentColor" fill="none" stroke-width="1.2"/>
-
   <!-- Decision Fork: Blast Radius Evaluation -->
   <rect class="wash acc-s" x="350" y="88" width="270" height="44" rx="4" stroke-width="1.5"/>
   <text class="t-display" x="362" y="104" font-size="10">2. Blast Radius &amp; Reversibility Triage</text>
   <text x="362" y="118" font-size="8">Monetary loss, privacy risk, rollback cost</text>
-
   <!-- Split paths -->
   <!-- Left branch (Low risk) -->
   <path d="M 410 132 L 410 148 M 406 144 L 410 149 L 414 144" stroke="currentColor" fill="none" stroke-width="1.2"/>
   <!-- Right branch (High risk) -->
   <path d="M 560 132 L 560 148 M 556 144 L 560 149 L 564 144" stroke="currentColor" fill="none" stroke-width="1.2"/>
-
   <!-- Low Risk Action (Tier A) -->
   <rect class="paper acc-s" x="350" y="150" width="130" height="74" rx="4" stroke-width="1.2"/>
   <text x="358" y="165" font-size="10" font-weight="bold" fill="var(--moss)">Tier A: Low / Reversible</text>
@@ -171,7 +159,6 @@ Agentic interfaces exist along a continuum. As product organizations mature, the
   <text x="358" y="189" font-size="8.5">• Format code / file</text>
   <text x="358" y="200" font-size="8.5" font-weight="bold">Action: Auto-Execute</text>
   <text x="358" y="214" font-size="8" fill="var(--ink-soft)">Ambient toast + Undo</text>
-
   <!-- High Risk Action (Tier B/C) -->
   <rect class="wash acc-s" x="490" y="150" width="130" height="74" rx="4" stroke-width="2"/>
   <text class="t-display" x="498" y="165" font-size="10" fill="var(--hanko)">Tier B/C: High Blast</text>
@@ -179,12 +166,10 @@ Agentic interfaces exist along a continuum. As product organizations mature, the
   <text x="498" y="189" font-size="8.5">• External blast / delete</text>
   <text x="498" y="200" font-size="8.5" font-weight="bold">Action: Hard Circuit</text>
   <text x="498" y="214" font-size="8" fill="var(--ink-soft)">Dual-Key + Diff View</text>
-
   <!-- Anti-Complacency Mechanism Box -->
   <rect class="paper acc-s" x="350" y="234" width="270" height="42" rx="4" stroke-width="1.2"/>
   <text x="362" y="249" font-size="9" font-weight="bold">Anti-Complacency Safeguards:</text>
   <text x="362" y="263" font-size="8">Forced visual diffs, speed-bumps, blind audits</text>
-
   <!-- Right Bottom Legend / Takeaway -->
   <text x="350" y="295" font-size="9">Automate reversible actions; gate hazards.</text>
   <text x="350" y="311" font-size="9" font-weight="bold">Avoid blind rubber-stamping on high trust.</text>

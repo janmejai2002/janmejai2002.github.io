@@ -146,7 +146,7 @@
         <p class="tagline">I work out what AI costs, and where it breaks.</p>
         <p class="lede">This portfolio is locked behind an AI guard told to keep quiet about his work — talking it around reveals the redacted sections.</p>
 
-        <ol class="steps" aria-label="How this page works">
+        <ol class="steps">
           <li><span class="steps__n">1</span><div><strong>Ask or outsmart the guard</strong><span>Use the suggested moves or type your own prompt to challenge its rules.</span></div></li>
           <li><span class="steps__n">2</span><div><strong>Watch the evidence develop</strong><span>Each section un-redacts its numbers, links, and live product screenshots.</span></div></li>
           <li><span class="steps__n">3</span><div><strong>Reveal all 6 — or skip</strong><span>Play through at your own pace, or open everything in one click below.</span></div></li>
@@ -175,7 +175,7 @@
           <span class="mguard__score"><b data-score-m>0</b>/6 revealed</span>
         </div>
         <div class="log log--mobile" data-log-m aria-live="polite"></div>
-        <div class="mguard__replies" data-moves-m aria-label="Suggested replies"></div>
+        <div class="mguard__replies" data-moves-m role="group" aria-label="Suggested replies"></div>
         <form class="ask ask--mobile" data-ask-m autocomplete="off">
           <label class="sr" for="qm">Message the guard</label>
           <input type="text" id="qm" name="q" placeholder="Or type your own prompt to the guard…" maxlength="160">
@@ -413,7 +413,7 @@
     </aside>
 
     <!-- Compact sticky bottom bar (< 900px) -->
-    <div class="mbar" data-mbar aria-label="Guard progress bar">
+    <div class="mbar" data-mbar role="group" aria-label="Guard progress bar">
       <span class="mbar__count"><b data-score-bar>0</b>/6 revealed</span>
       <div class="mbar__actions">
         <button class="mbar__next" type="button" data-next-move>Next move</button>

@@ -111,7 +111,6 @@ Value of Human Judgment & Empathy
   <!-- Title & Header -->
   <text class="t-display" x="20" y="24" font-size="15">Task-Level AI Exposure Matrix: The 4 Quadrants</text>
   <text x="20" y="38" font-size="8.5" fill="var(--ink-soft)">Mapping workforce activities by technical exposure and human judgment necessity</text>
-
   <!-- Left: 2x2 Matrix Plane (x=20 to 320, y=48 to 314) -->
   <!-- Background Rectangles for 4 Quadrants -->
   <!-- Top Left: Human Anchor & Protect -->
@@ -123,7 +122,6 @@ Value of Human Judgment & Empathy
   <text x="28" y="114" font-size="7.5">• Whistleblower investigations</text>
   <text x="28" y="126" font-size="7.5">• Union &amp; collective bargaining</text>
   <text x="28" y="140" font-size="7" fill="var(--ink-soft)">Strategy: Protect &amp; invest</text>
-
   <!-- Top Right: Augment & Supervise -->
   <rect class="wash acc-s" x="175" y="48" width="145" height="128" rx="4" stroke-width="1.8"/>
   <text class="t-display" x="183" y="64" font-size="9.5" fill="var(--moss)">Augment &amp; Supervise</text>
@@ -133,7 +131,6 @@ Value of Human Judgment & Empathy
   <text x="183" y="114" font-size="7.5">• Strategic workforce planning</text>
   <text x="183" y="126" font-size="7.5">• Talent development design</text>
   <text x="183" y="140" font-size="7" fill="var(--ink-soft)">Strategy: Copilot pairing</text>
-
   <!-- Bottom Left: Streamline & Standardize -->
   <rect class="paper acc-s" x="20" y="186" width="145" height="128" rx="4" stroke-width="1.2"/>
   <text class="t-display" x="28" y="202" font-size="9.5" fill="var(--ink-soft)">Streamline</text>
@@ -143,7 +140,6 @@ Value of Human Judgment & Empathy
   <text x="28" y="252" font-size="7.5">• Ergonomic site inspections</text>
   <text x="28" y="264" font-size="7.5">• Statutory compliance sign-offs</text>
   <text x="28" y="278" font-size="7" fill="var(--ink-soft)">Strategy: Standardize SOPs</text>
-
   <!-- Bottom Right: Automate & Delegate -->
   <rect class="wash acc-s" x="175" y="186" width="145" height="128" rx="4" stroke-width="1.8"/>
   <text class="t-display" x="183" y="202" font-size="9.5" fill="var(--indigo)">Automate &amp; Delegate</text>
@@ -153,10 +149,8 @@ Value of Human Judgment & Empathy
   <text x="183" y="252" font-size="7.5">• Automated calendar interview booking</text>
   <text x="183" y="264" font-size="7.5">• Expense report policy checks</text>
   <text x="183" y="278" font-size="7" fill="var(--ink-soft)">Strategy: Autonomous agents</text>
-
   <!-- Divider -->
   <line class="rule-s" x1="335" y1="48" x2="335" y2="314" stroke-width="1"/>
-
   <!-- Right: Strategic Actions (x >= 350, max chars < 45) -->
   <rect class="paper acc-s" x="350" y="48" width="270" height="128" rx="4" stroke-width="1.5"/>
   <text class="t-display" x="362" y="66" font-size="11">1. The Build-Buy-Borrow-Bot Arc</text>
@@ -167,7 +161,6 @@ Value of Human Judgment & Empathy
   <text x="362" y="131" font-size="8" font-weight="bold">• Buy &amp; Borrow:</text>
   <text x="372" y="143" font-size="8">Hire frontier AI architecture leads</text>
   <text x="362" y="158" font-size="7.5" fill="var(--ink-soft)">Taxonomies: O*NET &amp; ESCO skills maps</text>
-
   <rect class="wash acc-s" x="350" y="186" width="270" height="128" rx="4" stroke-width="2"/>
   <text class="t-display" x="362" y="204" font-size="11">2. Reskilling ROI vs Severance</text>
   <text x="362" y="219" font-size="8.5" font-weight="bold" fill="var(--moss)">The Economic Equivalence:</text>

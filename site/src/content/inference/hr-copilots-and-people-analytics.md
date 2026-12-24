@@ -93,7 +93,6 @@ In traditional IT service delivery, deflection is assumed to reflect self-servic
   <!-- Title & Subtitle -->
   <text class="t-display" x="20" y="24" font-size="15">The HR Copilot Trust Boundary &amp; Governance Architecture</text>
   <text x="20" y="38" font-size="8.5" fill="var(--ink-soft)">Deflection boundaries, supervised augmentation, and statutory non-automation limits</text>
-
   <!-- Left Column: The 3 Operational Trust Zones -->
   <!-- Zone 1: Green / Autonomous Zone -->
   <rect class="paper acc-s" x="20" y="48" width="300" height="78" rx="4" stroke-width="1.5"/>
@@ -102,10 +101,8 @@ In traditional IT service delivery, deflection is assumed to reflect self-servic
   <text x="32" y="93" font-size="8">• Annual leave balances &amp; holiday calendar lookups</text>
   <text x="32" y="105" font-size="8">• Medical insurance coverage &amp; claim submission SOPs</text>
   <text x="32" y="117" font-size="7.5" fill="var(--ink-soft)">Metric: First-contact resolution (Target: 60-70%)</text>
-
   <!-- Arrow Down -->
   <path d="M 170 126 L 170 138 M 166 134 L 170 139 L 174 134" stroke="currentColor" fill="none" stroke-width="1.4"/>
-
   <!-- Zone 2: Amber / Supervised Augmentation Zone -->
   <rect class="wash acc-s" x="20" y="140" width="300" height="80" rx="4" stroke-width="1.8"/>
   <text class="t-display" x="32" y="158" font-size="11" fill="var(--ochre)">2. Supervised Zone (Copilot Drafting)</text>
@@ -113,10 +110,8 @@ In traditional IT service delivery, deflection is assumed to reflect self-servic
   <text x="32" y="185" font-size="8">• Performance appraisal milestone summarization</text>
   <text x="32" y="197" font-size="8">• Cross-functional internal transfer requests</text>
   <text x="32" y="209" font-size="7.5" fill="var(--ink-soft)">Constraint: Human sign-off required prior to release</text>
-
   <!-- Arrow Down -->
   <path d="M 170 220 L 170 232 M 166 228 L 170 233 L 174 228" stroke="currentColor" fill="none" stroke-width="1.4"/>
-
   <!-- Zone 3: Red / Strictly Forbidden Zone -->
   <rect class="paper acc-s" x="20" y="234" width="300" height="82" rx="4" stroke-width="1.5"/>
   <text class="t-display" x="32" y="252" font-size="11" fill="var(--hanko)">3. Forbidden Zone (Immediate Human Hand-off)</text>
@@ -124,10 +119,8 @@ In traditional IT service delivery, deflection is assumed to reflect self-servic
   <text x="32" y="279" font-size="8">• Harassment, POSH, discrimination complaints</text>
   <text x="32" y="291" font-size="8">• Mental health crises &amp; bereavement emergencies</text>
   <text x="32" y="303" font-size="8">• Disciplinary hearings &amp; termination notices</text>
-
   <!-- Divider -->
   <line class="rule-s" x1="335" y1="48" x2="335" y2="316" stroke-width="1"/>
-
   <!-- Right Column: Governance, Metrics & Law (x >= 350, max chars < 45) -->
   <!-- Box 1: The Deflection Gaming Trap -->
   <rect class="wash acc-s" x="350" y="48" width="270" height="126" rx="4" stroke-width="2"/>
@@ -139,7 +132,6 @@ In traditional IT service delivery, deflection is assumed to reflect self-servic
   <text x="362" y="133" font-size="8">• Real First-Contact Resolution</text>
   <text x="362" y="146" font-size="8">• Unforced human escalation rate</text>
   <text x="362" y="159" font-size="7.5" fill="var(--ink-soft)">Avoids employee disillusionment</text>
-
   <!-- Box 2: Statutory Compliance Boundaries -->
   <rect class="paper acc-s" x="350" y="184" width="270" height="132" rx="4" stroke-width="1.5"/>
   <text class="t-display" x="362" y="202" font-size="11">Statutory Compliance Boundaries</text>

@@ -157,8 +157,9 @@
 }
 
 /* Semantic classes used inside imported INFERENCE SVG figures */
+/* Drawings keep a readable width on phones, so they swipe sideways. */
 .inf-reader .diagram {
-  overflow-x: hidden;
+  overflow-x: auto;
 }
 .inf-reader .diagram svg {
   width: 100%;
@@ -183,8 +184,21 @@
 .inf-reader .diagram svg .ink-s {
   stroke: var(--ink-soft);
 }
+@media (min-width: 768px) {
+  .inf-reader .diagram svg {
+    min-width: 0;
+  }
+}
+/* Light enough for ink labels to read on top. */
 .inf-reader .diagram svg .acc {
-  fill: var(--ochre);
+  fill: color-mix(in srgb, var(--ink) 30%, var(--paper));
+}
+/* Without a fill, SVG boxes are solid black and hide their labels. */
+.inf-reader .diagram svg .paper {
+  fill: var(--paper);
+}
+.inf-reader .diagram svg .acc-s {
+  stroke: var(--ochre);
 }
 .inf-reader .diagram svg .wash {
   fill: var(--paper-2);
