@@ -182,7 +182,7 @@ export default defineConfig({
     sitemap({
       // /about/ is a standalone static build in public/about/ (source: janmejai2002/janmejai-about),
       // so Astro does not see it as a page; list it here. Same for public/punchcard/.
-      customPages: ['https://janmejai.in/about/', 'https://janmejai.in/punchcard/'],
+      customPages: ['https://janmejai.in/about/', 'https://janmejai.in/punchcard/', 'https://janmejai.in/me/'],
       filter: (page) => {
         if (page.endsWith('/status/') || page.endsWith('/work/') || page.endsWith('/inference/campus/')) {
           return false;
