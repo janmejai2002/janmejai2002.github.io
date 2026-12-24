@@ -72,6 +72,18 @@ Before you write, keep a private ledger: `claim as you will write it | URL | the
 - None of the banned words in `rules.md`.
 - India-market context where it genuinely applies, never bolted on.
 
+### How the page shows your words
+
+The site is plain: big headings, easy reading, one picture in dots. Write to fit it.
+
+- **The Reader Question is the headline**, in very large type. Make it a question a person would say out loud, with one clear subject.
+- **On a phone only the first two TL;DR bullets show** until the reader taps. Those two must carry the whole answer. Start each bullet with a short bold phrase of 3 to 7 words.
+- **The first paragraph is set larger than the rest.** Two or three sentences: the answer, and why it matters to this reader.
+- **H2s are large.** 10 words at most, a question or a plain statement. Four to six per article.
+- **Paragraphs of 2 to 4 sentences.** One idea each. Explain a term the first time it appears.
+- **Tables have 2 to 4 columns** with short cells, because a phone is 390 pixels wide.
+- **Give the reader one thing to do** before the Sources: a check, a number to work out, a prompt or a question to ask at work. Two to five plain steps.
+
 ## 5. Tracks and their readers
 
 - **Technical:** engineers building with AI. Mechanisms, failure modes, benchmarks read properly, real trade-offs.

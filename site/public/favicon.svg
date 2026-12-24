@@ -1,16 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="wAIbi-sabi">
-  <!-- The kintsugi plate: a square vessel broken by one fracture and mended
-       in gold — corrections made in public, the repair left visible. The
-       crack is the one deliberate imperfection. Dark-tab colours ride along
-       inside the file; rasterisers resolve the light branch. -->
-  <style>
-    .plate { stroke: #1A2639; }
-    .gold { stroke: #B8862F; }
-    @media (prefers-color-scheme: dark) {
-      .plate { stroke: #E9E5DC; }
-      .gold { stroke: #DDB667; }
-    }
-  </style>
-  <rect class="plate" x="4" y="4" width="24" height="24" fill="none" stroke-width="2.4"/>
-  <polyline class="gold" points="17,4 14,10 18,15 13,21 16,28" fill="none" stroke-width="2.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="janmejai.in">
+  <!-- A j in dots: white on black, with the site's one amber mark as its dot. -->
+  <rect width="32" height="32" rx="7" fill="#000"/>
+  <circle cx="18.6" cy="6.6" r="2.9" fill="#F5A300"/>
+  <g fill="#fff"><circle cx="18.6" cy="13.2" r="2.3"/><circle cx="18.6" cy="18.2" r="2.3"/><circle cx="18" cy="23.2" r="2.3"/><circle cx="13.7" cy="26" r="2.3"/></g>
 </svg>

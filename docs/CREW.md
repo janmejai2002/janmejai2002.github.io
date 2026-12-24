@@ -1,3 +1,5 @@
+> **Retired, 24 December 2026.** The site now has one look (see `DESIGN-SYSTEM.md`) and this code is gone. Kept as a record.
+
 # The crew: how they work now
 
 Written 2026-11-11. This replaces the "5-crew Bayesian ML terrarium" described in

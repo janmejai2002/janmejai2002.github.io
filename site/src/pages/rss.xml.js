@@ -19,7 +19,7 @@ export async function GET(context) {
   const origin = context.site.href.replace(/\/$/, "");
   const absolute = (html) => html.replace(/(href|src)="\/(?!\/)/g, `$1="${origin}/`);
   return rss({
-    title: "wAIbi-sabi",
+    title: "janmejai.in",
     description: "Applied-AI articles that start from a real question and cite their sources.",
     site: context.site,
     items: posts.map((post) => ({

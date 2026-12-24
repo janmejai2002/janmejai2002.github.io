@@ -13,7 +13,7 @@ const SS = 6; // samples per cell side
 // Flat stand-ins for the palette: how bright each token's dots should be.
 // Paper is nothing, ink is full, the tints are quiet, any accent is amber.
 const LEVEL = {
-  paper: '#000000', 'paper-2': '#120000', card: '#180000', border: '#5a0000',
+  paper: '#000000', 'paper-2': '#120000', paper2: '#120000', card: '#180000', border: '#5a0000',
   ink: '#ff0000', 'ink-soft': '#a00000', 'ink-faint': '#700000', solid: '#ff0000', 'on-solid': '#000000',
 };
 const ACCENT = '#ffff00'; // red = brightness, green = "this is the accent"
@@ -100,4 +100,15 @@ export function small({ size, accent, cols, rows }, n = 26) {
     s2[y * n + x] = top; a2[y * n + x] = gold;
   }
   return { size: s2, accent: a2, cols: n, rows: n };
+}
+
+/** Half as many dots each way, each twice the size: for a phone, a card, a small picture. */
+export function halve({ size, accent, cols, rows }) {
+  const c2 = Math.ceil(cols / 2), r2 = Math.ceil(rows / 2), s2 = new Uint8Array(c2 * r2), a2 = new Uint8Array(c2 * r2);
+  for (let i = 0; i < size.length; i++) {
+    const j = ((i / cols | 0) >> 1) * c2 + ((i % cols) >> 1);
+    if (size[i] > s2[j]) s2[j] = size[i];
+    if (accent[i]) a2[j] = 1;
+  }
+  return { size: s2, accent: a2, cols: c2, rows: r2 };
 }

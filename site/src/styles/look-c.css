@@ -51,7 +51,6 @@ main { min-width: 0; margin: 0 auto; }
 }
 .lc-bar.is-scrolled { border-bottom-color: var(--lc-hair); }
 .lc-name { font: 600 1rem/1 var(--font); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
-.lc-name i, .lc-foot__name i { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
 /* One amber full stop after the name, and one on today's question. */
 .lc-name::after, .lc-foot__name::after, .lc-today .lc-k::before {
   content: ''; display: inline-block; width: .36em; height: .36em; border-radius: 50%; background: var(--spark);
@@ -79,7 +78,7 @@ main { min-width: 0; margin: 0 auto; }
 /* ---------- footer ---------- */
 /* Undo the old global footer rule (uppercase utility row). */
 .lc-foot { display: block; margin-top: 5rem; padding-top: 0; border-top: 1px solid var(--night-line); background: var(--night); font-size: 1rem; font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--dot); }
-body:has(.lc-end) .lc-foot { margin-top: 0; }
+body:has(.lc-end) .lc-foot, body:has(.main--immersive > .lc-night:last-child) .lc-foot { margin-top: 0; }
 .lc-foot a:hover { color: var(--dot); }
 .lc-foot__in { max-width: var(--lc-max); margin: 0 auto; padding: 2.5rem var(--lc-pad) 3rem; }
 .lc-foot__name { margin: 0; font: 600 1.25rem/1 var(--font); }

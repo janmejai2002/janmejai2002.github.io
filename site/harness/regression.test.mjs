@@ -10,12 +10,12 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkArticle, formatFindings, RULES_VERSION, RULES_STAMP_RE } from './rules.mjs';
 import { routeFailure, REPAIR, TRACKS } from './registry.mjs';
-import { normalizeProse, liftArtworkSvg } from '../scripts/lib/prose.mjs';
+import { normalizeProse, activeSvg, liftArtworkSvg } from '../scripts/lib/prose.mjs';
 import { gateSheetDraft } from '../scripts/lib/gate.mjs';
 import { verifyRepair, rejectedAttempts, detectAndRepairRowShift, detectStarvedTracks, preFlightSheetSchema } from '../scripts/lib/repair.mjs';
 import { parseHeader } from '../scripts/lib/header.mjs';
@@ -639,4 +639,14 @@ test('the publish gate blocks unsafe HTML and names the section', () => {
   assert.match(f.message, /<script>/);
   assert.notEqual(f.instances[0].section, '(opening)');
   assert.ok(!codes(gateSheetDraft(ORIGINAL, DEFAULTS).findings).includes('G-HTML'));
+});
+
+test('a drawing may hold shapes and nothing that runs, loads or links', () => {
+  const bad = ['<svg onload="x">', '<svg><script>1</script></svg>', '<svg><svg:script/></svg>', '<svg><rect\tonclick="a()"/></svg>', '<svg/onload=x>',
+    '<svg><image href="http://x"/></svg>', '<svg><a xlink:href="x"/></svg>', '<svg><rect fill="url(http://x)"/></svg>', '<svg><style>@import "http://x"</style></svg>', '<!DOCTYPE svg [<!ENTITY a "b">]><svg/>'];
+  for (const s of bad) assert.ok(activeSvg(s), s);
+  const dir = new URL('../assets-src/art/', import.meta.url);
+  for (const f of readdirSync(dir)) assert.equal(activeSvg(readFileSync(new URL(f, dir), 'utf8')), null, f);
+  const { svg } = liftArtworkSvg('## Artwork SVG\nAlt: A box.\n```xml\n<svg viewBox="0 0 1 1"><rect fill="{{paper}}" onclick="x"/></svg>\n```\n', () => {});
+  assert.equal(svg, null);
 });

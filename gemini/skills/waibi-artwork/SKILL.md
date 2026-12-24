@@ -1,31 +1,42 @@
 ---
 name: waibi-artwork
-description: How to draw the hero artwork SVG for a wAIbi-sabi article — the 1600×900 geometric plate in the "## Artwork SVG" section. Use whenever a wAIbi-sabi draft needs its Artwork brief and Artwork SVG. tokens.md has the allowed colour tokens; examples/ has three real plates.
+description: How to draw the picture for an article on janmejai.in — the 1600×900 SVG in the "## Artwork SVG" section, which the site turns into dots. Use whenever a draft needs its Artwork brief and Artwork SVG. tokens.md has the allowed colour tokens; examples/ has three real drawings.
 ---
 
-# wAIbi-sabi artwork
+# Artwork for janmejai.in
 
-Each article carries one geometric plate: a quiet, precise diagram of the article's core mechanism, with **one deliberate imperfection** that carries the meaning (wabi-sabi: the crack is the point). The site renders it in light and dark themes from colour tokens, so the SVG never contains a real colour.
+Each article has one drawing of its main idea. **The site never shows your SVG as it is.** It lays a grid of 160 × 90 dots over it, one dot every 10 units, and shows white dots on black, with your one accent colour in amber. The dots fly together when a reader scrolls to it. The same drawing also becomes a small square in lists and the picture on share cards.
 
-## The contract (checked by code; a broken SVG is replaced by generic fallback art)
+So draw for dots: **a few big, plain shapes that a stranger could name from across a room.**
+
+## What works in dots
+
+- **Three to seven large shapes.** Bars, blocks, rings, a curve, a gate, a stack, a path that splits. One clear subject, not a dashboard.
+- **Nothing important under 40 units.** A shape 10 units wide is one dot. Small ticks, thin grids and tiny circles turn to dust.
+- **Lines 8 to 16 units thick** (`stroke-width="8"` or more). Put coordinates on multiples of 10 so each line lands on one row of dots.
+- **Filled shapes beat outlines** for the thing that matters. Leave at least 30 units of empty space between shapes.
+- **Fill the frame.** The subject should span most of the 1600 width and at least 600 of the 900 height. No border around the picture.
+- **One accent, in one place.** It is the point of the article: the bar that is too tall, the gap, the path that wins. It also decides where the small square crops, so keep it together, not scattered.
+- **One honest break.** Something in the drawing is missing, offset or broken, and that is what the article is about.
+
+## The contract (checked by code; a broken SVG is replaced by a stock drawing)
 
 1. `viewBox="0 0 1600 900" width="1600" height="900" role="img"`, with `<title>` and `<desc>`.
 2. First shape: `<rect width="1600" height="900" fill="{{paper}}"/>`.
-3. Colours ONLY as tokens from `tokens.md`: `{{paper}}`, `{{ink}}`, `{{border}}` and the track's accent. **No hex (`#fff`), no `rgb()`, no named colours.**
-4. Last shape: the grain overlay `<rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>`, with the grain filter in `<defs>` (see examples).
+3. Colours ONLY as tokens from `tokens.md`: `{{paper}}`, `{{ink}}`, `{{border}}` and the track's accent. No hex, no `rgb()`, no named colours.
+4. Only these elements: `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `path`, `g`, `title`, `desc`. No text, gradients, filters, images, scripts, links or styles.
 5. **No blank lines anywhere inside the SVG.**
-6. Hairlines and geometry only: lines, circles, arcs, rectangles, ticks, grids. No text labels, no gradients, no images, no emoji.
-7. **Draw this article's mechanism.** Do not reuse a previous plate's layout; the system rejects copied geometry. The examples show the style, not shapes to copy.
-8. An `Alt:` line directly above the code block: one sentence describing the shapes for a screen reader.
+6. Draw this article's idea. The system rejects geometry copied from another article, and the examples show the style, not shapes to reuse.
+7. An `Alt:` line directly above the code block: one plain sentence saying what is drawn. Call the accent "amber".
 
-## Writing the brief first
+## Write the brief first
 
 ```
 ## Artwork brief
-- Argument in one sentence: the thesis as geometry ("cache hits collapse when the prefix shifts")
-- Geometry: what is drawn and where
-- Accent: <track accent token name>
-- Deliberate imperfection: the one broken/offset element and what it means
+- Argument in one sentence: the idea as a picture ("cache hits collapse when the prefix shifts")
+- Geometry: the three to seven shapes, and where they sit
+- Accent: <track accent token name>, on the one shape that is the point
+- Deliberate imperfection: what is broken or missing, and what it means
 ```
 
-Then draw exactly that. Accent goes only on the element that carries the argument; ink and border carry everything else.
+Then draw exactly that, and check it against this list: Could I name it from across a room? Does it fill the frame? Is the accent in one place? Is every line at least 8 thick?

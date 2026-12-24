@@ -1,8 +1,9 @@
-# wAIbi-sabi — Agent Project Constitution & Operating Manual
+# janmejai.in: how to work on this project
 
 ## 1. System Identity & Architecture
 
-- **Project**: wAIbi-sabi (`https://janmejai2002.github.io`) — Applied-AI journal by Janmejai Singh Minhas and B-school interview news archive.
+- **Project**: `https://janmejai.in`, Janmejai Singh Minhas's own site: who they are (`/me/`), questions about AI answered (`/blog/`), business news, the INFERENCE library and the claims tracker. It was called wAIbi-sabi until 24 December 2026; file and skill names still say so.
+- **Look and voice**: one look everywhere. Read `docs/DESIGN-SYSTEM.md` before touching a page and `docs/BRAND-VOICE.md` before writing one.
 - **Engine**: Astro 5 (Static Site Generation), zero client runtime JS framework, Sharp for WebP optimization.
 - **Local Workspace**: `C:\Users\Janmejai\janmejai2002.github.io` (`site/` contains web source).
 - **Content engine (since 2026-11)**: five Gemini scheduled tasks + a Repairer, all writing to one Google Sheet. The Claude scheduled routines are retired.
@@ -24,6 +25,7 @@
    *(Do not relax caps in code; adjust content in Notion).*
 4. **Artwork Rules**:
    - Sources in `site/assets-src/art/<slug>.svg` MUST use placeholder tokens (`{{paper}}`, `{{ink}}`, `{{mizu}}`...) and **never hardcoded hex codes**.
+   - The site shows each drawing as dots, white on black with one amber part. How to draw one: `gemini/skills/waibi-artwork/SKILL.md`. What the build does with it: `docs/ARTWORK.md`.
    - `heroAlt` is mandatory when `heroImage` is set.
 5. **Gates, not reviewers**: all five tracks publish automatically (owner's decision, 2026-11-11; `TRACKS[].auto` in the registry). The gates are the only safety net, so never weaken one; fix the content or the rule's false positive.
 6. **Closed-Loop Reconciliation**:
@@ -73,10 +75,9 @@ node site/scripts/notion.mjs covered
 The following skills are configured in `.agents/skills/` and global config:
 - `blog-os`: The complete system map, 5 tracks, Notion databases, and gotchas.
 - `blog-publish`: Publishing manual, dry-runs, PR lifecycle, and close-loop.
-- `blog-artwork`: Geometric design language, SVG specs, and generation prompt.
+- `blog-artwork`: How article drawings become dots, and how to check one.
 - `blog-routines`: Scheduled routines reference, crons, token cost models.
 - `seo-topic-research`: Grounded SEO opportunity research protocol.
-- `waibi-sabi-design-language`: Master tokens, 5 earths, and dark-theme mechanics.
 - `archify`: Architecture, workflow, and lifecycle interactive diagram generation.
 
 ---
@@ -119,7 +120,7 @@ pipeline, not just the symptom:
   Domain migration branch `migration/janmejai-in-custom-domain` is already merged into `main`.
 
 ### Verify before claiming done
-`cd site && npm run build` (runs crew/regression checks, astro build, build+design checks).
+`cd site && npm run build` (runs the regression checks, astro build, build+design checks).
 Never report success without its real output.
 
 ### How to work here

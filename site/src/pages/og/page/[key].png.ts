@@ -4,10 +4,10 @@
  */
 import type { APIRoute } from 'astro';
 import { pageCards } from '../../../data/share';
-import { pageCard, png } from '../../../lib/share-card';
+import { card as draw, png } from '../../../lib/share-card';
 
 export async function getStaticPaths() {
   return (await pageCards()).map((card) => ({ params: { key: card.key }, props: { card } }));
 }
 
-export const GET: APIRoute = async ({ props }) => png(await pageCard(props.card));
+export const GET: APIRoute = async ({ props }) => png(await draw(props.card));

@@ -29,7 +29,8 @@ Also a B-school interview news archive at `/news/`.
 | `docs/OWNER-SETUP.md`, `gemini/README.md`, `gemini/TASK-PROMPTS.md` | Sheet / Gemini task setup |
 | `docs/PUBLISHING.md` | Publish pipeline (2026-08-28, **partly stale**: still says Technical/Business open a PR) |
 | `docs/HANDOFF.md`, `HANDOFF-NEXT-SESSION.md` | **Pre-harness** (08-28 / 11-07), historic; §6 gotchas still useful |
-| `docs/LESSONS.md`, `docs/ARTWORK.md` | Running notes (last edit 08-28); before making any image (`blog-artwork`) |
+| `docs/LESSONS.md`, `docs/ARTWORK.md` | Running notes ; before making any image (`blog-artwork`) |
+| `docs/DESIGN-SYSTEM.md`, `docs/BRAND-VOICE.md` | Before changing or adding any page: one look (dots on black, ink on white), one name (janmejai.in) |
 
 `/blog-start` runs the pickup.
 ## Editorial spine
@@ -154,7 +155,7 @@ path `PluginsClaude`** and would fail if run. Treat as rule reference. The
 
 ## The verify gate
 
-`cd site && npm run build` (dev server stopped) = crew test + regression test + `astro build` + `check-build` +
+`cd site && npm run build` (dev server stopped) = regression tests + `astro build` + `check-build` +
 `check-design` + `generate.mjs --check`. Done = it passes and changed live
 routes return 200 **with the content present**. `/blog-verify` runs this.
 

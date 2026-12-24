@@ -22,6 +22,16 @@ const read = async (src: string) => {
   return { px: g.getImageData(0, 0, im.width, im.height).data, cols: im.width, rows: im.height };
 };
 
+const halve = (px: Uint8ClampedArray, cols: number, rows: number) => {
+  const c2 = Math.ceil(cols / 2), r2 = Math.ceil(rows / 2), out = new Uint8ClampedArray(c2 * r2 * 4);
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const i = (y * cols + x) * 4, j = ((y >> 1) * c2 + (x >> 1)) * 4;
+    if (px[i] > out[j]) out[j] = px[i];
+    if (px[i + 1]) out[j + 1] = 255;
+  }
+  return { px: out, cols: c2, rows: r2 };
+};
+
 const fit = (p: Pic, first = false) => {
   const r = p.box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
   if (!r.width || !r.height) return;
@@ -51,8 +61,7 @@ const scatter = (p: Pic) => {
 };
 
 const paint = (p: Pic, now: number) => {
-  const { g, k } = p, age = now - p.born, push = Math.max(34, p.w * 0.07), fat = k < 3.4 ? 1.2 : 1, // on a phone the dots touch, so thin lines still read
-     white: number[] = [], amber: number[] = [];
+  const { g, k } = p, age = now - p.born, push = Math.max(34, p.w * 0.07), white: number[] = [], amber: number[] = [];
   let moving = age < 900;
   for (let i = 0; i < p.n; i++) {
     const tx = p.ox + p.gx[i] * k, ty = p.oy + p.gy[i] * k;
@@ -74,7 +83,7 @@ const paint = (p: Pic, now: number) => {
   for (const [list, colour] of [[white, p.box.dataset.dot!], [amber, p.box.dataset.spark!]] as const) {
     g.fillStyle = colour;
     g.beginPath();
-    for (const i of list) { const r = p.size[i] * k * fat; g.moveTo(p.x[i] + r, p.y[i]); g.arc(p.x[i], p.y[i], r, 0, 6.2832); }
+    for (const i of list) { const r = p.size[i] * k; g.moveTo(p.x[i] + r, p.y[i]); g.arc(p.x[i], p.y[i], r, 0, 6.2832); }
     g.fill();
   }
   return moving || p.touch > 0;
@@ -89,7 +98,10 @@ const loop = (now: number) => {
 const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
 
 const start = async (box: HTMLElement) => {
-  const { px, cols, rows } = await read(box.dataset.dots!);
+  let { px, cols, rows } = await read(box.dataset.dots!);
+  // On a phone the full grid would be specks. Four dots become one bigger dot.
+  const r0 = box.getBoundingClientRect();
+  if (Math.min(r0.width / cols, r0.height / rows) < 3.2) ({ px, cols, rows } = halve(px, cols, rows));
   const at: number[] = [];
   for (let i = 0; i < cols * rows; i++) if (px[i * 4]) at.push(i);
   const n = at.length, f = () => new Float32Array(n);

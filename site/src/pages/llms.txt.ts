@@ -22,7 +22,7 @@ export const GET: APIRoute = async (context) => {
   const trackLines = (REGISTRY_TRACKS as Array<{ id: string; notion: string }>).map((t) => {
     const meta = (trackById as Record<string, { label?: string; blurb?: string }>)[t.id];
     const label = meta?.label ?? t.notion;
-    const note = meta?.blurb ?? `${t.notion} articles on wAIbi-sabi.`;
+    const note = meta?.blurb ?? `${t.notion} articles on janmejai.in.`;
     return `- [${label}](${origin}/${t.id}/): ${note}`;
   });
 
@@ -39,13 +39,13 @@ export const GET: APIRoute = async (context) => {
   });
 
   const lines = [
-    '# wAIbi-sabi',
+    '# janmejai.in',
     '',
     '> An applied-AI blog by Janmejai Singh Minhas. Every article answers a question a working professional actually asked, opens with an Executive TL;DR of the findings, and cites primary sources. Evidence is graded and corrections are published, not hidden.',
     '',
     '## Author',
-    '- **Janmejai Singh Minhas** (also published as **Janmejai Singh**): Applied-AI researcher & advisor. "I work out what AI costs, and where it breaks." Creator of wAIbi-sabi and co-author of INFERENCE; flagship MBA at XLRI; B.E. in Information Technology from UIET, Panjab University.',
-    `- [About Janmejai Singh Minhas](${origin}/about/): Profile, interactive guard console, verified work, and contact links.`,
+    '- **Janmejai Singh Minhas** (also published as **Janmejai Singh**): Applied-AI researcher & advisor. "I work out what AI costs, and where it breaks." Writes janmejai.in (earlier called wAIbi-sabi) and co-author of INFERENCE; MBA at XLRI; B.E. in Information Technology from UIET, Panjab University.',
+    `- [About Janmejai Singh Minhas](${origin}/about/): Work, research, path and contact links.`,
     '- [ORCID 0000-0003-2341-7872](https://orcid.org/0000-0003-2341-7872): Persistent researcher profile.',
     '- Peer-reviewed research:',
     '  - [Fused framework for glaucoma diagnosis using OCT images](https://doi.org/10.1016/j.eswa.2022.117202) — *Expert Systems with Applications* (Elsevier, 2022), DOI `10.1016/j.eswa.2022.117202`.',
@@ -60,10 +60,11 @@ export const GET: APIRoute = async (context) => {
     ...topicLines,
     '',
     '## Tools & Archives',
-    `- [Questions & Direct Answers](${origin}/questions/): Answer-first index of every question answered on wAIbi-sabi, grouped by editorial track with direct summaries and links to full analyses.`,
+    `- [Questions & Direct Answers](${origin}/questions/): Answer-first index of every question answered on janmejai.in, grouped by editorial track with direct summaries and links to full analyses.`,
     `- [BSchool News Archive](${origin}/news/): Daily business news curated for Indian B-school interviews across finance, marketing, operations, product, and consulting, with the angle interviewers push on.`,
     `- [Projects & Systems](${origin}/work/): Production architectures and empirical research by Janmejai Singh Minhas: autonomous AI publishing pipelines, frontier model red-teaming, bio-imaging, and sovereign edge computing.`,
     `- [AI Deployment Claims Tracker](${origin}/tracker/): Public claims about AI deployments compared with the evidence behind them, with a verdict and primary source for each.`,
+    `- [How this blog runs itself](${origin}/how-it-runs/): How the site finds questions, writes, checks and publishes with scheduled Gemini tasks, a Google Sheet and GitHub, and how to make one like it.`,
     `- [Prompt Caching Cost Calculator](${origin}/tools/prompt-caching-calculator/): Interactive calculator to work out whether prompt caching saves money on your workload, monthly savings, and break-even call count.`,
     '',
     '## INFERENCE Free Edition',

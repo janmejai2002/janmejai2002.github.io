@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { dots, small, toData, toSvg } from '../../scripts/lib/dots.mjs';
+import { dots, halve, small, toData, toSvg } from '../../scripts/lib/dots.mjs';
 
 const DIR = join(process.cwd(), 'assets-src', 'art');
 const fileOf = (slug: string) => join(DIR, `${slug}.svg`);
@@ -33,3 +33,6 @@ export const dotStill = async (slug: string) =>
 /** The square one beside a question in a list. */
 export const dotSmall = async (slug: string) =>
   sharp(Buffer.from(toSvg(small(await grid(slug)), {}, 12))).resize(288, 288).webp({ quality: 82 }).toBuffer();
+
+/** The grid itself, for the share cards. */
+export const dotGrid = async (slug: string, big = false) => (big ? (halve(await grid(slug)) as Grid) : grid(slug));
