@@ -106,6 +106,10 @@ html.lc-open-on body { overflow: hidden; }
 /* The first line is on screen at first paint, before any script runs. */
 .lc-open__line:first-child:not(.is-out) { opacity: 1; transform: none; transition-delay: 0s; }
 .lc-open__steps i:first-child { background: var(--ink); }
+html[data-ab-opening='two'] .lc-open__line:nth-child(1),
+html[data-ab-opening='two'] .lc-open__line:nth-child(4),
+html[data-ab-opening='two'] .lc-open__steps i:nth-child(3n+1) { display: none; }
+html[data-ab-opening='two'] .lc-open__line:nth-child(2):not(.is-out) { opacity: 1; transform: none; transition-delay: 0s; }
 .lc-open__line.is-out { opacity: 0; transform: translateY(-.2em); transition-duration: .3s; transition-delay: 0s; }
 .lc-open__foot { display: flex; justify-content: space-between; align-items: center; }
 .lc-open__steps { display: flex; gap: .375rem; }
@@ -178,6 +182,19 @@ html.lc-open-bye .lc-open { opacity: 0; transition: opacity .6s var(--lc-ease); 
   .lc-qrow { grid-template-columns: 1fr 5.5rem; }
   .lc-qrow img { width: 5.5rem; height: 5.5rem; }
 }
+
+/* what do you want to read, and carry on reading */
+.lc-back { display: grid; gap: .4rem; margin: 1rem 0 0; padding: .9rem 1rem; border-radius: .875rem; background: var(--card); text-decoration: none; }
+.lc-back[hidden] { display: none; }
+.lc-back b { font: 400 1.125rem/1.25 var(--serif); font-variation-settings: var(--lc-text); }
+.lc-ask { display: none; padding: 2.25rem 0; border-bottom: 1px solid var(--ink); }
+html.js .lc-ask { display: block; }
+.lc-ask h2 { margin: 0 0 1.1rem; font: 380 clamp(1.9rem, 7.4vw, 3.2rem)/1.05 var(--serif); font-variation-settings: var(--lc-display); letter-spacing: -.028em; }
+.lc-ask__row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lc-ask .lc-btn[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.lc-ask .lc-qlist:not(:empty) { margin-top: 1rem; }
+.lc-ask__note { margin: 1rem 0 0; font: 400 .875rem/1.45 var(--font); color: var(--lc-dim); }
+.lc-qrow--text { grid-template-columns: 1fr; }
 
 .lc-doors { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; }
 .lc-door {
@@ -291,6 +308,13 @@ html.lc-open-bye .lc-open { opacity: 0; transition: opacity .6s var(--lc-ease); 
 .lc-end { max-width: var(--lc-max); margin: 4rem auto 0; padding: 0 var(--lc-pad); }
 .lc-end__h { margin: .75rem 0 1.5rem; font: 380 clamp(2.4rem, 9vw, 4rem)/1 var(--serif); font-variation-settings: var(--lc-display); letter-spacing: -.03em; }
 .lc-end__h em { font-style: italic; font-weight: 300; }
+.lc-week { margin: 0 0 1.5rem; }
+.lc-week[hidden] { display: none; }
+.lc-week p { margin: 0 0 .6rem; font: 400 1rem/1.45 var(--font); color: var(--ink-soft); }
+.lc-week ol { list-style: none; display: flex; gap: .4rem; margin: 0; padding: 0; }
+.lc-week li { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid var(--lc-hair); border-radius: 50%; font: 500 .8125rem/1 var(--font); color: var(--lc-dim); }
+.lc-week li.is-today { border-color: var(--ink); color: var(--ink); }
+.lc-week li.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .lc-end__doors { display: grid; gap: .75rem; }
 @media (min-width: 900px) { .lc-end__doors { grid-template-columns: 1.6fr 1fr; } }
 .lc-next {
