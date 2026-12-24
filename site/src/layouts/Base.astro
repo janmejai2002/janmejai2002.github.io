@@ -69,41 +69,11 @@ const year = new Date().getFullYear();
 <!doctype html>
 <html lang="en" data-theme="light">
   <head>
-    <script is:inline>
-      (() => {
-        // Clarity is deferred until the page is idle and skipped on Save-Data.
-        var orig = document.head.insertBefore;
-        var later = function (fn) {
-          var run = function () {
-            if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 1200 });
-            else setTimeout(fn, 1200);
-          };
-          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
-          else run();
-        };
-        document.head.insertBefore = function (node, ref) {
-          if (node && node.tagName === 'SCRIPT' && typeof node.src === 'string' && node.src.indexOf('https://www.clarity.ms/') === 0) {
-            var parent = this;
-            var args = [node, ref];
-            later(function () {
-              if (!navigator.connection || !navigator.connection.saveData) orig.apply(parent, args);
-            });
-            return node;
-          }
-          return orig.apply(this, arguments);
-        };
-        window.__waibiRestoreHead = function () {
-          document.head.insertBefore = orig;
-          delete window.__waibiRestoreHead;
-        };
-      })();
-    </script>
     <SEO {...seo} />
     <link rel="preload" as="font" type="font/woff2" href={frauncesWoff2} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={inter400Woff2} crossorigin />
     <slot name="head" />
     <script is:inline>
-      if (window.__waibiRestoreHead) window.__waibiRestoreHead();
       document.documentElement.classList.add('js');
     </script>
   </head>
