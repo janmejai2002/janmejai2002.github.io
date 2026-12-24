@@ -1,51 +1,25 @@
 ---
 /**
- * The reading room. Instead of 221 rows, it asks how long you have and puts one
- * piece in front of you. Below that: the week, threads to follow, and the whole
- * shelf (articles, INFERENCE units and verdicts) for someone who came to look.
- *
- * Every link is in the HTML, so the page works and can be crawled without JS;
- * scripts/reading-room.ts only picks, filters and remembers.
+ * Every question, newest first, grouped by month. Look C (Dec 2026).
+ * Every link is plain HTML, so the page works and can be crawled without JS.
+ * The previous reading room (time picker, week sheet, threads) is in git
+ * history at 3e2ff1e.
  */
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Crew from '../../components/Crew.astro';
-import WeekSheet from '../../components/WeekSheet.astro';
 import { TOPICS } from '../../data/topics';
-import { TRACKS, trackById, type TrackId } from '../../data/tracks';
-import { CLAIMS, type ClaimStatus } from '../../data/agent-tracker';
+import { TRACKS, trackById } from '../../data/tracks';
 import { newestFirst } from '../../lib/posts';
-import { getWeeks, minutesOf } from '../../lib/weeks';
-import { plateEdge, EDGE_DEPTH } from '../../lib/bowl';
+import { INFERENCE_UNITS } from '../../data/inference';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(newestFirst);
-const units = (await getCollection('inference')).sort((a, b) => a.data.order - b.data.order);
-const weeks = await getWeeks();
-const bySlug = new Map(posts.map((p) => [p.id, p]));
-const threads = TOPICS.map((t) => ({ ...t, posts: (t.slugs as readonly string[]).flatMap((s) => bySlug.get(s) ?? []) }));
-const first = posts[0];
-
-const edge = plateEdge('reading-room');
-const clip = `polygon(0 0, 100% 0, ${[...edge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
-const line = edge.map(([x, d]) => `${(x * 10).toFixed(1)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
-
+const slugOf = (p: (typeof posts)[number]) => p.id.replace(/\.md$/, '');
 const monthOf = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const months = [...new Set(posts.map((p) => monthOf(p.data.pubDate)))].map((m) => ({
   m,
   posts: posts.filter((p) => monthOf(p.data.pubDate) === m),
 }));
-
-/* The reader's mood, in their words. Each one is a track. */
-const MOODS: { id: TrackId; label: string }[] = [
-  { id: 'basics', label: 'something explained simply' },
-  { id: 'technical', label: 'how it works inside' },
-  { id: 'business', label: 'what to do about it' },
-  { id: 'case-studies', label: 'what really happened' },
-  { id: 'talks', label: 'a talk, without the hour' },
-];
-const VERDICT_ACCENT: Record<ClaimStatus, string> = {
-  holds: 'moss', partly: 'ochre', 'walked back': 'hanko', unsupported: 'plum', 'mechanism open': 'indigo',
-};
+const count = (id: string) => posts.filter((p) => p.data.track === id).length;
 ---
 
 <Base
@@ -54,7 +28,6 @@ const VERDICT_ACCENT: Record<ClaimStatus, string> = {
   description={`All ${posts.length} wAIbi-sabi articles on applied AI: how models work, what they cost, and what happened when companies deployed them.`}
   pageType="CollectionPage"
   immersive
-  grain={false}
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'All articles' }]}
   schema={{
     mainEntity: {
@@ -69,324 +42,58 @@ const VERDICT_ACCENT: Record<ClaimStatus, string> = {
     },
   }}
 >
-  <section class="room" style={`clip-path:${clip}`} aria-labelledby="room-h" data-vgpu-radiance data-vgpu-accent="mizu">
-    <div class="wrap room__in">
-      <h1 id="room-h">How long have you got?</h1>
-      <div class="pick">
-        <div class="pick__row" role="group" aria-label="Time">
-          <button type="button" data-time="0-5" aria-pressed="false">Five minutes</button>
-          <button type="button" data-time="6-9" aria-pressed="false">A cup of tea</button>
-          <button type="button" data-time="10-99" aria-pressed="false">A slow evening</button>
-        </div>
-        <div class="pick__row" role="group" aria-label="What you feel like reading">
-          <span class="pick__say">and I’d like</span>
-          {MOODS.map((m) => (
-            <button type="button" data-mood={m.id} aria-pressed="false" style={`--accent:var(--${trackById[m.id].accent})`}>{m.label}</button>
+  <div class="lc-page">
+    <p class="lc-k">{posts.length} questions, newest first</p>
+    <h1 class="lc-page__h1">Every question, <em>answered</em></h1>
+    <p class="lc-page__dek">Each piece starts from one plain question and gives the short answer first, then the sources.</p>
+
+    <nav class="lc-sec" aria-label="By subject">
+      <div class="lc-sec__head"><h2>By subject</h2></div>
+      <div class="lc-chips">
+        {TRACKS.map((t) => <a class="lc-btn" href={`/${t.id}/`}>{t.label} <span class="lc-chips__n">{count(t.id)}</span></a>)}
+      </div>
+    </nav>
+
+    <nav class="lc-sec" aria-label="By topic">
+      <div class="lc-sec__head"><h2>By topic</h2></div>
+      <div class="lc-chips">
+        {TOPICS.map((t) => <a class="lc-btn" href={`/topics/${t.id}/`}>{t.label}</a>)}
+      </div>
+    </nav>
+
+    {months.map(({ m, posts: list }) => (
+      <section class="lc-sec lc-month" aria-label={m}>
+        <div class="lc-sec__head"><h2>{m}</h2><span class="lc-k">{list.length}</span></div>
+        <ul class="lc-qlist lc-qlist--grid">
+          {list.map((p) => (
+            <li>
+              <a class="lc-qrow" style="grid-template-columns:1fr" href={`/blog/${slugOf(p)}/`}>
+                <span>
+                  <span class="lc-qrow__q">{p.data.question ?? p.data.title}</span>
+                  <span class="lc-qrow__m lc-k">{trackById[p.data.track].label}{p.data.readingTime && ` · ${p.data.readingTime}`}</span>
+                </span>
+              </a>
+            </li>
           ))}
-        </div>
-      </div>
-
-      <div class="stage on-dark" data-stage>
-        <a class="stage__piece" href={`/blog/${first.id}/`} data-piece>
-          <span class="stage__art"><svg viewBox="0 0 1600 900" data-art={first.id} aria-hidden="true"></svg></span>
-          <span class="stage__text" aria-live="polite">
-            <span class="stage__m" data-s-meta>{trackById[first.data.track].label}, {minutesOf(first)} minutes</span>
-            <span class="stage__q" data-s-q>{first.data.question ?? first.data.title}</span>
-            <span class="stage__d" data-s-d>{first.data.title}</span>
-            <span class="stage__go">Read this one</span>
-          </span>
-        </a>
-        <div class="stage__turn">
-          <Crew who="kiki" mood="listen" class="stage__crew" />
-          <button type="button" data-turn>Not this, another</button>
-          <span data-s-count></span>
-        </div>
-      </div>
-      <p class="resume" data-resume hidden></p>
-    </div>
-  </section>
-  <svg class="room__edge kintsugi-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-    <polyline class="kintsugi-edge__shadow" points={line} vector-effect="non-scaling-stroke" />
-    <polyline class="kintsugi-edge__gold" points={line} vector-effect="non-scaling-stroke" />
-    <polyline class="kintsugi-edge__shine" points={line} vector-effect="non-scaling-stroke" />
-  </svg>
-
-  <div class="wrap">
-    {weeks[0] && (
-      <section class="part" aria-labelledby="week-h">
-        <header class="part__h">
-          <h2 id="week-h">The week on one page</h2>
-          <p>{weeks[0].label}. Read this and you are caught up.</p>
-        </header>
-        <WeekSheet week={weeks[0]} most={4} />
-        <nav class="weeks" aria-label="Earlier weeks">
-          <span>Earlier weeks</span>
-          {weeks.slice(1).map((w) => <a href={`/week/${w.id}/`}>{w.label.replace(/ \d{4}$/, '')}</a>)}
-        </nav>
+        </ul>
       </section>
-    )}
+    ))}
 
-    <section class="part" aria-labelledby="threads-h">
-      <header class="part__h">
-        <h2 id="threads-h">Follow a thread</h2>
-        <p>Pieces that belong together, in the order to read them. Each one you finish turns gold.</p>
-      </header>
-      <ul class="threads">
-        {threads.map((t) => (
-          <li>
-            <a href={`/topics/${t.id}/`} data-thread={t.posts.map((p) => p.id).join(' ')}>
-              <span class="threads__q">{t.question}</span>
-              <span class="threads__m">{t.label}, <span data-done>{t.posts.length} pieces</span></span>
-              <span class="beads" aria-hidden="true">{t.posts.map(() => <i></i>)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="part" aria-labelledby="shelf-h" id="everything" data-shelf="writing">
-      <header class="part__h part__h--shelf">
-        <h2 id="shelf-h">Everything on the shelf</h2>
-        <div class="kinds" role="group" aria-label="Kind">
-          <button type="button" data-kind="writing" aria-pressed="true">Writing <small>{posts.length}</small></button>
-          <button type="button" data-kind="course" aria-pressed="false">The course <small>{units.length}</small></button>
-          <button type="button" data-kind="verdicts" aria-pressed="false">Verdicts <small>{CLAIMS.length}</small></button>
-        </div>
-        <input class="find" type="search" aria-label="Find on this shelf" placeholder="A company, or a word" data-find autocomplete="off" />
-        <label class="unread"><input type="checkbox" data-unread /> Only what I have not read</label>
-      </header>
-
-      <div class="shelf">
-        <div class="shelf__window" aria-hidden="true">
-          <svg viewBox="0 0 1600 900" data-art="" data-window></svg>
-          <p data-window-cap></p>
-        </div>
-        <div>
-          <div data-of="writing">
-            <p class="browse">
-              By theme: {TRACKS.map((t, i) => (<>{i > 0 && ', '}<a href={`/${t.id}/`}>{t.label}</a></>))}.
-              Or see <a href="/questions/">every question</a>.
-            </p>
-            {months.map(({ m, posts }) => (
-              <section class="month">
-                <h3>{m}</h3>
-                <ol>
-                  {posts.map((p) => (
-                    <li
-                      data-row={p.id}
-                      data-min={minutesOf(p)}
-                      data-track={p.data.track}
-                      data-window-art={p.id}
-                      style={`--accent:var(--${trackById[p.data.track].accent})`}
-                    >
-                      <a href={`/blog/${p.id}/`}>
-                        <span class="row__q">{p.data.question ?? p.data.title}</span>
-                        {p.data.question && <span class="row__t">{p.data.title}</span>}
-                        <span class="row__m">{trackById[p.data.track].label}, {minutesOf(p)} min</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            ))}
-          </div>
-          <div data-of="course">
-            <p class="browse">
-              {units.length} complete units from INFERENCE, free to read. See <a href="/inference/">the whole course</a>
-              or its <a href="/inference/glossary/">glossary</a>.
-            </p>
-            <ol>
-              {units.map((u) => (
-                <li data-row={`unit:${u.id}`} style={`--accent:var(--${u.data.accent})`}>
-                  <a href={`/inference/read/${u.id}/`}>
-                    <span class="row__q">{u.data.title}</span>
-                    <span class="row__t">{u.data.deck}</span>
-                    <span class="row__m">{u.data.unitNumber}, {u.data.readingTime}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div data-of="verdicts">
-            <p class="browse">What companies said about their AI, and what the evidence supports. See <a href="/tracker/">the full tracker</a>.</p>
-            <ol>
-              {CLAIMS.map((c) => (
-                <li data-row={`claim:${c.id}`} data-window-art={c.article} style={`--accent:var(--${VERDICT_ACCENT[c.status]})`}>
-                  <a href={`/tracker/claim/${c.id}/`}>
-                    <span class="row__q">{c.claim}</span>
-                    <span class="row__t">{c.who}: {c.verdict}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <p class="none" data-none hidden>
-            Nothing here by that name yet. Try one word of it, or <button type="button" data-clear>clear the search</button>.
-          </p>
-        </div>
+    <nav class="lc-sec" aria-label="Also on the site">
+      <div class="lc-sec__head"><h2>Also on the site</h2></div>
+      <div class="lc-chips">
+        <a class="lc-btn" href="/inference/">The library: {INFERENCE_UNITS.length} units</a>
+        <a class="lc-btn" href="/tracker/">AI claims tracker</a>
+        <a class="lc-btn" href="/news/">Business news</a>
+        <a class="lc-btn" href="/questions/">Question index</a>
       </div>
-    </section>
+    </nav>
   </div>
 </Base>
 
-<script>
-  import { mountReadingRoom } from '../../scripts/reading-room';
-  mountReadingRoom();
-</script>
-
 <style>
-  /* ---------- the room ---------- */
-  .room {
-    color: var(--tldr-ink);
-    background:
-      radial-gradient(60rem 34rem at 80% 10%, color-mix(in srgb, var(--ochre) 13%, transparent), transparent 70%),
-      radial-gradient(50rem 30rem at 5% 100%, color-mix(in srgb, var(--plum) 15%, transparent), transparent 70%),
-      var(--tldr-bg);
-  }
-  .room__in { padding-block: clamp(2rem, 5vh, 3.75rem) clamp(3.5rem, 7vh, 5rem); }
-  .room h1 { margin: 0; font: 500 clamp(2.25rem, 4.6vw, 3.75rem)/1.08 var(--serif); letter-spacing: -.02em; }
-  .room__edge { display: block; position: relative; width: 100%; height: 22px; margin-top: -22px; overflow: visible; pointer-events: none; }
-
-  .pick { margin-top: 1.25rem; display: grid; gap: .6rem; }
-  .pick__row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.35rem; min-width: 0; }
-  .pick__say { font: 400 1.125rem/1 var(--serif); color: var(--tldr-dim); margin-right: .25rem; }
-  .pick button {
-    position: relative; display: inline-flex; align-items: center; gap: .45rem;
-    font: 400 1.0625rem/1.2 var(--serif); color: var(--tldr-dim); min-height: 44px; padding: .35rem .1rem; cursor: pointer;
-    background: none; border: 0; border-bottom: 1.5px solid var(--tldr-hair); border-radius: 0;
-    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-  }
-  .pick button:hover, .pick button:focus-visible { color: var(--tldr-ink); border-bottom-color: var(--accent, var(--ochre)); outline: 0; }
-  .pick button[aria-pressed='true'] {
-    color: var(--tldr-ink); border-bottom-color: var(--accent, var(--ochre)); border-bottom-width: 2px;
-  }
-  .pick button[aria-pressed='true']::before {
-    content: ''; width: 6px; height: 6px; background: var(--accent, var(--ochre)); transform: rotate(45deg); flex: none;
-  }
-  :global(html:not(.js)) :is(.pick, .stage__turn, .find, .unread, .kinds) { display: none; }
-
-  .stage { margin-top: clamp(1.5rem, 4vh, 2.75rem); }
-  .stage__piece {
-    display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; min-height: 20rem;
-    color: inherit; text-decoration: none; transform: translateX(var(--push, 0)); transition: transform .4s var(--ease);
-  }
-  .stage__text { display: block; transition: opacity .22s ease, transform .4s var(--ease); }
-  .stage__art { display: block; transition: opacity .22s ease; }
-  .stage.is-turning :is(.stage__text, .stage__art) { opacity: 0; }
-  .stage.is-turning .stage__text { transform: translateY(8px); }
-  .stage__m { display: block; font-size: 1rem; color: var(--tldr-dim); }
-  .stage__q { display: block; margin-top: .6rem; font: 500 clamp(1.5rem, 2.7vw, 2.375rem)/1.2 var(--serif); letter-spacing: -.012em; text-wrap: pretty; }
-  .stage__d { display: block; margin-top: .8rem; font-size: 1.0625rem; line-height: 1.55; color: var(--tldr-dim); max-width: 34rem; }
-  .stage__go { display: inline-block; margin-top: 1.25rem; padding-bottom: .2rem; font-weight: 600; border-bottom: 1.5px solid var(--ochre); }
-  .stage__turn { display: flex; align-items: center; gap: .9rem; margin-top: .75rem; color: var(--tldr-dim); font-size: .9375rem; }
-  .stage__turn button {
-    font: 600 1rem/1 var(--font); min-height: 44px; padding: 0 .1rem; color: var(--tldr-ink); background: none;
-    border: 0; border-bottom: 1.5px solid var(--tldr-hair); border-radius: 0; cursor: pointer;
-    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-  }
-  .stage__turn button:hover, .stage__turn button:focus-visible { border-bottom-color: var(--ochre); color: var(--ochre); outline: 0; }
-  .stage__turn :global(.stage__crew) { --crew-line: var(--tldr-ink); width: 3.5rem; height: 3.5rem; flex: none; }
-  .resume { margin: 1.25rem 0 0; font: 400 1.0625rem/1.5 var(--serif); color: var(--tldr-dim); }
-  .resume :global(a) { color: var(--tldr-ink); text-decoration-color: var(--ochre); text-underline-offset: 4px; }
-
-  /* ---------- the parts below ---------- */
-  .part { padding-top: clamp(3.5rem, 8vw, 7rem); }
-  .part__h { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
-  .part__h h2 { margin: 0; font: 500 clamp(1.75rem, 3.2vw, 2.625rem)/1.15 var(--serif); letter-spacing: -.015em; }
-  .part__h p { margin: .5rem 0 0; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-soft); }
-  .weeks {
-    display: flex; gap: .25rem 1.5rem; margin-top: 2rem; overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: .9375rem; color: var(--ink-soft);
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent);
-  }
-  .weeks > * { padding-block: .75rem; flex: none; }
-  .weeks a { text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
-  .weeks a:hover { color: var(--ink); text-decoration-color: var(--ochre); }
-
-  .threads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 6vw, 6rem); }
-  .threads a { display: flex; flex-direction: column; height: 100%; padding: 1.35rem 0 1.5rem; border-top: 1px solid var(--border-soft); text-decoration: none; }
-  .threads__q { font: 500 1.375rem/1.3 var(--serif); text-wrap: pretty; }
-  .threads__m { margin-top: .35rem; font-size: .9375rem; color: var(--ink-soft); }
-  .beads { position: relative; display: flex; justify-content: space-between; align-items: center; height: 18px; margin-top: auto; translate: 0 .5rem; }
-  .beads::before { content: ''; position: absolute; inset-inline: 0; top: 50%; border-top: 1px solid var(--border); }
-  .beads i { position: relative; width: 5px; height: 5px; background: var(--paper); border: 1px solid var(--ink-faint); transform: rotate(45deg); transition: background-color .5s ease, border-color .5s ease; }
-  .beads i:nth-child(odd) { top: 3px; }
-  .beads i:nth-child(3n) { top: -4px; }
-  .beads i:global(.gold) { width: 8px; height: 8px; background: var(--gold); border-color: var(--gold); }
-  .threads a:hover .beads i { border-color: var(--gold); }
-
-  .part__h--shelf { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: center; }
-  .part__h--shelf h2 { grid-column: 1 / -1; }
-  .kinds { display: flex; gap: 1.75rem; border-bottom: 1px solid var(--border); }
-  .kinds button {
-    display: inline-flex; align-items: center; gap: .45rem;
-    font: 600 1.0625rem/1 var(--font); color: var(--ink-soft); min-height: 44px;
-    padding: 0 0 .15rem; margin-bottom: -1px; background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; cursor: pointer;
-    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-  }
-  .kinds button:hover { color: var(--ink); }
-  .kinds small { font-weight: 500; font-size: .875rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
-  .kinds button[aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--ochre); }
-  .kinds button[aria-pressed='true']::before {
-    content: ''; width: 6px; height: 6px; background: var(--ochre); transform: rotate(45deg); flex: none;
-  }
-  .find {
-    font: 400 1.0625rem/1.3 var(--serif); width: 18rem; max-width: 100%; min-height: 44px; padding: 0 .1rem;
-    color: var(--ink); background: transparent; border: 0; border-bottom: 1.5px solid var(--border); border-radius: 0;
-    transition: border-color var(--dur-fast) var(--ease);
-  }
-  .find:focus { outline: 0; border-bottom-color: var(--ochre); }
-  .find::placeholder { color: var(--ink-faint); opacity: 1; }
-  .unread { grid-column: 2; display: flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .9375rem; color: var(--ink-soft); cursor: pointer; }
-  .unread input { width: 18px; height: 18px; accent-color: var(--gold); }
-
-  .shelf { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); }
-  .shelf__window { position: sticky; top: 24vh; align-self: start; }
-  .shelf__window p { margin: 1rem 0 0; font: italic 400 1.0625rem/1.45 var(--serif); color: var(--ink-soft); }
-  [data-shelf='course'] .shelf__window { visibility: hidden; }
-  :global(html.js) [data-shelf='writing'] [data-of]:not([data-of='writing']),
-  :global(html.js) [data-shelf='course'] [data-of]:not([data-of='course']),
-  :global(html.js) [data-shelf='verdicts'] [data-of]:not([data-of='verdicts']) { display: none; }
-  .browse { margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.7; color: var(--ink-soft); }
-  .browse a { color: var(--ink); text-decoration-color: var(--ochre); text-underline-offset: 4px; }
-  .month { content-visibility: auto; contain-intrinsic-size: auto 60rem; }
-  .month h3 { margin: 0; padding: 2.25rem 0 .25rem; font: 600 1rem/1.4 var(--font); color: var(--ink-soft); }
-  .shelf ol { list-style: none; margin: 0; padding: 0; }
-  .shelf li a { display: grid; position: relative; padding: 1.1rem 0 1.1rem 1.5rem; text-decoration: none; border-bottom: 1px solid var(--border-soft); }
-  .shelf li a::before { content: ''; position: absolute; left: 2px; top: 1.6rem; width: 7px; height: 7px; border: 1.5px solid var(--accent); transform: rotate(45deg); }
-  .shelf li:global(.is-read) a::before { background: var(--gold); border-color: var(--gold); }
-  .row__q { font: 500 1.25rem/1.32 var(--serif); text-wrap: pretty; overflow-wrap: anywhere; }
-  .row__t { margin-top: .2rem; font-size: .9375rem; line-height: 1.45; color: var(--ink-soft); }
-  .row__m { margin-top: .2rem; font-size: .875rem; color: var(--ink-faint); }
-  :is(.threads a:hover .threads__q, .shelf li a:hover .row__q) {
-    text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 1.5px; text-underline-offset: .18em;
-  }
-  .none { font: 400 1.1875rem/1.5 var(--serif); }
-  .none button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 4px; }
-
-  @media (max-width: 64rem) {
-    .shelf { grid-template-columns: minmax(0, 1fr); }
-    .shelf__window { display: none; }
-  }
-
-  /* ---------- the phone: a deck in the hand, not the desk made narrow ---------- */
-  @media (max-width: 48rem) {
-    .room__in { padding-block: 1.5rem 3.25rem; }
-    .pick { margin-top: 1rem; }
-    .pick__row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 1.15rem; margin-inline: calc(var(--wrap-pad) * -1); padding-inline: var(--wrap-pad); }
-    .pick__row > * { flex: none; }
-    .pick button { font-size: 1rem; padding-inline: .1rem; }
-    .stage__piece { grid-template-columns: minmax(0, 1fr); gap: 1rem; min-height: 0; align-content: start; }
-    .stage__art { max-width: 24rem; }
-    .stage__text { min-height: 14.5rem; }
-    .stage__d { font-size: 1rem; }
-    .threads { grid-template-columns: minmax(0, 1fr); }
-    .threads__q { font-size: 1.25rem; }
-    .beads { margin-top: .9rem; }
-    .part__h--shelf { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-    .kinds { gap: 1.25rem; }
-    .find { width: 100%; }
-    .unread { grid-column: 1; }
-    .row__q { font-size: 1.1875rem; }
-    [data-of='writing'] .row__t { display: none; }
-  }
+  .lc-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .lc-chips__n { margin-left: .4rem; font-weight: 400; opacity: .6; }
+  .lc-page__h1 em { font-style: italic; font-weight: 300; }
+  .lc-month { border-top: 1px solid var(--ink); margin-top: 2.5rem; padding-top: 1rem; }
 </style>

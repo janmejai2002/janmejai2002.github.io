@@ -310,8 +310,11 @@ test('vgpu-radiance stacking rule does not override .plate__gl absolute position
     /:where\(\[data-vgpu-radiance\]\s*>\s*:not\(\.vgpu-radiance-canvas\):not\(\.plate__gl\)\)/,
     'radiance child stacking rule keeps low specificity and excludes .plate__gl'
   );
+  // The look C home (Dec 2026) has no GPU plate; only check it if one returns.
   const indexHtml = src('pages/index.astro');
-  assert.match(indexHtml, /\.plate__gl\s*\{\s*position:\s*absolute;\s*inset:\s*0;/);
+  if (indexHtml.includes('plate__gl')) {
+    assert.match(indexHtml, /\.plate__gl\s*\{\s*position:\s*absolute;\s*inset:\s*0;/);
+  }
 });
 
 test('homepage mobile layout clips horizontal overflow and hides .seam rail below 768px', () => {

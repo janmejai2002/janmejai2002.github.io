@@ -1,19 +1,14 @@
 ---
+// Article, look C: the reader's question is the headline, the short answer
+// sits right under it, then the picture (in black and white) and the writing.
+// It ends with two doors: the next question, or the person who wrote it.
+// The previous article page (plates, crew, bowl) is in git history at 3e2ff1e.
 import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import newsreader400Woff2 from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
-import newsreader500Woff2 from '@fontsource/newsreader/files/newsreader-latin-500-normal.woff2?url';
 import Base from './Base.astro';
-import MiniBowl from '../components/MiniBowl.astro';
 import { trackById } from '../data/tracks';
 import { topicsFor } from '../data/topics';
 import { entitiesFor } from '../data/entities';
-import { plateEdge, EDGE_DEPTH } from '../lib/bowl';
-import { liveArt } from '../lib/art';
-import Crew from '../components/Crew.astro';
-import CrewActor from '../components/CrewActor.astro';
-import { pickCrew, CREW, type Mood } from '../lib/crew';
-import { JOB } from '../lib/crew-lines';
 import '../styles/article.css';
 
 const { post, headings = [] } = Astro.props;
@@ -34,13 +29,8 @@ const {
 
 const dateOf = (d: Date) =>
   d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-
-// One source of truth for theme labels and accents (src/data/tracks.ts).
 const TRACK = trackById[track];
 
-// Where to send the reader next: the next older post in the same theme, then
-// the next older post anywhere, then the newest other post. Chosen at build
-// time so the card is real content, not a JS afterthought.
 const all = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
@@ -51,40 +41,29 @@ const next =
   older[0] ??
   all.find((p) => p.id !== post.id);
 const nextTrack = next ? trackById[next.data.track] : undefined;
+const nextPic = next?.data.heroImage
+  ? (await getImage({ src: next.data.heroImage, width: 960, format: 'webp', quality: 70 })).src
+  : undefined;
 
 const slugOf = (id: string) => id.replace(/\.md$/, '');
 const slug = slugOf(post.id);
-const chrono = [...all].reverse().map((p) => slugOf(p.id));
-const chronoAccents = [...all].reverse().map((p) => trackById[p.data.track].accent);
 
 // Keeps names like GPT-4 on one line at display sizes.
 const VERSIONED = /(\S*\w-\d\S*)/;
 const unbroken = (text: string) => text.replace(new RegExp(VERSIONED, 'g'), '<span class="nb">$1</span>');
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const place = chrono.indexOf(slug) + 1;
 
-// Top-level sections only. The TL;DR is read first anyway, so it is not listed.
 const sections = headings.filter(
-  (h: { depth: number; text: string }) => h.depth === 2 && !/tl;?dr/i.test(h.text)
+  (h: { depth: number; text: string }) => h.depth === 2 && !/tl;?dr/i.test(h.text) && !/^sources/i.test(h.text)
 );
 const hasContents = sections.length >= 3;
 
-// The contents seam is the wordmark's crack, stretched to the height of the
-// list. A fixed zigzag, so it is the same on every visit.
-const SEAM = Array.from({ length: 65 }, (_, i) => {
-  const t = i / 64;
-  const wob = Math.sin(t * 11.4) * 2.4 + Math.sin(t * 27.2 + 1) * 1.35 + Math.sin(t * 4.5) * 1.1;
-  return `${(7 + wob).toFixed(1)},${(t * 100).toFixed(1)}`;
-}).join(' ');
-
-// The article's TL;DR moves up into the header plate, so the page opens with one
-// dark object and then the writing. Markdown and pipeline stay as they are: this
-// is only a change to where the rendered block is printed. If a block ever fails
-// to match, it stays in the body, which still reads correctly.
+// The article's TL;DR moves up under the headline as "The short answer".
+// Markdown and pipeline stay as they are: only where the block is printed changes.
 const rendered = await Astro.slots.render('default');
 const TLDR = /<div class="tldr">[\s\S]*?<\/div>/;
-const tldr = rendered.match(TLDR)?.[0].replace(/(<h2\b[^>]*>)[\s\S]*?(<\/h2>)/, '$1The short version$2');
+const tldr = rendered.match(TLDR)?.[0].replace(/(<h2\b[^>]*>)[\s\S]*?(<\/h2>)/, '$1The short answer$2');
 const prose = tldr ? rendered.replace(TLDR, '').trimStart() : rendered;
 
 // Extract clean summary bullets from the TL;DR list for FAQPage schema without
@@ -124,33 +103,7 @@ const faq = question && faqAnswer
     }]
   : [];
 
-// The article's drawing as separate marks, so they can fly together on the plate.
-const art = liveArt(slug);
-
-// Who turns up on this piece, and what they make of it. The same character
-// keeps the reader company down the contents seam and says goodbye at the end.
-const casting = pickCrew({ slug, title, question, keywords, track });
-// Who is on the next piece, so the end plate hands the reader from one
-// character to the next.
-const nextCast = next
-  ? pickCrew({ slug: slugOf(next.id), title: next.data.title, question: next.data.question, keywords: next.data.keywords, track: next.data.track })
-  : undefined;
-const keeperMoods = [...new Set<Mood>([casting.mood, 'panic', 'sip', 'doubt', 'sleep'])];
-
-// Each plate breaks in its own place, and the same place on every build.
-const headEdge = plateEdge(slug);
-const footEdge = plateEdge(`${slug}/end`);
-const headClip = `polygon(0 0,100% 0,${[...headEdge].reverse().map(([x, d]) => `${x.toFixed(1)}% calc(100% - ${d.toFixed(1)}px)`).join(',')})`;
-const footClip = `polygon(${footEdge.map(([x, d]) => `${x.toFixed(1)}% ${d.toFixed(1)}px`).join(',')},100% 100%,0 100%)`;
-const headLine = headEdge.map(([x, d]) => `${(x * 10).toFixed(1)},${(EDGE_DEPTH - d).toFixed(1)}`).join(' ');
-const footLine = footEdge.map(([x, d]) => `${(x * 10).toFixed(1)},${d.toFixed(1)}`).join(' ');
-
-// The bowl's copy of the art. When vector art renders in the header, no
-// raster hero is fetched there, so a compact 240px copy suffices for the shard.
-const bowlArt = heroImage ? (await getImage({ src: heroImage, width: art ? 240 : 640, format: 'webp' })).src : undefined;
-
-// On a phone the brief shows two points and offers the rest, so the writing
-// starts sooner. Counted here so the button is in the page from the first paint.
+// On a phone the short answer shows two points and offers the rest.
 const hiddenPoints = Math.max(0, (tldr?.match(/<li\b/g)?.length ?? 0) - 2);
 
 // Each article gets a generated headline card (src/pages/og/[slug].png.ts). A
@@ -272,118 +225,49 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
   about={aboutEntity}
   mentions={mentionEntities}
   immersive
-  grain={false}
 >
-  <link slot="head" rel="preload" as="font" type="font/woff2" href={question ? newsreader500Woff2 : newsreader400Woff2} crossorigin />
-  <div
-    class="apage"
-    data-slug={slug}
-    data-minutes={parseInt(readingTime ?? '', 10) || 0}
-    style={`--accent:var(--${TRACK.accent});--tint:var(--wash-${TRACK.accent})`}
-  >
-    <header class:list={['ahead', !heroImage && 'ahead--plain']} style={`--edge:${headClip}`}>
-      <div class="wrap">
-        <div class="ahead__top">
-          <div class="ahead__text">
-            <p class="ahead__meta">
-              {/* The theme link leads to the theme's own page, not the index filter. */}
-              <a class="ahead__track" href={`/${track}/`}><span aria-hidden="true"></span>{TRACK.label}</a>
-              {readingTime && <span>{readingTime}</span>}
-              <time datetime={pubDate.toISOString()}>{dateOf(pubDate)}</time>
-              {updatedDate && (
-                <span>Updated <time datetime={updatedDate.toISOString()}>{dateOf(updatedDate)}</time></span>
-              )}
-            </p>
-
-            {/* The question the piece exists to answer: the reader's entry point. */}
-            {question && <p class="ahead__q" set:html={unbroken(escapeHtml(question))} />}
-
-            <h1 set:html={unbroken(escapeHtml(title))} />
-          </div>
-
-          {
-            heroImage && (
-              <figure class="plateart">
-                {
-                  art ? (
-                    <svg
-                      class="liveart"
-                      data-liveart
-                      viewBox="0 0 1600 900"
-                      role="img"
-                      aria-label={heroAlt}
-                      set:html={art.markup}
-                    />
-                  ) : (
-                    /* A piece with no vector source, such as a photograph. */
-                    <Image class="plateart__pic" src={heroImage} alt={heroAlt!} widths={[640, 960]} sizes="38rem" loading="eager" fetchpriority="high" />
-                  )
-                }
-                {art && <button class="plateart__break" type="button" data-art-break>Break it apart</button>}
-                {heroCaption && <figcaption>{heroCaption}</figcaption>}
-              </figure>
-            )
-          }
+  <article class="lc-a apage" data-slug={slug} data-minutes={parseInt(readingTime ?? '', 10) || 0}>
+    <header class="lc-a__head">
+      <p class="lc-a__meta lc-k">
+        <a href={`/${track}/`}>{TRACK.label}</a>
+        {readingTime && <span>{readingTime}</span>}
+        <time datetime={pubDate.toISOString()}>{dateOf(pubDate)}</time>
+        {updatedDate && <span>Updated <time datetime={updatedDate.toISOString()}>{dateOf(updatedDate)}</time></span>}
+      </p>
+      {question ? (
+        <>
+          <h1 class="lc-a__h1" set:html={unbroken(escapeHtml(question))} />
+          <p class="lc-a__title" set:html={unbroken(escapeHtml(title))} />
+        </>
+      ) : (
+        <h1 class="lc-a__h1" set:html={unbroken(escapeHtml(title))} />
+      )}
+      {tldr && (
+        <div class="lc-a__brief" data-brief>
+          <Fragment set:html={tldr} />
+          {hiddenPoints > 0 && (
+            <button class="lc-a__more" type="button" data-brief-more>
+              Show {hiddenPoints === 1 ? 'the other point' : `the other ${hiddenPoints} points`}
+            </button>
+          )}
         </div>
-
-        {
-          tldr && (
-            <div class="ahead__brief" data-brief>
-              <a class="ahead__by on-plate" href="/crew/">
-                <Crew who={casting.who} mood={casting.mood} class="ahead__crew" />
-                <span class="ahead__who">
-                  <span class="ahead__lens-badge">On this piece</span>
-                  <strong class="ahead__lens-role">{CREW[casting.who].name} {JOB[casting.who]}</strong>
-                  <em>“{casting.line}”</em>
-                </span>
-              </a>
-              <Fragment set:html={tldr} />
-              {hiddenPoints > 0 && (
-                <button class="brief__more" type="button" data-brief-more>
-                  Show {hiddenPoints === 1 ? 'the other point' : `the other ${hiddenPoints} points`}
-                </button>
-              )}
-            </div>
-          )
-        }
-      </div>
-      <svg class="edge kintsugi-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-        <polyline class="kintsugi-edge__shadow" points={headLine} vector-effect="non-scaling-stroke" />
-        <polyline class="kintsugi-edge__gold" points={headLine} vector-effect="non-scaling-stroke" />
-        <polyline class="kintsugi-edge__shine" points={headLine} vector-effect="non-scaling-stroke" />
-      </svg>
+      )}
     </header>
 
-    <div class="wrap reading">
-      {
-        hasContents && (
-          <nav class="toc" aria-label="In this piece" data-toc data-who={casting.who} data-mood={casting.mood}>
-            <p class="toc__k">In this piece</p>
-            <div class="toc__body">
-              {/* The piece's character rides the tip of the gold as it fills. */}
-              <div class="keeper" aria-hidden="true"><CrewActor who={casting.who} moods={keeperMoods} /></div>
-              {/* The crack, and the same crack in gold, revealed as you read. */}
-              <svg class="toc__seam" viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true">
-                <polyline points={SEAM} vector-effect="non-scaling-stroke" />
-              </svg>
-              <svg class="toc__seam toc__seam--gold" viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true">
-                <polyline points={SEAM} vector-effect="non-scaling-stroke" />
-              </svg>
-              <ol>
-                {sections.map((s: { slug: string; text: string }) => (
-                  <li><a href={`#${s.slug}`} data-toc-link={s.slug}>{s.text}</a></li>
-                ))}
-              </ol>
-            </div>
-            <p class="keeper__line crew-line" data-say aria-hidden="true"></p>
-          </nav>
-        )
-      }
+    {
+      heroImage && (
+        <figure class="plateart">
+          <Image class="plateart__pic" src={heroImage} alt={heroAlt!} widths={[640, 960, 1400]} sizes="(min-width: 1100px) 72rem, 100vw" loading="eager" fetchpriority="high" />
+          {heroCaption && <figcaption>{heroCaption}</figcaption>}
+        </figure>
+      )
+    }
 
-      <article class="article">
+    <div class="lc-a__read">
+      <div class="article">
         {
           hasContents && (
-            <details class="tocm">
+            <details class="lc-a__tocm">
               <summary>In this piece</summary>
               <ol>
                 {sections.map((s: { slug: string; text: string }) => (
@@ -398,15 +282,19 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
 
         {
           related.length > 0 && (
-            <nav class="related" aria-label="Related articles">
-              <h2 class="related__h">Related questions</h2>
-              <ul>
+            <nav class="lc-a__related" aria-label="Related questions">
+              <div class="lc-sec__head"><h2>Related questions</h2></div>
+              <ul class="lc-qlist">
                 {related.map((p) => (
-                  <li><a href={`/blog/${p.id}/`}>{p.data.question ?? p.data.title}</a></li>
+                  <li>
+                    <a class="lc-qrow" style="grid-template-columns:1fr" href={`/blog/${slugOf(p.id)}/`} data-umami-event="related-click" data-umami-event-slug={slugOf(p.id)}>
+                      <span class="lc-qrow__q">{p.data.question ?? p.data.title}</span>
+                    </a>
+                  </li>
                 ))}
               </ul>
               {topics.length > 0 && (
-                <p class="related__topics">
+                <p class="lc-a__topics">
                   More on{' '}
                   {topics.map((t, i) => (
                     <>
@@ -419,114 +307,50 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
             </nav>
           )
         }
-      </article>
+      </div>
 
-      {/* Filled in from the article's own links. Nothing here is authored. */}
-      <div class="margins" data-margins aria-hidden="true"></div>
+      {
+        hasContents && (
+          <aside class="lc-a__side">
+            <nav class="lc-a__toc" aria-label="In this piece">
+              <p class="lc-k">In this piece</p>
+              <ol>
+                {sections.map((s: { slug: string; text: string }) => (
+                  <li><a href={`#${s.slug}`} data-toc-link={s.slug}>{s.text}</a></li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
+        )
+      }
     </div>
 
-    <section class="aend" data-end style={`--edge:${footClip}`} aria-label="Where to go next">
-      <svg class="edge kintsugi-edge" viewBox={`0 0 1000 ${EDGE_DEPTH}`} preserveAspectRatio="none" aria-hidden="true">
-        <polyline class="kintsugi-edge__shadow" points={footLine} vector-effect="non-scaling-stroke" />
-        <polyline class="kintsugi-edge__gold" points={footLine} vector-effect="non-scaling-stroke" />
-        <polyline class="kintsugi-edge__shine" points={footLine} vector-effect="non-scaling-stroke" />
-      </svg>
-      <div class="wrap aend__in">
-        <div>
-          {
-            next && nextTrack && (
-              <a class="aend__next" href={`/blog/${slugOf(next.id)}/`}>
-                <span class="aend__k">
-                  Next question · {nextTrack.label}
-                  {nextCast && (
-                    <span class="aend__with">
-                      <Crew who={nextCast.who} mood={nextCast.mood} class="aend__withcrew on-plate" />
-                      with {CREW[nextCast.who].name}
-                    </span>
-                  )}
-                </span>
-                <span class="aend__ask" set:html={unbroken(escapeHtml(next.data.question ?? next.data.title))} />
-                <span class="aend__t">{next.data.title}</span>
-              </a>
-            )
-          }
-          <button class="aend__share" type="button" data-share data-share-text={question ?? description} aria-live="polite">Copy link to this piece</button>
-          <div class="aend__crew on-plate" data-endcrew data-who={casting.who} data-slugs={chrono.join(' ')} aria-live="polite">
-            <div class="seat__who"><CrewActor who={casting.who} moods={['happy', 'proud']} /></div>
-            <span class="crew-line" data-say></span>
-          </div>
-        </div>
-        <a class="aend__bowl" href="/#bowl">
-          <MiniBowl slugs={chrono} accents={chronoAccents} current={slug} art={bowlArt} />
-          <span>Piece {place} of {chrono.length}, and the bowl is not finished. <b data-minibowl-count>Find it in the bowl, and pick your next piece →</b></span>
+    <section class="lc-end" data-end aria-label="Where to go next">
+      <p class="lc-k">You finished it</p>
+      <h2 class="lc-end__h">Where <em>next?</em></h2>
+      <div class="lc-end__doors">
+        {
+          next && nextTrack && (
+            <a class="lc-next" href={`/blog/${slugOf(next.id)}/`} data-umami-event="next-click" data-umami-event-slug={slugOf(next.id)}>
+              {nextPic && <img class="lc-pic" src={nextPic} alt={next.data.heroAlt ?? next.data.title} loading="lazy" decoding="async" />}
+              <span class="lc-next__t">
+                <span class="lc-k">Next question · {nextTrack.label} · {next.data.readingTime ?? ''}</span>
+                <b set:html={unbroken(escapeHtml(next.data.question ?? next.data.title))} />
+              </span>
+            </a>
+          )
+        }
+        <a class="lc-me" href="/about/" data-umami-event="meet-click">
+          <span><span class="lc-k">Who writes this</span><b>Meet Janmejai</b></span>
+          <span class="lc-me__arrow" aria-hidden="true">→</span>
         </a>
       </div>
+      <button class="lc-btn lc-share" type="button" data-share data-share-text={question ?? description} aria-live="polite">Copy link to this piece</button>
     </section>
-
-    {
-      hasContents && (
-        <>
-          <div class="dock" data-dock>
-            <button class="dock__open" type="button" data-dock-open aria-haspopup="dialog">
-              <span data-dock-art></span>
-              <span>
-                <span class="dock__where" data-dock-where>In this piece</span>
-                <span class="dock__left" data-dock-left></span>
-              </span>
-              <svg class="dock__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 10.5 8 5.5l5 5" />
-              </svg>
-            </button>
-          </div>
-          <dialog class="sheet" data-sheet aria-labelledby="sheet-title">
-            <div class="sheet__top">
-              <p class="sheet__k" id="sheet-title">In this piece</p>
-              <form method="dialog"><button class="sheet__close" type="submit">Close</button></form>
-            </div>
-            <ol>
-              {sections.map((s: { slug: string; text: string }) => (
-                <li><a href={`#${s.slug}`} data-sheet-link={s.slug}>{s.text}</a></li>
-              ))}
-            </ol>
-          </dialog>
-        </>
-      )
-    }
-  </div>
+  </article>
 </Base>
 
 <script>
-  import { mountArtPlay } from '../scripts/art-play';
-  import { createCast } from '../lib/crew-actor';
-  import { createDirector, fill, choose } from '../lib/crew-director';
-  import { linesFor, type Moment } from '../lib/crew-lines';
-
-  const body = document.querySelector<HTMLElement>('.reading .body');
-  let onBowl: (() => void) | undefined;
-  const toc = document.querySelector<HTMLElement>('[data-toc]');
-  const margins = document.querySelector<HTMLElement>('[data-margins]');
-  const end = document.querySelector<HTMLElement>('[data-end]');
-
-  document.querySelector('[data-brief-more]')?.addEventListener('click', (e) => {
-    const brief = document.querySelector('[data-brief]');
-    brief?.classList.add('is-open');
-    // The button is about to vanish, so keyboard focus moves to what it revealed.
-    const first = brief?.querySelectorAll<HTMLElement>('.tldr li')[2];
-    if (first) {
-      first.tabIndex = -1;
-      first.focus({ preventScroll: true });
-    }
-    (e.currentTarget as HTMLElement).remove();
-  });
-
-  // ---- the drawing as a box of parts (scripts/art-play.ts)
-  const live = document.querySelector<SVGSVGElement>('[data-liveart]');
-  const motionOK = matchMedia('(prefers-reduced-motion: no-preference)');
-  // A clean copy for the contents column, taken before anything moves.
-  const still = live?.cloneNode(true) as SVGSVGElement | undefined;
-  if (live && motionOK.matches) mountArtPlay(live);
-
-  // ---- cookieless Umami engagement events (guarded so dev / blocked scripts are silent no-ops)
   type UmamiWindow = Window & {
     umami?: { track?: (event: string, data?: Record<string, string | number | boolean>) => void };
   };
@@ -538,6 +362,17 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     }
   };
 
+  document.querySelector('[data-brief-more]')?.addEventListener('click', (e) => {
+    const brief = document.querySelector('[data-brief]');
+    brief?.classList.add('is-open');
+    const first = brief?.querySelectorAll<HTMLElement>('.tldr li')[2];
+    if (first) {
+      first.tabIndex = -1;
+      first.focus({ preventScroll: true });
+    }
+    (e.currentTarget as HTMLElement).remove();
+  });
+
   // ---- pass it on: the phone's own share sheet where there is one
   const share = document.querySelector<HTMLButtonElement>('[data-share]');
   if (share) {
@@ -547,8 +382,6 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     share.addEventListener('click', async () => {
       trackEvent('share_click');
       try {
-        // Lead with the reader's question: it is the line that makes someone
-        // tap, and the share sheet drops it into the message above the link.
         const text = share.dataset.shareText;
         if (native) await navigator.share({ title: document.title, ...(text ? { text } : {}), url });
         else {
@@ -562,7 +395,8 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     });
   }
 
-  // ---- outbound source clicks in the article body, TL;DR brief, or margin notes
+  // ---- outbound source clicks
+  const body = document.querySelector<HTMLElement>('.lc-a .body');
   const onOutboundClick = (e: MouseEvent) => {
     const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
     if (!link) return;
@@ -575,585 +409,30 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     if ((url.protocol !== 'http:' && url.protocol !== 'https:') || url.hostname === location.hostname) return;
     trackEvent('outbound_source_click', { host: url.hostname.replace(/^www\./, '') });
   };
-  for (const scope of [body, margins, document.querySelector<HTMLElement>('[data-brief]')]) {
+  for (const scope of [body, document.querySelector<HTMLElement>('[data-brief]')]) {
     scope?.addEventListener('click', onOutboundClick);
   }
 
-  // The bowl's shard lands once, when the bowl is on screen.
-  if (end) {
-    const bowl = end.querySelector('.minibowl');
-    if (bowl && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            end.classList.add('is-home');
-            io.disconnect();
-            onBowl?.();
-          }
-        },
-        { threshold: 0.55 }
-      );
-      io.observe(bowl);
-    } else {
-      end.classList.add('is-home');
-    }
-  }
-
-  const initReading = () => {
-    if (body) {
-      const heads = [...body.querySelectorAll<HTMLElement>(':scope > h2')];
-
-      // ---- a margin note level with the first link to each outside source, once
-      // per section. They repeat links already in the text, so they stay out of
-      // the tab order and away from screen readers.
-      const notes: { link: HTMLAnchorElement; note: HTMLAnchorElement }[] = [];
-      let notesBuilt = false;
-      const ensureNotes = () => {
-        if (notesBuilt || !margins || !margins.offsetParent) return;
-        notesBuilt = true;
-        let seen = new Set<string>();
-        for (const el of [...body.children] as HTMLElement[]) {
-          if (el.id === 'sources') break;
-          if (el.tagName === 'H2') {
-            seen = new Set();
-            continue;
-          }
-          for (const link of el.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')) {
-            if (link.hostname === location.hostname) continue;
-            const host = link.hostname.replace(/^www\./, '');
-            if (seen.has(host)) continue;
-            seen.add(host);
-            const note = document.createElement('a');
-            note.className = 'mnote';
-            note.href = link.href;
-            note.tabIndex = -1;
-            note.textContent = host;
-            margins.append(note);
-            notes.push({ link, note });
-          }
-        }
-      };
-      const diagrams = [...body.querySelectorAll<HTMLElement>('.diagram')];
-      const placeNotes = () => {
-        if (!margins || !margins.offsetParent) return;
-        ensureNotes();
-        const origin = margins.getBoundingClientRect().top;
-        const blocked = diagrams.map((d) => {
-          const r = d.getBoundingClientRect();
-          return [r.top - origin - 6, r.bottom - origin + 6];
-        });
-        let free = 0;
-        for (const { link, note } of notes) {
-          const h = note.offsetHeight;
-          let y = Math.max(free, link.getBoundingClientRect().top - origin);
-          for (const [a, b] of blocked) if (y < b && y + h > a) y = b;
-          note.style.top = `${Math.round(y)}px`;
-          free = y + h + 6;
-        }
-      };
-
-      // ---- rough minutes still to read, from the article's own reading time
-      const minutes = Number(document.querySelector<HTMLElement>('.apage')?.dataset.minutes ?? 0);
-      const minutesLeft = () => (minutes ? Math.max(1, Math.ceil(minutes * (1 - readShare))) : 0);
-      const timeLeft = () => {
-        if (!minutes || readShare >= 0.97) return '';
-        return ` · ${minutesLeft()} min left`;
-      };
-
-      // ---- a second copy of the drawing, built by reading. Each mark has its own
-      // moment in the piece, and comes in from where it is scattered.
-      const tocBody = toc?.querySelector('.toc__body');
-      let buildArt: (() => void) | undefined;
-      let fitArt: (() => void) | undefined;
-      const apage = document.querySelector<HTMLElement>('.apage');
-      const narrow = matchMedia('(max-width: 64rem)');
-      const dockArt = document.querySelector<HTMLElement>('[data-dock-art]');
-      let readShare = 0;
-      let artReady = false;
-      const initBuildArt = () => {
-        if (artReady || !toc || !tocBody || !live) return;
-        artReady = true;
-        const holder = document.createElement('div');
-        holder.className = 'toc__art';
-        holder.setAttribute('aria-hidden', 'true');
-        const copy = still!.cloneNode(true) as SVGSVGElement;
-        copy.removeAttribute('data-liveart');
-        copy.removeAttribute('role');
-        copy.removeAttribute('aria-label');
-        copy.setAttribute('class', 'buildart');
-        const label = document.createElement('p');
-        label.className = 'toc__count';
-        holder.append(copy, label);
-
-        // Crop to the drawing itself, so a small copy isn't mostly margin. It has
-        // to be rendered to be measured, and the contents column can be hidden.
-        holder.style.cssText = 'position:fixed;left:0;top:0;width:200px;visibility:hidden';
-        document.body.append(holder);
-        const box = copy.getBBox();
-        holder.style.cssText = '';
-        if (box.width && box.height) {
-          const pad = Math.max(box.width, box.height) * 0.04;
-          copy.setAttribute('viewBox', `${box.x - pad} ${box.y - pad} ${box.width + 2 * pad} ${box.height + 2 * pad}`);
-          copy.style.aspectRatio = `${box.width + 2 * pad} / ${box.height + 2 * pad}`;
-        }
-
-        // The finished drawing, faint underneath, so the empty places read as waiting.
-        const ghost = copy.cloneNode(true) as SVGSVGElement;
-        ghost.setAttribute('class', 'buildart buildart--ghost');
-        const stage = document.createElement('div');
-        stage.className = 'toc__stage';
-        copy.before(stage);
-        stage.append(ghost, copy);
-
-        // The contents column on wide screens, the dock everywhere else.
-        const seat = () => {
-          if (narrow.matches && dockArt) dockArt.append(holder);
-          else tocBody.after(holder);
-        };
-        seat();
-        narrow.addEventListener('change', () => {
-          seat();
-          refresh();
-        });
-
-        const parts = [...copy.querySelectorAll<SVGGElement>('.p')].map((el) => {
-          const css = el.style;
-          return {
-            el,
-            dx: parseFloat(css.getPropertyValue('--dx')) * 0.45,
-            dy: parseFloat(css.getPropertyValue('--dy')) * 0.45,
-            r: parseFloat(css.getPropertyValue('--r')),
-            s: parseFloat(css.getPropertyValue('--s')),
-            t: -1,
-          };
-        });
-        const WINDOW = Math.min(0.22, 2.5 / Math.max(parts.length, 1) + 0.06);
-        const ease = (x: number) => 1 - (1 - x) ** 3;
-
-        buildArt = () => {
-          const finish = bodyTop + body.offsetHeight;
-          const y = scrollY + innerHeight * 0.55;
-          const read = Math.max(0, Math.min(1, (y - bodyTop) / Math.max(1, finish - bodyTop)));
-          readShare = read;
-          let placed = 0;
-          parts.forEach((p, i) => {
-            const start = (i / parts.length) * (1 - WINDOW);
-            const raw = Math.max(0, Math.min(1, (read - start) / WINDOW));
-            if (raw === 1) placed++;
-            const t = Math.round(ease(raw) * 200) / 200;
-            if (t === p.t) return;
-            p.t = t;
-            p.el.classList.toggle('is-hot', t > 0 && t < 1);
-            p.el.style.opacity = String(t);
-            if (!motionOK.matches || t === 1) {
-              p.el.style.transform = 'none';
-              return;
-            }
-            const k = 1 - t;
-            p.el.style.transform = `translate(${(p.dx * k).toFixed(1)}px,${(p.dy * k).toFixed(1)}px) rotate(${(p.r * k).toFixed(1)}deg) scale(${(1 + (p.s - 1) * k).toFixed(3)})`;
-          });
-          const whole = placed === parts.length;
-          holder.classList.toggle('is-whole', whole);
-          label.textContent = (whole ? `All ${parts.length} pieces placed` : `${placed} of ${parts.length} pieces placed`) + timeLeft();
-        };
-
-        // On a short screen the contents list comes first.
-        fitArt = () => {
-          holder.hidden = false;
-          if (narrow.matches) return;
-          const top = parseFloat(getComputedStyle(toc).top) || 0;
-          holder.hidden = top + toc.offsetHeight > innerHeight - 16;
-        };
-      };
-
-      if (toc && tocBody && live) {
-        if (!narrow.matches) {
-          initBuildArt();
-        } else {
-          narrow.addEventListener('change', () => {
-            if (!artReady && !narrow.matches) {
-              initBuildArt();
-              refresh();
-            }
-          });
-          if ('requestIdleCallback' in window) {
-            requestIdleCallback(() => {
-              initBuildArt();
-              fitArt?.();
-              buildArt?.();
-            }, { timeout: 1500 });
-          }
-        }
+  // ---- reading depth and where the reader is
+  if (body) {
+    const heads = [...body.querySelectorAll<HTMLElement>('h2[id]')];
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+    let hit50 = false;
+    let hit90 = false;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = body.getBoundingClientRect();
+      const share = Math.max(0, Math.min(1, (innerHeight * 0.55 - r.top) / Math.max(1, r.height)));
+      if (!hit50 && share >= 0.5) { hit50 = true; trackEvent('scroll_50'); }
+      if (!hit90 && share >= 0.9) { hit90 = true; trackEvent('scroll_90'); }
+      if (links.length) {
+        let id = '';
+        for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.3) id = h.id;
+        links.forEach((l) => l.classList.toggle('is-here', l.dataset.tocLink === id));
       }
-
-      // ---- the dock, and the contents sheet behind it
-      const dock = document.querySelector<HTMLElement>('[data-dock]');
-      const sheet = document.querySelector<HTMLDialogElement>('[data-sheet]');
-      const whereEl = document.querySelector<HTMLElement>('[data-dock-where]');
-      const leftEl = document.querySelector<HTMLElement>('[data-dock-left]');
-      const sheetLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-sheet-link]')];
-      document.querySelector('[data-dock-open]')?.addEventListener('click', () => sheet?.showModal());
-      sheet?.addEventListener('click', (e) => {
-        // A click on the backdrop lands on the dialog itself.
-        if (e.target === sheet) sheet.close();
-      });
-      for (const l of sheetLinks) l.addEventListener('click', () => sheet?.close());
-
-      let lastY = scrollY;
-      let introduced = false;
-      let tuck = 0;
-      const updateDock = () => {
-        if (leftEl) leftEl.textContent = minutes ? (readShare >= 0.97 ? 'Nearly done' : `${minutesLeft()} min left`) : '';
-        if (!dock) return;
-        const y = scrollY;
-        const inReading = y + innerHeight * 0.4 > bodyTop && y + innerHeight * 0.6 < bodyTop + body.offsetHeight;
-        const delta = y - lastY;
-        if (!inReading) {
-          dock.classList.remove('is-up');
-        } else if (!introduced) {
-          // Shown once when reading starts, so it can be found later.
-          introduced = true;
-          dock.classList.add('is-up');
-          tuck = window.setTimeout(() => dock.classList.remove('is-up'), 2800);
-        } else if (delta < -6) {
-          clearTimeout(tuck);
-          dock.classList.add('is-up');
-        } else if (delta > 6) {
-          clearTimeout(tuck);
-          dock.classList.remove('is-up');
-        }
-        if (Math.abs(delta) > 6 || !inReading) lastY = y;
-      };
-
-      // ---- a phone call, a closed tab: keep the reader's place for next time. It
-      // stays on this device.
-      const slug = apage?.dataset.slug ?? '';
-      const placeKey = `waibi:place:${slug}`;
-      const savePlace = (head: HTMLElement | null) => {
-        try {
-          if (readShare > 0.92) localStorage.removeItem(placeKey);
-          else if (head && readShare > 0.06) {
-            const ask = document.querySelector('.ahead__q')?.textContent ?? document.querySelector('h1')?.textContent ?? '';
-            localStorage.setItem(placeKey, JSON.stringify({ id: head.id, at: Date.now(), ask: ask.trim(), section: head.textContent?.trim() }));
-          }
-        } catch {
-          // Private windows can refuse storage. Nothing depends on it.
-        }
-      };
-      // Finished pieces turn gold in the reader's own bowl on the homepage.
-      let finished = false;
-      const markFinished = () => {
-        if (finished || readShare < 0.9) return;
-        finished = true;
-        try {
-          const done = new Set<string>(JSON.parse(localStorage.getItem('waibi:read') ?? '[]'));
-          done.add(slug);
-          localStorage.setItem('waibi:read', JSON.stringify([...done]));
-          localStorage.removeItem(placeKey);
-        } catch {
-          // Storage refused. The reader just loses the gold.
-        }
-      };
-      // The small bowl at the foot shows the same gold as the homepage one.
-      try {
-        const done = new Set<string>(JSON.parse(localStorage.getItem('waibi:read') ?? '[]'));
-        let n = 0;
-        for (const p of document.querySelectorAll<SVGElement>('.minibowl [data-s]')) {
-          if (done.has(p.dataset.s ?? '')) {
-            p.classList.add('read');
-            n++;
-          }
-        }
-        const count = document.querySelector('[data-minibowl-count]');
-        if (n && count) count.textContent = `${n === 1 ? "One piece is" : `${n} pieces are`} gold in your bowl. Find this one there →`;
-      } catch {
-        // No storage, so the small bowl stays plain.
-      }
-      const offerResume = () => {
-        if (scrollY > innerHeight || location.hash) return;
-        try {
-          const saved = JSON.parse(localStorage.getItem(placeKey) ?? 'null');
-          if (!saved || Date.now() - saved.at > 45 * 864e5) return;
-          const head = heads.find((h) => h.id === saved.id);
-          const brief = document.querySelector('[data-brief]');
-          if (!head || !brief) return;
-          const a = document.createElement('a');
-          a.className = 'resume';
-          a.href = `#${head.id}`;
-          a.textContent = `Pick up where you left off: ${head.textContent?.trim()} →`;
-          brief.append(a);
-        } catch {
-          // Unreadable or missing, so there is simply nothing to offer.
-        }
-      };
-
-      // ---- a wide table or diagram scrolls sideways, and should say so
-      const wide = [...body.querySelectorAll<HTMLElement>('table, .diagram')].map((el) => {
-        const hint = document.createElement('p');
-        hint.className = 'swipe';
-        hint.setAttribute('aria-hidden', 'true');
-        hint.textContent = 'Swipe sideways to see all of it →';
-        hint.hidden = true;
-        // Above it, so the reader knows before they scroll past a tall one.
-        el.before(hint);
-        return { el, hint };
-      });
-      const hintWide = () => {
-        for (const { el, hint } of wide) hint.hidden = el.scrollWidth <= el.clientWidth + 2;
-      };
-
-      // ---- where the reader is
-      const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
-      let tops: number[] = [];
-      let marks: number[] = [];
-      let bodyTop = 0;
-      const measure = () => {
-        tops = heads.map((h) => h.getBoundingClientRect().top + scrollY);
-        bodyTop = body.getBoundingClientRect().top + scrollY;
-        const tocVisible = Boolean(toc && toc.offsetParent !== null);
-        const box = tocVisible ? toc!.querySelector('.toc__body')?.getBoundingClientRect() : undefined;
-        marks = box
-          ? links.map((l) => {
-              const r = l.getBoundingClientRect();
-              return r.top + r.height / 2 - box.top;
-            })
-          : [];
-      };
-
-      let hit50 = false;
-      let hit90 = false;
-      const trackScrollDepth = () => {
-        if (!hit50 && readShare >= 0.5) {
-          hit50 = true;
-          trackEvent('scroll_50');
-        }
-        if (!hit90 && readShare >= 0.9) {
-          hit90 = true;
-          trackEvent('scroll_90');
-        }
-      };
-
-      let shown: HTMLElement | null | undefined;
-      const update = () => {
-        const y = scrollY + innerHeight * 0.3;
-        let i = -1;
-        for (let k = 0; k < tops.length; k++) if (tops[k] <= y) i = k;
-        const head = i >= 0 ? heads[i] : null;
-
-        const finish = bodyTop + body.offsetHeight;
-        readShare = Math.max(0, Math.min(1, (scrollY + innerHeight * 0.55 - bodyTop) / Math.max(1, finish - bodyTop)));
-
-        buildArt?.();
-        updateDock();
-        markFinished();
-
-        if (head !== shown) {
-          shown = head;
-          for (const l of [...links, ...sheetLinks]) {
-            const id = l.dataset.tocLink ?? l.dataset.sheetLink;
-            if (id === head?.id) l.setAttribute('aria-current', 'location');
-            else l.removeAttribute('aria-current');
-          }
-          if (whereEl) whereEl.textContent = head?.textContent?.trim() || 'The opening';
-          savePlace(head);
-        }
-
-        if (toc && marks.length) {
-          // The seam reaches each entry exactly as its section comes up, so the
-          // gold says where you are, not just how far down the page.
-          const pos = links.findIndex((l) => l.dataset.tocLink === head?.id);
-          let h = 0;
-          if (pos < 0) {
-            // Before the first listed section.
-            const firstTop = tops[heads.findIndex((x) => x.id === links[0].dataset.tocLink)] ?? bodyTop + 1;
-            h = Math.max(0, Math.min(1, (y - bodyTop) / Math.max(1, firstTop - bodyTop))) * marks[0];
-          } else if (pos < marks.length - 1) {
-            const t0 = tops[heads.indexOf(head!)];
-            const nextHead = heads.find((x) => x.id === links[pos + 1].dataset.tocLink);
-            const t1 = nextHead ? tops[heads.indexOf(nextHead)] : t0 + 1;
-            h = marks[pos] + (marks[pos + 1] - marks[pos]) * Math.min(1, (y - t0) / Math.max(1, t1 - t0));
-          } else {
-            const finish = bodyTop + body.offsetHeight;
-            const total = toc.querySelector<HTMLElement>('.toc__body')!.offsetHeight;
-            const t0 = tops[heads.indexOf(head!)];
-            h = marks[pos] + (total - marks[pos]) * Math.min(1, (y - t0) / Math.max(1, finish - t0));
-          }
-          toc.style.setProperty('--seam', `${h.toFixed(1)}px`);
-        }
-      };
-
-      let queued = false;
-      const onScroll = () => {
-        if (!artReady) initBuildArt();
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(() => {
-          queued = false;
-          update();
-          trackScrollDepth();
-        });
-      };
-      const refresh = () => {
-        fitArt?.();
-        hintWide();
-        measure();
-        placeNotes();
-        update();
-      };
-      addEventListener('scroll', onScroll, { passive: true });
-      addEventListener('resize', refresh, { passive: true });
-      if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(body);
-      document.fonts?.ready.then(refresh);
-      refresh();
-      offerResume();
-    }
-
-    /* ---------- the crew on this piece ----------
-       The piece's character rides the gold seam in the contents column, and says
-       at most a few things, each about something the reader actually did. */
-    {
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const director = createDirector({
-        gapMs: 20000,
-        budget: 3,
-        rules: {
-          skim: { once: true },
-          sources: { once: true },
-          back: { cooldownMs: 180000 },
-          resume: { once: true, priority: true },
-          finished: { once: true, priority: true },
-          quick: { once: true, priority: true },
-        },
-      });
-      const pick = (moment: Moment, who: string, vars: Record<string, number> = {}) => {
-        const options = linesFor(moment, who as never);
-        return options.length ? fill(choose(options, `${moment}:${location.pathname}`), vars) : '';
-      };
-
-      const tocNav = document.querySelector<HTMLElement>('[data-toc]');
-      const keeperCast = tocNav?.querySelector('[data-actor]') ? createCast(tocNav, { reduced: calm }) : null;
-      const who = tocNav?.dataset.who ?? '';
-      const base = tocNav?.dataset.mood ?? 'idle';
-      const keeper = keeperCast?.get(who);
-      // Only where the contents column is actually on screen.
-      const keeperOn = () => !!keeper && !!tocNav && tocNav.offsetParent !== null;
-
-      let moodTimer = 0;
-      const moment = (m: Moment, mood: string, ms = 4200) => {
-        if (!keeper || !keeperCast || !keeperOn()) return;
-        if (!director.take(m, performance.now())) return;
-        const line = pick(m, who);
-        clearTimeout(moodTimer);
-        keeper.mood(mood);
-        keeper.hop();
-        if (line) keeperCast.say(keeper, line, ms);
-        moodTimer = window.setTimeout(() => keeper.mood(base), ms);
-      };
-
-      if (keeper) {
-        keeper.show();
-        // Each step of the seam is a small step for them.
-        let still = 0;
-        let lingerTimer = 0;
-        let samples: { y: number; t: number }[] = [];
-        const linger = () => {
-          clearTimeout(lingerTimer);
-          // A long, quiet stay in one place: they sit down with tea. No line.
-          lingerTimer = window.setTimeout(() => {
-            if (!document.hidden && keeperOn()) keeper.mood('sip');
-          }, 75000);
-        };
-        linger();
-        addEventListener('scroll', () => {
-          if (!keeperOn()) return;
-          const now = performance.now();
-          if (keeper.el.dataset.mood === 'sip') keeper.mood(base);
-          linger();
-          if (!calm) {
-            keeper.el.classList.add('walking');
-            clearTimeout(still);
-            still = window.setTimeout(() => keeper.el.classList.remove('walking'), 220);
-          }
-          // Racing through: more than about three screens a second, for most of a second.
-          samples.push({ y: scrollY, t: now });
-          samples = samples.filter((p) => now - p.t < 800);
-          const first = samples[0];
-          if (samples.length > 5 && now - first.t > 600) {
-            const speed = Math.abs(scrollY - first.y) / ((now - first.t) / 1000);
-            if (speed > innerHeight * 3) moment('skim', 'panic', 3600);
-          }
-        }, { passive: true });
-
-        // The sources: whoever is on the piece holds them up to the light.
-        const sources = document.getElementById('sources');
-        if (sources && 'IntersectionObserver' in window) {
-          new IntersectionObserver((entries, io) => {
-            if (!entries.some((e) => e.isIntersecting)) return;
-            io.disconnect();
-            moment('sources', 'doubt', 4400);
-          }, { rootMargin: '0px 0px -35% 0px' }).observe(sources);
-        }
-
-        // They followed "pick up where you left off": the keeper kept the place.
-        document.addEventListener('click', (e) => {
-          if (!(e.target as HTMLElement).closest('.resume')) return;
-          window.setTimeout(() => moment('resume', base, 3200), 700);
-        });
-
-        // Gone a while, then back.
-        let leftAt = 0;
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            leftAt = performance.now();
-            return;
-          }
-          if (!leftAt || performance.now() - leftAt < 90000 || !keeperOn()) return;
-          keeper.mood('sleep');
-          window.setTimeout(() => moment('back', base, 3600), 900);
-        });
-      }
-
-      // The goodbye, once the shard is home in the bowl. The count is real.
-      const endCrew = document.querySelector<HTMLElement>('[data-endcrew]');
-      const endCast = endCrew ? createCast(endCrew, { reduced: calm }) : null;
-      const endWho = endCrew?.dataset.who ?? '';
-      const slugHere = document.querySelector<HTMLElement>('.apage')?.dataset.slug ?? '';
-      const minutesHere = Number(document.querySelector<HTMLElement>('.apage')?.dataset.minutes ?? 0);
-      let retried = false;
-      onBowl = () => {
-        const a = endCast?.get(endWho);
-        if (!a || !endCast) return;
-        let read: string[] = [];
-        try {
-          // Only pieces that still exist, the same count the homepage bowl shows.
-          const live = new Set((endCrew?.dataset.slugs ?? '').split(' '));
-          read = (JSON.parse(localStorage.getItem('waibi:read') ?? '[]') as string[]).filter((x) => live.has(x));
-        } catch {
-          return; // no storage, no count, so nothing to say
-        }
-        if (!read.includes(slugHere)) {
-          // The bowl can land a frame before the page counts the piece as read.
-          if (!retried) {
-            retried = true;
-            window.setTimeout(() => onBowl?.(), 500);
-          }
-          return;
-        }
-        const quick = performance.now() < Math.max(40000, minutesHere * 60000 * 0.25);
-        const m: Moment = quick ? 'quick' : 'finished';
-        if (!director.take(m, performance.now())) return;
-        a.mood(quick ? 'proud' : 'happy');
-        a.show();
-        a.hop();
-        endCast.say(a, pick(m, endWho, { n: read.length, total: (endCrew?.dataset.slugs ?? '').split(' ').length }), 600000);
-      };
-      if (end?.classList.contains('is-home')) onBowl();
-    }
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => setTimeout(initReading, 0)), { once: true });
-  } else {
-    requestAnimationFrame(() => setTimeout(initReading, 0));
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    update();
   }
 </script>
