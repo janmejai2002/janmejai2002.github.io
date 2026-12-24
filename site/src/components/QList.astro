@@ -1,0 +1,33 @@
+---
+// Questions in a list, each with its own drawing in big dots. Every list of
+// articles on the site is this one.
+import { trackById } from '../data/tracks';
+
+interface Props {
+  posts: any[];
+  /** What the small line says: the subject, or the date on a subject's own page. */
+  by?: 'subject' | 'date';
+  /** Load the first few pictures at once. */
+  eager?: number;
+}
+const { posts, by = 'subject', eager = 0 } = Astro.props;
+const slugOf = (id: string) => id.replace(/\.md$/, '');
+const dateOf = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<ul class="lc-qlist lc-qlist--grid">
+  {posts.map((p, i) => (
+    <li>
+      <a class="lc-qrow" href={`/blog/${slugOf(p.id)}/`}>
+        <span>
+          <span class="lc-qrow__q">{p.data.question ?? p.data.title}</span>
+          <span class="lc-qrow__m lc-k">
+            {by === 'date' ? <time datetime={p.data.pubDate.toISOString()}>{dateOf(p.data.pubDate)}</time> : trackById[p.data.track].label}
+            {p.data.readingTime && ` · ${parseInt(p.data.readingTime, 10)} min`}
+          </span>
+        </span>
+        <img src={`/dots/small/${slugOf(p.id)}.webp`} alt="" width="288" height="288" loading={i < eager ? 'eager' : 'lazy'} decoding="async" />
+      </a>
+    </li>
+  ))}
+</ul>

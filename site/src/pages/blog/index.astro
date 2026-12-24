@@ -7,13 +7,13 @@
  */
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import QList from '../../components/QList.astro';
 import { TOPICS } from '../../data/topics';
-import { TRACKS, trackById } from '../../data/tracks';
+import { TRACKS } from '../../data/tracks';
 import { newestFirst } from '../../lib/posts';
 import { INFERENCE_UNITS } from '../../data/inference';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(newestFirst);
-const slugOf = (p: (typeof posts)[number]) => p.id.replace(/\.md$/, '');
 const monthOf = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const months = [...new Set(posts.map((p) => monthOf(p.data.pubDate)))].map((m) => ({
   m,
@@ -44,7 +44,7 @@ const count = (id: string) => posts.filter((p) => p.data.track === id).length;
 >
   <div class="lc-page">
     <p class="lc-k">{posts.length} questions, newest first</p>
-    <h1 class="lc-page__h1">Every question, <em>answered</em></h1>
+    <h1 class="lc-page__h1">Every question, answered</h1>
     <p class="lc-page__dek">Each piece starts from one plain question and gives the short answer first, then the sources.</p>
 
     <nav class="lc-sec" aria-label="By subject">
@@ -62,20 +62,9 @@ const count = (id: string) => posts.filter((p) => p.data.track === id).length;
     </nav>
 
     {months.map(({ m, posts: list }) => (
-      <section class="lc-sec lc-month" aria-label={m}>
+      <section class="lc-sec" aria-label={m}>
         <div class="lc-sec__head"><h2>{m}</h2><span class="lc-k">{list.length}</span></div>
-        <ul class="lc-qlist lc-qlist--grid">
-          {list.map((p) => (
-            <li>
-              <a class="lc-qrow" style="grid-template-columns:1fr" href={`/blog/${slugOf(p)}/`}>
-                <span>
-                  <span class="lc-qrow__q">{p.data.question ?? p.data.title}</span>
-                  <span class="lc-qrow__m lc-k">{trackById[p.data.track].label}{p.data.readingTime && ` · ${p.data.readingTime}`}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <QList posts={list} />
       </section>
     ))}
 
@@ -90,10 +79,3 @@ const count = (id: string) => posts.filter((p) => p.data.track === id).length;
     </nav>
   </div>
 </Base>
-
-<style>
-  .lc-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .lc-chips__n { margin-left: .4rem; font-weight: 400; opacity: .6; }
-  .lc-page__h1 em { font-style: italic; font-weight: 300; }
-  .lc-month { border-top: 1px solid var(--ink); margin-top: 2.5rem; padding-top: 1rem; }
-</style>

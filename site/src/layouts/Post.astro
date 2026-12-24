@@ -1,15 +1,14 @@
 ---
 // Article, look C: the reader's question is the headline, the short answer
-// sits right under it, then the picture (in black and white) and the writing.
+// sits under it, then the picture told in dots, the short answer and the writing.
 // It ends with two doors: the next question, or the person who wrote it.
 // The previous article page (plates, crew, bowl) is in git history at 3e2ff1e.
-import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from './Base.astro';
+import Dots from '../components/Dots.astro';
 import { trackById } from '../data/tracks';
 import { topicsFor } from '../data/topics';
 import { entitiesFor } from '../data/entities';
-import '../styles/article.css';
 
 const { post, headings = [] } = Astro.props;
 const {
@@ -41,16 +40,14 @@ const next =
   older[0] ??
   all.find((p) => p.id !== post.id);
 const nextTrack = next ? trackById[next.data.track] : undefined;
-const nextPic = next?.data.heroImage
-  ? (await getImage({ src: next.data.heroImage, width: 960, format: 'webp', quality: 70 })).src
-  : undefined;
-
 const slugOf = (id: string) => id.replace(/\.md$/, '');
 const slug = slugOf(post.id);
 
 // Keeps names like GPT-4 on one line at display sizes.
 const VERSIONED = /(\S*\w-\d\S*)/;
 const unbroken = (text: string) => text.replace(new RegExp(VERSIONED, 'g'), '<span class="nb">$1</span>');
+// The drawings name their old accent colours in their descriptions. Every accent is amber now.
+const seenAs = (text = '') => text.replace(/\b(moss|plum|ochre|mizu|hanko|vermilion)(?:[- ](green|purple|gold|blue|red|cyan))?\b/gi, 'amber');
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -226,7 +223,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
   mentions={mentionEntities}
   immersive
 >
-  <article class="lc-a apage" data-slug={slug} data-minutes={parseInt(readingTime ?? '', 10) || 0}>
+  <article class="lc-a" data-slug={slug} data-minutes={parseInt(readingTime ?? '', 10) || 0}>
     <header class="lc-a__head">
       <p class="lc-a__meta lc-k">
         <a href={`/${track}/`}>{TRACK.label}</a>
@@ -242,22 +239,12 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
       ) : (
         <h1 class="lc-a__h1" set:html={unbroken(escapeHtml(title))} />
       )}
-      {tldr && (
-        <div class="lc-a__brief" data-brief>
-          <Fragment set:html={tldr} />
-          {hiddenPoints > 0 && (
-            <button class="lc-a__more" type="button" data-brief-more>
-              Show {hiddenPoints === 1 ? 'the other point' : `the other ${hiddenPoints} points`}
-            </button>
-          )}
-        </div>
-      )}
     </header>
 
     {
       heroImage && (
         <figure class="plateart">
-          <Image class="plateart__pic" src={heroImage} alt={heroAlt!} widths={[640, 960, 1400]} sizes="(min-width: 1100px) 72rem, 100vw" loading="eager" fetchpriority="high" />
+          <Dots slug={slug} alt={seenAs(heroAlt!)} eager />
           {heroCaption && <figcaption>{heroCaption}</figcaption>}
         </figure>
       )
@@ -265,6 +252,16 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
 
     <div class="lc-a__read">
       <div class="article">
+        {tldr && (
+          <div class="lc-a__brief" data-brief>
+            <Fragment set:html={tldr} />
+            {hiddenPoints > 0 && (
+              <button class="lc-a__more" type="button" data-brief-more>
+                Show {hiddenPoints === 1 ? 'the other point' : `the other ${hiddenPoints} points`}
+              </button>
+            )}
+          </div>
+        )}
         {
           hasContents && (
             <details class="lc-a__tocm">
@@ -278,7 +275,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
           )
         }
 
-        <div class="body"><Fragment set:html={prose} /></div>
+        <div class="body prose"><Fragment set:html={prose} /></div>
 
         {
           related.length > 0 && (
@@ -326,30 +323,27 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     </div>
 
     <section class="lc-end" data-end aria-label="Where to go next">
-      <p class="lc-k">You finished it</p>
-      <h2 class="lc-end__h">Where <em>next?</em></h2>
+      <h2 class="lc-end__h">Where next?</h2>
       <div class="lc-week" data-week hidden>
         <p data-week-line></p>
         <ol aria-hidden="true">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => <li>{d}</li>)}</ol>
       </div>
+      {
+        next && nextTrack && (
+          <a class="lc-next" href={`/blog/${slugOf(next.id)}/`} data-umami-event="next-click" data-umami-event-slug={slugOf(next.id)}>
+            <Dots slug={slugOf(next.id)} alt="" />
+            <span class="lc-next__t">
+              <span class="lc-k">Next question · {nextTrack.label} · {next.data.readingTime ?? ''}</span>
+              <b set:html={unbroken(escapeHtml(next.data.question ?? next.data.title))} />
+              <span class="lc-next__go">Read it</span>
+            </span>
+          </a>
+        )
+      }
       <div class="lc-end__doors">
-        {
-          next && nextTrack && (
-            <a class="lc-next" href={`/blog/${slugOf(next.id)}/`} data-umami-event="next-click" data-umami-event-slug={slugOf(next.id)}>
-              {nextPic && <img class="lc-pic" src={nextPic} alt={next.data.heroAlt ?? next.data.title} loading="lazy" decoding="async" />}
-              <span class="lc-next__t">
-                <span class="lc-k">Next question · {nextTrack.label} · {next.data.readingTime ?? ''}</span>
-                <b set:html={unbroken(escapeHtml(next.data.question ?? next.data.title))} />
-              </span>
-            </a>
-          )
-        }
-        <a class="lc-me" href="/about/" data-umami-event="meet-click">
-          <span><span class="lc-k">Who writes this</span><b>Meet Janmejai</b></span>
-          <span class="lc-me__arrow" aria-hidden="true">→</span>
-        </a>
+        <a href="/me/" data-umami-event="meet-click">Who writes this</a>
+        <button type="button" data-share data-share-text={question ?? description} aria-live="polite">Copy link to this piece</button>
       </div>
-      <button class="lc-btn lc-share" type="button" data-share data-share-text={question ?? description} aria-live="polite">Copy link to this piece</button>
     </section>
   </article>
 </Base>
@@ -444,7 +438,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
   }
 
   // ---- outbound source clicks
-  const body = document.querySelector<HTMLElement>('.lc-a .body');
+  const body = document.querySelector<HTMLElement>('.lc-a .prose');
   const onOutboundClick = (e: MouseEvent) => {
     const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
     if (!link) return;

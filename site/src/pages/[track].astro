@@ -6,6 +6,7 @@
  */
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import QList from '../components/QList.astro';
 import { TRACKS } from '../data/tracks';
 
 export function getStaticPaths() {
@@ -19,9 +20,6 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft && data.tra
 );
 
 const others = TRACKS.filter((x) => x.id !== t.id);
-const slugOf = (p: (typeof posts)[number]) => p.id.replace(/\.md$/, '');
-const dateOf = (d: Date) =>
-  d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 
 <Base
@@ -40,22 +38,7 @@ const dateOf = (d: Date) =>
 
     {
       posts.length > 0 ? (
-        <ol class="lc-qlist lc-qlist--grid lc-track">
-          {posts.map((post) => (
-            <li>
-              <a class="lc-qrow" style="grid-template-columns:1fr" href={`/blog/${slugOf(post)}/`}>
-                <div>
-                  <span class="lc-qrow__q">{post.data.question ?? post.data.title}</span>
-                  {post.data.question && <h2 class="lc-track__t">{post.data.title}</h2>}
-                  <span class="lc-qrow__m lc-k">
-                    <time datetime={post.data.pubDate.toISOString()}>{dateOf(post.data.pubDate)}</time>
-                    {post.data.readingTime && <> · {post.data.readingTime}</>}
-                  </span>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ol>
+        <div class="lc-sec"><QList posts={posts} by="date" eager={2} /></div>
       ) : (
         <p class="lc-page__dek">Nothing published here yet.</p>
       )
@@ -70,9 +53,3 @@ const dateOf = (d: Date) =>
     </nav>
   </div>
 </Base>
-
-<style>
-  .lc-track { margin-top: 2rem; border-top: 1px solid var(--ink); }
-  .lc-track__t { margin: .4rem 0 0; font: 500 .875rem/1.4 var(--font); color: var(--ink-soft); }
-  .lc-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-</style>

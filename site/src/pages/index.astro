@@ -2,22 +2,17 @@
 // Home, look C: one question a day, answered. The previous home (bowl,
 // plates, crew) is in git history at 3e2ff1e.
 import { getCollection } from 'astro:content';
-import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Dots from '../components/Dots.astro';
 import { TRACKS, trackById } from '../data/tracks';
 import { newestFirst } from '../lib/posts';
 import { NEWSLETTER } from '../data/featured';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(newestFirst);
 const slugOf = (p: (typeof posts)[number]) => p.id.replace(/\.md$/, '');
-const dateOf = (d: Date) => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
-
-const pic = async (p: (typeof posts)[number], width: number) =>
-  p.data.heroImage ? (await getImage({ src: p.data.heroImage, width, format: 'webp', quality: 72 })).src : '';
 
 const [lead, ...rest] = posts;
-const leadPic = lead?.data.heroImage ? await getImage({ src: lead.data.heroImage, widths: [640, 960, 1400], format: 'webp', quality: 74 }) : undefined;
-const also = await Promise.all(rest.slice(0, 6).map(async (p) => ({ p, src: await pic(p, 220) })));
+const also = rest.slice(0, 6);
 const more = rest.slice(6, 18);
 const count = Object.fromEntries(TRACKS.map((t) => [t.id, posts.filter((p) => p.data.track === t.id).length]));
 const minutes = (p: (typeof posts)[number]) => (p.data.readingTime ? `${parseInt(p.data.readingTime, 10)} min` : '');
@@ -94,7 +89,6 @@ const opening = [
   <div class="lc-home">
     <div class="lc-home__intro">
       <h1 class="lc-k">Plain answers to questions about AI</h1>
-      {lead && <span class="lc-k">{dateOf(lead.data.pubDate)}</span>}
     </div>
 
     <a class="lc-back" href="/blog/" data-back hidden data-umami-event="carry-on"><span class="lc-k">Carry on reading</span><b></b></a>
@@ -114,6 +108,7 @@ const opening = [
 
     {lead && (
       <section class="lc-today" aria-label="Today's question">
+        <figure class="lc-today__fig"><Dots slug={slugOf(lead)} alt="" eager /></figure>
         <div class="lc-today__text">
           <p class="lc-k">Today’s question · {trackById[lead.data.track].label}</p>
           <h2 class:list={['lc-today__q', (lead.data.question ?? lead.data.title).length > 90 && 'lc-today__q--long']}>
@@ -124,11 +119,6 @@ const opening = [
             <span>Read the answer</span><span>{minutes(lead)} →</span>
           </a>
         </div>
-        {leadPic && (
-          <figure class="lc-today__fig">
-            <img class="lc-pic" src={leadPic.src} srcset={leadPic.srcSet.attribute} sizes="(min-width: 1100px) 36rem, 100vw" alt={lead.data.heroAlt ?? ''} width="1400" height="875" fetchpriority="high" decoding="async" />
-          </figure>
-        )}
       </section>
     )}
 
@@ -145,14 +135,14 @@ const opening = [
     <section class="lc-sec" data-also aria-labelledby="also-h">
       <div class="lc-sec__head"><h2 id="also-h">Also asked this week</h2></div>
       <ul class="lc-qlist lc-qlist--grid">
-        {also.map(({ p, src }) => (
+        {also.map((p) => (
           <li>
             <a class="lc-qrow" href={`/blog/${slugOf(p)}/`} data-umami-event="home-plate-read" data-umami-event-slug={slugOf(p)} data-umami-event-place="also">
               <span>
                 <span class="lc-qrow__q">{p.data.question ?? p.data.title}</span>
                 <span class="lc-qrow__m lc-k">{trackById[p.data.track].label} · {minutes(p)}</span>
               </span>
-              {src && <img class="lc-pic" src={src} alt={p.data.heroAlt ?? p.data.title} width="88" height="88" loading="lazy" decoding="async" />}
+              <img src={`/dots/small/${slugOf(p)}.webp`} alt="" width="288" height="288" loading="lazy" decoding="async" />
             </a>
           </li>
         ))}
