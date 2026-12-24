@@ -19,6 +19,18 @@ Your original prompts, as of 11 Nov 2026 05:52, are kept in `docs/gemini-prompts
 
 ---
 
+## Change of 25 December 2026: three new articles a day
+
+One company (01:00), one practical piece (radar, then writer) and one talk (13:00). Before this it was five.
+
+Why: in the first 25 days of Google data for janmejai.in, named people and companies earned most clicks, definitions mostly sat around place 50 to 70, and at least ten subjects had been written up more than once.
+
+How: an "EDITOR'S BRIEF" was added at the **end** of four live tasks. Nothing above it changed. **To undo, delete the brief from each task.**
+
+The live tasks also hold small wording fixes (native dates, banned word forms, artwork checks) that this file does not. When editing, change the live task; do not paste this file over it. The radar runs at 03:00 in the live task, not 03:35.
+
+---
+
 ## 1. Case Studies — daily 01:00
 
 ```
@@ -52,6 +64,12 @@ Safety: use only web search, YouTube, my Gemini notebooks and this one Google Sh
 7. Append one row to the "Runs" tab: Date | Time (HH:MM IST) | case-studies | ok / partial / failed | the company covered, or why nothing was written.
 
 Finish with a short chat summary: the candidate scorecard and the company chosen.
+
+EDITOR'S BRIEF, from 25 December 2026. Where this disagrees with anything above, this brief wins.
+- Subject: one named company and one claim about it that can be checked. The title must contain the company's name and the claim, in the words a person would type into Google.
+- If the company or the claim is already covered in the Status tab, choose another.
+- Just before "## Sources", add a section "## Try this in five minutes": 3 to 5 numbered steps the reader can do today with free tools or pen and paper, ending with how to read the result. It must use this article's own idea and numbers. Never invent a tool, a price or a result.
+- If three or more numbers compare like with like, put them in one markdown table with the unit in the column heading.
 ```
 
 ---
@@ -93,6 +111,14 @@ Run the Daily AI SEO Radar across three tracks, one topic each:
 5. Append one row to the "Runs" tab: Date | Time (HH:MM IST) | radar | ok / partial / failed | the three titles.
 
 Finish with a short chat summary of the three topics.
+
+EDITOR'S BRIEF, from 25 December 2026. Where this disagrees with anything above, this brief wins.
+- File exactly ONE topic a day, not three. Look across all three tracks, pick the single strongest topic, and use the Track that fits its reader. In step 4 append exactly 1 row. In step 5 log that one title.
+- It must be practical: after reading, the person can check, fix, choose or decide something.
+- The title must name a company, product, person, event, rule or error message, and settle one claim about it.
+- Never choose a definition or an introduction ("what is X", "X explained", "how X works"). Large sites already hold those searches.
+- Before choosing, search the Status tab titles for the main words of the topic. If we already have an article on the same subject, choose another, even if the angle is new.
+- Prefer a question people are typing now that the first page of Google answers badly. Say in the SeoBrief which results are weak and why.
 ```
 
 ---
@@ -116,6 +142,12 @@ Safety: use only web search, YouTube, my Gemini notebooks and this one Google Sh
 3. Append one row to the "Runs" tab: Date | Time (HH:MM IST) | writer | ok / partial / failed | titles written, and any track skipped and why.
 
 Finish with a short chat summary table of what was written.
+
+EDITOR'S BRIEF, from 25 December 2026. Where this disagrees with anything above, this brief wins.
+- Write exactly ONE article per run: the most recent Radar row, in any track, that is not yet in the Drafts tab. Leave older unwritten rows alone. Never write a second article to fill a gap.
+- Answer the Reader Question in the first bullet of the TL;DR, in one or two plain sentences that make sense on their own.
+- Just before "## Sources", add a section "## Try this in five minutes": 3 to 5 numbered steps the reader can do today with free tools or pen and paper, ending with how to read the result. It must use this article's own idea and numbers. Never invent a tool, a price or a result.
+- If three or more numbers compare like with like, put them in one markdown table with the unit in the column heading.
 ```
 
 ---
@@ -177,6 +209,11 @@ PHASE 3: Write, with the skeleton in @waibi-house-style, Track "Talks", and thes
 PHASE 4: Run the "count, do not estimate" checks in @waibi-house-style and fix anything that fails.
 
 PHASE 5: Append one row to the "Talks" tab: Date (YYYY-MM-DD) | Track "Talks" | Title (max 70) | DocUrl (the video URL) | Draft (full markdown) | Status "Ready". Then append one row to "Runs": Date | Time (HH:MM IST) | talks | ok / partial / failed | the talk covered, or why none.
+
+EDITOR'S BRIEF, from 25 December 2026. Where this disagrees with anything above, this brief wins.
+- Choose a talk people will search for by the speaker's name. The title must contain the speaker's name or the company, and the talk's one surprising claim.
+- If the Status tab already has an article on the same talk or the same claim, choose another.
+- Just before "## Sources", add a section "## Try this in five minutes": 3 to 5 numbered steps the reader can do today with free tools or pen and paper, ending with how to read the result. It must use the talk's own idea. Never invent a tool, a price or a result.
 ```
 
 ---
