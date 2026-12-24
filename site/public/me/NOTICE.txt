@@ -1,0 +1,2 @@
+The hand reader (hand-reader.js, hand-wasm.*, hand-model.bin) is MediaPipe Hand Landmarker 0.10.21 by Google, Apache License 2.0: https://github.com/google-ai-edge/mediapipe
+Fonts: Fraunces and Inter, SIL Open Font License 1.1.
