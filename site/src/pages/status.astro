@@ -32,20 +32,17 @@ const fmt = (d: Date | string | null) => {
   return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 };
 
-// "Waiting on you" is the only number that gates the whole pipeline.
-const waiting = status.radar.unrated;
-
 const numbers = [
   [status.radar.total, 'topics found', 'by the research routines, all time'],
   [status.production.inFlight, 'being written', 'researching or drafting right now'],
-  [status.production.draftReady, 'drafts ready', 'written, awaiting a read-through'],
+  [status.production.draftReady, 'drafts ready', 'written, waiting for the checks'],
   [posts.length, 'published', 'live articles on this site'],
 ] as const;
 ---
 
 <Base
   title="Status | janmejai.in"
-  description="The live state of the pipeline behind this blog: research found, ideas waiting to be rated, drafts in progress, and the last run of each routine."
+  description="The live state of the pipeline behind this blog: research found, drafts in progress, articles published, and when each last moved."
   noindex={true}
   section="Status"
   immersive
@@ -57,17 +54,8 @@ const numbers = [
       them. Rather than describe that, here is its actual state as of the last deploy.
     </p>
     <p class="lc-p st-from">
-      Nothing here is hand-written. It is read from the same Notion databases the
-      routines use.
-    </p>
-
-    <h2 class="lc-h2" id="gate-h">The one manual step</h2>
-    <p class="st-big"><span class="lc-fig">{waiting}</span> {waiting === 1 ? 'idea waiting to be rated' : 'ideas waiting to be rated'}</p>
-    <p class="lc-p">
-      A routine finds topics and pitches them, but nothing gets written until a human
-      rates one 4 or 5. That rating is the only input the pipeline requires, and it is
-      deliberately the one thing no routine is allowed to do.
-      {status.radar.maybeLater > 0 && ` ${status.radar.maybeLater} more are parked at "maybe later".`}
+      Nothing here is hand-written. It is read from the same Notion board the
+      writers use, and no person has to approve anything for it to move.
     </p>
 
     <h2 class="lc-h2" id="num-h">Where things stand</h2>
@@ -111,13 +99,12 @@ const numbers = [
       The pipeline state is refreshed once a day and at every deploy, so these numbers can
       trail Notion by a few hours.
     </p>
-    <p class="lc-p"><a class="lc-link" href="/blog/how-this-blog-builds-itself/">How the whole thing works</a></p>
+    <p class="lc-p"><a class="lc-link" href="/how-it-runs/">How the whole thing works</a></p>
   </div>
 </Base>
 
 <style>
   .st-from { margin-top: 1rem; }
-  .st-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; margin: 0 0 1rem; font: 400 var(--t-lead)/1.4 var(--font); }
   .st-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; list-style: none; margin: 0; padding: 0; }
   .st-nums li { display: grid; align-content: start; gap: .3rem; padding: 1.25rem 0; border-top: 1px solid var(--lc-hair); }
   .st-nums b { font: 600 var(--t-body)/1.3 var(--font); }

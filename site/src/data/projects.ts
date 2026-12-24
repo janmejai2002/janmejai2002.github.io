@@ -179,7 +179,7 @@ export const projects: WorkProject[] = [
     id: '3harness',
     tier: 'active',
     number: '03',
-    name: '3harness',
+    name: 'Runbay (once called 3harness)',
     kind: 'A coding team running on one laptop',
     state: 'responding',
     stateLabel: 'Live · site + telemetry',
