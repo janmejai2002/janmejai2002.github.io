@@ -29,17 +29,17 @@ Large language models introduce an entirely different physical bottleneck. A tra
 The total end-to-end response time is the additive sum of four distinct components:
 
 
-<p class="inf-eq"><code>Latency_total = T_network + T_queue + TTFT + \frac{N_output}TPS</code></p>
+<p class="inf-eq"><code>Latency<sub>total</sub> = T<sub>network</sub> + T<sub>queue</sub> + TTFT + N<sub>output</sub> / TPS</code></p>
 
 
 Here:
-- $T_{\text{network}}$ represents round-trip client-to-server TLS handshake and transmission latency.
-- $T_{\text{queue}}$ represents the time a request waits in GPU scheduler queues before compute resources allocate.
-- $TTFT$ (Time-to-First-Token) is the duration required to load the model weights, process prompt input tokens through the transformer attention layers, and emit the very first output token.
-- $N_{\text{output}}$ is the number of tokens generated in the completion.
-- $TPS$ (Tokens-Per-Second) represents the throughput rate of autoregressive token generation, bounded by GPU memory bandwidth and parameter size.
+- T<sub>network</sub> represents round-trip client-to-server TLS handshake and transmission latency.
+- T<sub>queue</sub> represents the time a request waits in GPU scheduler queues before compute resources allocate.
+- TTFT (Time-to-First-Token) is the duration required to load the model weights, process prompt input tokens through the transformer attention layers, and emit the very first output token.
+- N<sub>output</sub> is the number of tokens generated in the completion.
+- TPS (Tokens-Per-Second) represents the throughput rate of autoregressive token generation, bounded by GPU memory bandwidth and parameter size.
 
-Understanding this equation reveals a fundamental user experience principle: streaming output tokens decouples the user's perception of speed from the total duration of generation. The average human silent reading speed is approximately 250 to 300 words per minute, equivalent to five words per second or roughly seven to eight tokens per second. If an inference engine streams tokens at $\ge 40\text{ TPS}$, generation outpaces the customer's reading speed. Consequently, the user's perceived latency is dictated entirely by Time-to-First-Token.
+Understanding this equation reveals a fundamental user experience principle: streaming output tokens decouples the user's perception of speed from the total duration of generation. The average human silent reading speed is approximately 250 to 300 words per minute, equivalent to five words per second or roughly seven to eight tokens per second. If an inference engine streams tokens at ≥ 40 TPS, generation outpaces the customer's reading speed. Consequently, the user's perceived latency is dictated entirely by Time-to-First-Token.
 
 
 <aside class="inf-box inf-box--principle">
@@ -48,7 +48,7 @@ Understanding this equation reveals a fundamental user experience principle: str
 
 1. Human cognitive perception is bounded by biological constants: 100 milliseconds is perceived as immediate direct manipulation, 1,000 milliseconds maintains fluid thought continuity, and 10 seconds represents the maximum tolerance for task completion (Card Moran Newell Psychology HCI).
 2. Generative language models do not compute completions in a single instantaneous step; they process inputs through a prompt prefill phase followed by sequential autoregressive token generation.
-3. Total end-to-end response time is the additive sum of network transit, server queue latency, Time-to-First-Token ($TTFT$), and token generation duration ($N_{\text{output}} / TPS$).
+3. Total end-to-end response time is the additive sum of network transit, server queue latency, Time-to-First-Token (TTFT), and token generation duration (N<sub>output</sub> / TPS).
 4. Streaming output tokens directly to the client interface decouples generation duration from perceived responsiveness; human latency perception anchors entirely to Time-to-First-Token.
 5. In product architecture, every functional subsystem—vector search, semantic re-ranking, chain-of-thought tokens, guardrail verification—must purchase its millisecond allocation from a hard latency ceiling.
 
@@ -71,7 +71,7 @@ Understanding this equation reveals a fundamental user experience principle: str
 
 In multi-turn chat applications and complex enterprise workflows, prompts grow rapidly. A customer support conversation incorporating account history, product manuals, and retrieved policy guidelines easily scales past 50,000 prompt tokens.
 
-In a standard transformer forward pass, computing attention across $N$ prompt tokens requires $O(N^2)$ computational complexity. Every single API request recalculates the Key-Value (KV) attention matrices from scratch across the entire context prefix, even when 95% of that text remains unchanged across turns. This redundant attention calculation introduces massive prefill delays and burns server compute.
+In a standard transformer forward pass, computing attention across N prompt tokens requires O(N<sup>2</sup>) computational complexity. Every single API request recalculates the Key-Value (KV) attention matrices from scratch across the entire context prefix, even when 95% of that text remains unchanged across turns. This redundant attention calculation introduces massive prefill delays and burns server compute.
 
 [Context caching](/inference/glossary/#term-context-caching) resolves this inefficiency by preserving the precomputed KV activation tensors in GPU High-Bandwidth Memory (HBM) (Anthropic Context Caching) (Google Gemini Long Context). When a subsequent request arrives sharing an identical prefix, the inference engine skips the attention calculation for the cached prefix and computes attention only for the newly appended delta tokens.
 
@@ -86,33 +86,33 @@ Cached Inference:
 ```
 
 Cloud model providers structure prompt caching economics around three distinct pricing tiers:
-- $C_{\text{write}}$: The cache write creation rate (typically charged at a 25% premium over standard input pricing, e.g., $1.25\times$).
-- $C_{\text{read}}$: The cache read rate for subsequent requests hitting the cached prefix (typically discounted by 80% to 90%, e.g., $0.10\times\text{--}0.20\times$).
-- $C_{\text{uncached}}$: The standard base input token rate ($1.00\times$).
+- C<sub>write</sub>: The cache write creation rate (typically charged at a 25% premium over standard input pricing, e.g., 1.25×).
+- C<sub>read</sub>: The cache read rate for subsequent requests hitting the cached prefix (typically discounted by 80% to 90%, e.g., 0.10×–0.20×).
+- C<sub>uncached</sub>: The standard base input token rate (1.00×).
 
-To determine whether caching a specific document or system prompt delivers net financial savings, product managers calculate the break-even query velocity ($Q^*$). We equate the cumulative cost of serving $Q$ queries using context caching against serving them uncached:
-
-
-<p class="inf-eq"><code>C_write + (Q - 1) · C_read = Q · C_uncached</code></p>
+To determine whether caching a specific document or system prompt delivers net financial savings, product managers calculate the break-even query velocity (Q&#42;). We equate the cumulative cost of serving Q queries using context caching against serving them uncached:
 
 
-Solving for $Q^*$:
+<p class="inf-eq"><code>C<sub>write</sub> + (Q − 1) · C<sub>read</sub> = Q · C<sub>uncached</sub></code></p>
 
 
-<p class="inf-eq"><code>C_write - C_read = Q · (C_uncached - C_read)</code></p>
+Solving for Q&#42;:
+
+
+<p class="inf-eq"><code>C<sub>write</sub> − C<sub>read</sub> = Q · (C<sub>uncached</sub> − C<sub>read</sub>)</code></p>
 
 
 
-<p class="inf-eq"><code>Q^* = \frac{C_write - C_read}{C_uncached - C_read}</code></p>
+<p class="inf-eq"><code>Q* = (C<sub>write</sub> − C<sub>read</sub>) / (C<sub>uncached</sub> − C<sub>read</sub>)</code></p>
 
 
-Consider standard commercial pricing for frontier models: $C_{\text{write}} = \$3.75/\text{M}$, $C_{\text{uncached}} = \$3.00/\text{M}$, and $C_{\text{read}} = \$0.30/\text{M}$. Substituting these figures:
+Consider standard commercial pricing for frontier models: C<sub>write</sub> = $3.75/M, C<sub>uncached</sub> = $3.00/M, and C<sub>read</sub> = $0.30/M. Substituting these figures:
 
 
-<p class="inf-eq"><code>Q^* = (3.75 - 0.30) / (3.00 - 0.30) = (3.45) / (2.70) ≈ 1.28</code></p>
+<p class="inf-eq"><code>Q&#42; = (3.75 − 0.30) / (3.00 − 0.30) = 3.45 / 2.70 ≈ 1.28</code></p>
 
 
-Because queries arrive as discrete integers, the system breaks even and becomes net profitable on the second query ($\lceil 1.28 \rceil = 2$) within the memory Time-to-Live (TTL) window! Beyond query one (the cache write), every subsequent cache hit delivers an 85% reduction in Time-to-First-Token and a 90% reduction in marginal input token expenditure.
+Because queries arrive as discrete integers, the system breaks even and becomes net profitable on the second query (⌈ 1.28 ⌉ = 2) within the memory Time-to-Live (TTL) window! Beyond query one (the cache write), every subsequent cache hit delivers an 85% reduction in Time-to-First-Token and a 90% reduction in marginal input token expenditure.
 
 
 <aside class="inf-box inf-box--concept">
@@ -157,9 +157,9 @@ Mature product architectures deploy a three-tier cascade [model-routing](/infere
                         └───────────────────────┘                 └───────────────────────────────┘
 ```
 
-1. **Tier 1 (Deterministic Semantic Cache & Rules):** High-frequency factual questions ("Where is my shipment?", "What are branch banking hours?") are checked against semantic embeddings in an in-memory vector cache or handled by deterministic business logic. Latency: $p95 \le 45\text{ms}$. Unit cost: ₹0.002. Volume coverage: 40–45%.
-2. **Tier 2 (Fine-Tuned Small Language Model, 8B):** An open-source 8-billion parameter model fine-tuned on historical enterprise interactions processes domain requests. The model outputs a calibrated confidence score $\theta$. Queries clearing $\theta \ge 0.88$ complete immediately. Latency: $p95 \le 240\text{ms}$. Unit cost: ₹0.040. Volume coverage: 40–45%.
-3. **Tier 3 (Frontier Reasoning Engine with Context Caching):** Ambiguous inquiries, multi-intent escalations, and complex policy interpretations where $\theta < 0.88$ escalate to a frontier model. Latency: $p95 \approx 1{,}850\text{ms}$. Unit cost: ₹0.850. Volume coverage: 10–15%.
+1. **Tier 1 (Deterministic Semantic Cache & Rules):** High-frequency factual questions ("Where is my shipment?", "What are branch banking hours?") are checked against semantic embeddings in an in-memory vector cache or handled by deterministic business logic. Latency: p95 ≤ 45ms. Unit cost: ₹0.002. Volume coverage: 40–45%.
+2. **Tier 2 (Fine-Tuned Small Language Model, 8B):** An open-source 8-billion parameter model fine-tuned on historical enterprise interactions processes domain requests. The model outputs a calibrated confidence score θ. Queries clearing θ ≥ 0.88 complete immediately. Latency: p95 ≤ 240ms. Unit cost: ₹0.040. Volume coverage: 40–45%.
+3. **Tier 3 (Frontier Reasoning Engine with Context Caching):** Ambiguous inquiries, multi-intent escalations, and complex policy interpretations where θ &lt; 0.88 escalate to a frontier model. Latency: p95 ≈ 1,850ms. Unit cost: ₹0.850. Volume coverage: 10–15%.
 
 
 <aside class="inf-box inf-box--concept">
@@ -265,19 +265,19 @@ As query volumes expand, finance leaders inevitably propose self-hosting open-so
 
 A dedicated self-hosted inference cluster incurs substantial fixed monthly overhead:
 - **Compute Leases:** An 8x Nvidia H100 SXM5 GPU node currently leases for approximately $24,000 per month (₹20 lakh/month).
-- **Redundancy & Standby:** High availability mandates at least one redundant standby node to survive hardware degradation ($2 \times \$24{,}000 = \$48{,}000/\text{month}$).
-- **Headcount Overhead:** Maintaining self-hosted inference infrastructure requires dedicated MLOps engineers, site reliability engineers, and model evaluation specialists ($\approx \text{₹}15\text{ lakh/month}$).
+- **Redundancy & Standby:** High availability mandates at least one redundant standby node to survive hardware degradation (2 × $24,000 = $48,000/month).
+- **Headcount Overhead:** Maintaining self-hosted inference infrastructure requires dedicated MLOps engineers, site reliability engineers, and model evaluation specialists (≈ ₹15 lakh/month).
 
 In contrast, commercial model APIs convert infrastructure into purely variable operational expenses:
 
 
-<p class="inf-eq"><code>Spend_API = ∑ (Input Tokens × P_in) + ∑ (Output Tokens × P_out)</code></p>
+<p class="inf-eq"><code>Spend<sub>API</sub> = ∑ (Input Tokens × P<sub>in</sub>) + ∑ (Output Tokens × P<sub>out</sub>)</code></p>
 
 
-To calculate the crossover threshold ($V^*$), divide fixed monthly overhead by the unit cost delta between commercial APIs and self-hosted marginal compute:
+To calculate the crossover threshold (V&#42;), divide fixed monthly overhead by the unit cost delta between commercial APIs and self-hosted marginal compute:
 
 
-<p class="inf-eq"><code>V^* = \fracFixed Monthly Compute & Headcount Overhead{C_commercial API - C_self-hosted compute}</code></p>
+<p class="inf-eq"><code>V* = (Fixed Monthly Compute &amp; Headcount Overhead) / (C<sub>commercial API</sub> − C<sub>self−hosted compute</sub>)</code></p>
 
 
 For modern frontier-grade intelligence, the crossover volume typically sits above 50 million tokens daily. Operating below that threshold on dedicated GPU hardware produces low server utilization, inflated idle costs, and leaves the organization vulnerable to rapid model obsolescence.
@@ -292,28 +292,28 @@ For modern frontier-grade intelligence, the crossover volume typically sits abov
 #### The situation
 A leading Indian payments super-app serves 10,000,000 customer service interactions monthly across payment status verifications, soundbox merchant hardware issues, credit card dispute filing, and KYC compliance. To ensure maximum accuracy, product engineering routed 100% of customer interactions to a commercial frontier reasoning API.
 
-The architecture achieved 95.8% accuracy, but median response latency climbed to 2.1 seconds ($p95 = 5.4\text{ seconds}$). The cloud token bill exploded to ₹8.50 crore monthly (₹8.50 per customer conversation), which crushed customer service unit gross margins from 64% to 22%. The CFO issued an ultimatum: reduce monthly compute burn below ₹2.00 crore within 60 days or shut the AI assistant down.
+The architecture achieved 95.8% accuracy, but median response latency climbed to 2.1 seconds (p95 = 5.4 seconds). The cloud token bill exploded to ₹8.50 crore monthly (₹8.50 per customer conversation), which crushed customer service unit gross margins from 64% to 22%. The CFO issued an ultimatum: reduce monthly compute burn below ₹2.00 crore within 60 days or shut the AI assistant down.
 
 #### The decision
 The Lead PM rejects proposals to degrade answer quality by arbitrarily capping output token lengths. Instead, the team implements a 3-tier cascade model routing topology:
-1. **Tier 1 (Deterministic Cache & Rules):** Analysis reveals that 42% of inquiries are repetitive factual questions ("What is my soundbox battery percentage?", "Verify transaction ID #90812"). These are mapped to semantic embeddings in an in-memory cache and resolved via microservice API webhooks. Cost: ₹0.002 per call. Latency: $p95 = 45\text{ms}$. Volume: 4.2M queries.
-2. **Tier 2 (Fine-Tuned 8B SLM):** An open-source 8-billion parameter model is fine-tuned on 40,000 historical enterprise support conversations and deployed on an internal vLLM cluster. The model outputs a softmax confidence score; queries clearing $\theta \ge 0.88$ are completed directly. Cost: ₹0.040 per call. Latency: $p95 = 240\text{ms}$. Volume: 4.3M queries.
-3. **Tier 3 (Frontier Reasoning Model):** Ambiguous disputes, suspected fraud claims, and complex multi-turn legal edge cases ($\theta < 0.88$) are routed to the frontier model with full KV context caching over banking regulations. Cost: ₹0.850 per call. Latency: $p95 = 1{,}850\text{ms}$. Volume: 1.5M queries.
+1. **Tier 1 (Deterministic Cache & Rules):** Analysis reveals that 42% of inquiries are repetitive factual questions ("What is my soundbox battery percentage?", "Verify transaction ID #90812"). These are mapped to semantic embeddings in an in-memory cache and resolved via microservice API webhooks. Cost: ₹0.002 per call. Latency: p95 = 45ms. Volume: 4.2M queries.
+2. **Tier 2 (Fine-Tuned 8B SLM):** An open-source 8-billion parameter model is fine-tuned on 40,000 historical enterprise support conversations and deployed on an internal vLLM cluster. The model outputs a softmax confidence score; queries clearing θ ≥ 0.88 are completed directly. Cost: ₹0.040 per call. Latency: p95 = 240ms. Volume: 4.3M queries.
+3. **Tier 3 (Frontier Reasoning Model):** Ambiguous disputes, suspected fraud claims, and complex multi-turn legal edge cases (θ &lt; 0.88) are routed to the frontier model with full KV context caching over banking regulations. Cost: ₹0.850 per call. Latency: p95 = 1,850ms. Volume: 1.5M queries.
 
 #### Your move
 Calculate the aggregate financial and latency transformation:
-- **Baseline Spend:** $10{,}000{,}000 \times \text{₹}8.50 = \mathbf{\text{₹}8.500\text{ crore/month}}$.
+- **Baseline Spend:** 10,000,000 × ₹8.50 = <strong>₹8.500 crore/month</strong>.
 - **Cascade Spend:**
   
 <p class="inf-eq"><code>Spend = (4.2M × ₹0.002) + (4.3M × ₹0.040) + (1.5M × ₹0.850)</code></p>
 
   
-<p class="inf-eq"><code>Spend = ₹0.0084 Cr + ₹0.1720 Cr + ₹1.2750 Cr = ₹1.4554 crore/month</code></p>
+<p class="inf-eq"><code>Spend = ₹0.0084 Cr + ₹0.1720 Cr + ₹1.2750 Cr = <strong>₹1.4554 crore/month</strong></code></p>
 
-- **Monthly Savings:** $\text{₹}8.500\text{ Cr} - \text{₹}1.4554\text{ Cr} = \mathbf{\text{₹}7.0446\text{ crore/month}}\quad (\mathbf{82.9\%\text{ reduction}})$.
+- **Monthly Savings:** ₹8.500 Cr − ₹1.4554 Cr = <strong>₹7.0446 crore/month</strong> (<strong>82.9% reduction</strong>).
 - **Weighted Latency:**
   
-<p class="inf-eq"><code>Latency_avg = (0.42 × 45) + (0.43 × 240) + (0.15 × 1,850) = 18.9 + 103.2 + 277.5 = 399.6ms</code></p>
+<p class="inf-eq"><code>Latency<sub>avg</sub> = (0.42 × 45) + (0.43 × 240) + (0.15 × 1,850) = 18.9 + 103.2 + 277.5 = <strong>399.6ms</strong></code></p>
 
 Average customer response time dropped from 2,100ms to under 400ms while beating the CFO's target by ₹54 lakh monthly.
 
@@ -355,23 +355,23 @@ The build-versus-buy decision is a dynamic staircase, not a one-time binary choi
 
 <p class="inf-box__label">Interview · Sizing and defending an AI latency budget</p>
 
-**Q.** You are leading product for a generative conversational search feature at an e-commerce platform. Retrieval accuracy is high, but $p95$ response time is 4.8 seconds and conversion drops by 35% on slow connections. The VP asks how you will get latency under 800 milliseconds without losing semantic search intelligence. What is your roadmap?
+**Q.** You are leading product for a generative conversational search feature at an e-commerce platform. Retrieval accuracy is high, but p95 response time is 4.8 seconds and conversion drops by 35% on slow connections. The VP asks how you will get latency under 800 milliseconds without losing semantic search intelligence. What is your roadmap?
 
 > "To achieve sub-800ms latency, we must deconstruct the monolithic LLM call into a modular latency budget, stream initial tokens to satisfy human perception, and deploy a tiered routing cascade."
 
-**What they are testing.** Whether you can deconstruct latency physics ($TTFT$ vs $TPS$), understand human cognitive perception thresholds, apply context caching economics, and architect cascade routing under tight business SLAs.
+**What they are testing.** Whether you can deconstruct latency physics (TTFT vs TPS), understand human cognitive perception thresholds, apply context caching economics, and architect cascade routing under tight business SLAs.
 
 **A strong structure.**
-1. **Perceptual SLA Formulation:** Anchor the 800ms target to Card-Moran-Newell cognitive thresholds (sub-1,000ms preserves thought continuity). Establish that streaming tokens at $\ge 40\text{ TPS}$ eliminates perceived generation delay once Time-to-First-Token is cleared.
+1. **Perceptual SLA Formulation:** Anchor the 800ms target to Card-Moran-Newell cognitive thresholds (sub-1,000ms preserves thought continuity). Establish that streaming tokens at ≥ 40 TPS eliminates perceived generation delay once Time-to-First-Token is cleared.
 2. **Modular Latency Budget Breakdown:**
    - Client-to-server network transit: 100ms.
    - Vector database retrieval and embedding: 150ms.
    - Server queuing and intent classification: 50ms.
-   - LLM Time-to-First-Token ($TTFT$): 400ms.
+   - LLM Time-to-First-Token (TTFT): 400ms.
    - Initial token rendering buffer: 100ms.
-   - Total [latency-budget](/inference/glossary/#term-latency-budget): $100 + 150 + 50 + 400 + 100 = \mathbf{800\text{ms}}$.
-3. **KV Context Caching for Product Catalogs:** Cache the static product catalog taxonomy and system prompt prefixes. Caching cuts prefill computation by 85% and drops $TTFT$ from 2,800ms to 420ms.
-4. **Cascade Routing Policy:** Route simple keyword and brand navigation queries (60% volume) to elastic deterministic search and small 3B models ($< 150\text{ms}$). Reserve multi-attribute semantic reasoning queries for cached frontier models; average user latency settles at 350ms.
+   - Total [latency-budget](/inference/glossary/#term-latency-budget): 100 + 150 + 50 + 400 + 100 = <strong>800ms</strong>.
+3. **KV Context Caching for Product Catalogs:** Cache the static product catalog taxonomy and system prompt prefixes. Caching cuts prefill computation by 85% and drops TTFT from 2,800ms to 420ms.
+4. **Cascade Routing Policy:** Route simple keyword and brand navigation queries (60% volume) to elastic deterministic search and small 3B models (&lt; 150ms). Reserve multi-attribute semantic reasoning queries for cached frontier models; average user latency settles at 350ms.
 
 </aside>
 
@@ -392,10 +392,10 @@ Input Parameters:
 - Tier 3 (Frontier Reasoning Model): Unit Cost = $0.0300, Latency = 2,200ms, Coverage = 15%
 
 Calculations to perform:
-1. Calculate the total monthly expenditure of routing 100% of queries to Tier 3 ($1{,}000{,}000 \times \$0.0300 = \$30{,}000$).
+1. Calculate the total monthly expenditure of routing 100% of queries to Tier 3 (1,000,000 × $0.0300 = $30,000).
 2. Calculate the weighted monthly expenditure of the three-tier cascade:
    
-<p class="inf-eq"><code>Cost = (400,000 × $0.0001) + (450,000 × $0.0020) + (150,000 × $0.0300) = $40 + $900 + $4,500 = \mathbf{$5,440}</code></p>
+<p class="inf-eq"><code>Cost = (400,000 × $0.0001) + (450,000 × $0.0020) + (150,000 × $0.0300) = $40 + $900 + $4,500 = <strong>$5,440</strong></code></p>
 
 3. Verify that the cascade slashes monthly compute expenditure by **81.9%** ($30,000 → $5,440) while reducing weighted average response time from 2,200ms to **462.5ms**.
 
@@ -417,9 +417,9 @@ Read: *card moran newell psychology hci*
 <p class="inf-box__label">Check · Check yourself</p>
 
 1. What are the three Card-Moran-Newell human cognitive perception thresholds, and how do they govern AI latency budgets? <span class="lvl">recall</span>
-2. An enterprise document assistant uses a commercial model where uncached input costs $3.00 per million tokens, cache writes cost $3.75 per million, and cache reads cost $0.30 per million. Calculate the break-even query velocity ($Q^*$). <span class="lvl">apply</span>
-3. Explain why streaming tokens to a user's browser masks generation latency ($TPS$) but provides zero relief for Time-to-First-Token ($TTFT$). <span class="lvl">explain</span>
-4. A product manager observes that an e-commerce conversational search bot suffers from high $TTFT$ during evening peak traffic. How would you redesign the caching and retrieval architecture to stabilize latency? <span class="lvl">transfer</span>
+2. An enterprise document assistant uses a commercial model where uncached input costs $3.00 per million tokens, cache writes cost $3.75 per million, and cache reads cost $0.30 per million. Calculate the break-even query velocity (Q&#42;). <span class="lvl">apply</span>
+3. Explain why streaming tokens to a user's browser masks generation latency (TPS) but provides zero relief for Time-to-First-Token (TTFT). <span class="lvl">explain</span>
+4. A product manager observes that an e-commerce conversational search bot suffers from high TTFT during evening peak traffic. How would you redesign the caching and retrieval architecture to stabilize latency? <span class="lvl">transfer</span>
 5. A venture capitalist advises your startup to immediately purchase a dedicated cluster of 8 H100 GPUs at $24,000 per month rather than paying commercial API token fees. Evaluate the strategic and financial risks of this decision. <span class="lvl">judge</span>
 
 </aside>
@@ -430,10 +430,10 @@ Read: *card moran newell psychology hci*
 <p class="inf-box__label">Answers</p>
 
 1. The three thresholds are 100ms (perceived as immediate, direct physical manipulation), 1,000ms (the limit of unbroken human thought flow), and 10,000ms (the ceiling of user attention before complete task abandonment). An interactive AI search or chat SLA must deliver initial tokens under 1,000ms to prevent user cognitive interruption.
-2. The break-even query velocity formula is $Q^* = \frac{C_{\text{write}} - C_{\text{read}}}{C_{\text{uncached}} - C_{\text{read}}}$. Substituting the values: $Q^* = \frac{3.75 - 0.30}{3.00 - 0.30} = \frac{3.45}{2.70} \approx 1.28$. The system recoups its cache write surcharge and becomes cheaper than uncached queries on the 2nd query within the 5-minute TTL window (costing $4.05 vs $6.00 for two uncached queries).
-3. Time-to-First-Token represents the prefill computation phase where the model must process all prompt tokens and calculate initial attention matrices before generating a single word; during this window, nothing can be displayed. Streaming outputs tokens sequentially at human reading speed ($\approx 8\text{ tokens/sec}$). Once $TTFT$ is cleared, subsequent token generation feels instantaneous.
+2. The break-even query velocity formula is Q* = (C<sub>write</sub> − C<sub>read</sub>) / (C<sub>uncached</sub> − C<sub>read</sub>). Substituting the values: Q* = (3.75 − 0.30) / (3.00 − 0.30) = 3.45 / 2.70 ≈ 1.28. The system recoups its cache write surcharge and becomes cheaper than uncached queries on the 2nd query within the 5-minute TTL window (costing $4.05 vs $6.00 for two uncached queries).
+3. Time-to-First-Token represents the prefill computation phase where the model must process all prompt tokens and calculate initial attention matrices before generating a single word; during this window, nothing can be displayed. Streaming outputs tokens sequentially at human reading speed (≈ 8 tokens/sec). Once TTFT is cleared, subsequent token generation feels instantaneous.
 4. Separate the static catalog prefix from dynamic user query tokens. Place static system prompts, product taxonomies, and few-shot formatting examples in persistent KV context cache with active keep-alive pings to prevent eviction. Direct fast keyword and intent parsing to an in-memory cache, and stream intermediate search status updates to the client interface within 150ms while background LLM inference runs.
-5. Committing to a $24,000/month fixed GPU lease introduces severe financial and operational risk. Unless query volume consistently exceeds 50 million tokens daily ($V^*$), fixed hosting costs exceed variable API billing. Furthermore, self-hosting requires dedicated MLOps engineering headcount, ongoing model fine-tuning, load-balancing infrastructure, and leaves the firm locked into current-generation hardware while cloud API frontier models rapidly drop in price and advance in reasoning quality.
+5. Committing to a $24,000/month fixed GPU lease introduces severe financial and operational risk. Unless query volume consistently exceeds 50 million tokens daily (V&#42;), fixed hosting costs exceed variable API billing. Furthermore, self-hosting requires dedicated MLOps engineering headcount, ongoing model fine-tuning, load-balancing infrastructure, and leaves the firm locked into current-generation hardware while cloud API frontier models rapidly drop in price and advance in reasoning quality.
 
 </aside>
 
@@ -442,9 +442,9 @@ Read: *card moran newell psychology hci*
 
 <p class="inf-box__label">Recap · The night-before page</p>
 
-1. Latency is biological: keep Time-to-First-Token under 1,000ms to preserve human cognitive flow; stream output tokens at $\ge 40\text{ TPS}$ to eliminate perceived delay.
-2. Deconstruct end-to-end latency into a strict modular budget: network transit, vector retrieval, prefill $TTFT$, and streaming generation must each buy their milliseconds.
-3. KV context caching eliminates redundant attention prefill across long documents, cutting $TTFT$ by 85% and token expenditure by 90% after just 2 queries.
+1. Latency is biological: keep Time-to-First-Token under 1,000ms to preserve human cognitive flow; stream output tokens at ≥ 40 TPS to eliminate perceived delay.
+2. Deconstruct end-to-end latency into a strict modular budget: network transit, vector retrieval, prefill TTFT, and streaming generation must each buy their milliseconds.
+3. KV context caching eliminates redundant attention prefill across long documents, cutting TTFT by 85% and token expenditure by 90% after just 2 queries.
 4. Deploy multi-tier cascade routing: resolve 80%+ of volume through deterministic caches and small 8B models, reserving frontier engines for complex reasoning.
 5. Build vs. buy is an economic volume threshold: use flexible commercial APIs below 50 million tokens daily; self-host dedicated GPU clusters only at high, stable scale.
 

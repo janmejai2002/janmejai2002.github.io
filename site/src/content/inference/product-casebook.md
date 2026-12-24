@@ -24,7 +24,7 @@ To structure executive decisions and survive technical interview loops, product 
 1. A product case interview evaluates your ability to deconstruct ambiguous trade-offs, formulate explicit mathematical models, and defend actionable decisions under commercial and computational constraints.
 2. Neural models introduce three distinct cost vectors: variable token inference fees, latency penalties that degrade user retention, and downstream error liability costs.
 3. Deterministic specifications cannot bind probabilistic token distributions; quality contracts must be expressed as statistical intervals over automated evaluation suites.
-4. Caching key-value attention states converts quadratic prompt prefill costs into negligible linear read overhead once query arrival velocity exceeds break-even ($Q^*$).
+4. Caching key-value attention states converts quadratic prompt prefill costs into negligible linear read overhead once query arrival velocity exceeds break-even (Q&#42;).
 5. Hierarchical routing cascades exploit the Pareto distribution of query complexity, directing simple tasks to low-cost local models while preserving frontier reasoning budgets for ambiguous queries.
 6. Winning in a quantitative AI product interview requires tracing the complete system chain: from token throughput and ROC operating thresholds to gross margin expansion and defensible enterprise value.
 
@@ -110,48 +110,48 @@ The monthly compute cost reduction achieved by replacing a monolithic frontier A
 
 #### The situation
 A leading Indian 10-minute quick-commerce platform delivers 1,500,000 grocery and consumer goods orders daily across eight metropolitan territories. Approximately 3.2% of orders generate customer refund claims (48,000 refund tickets daily) for missing items, rotten produce, spilled dairy, or damaged packaging.
-- Average Order Value ($AOV$): ₹480; Average refund claim: ₹220.
-- Customer Lifetime Value ($LTV$): ₹18,000, with an 8% annual churn probability triggered by unresolved support friction.
+- Average Order Value (AOV): ₹480; Average refund claim: ₹220.
+- Customer Lifetime Value (LTV): ₹18,000, with an 8% annual churn probability triggered by unresolved support friction.
 - Existing workflow: 100% human agent review. BPO handling cost = ₹24 per ticket (4.5 minutes average handling time); median customer wait time is 18 minutes.
 - The operational dilemma: Slow resolution drives customer attrition among high-value cohorts. However, switching to unconditional, instant refunds causes opportunistic fraud to jump from 4% to 19% of claims, leaking ₹20.06 lakh daily (₹73.2 crore annually).
 
 #### The analytical core
 1. *Multimodal Signal Pipeline:*
    - The user submits an image of the damaged product.
-   - An 8B parameter Vision-Language Model (VLM) extracts visual condition, seal integrity, and packaging anomalies ($C_{\text{infer}} = \text{₹}0.40$ per call, $800\text{ms}$ latency).
-   - An ensemble scoring engine combines VLM telemetry with historical refund frequency, customer tenure, dark-store dispatch weights, and delivery partner GPS proximity to generate a calibrated fraud probability score $s \in [0, 1]$.
+   - An 8B parameter Vision-Language Model (VLM) extracts visual condition, seal integrity, and packaging anomalies (C<sub>infer</sub> = ₹0.40 per call, 800ms latency).
+   - An ensemble scoring engine combines VLM telemetry with historical refund frequency, customer tenure, dark-store dispatch weights, and delivery partner GPS proximity to generate a calibrated fraud probability score s ∈ &#91;0, 1&#93;.
 2. *The Tri-Tier Operating Boundaries:*
-   - Tier 1: Auto-Approve ($s < \theta_L$). Instant refund via UPI within three seconds.
-   - Tier 2: Human Escalation ($\theta_L \le s < \theta_H$). Routed to priority customer support with pre-highlighted anomaly markers.
-   - Tier 3: Auto-Reject / Physical Verification ($s \ge \theta_H$).
+   - Tier 1: Auto-Approve (s &lt; θ<sub>L</sub>). Instant refund via UPI within three seconds.
+   - Tier 2: Human Escalation (θ<sub>L</sub> ≤ s &lt; θ<sub>H</sub>). Routed to priority customer support with pre-highlighted anomaly markers.
+   - Tier 3: Auto-Reject / Physical Verification (s ≥ θ<sub>H</sub>).
 3. *Cost Optimization Model:*
    
-<p class="inf-eq"><code>Total Daily Cost = N · \left[ C_infer + P(s < \theta_L) · C_fraud_leak + P(\theta_L ≤ s < \theta_H) · C_review + P(s ≥ \theta_L \mid Honest) · C_churn \right]</code></p>
+<p class="inf-eq"><code>Total Daily Cost = N · &#91; C<sub>infer</sub> + P(s &lt; θ<sub>L</sub>) · C<sub>fraud&#95;leak</sub> + P(θ<sub>L</sub> ≤ s &lt; θ<sub>H</sub>) · C<sub>review</sub> + P(s ≥ θ<sub>L</sub> &#124; Honest) · C<sub>churn</sub> &#93;</code></p>
 
-   Where $N = 48{,}000$, $C_{\text{infer}} = \text{₹}0.40$, $C_{\text{review}} = \text{₹}24.00$, and $C_{\text{churn}} = \text{₹}18{,}000 \times 0.08 = \text{₹}1{,}440$.
-4. *Calibrating Operating Thresholds ($\theta_L = 0.15, \theta_H = 0.72$):*
-   - Auto-Approve ($s < 0.15$): Captures 74% of claims (35,520 tickets/day). The false positive fraud rate is bounded below 0.6%, resulting in daily fraud leakage of $35{,}520 \times 0.006 \times \text{₹}220 = \text{₹}46{,}886$.
-   - Human Review ($0.15 \le s < 0.72$): Captures 21% of claims (10,080 tickets/day). BPO review spend drops to $10{,}080 \times \text{₹}24 = \text{₹}2{,}41{,}920$ daily (a 79% reduction from the ₹11,52,000 baseline).
-   - Auto-Reject / Store Audit ($s \ge 0.72$): Captures 5% of claims (2,400 tickets/day).
+   Where N = 48,000, C<sub>infer</sub> = ₹0.40, C<sub>review</sub> = ₹24.00, and C<sub>churn</sub> = ₹18,000 × 0.08 = ₹1,440.
+4. *Calibrating Operating Thresholds (θ<sub>L</sub> = 0.15, θ<sub>H</sub> = 0.72):*
+   - Auto-Approve ($s < 0.15$): Captures 74% of claims (35,520 tickets/day). The false positive fraud rate is bounded below 0.6%, resulting in daily fraud leakage of 35,520 × 0.006 × ₹220 = ₹46,886.
+   - Human Review (0.15 ≤ s &lt; 0.72): Captures 21% of claims (10,080 tickets/day). BPO review spend drops to 10,080 × ₹24 = ₹2,41,920 daily (a 79% reduction from the ₹11,52,000 baseline).
+   - Auto-Reject / Store Audit (s ≥ 0.72): Captures 5% of claims (2,400 tickets/day).
 
 #### Financial comparison and impact
-- Baseline Human Review Cost: $48{,}000 \times \text{₹}24 = \text{₹}11{,}52{,}000\text{/day}$ plus churn losses.
+- Baseline Human Review Cost: 48,000 × ₹24 = ₹11,52,000/day plus churn losses.
 - Tri-Tier Automated Engine Cost:
   
-<p class="inf-eq"><code>Spend_infer = 48,000 × ₹0.40 = ₹19,200</code></p>
+<p class="inf-eq"><code>Spend<sub>infer</sub> = 48,000 × ₹0.40 = ₹19,200</code></p>
 
   
-<p class="inf-eq"><code>Spend_human = 10,080 × ₹24.00 = ₹2,41,920</code></p>
+<p class="inf-eq"><code>Spend<sub>human</sub> = 10,080 × ₹24.00 = ₹2,41,920</code></p>
 
   
-<p class="inf-eq"><code>Spend_fraud_leak = ₹46,886</code></p>
+<p class="inf-eq"><code>Spend<sub>fraud&#95;leak</sub> = ₹46,886</code></p>
 
   
-<p class="inf-eq"><code>Total Daily Spend = ₹19,200 + ₹2,41,920 + ₹46,886 = \mathbf{₹3,08,006/day}</code></p>
+<p class="inf-eq"><code>Total Daily Spend = ₹19,200 + ₹2,41,920 + ₹46,886 = <strong>₹3,08,006/day</strong></code></p>
 
-- **Direct Operational Savings:** $\text{₹}11{,}52{,}000 - \text{₹}3{,}08{,}006 = \mathbf{\text{₹}8{,}43{,}994\text{/day}}$ ($\mathbf{\text{₹}30.8\text{ crore/year}}$).
+- **Direct Operational Savings:** ₹11,52,000 − ₹3,08,006 = <strong>₹8,43,994/day</strong> (<strong>₹30.8 crore/year</strong>).
 - Furthermore, resolving 74% of claims in under three seconds reduces customer churn by 65%, preserving ₹23.3 crore in annual customer lifetime gross profit.
-- **Combined Annual Enterprise Value:** $\mathbf{\text{₹}54.1\text{ crore/year}}$.
+- **Combined Annual Enterprise Value:** <strong>₹54.1 crore/year</strong>.
 
 </aside>
 
@@ -165,7 +165,7 @@ A leading Indian 10-minute quick-commerce platform delivers 1,500,000 grocery an
 #### The situation
 An Indian payments super-app processes 10,000,000 customer service interactions monthly across UPI transfers, merchant QR soundboxes, micro-lending, and utility billings.
 - The existing design routes 100% of customer support queries to a commercial frontier reasoning model API (Claude 3.5 Sonnet / GPT-4o).
-- Monthly compute expenditure stands at ₹8.50 crore ($10\text{M} \times \text{₹}0.850\text{/query}$).
+- Monthly compute expenditure stands at ₹8.50 crore (10M × ₹0.850/query).
 - Median response latency is 2,100 milliseconds, causing customer abandonment on mobile data connections.
 
 #### The architectural core
@@ -173,37 +173,37 @@ Deploy a three-tier [cascade router](/inference/glossary/#term-model-routing) th
 1. **Tier 1: Semantic Intent Cache & Rules Engine:**
    - Matches deterministic intents ("What is my soundbox balance?", "Show last 3 transactions", "UPI payment pending").
    - Volume: 42% of queries (4,200,000 queries/month).
-   - Unit Cost: ₹0.002 per lookup (Redis Vector Search + backend database query). Latency: $p95 = 45\text{ms}$.
+   - Unit Cost: ₹0.002 per lookup (Redis Vector Search + backend database query). Latency: p95 = 45ms.
 2. **Tier 2: Fine-Tuned 8B Parameter SLM (vLLM Cluster):**
    - Handles semi-structured natural language inquiries: chargeback procedures, KYC verification steps, and transaction dispute explanations.
    - Architecture: Llama-3-8B fine-tuned on 200,000 historical support transcripts.
-   - Gating mechanism: If classification softmax confidence score $p \ge 0.88$, emit completion; otherwise, fall through to Tier 3.
+   - Gating mechanism: If classification softmax confidence score p ≥ 0.88, emit completion; otherwise, fall through to Tier 3.
    - Volume: 43% of total volume (4,300,000 queries/month) resolved with 98.7% verified accuracy.
-   - Unit Cost: ₹0.040 per query (amortized server hardware). Latency: $p95 = 240\text{ms}$.
+   - Unit Cost: ₹0.040 per query (amortized server hardware). Latency: p95 = 240ms.
 3. **Tier 3: Frontier Reasoning Engine (Claude 3.5 Sonnet):**
    - Handles complex, multi-turn disputes, potential fraud escalations, and ambiguous edge cases.
    - Volume: 15% of queries (1,500,000 queries/month).
-   - Unit Cost: ₹0.850 per query ($3.00/M input, $15.00/M output). Latency: $p95 = 1{,}850\text{ms}$.
+   - Unit Cost: ₹0.850 per query ($3.00/M input, $15.00/M output). Latency: p95 = 1,850ms.
 
 #### Financial and latency optimization
-- Baseline Monolithic Spend: $10{,}000{,}000 \times \text{₹}0.850 = \mathbf{\text{₹}8.500\text{ crore/month}}$.
+- Baseline Monolithic Spend: 10,000,000 × ₹0.850 = <strong>₹8.500 crore/month</strong>.
 - Cascade Architecture Spend:
   
-<p class="inf-eq"><code>Spend_Tier1 = 4,200,000 × ₹0.002 = ₹0.0084 Cr</code></p>
+<p class="inf-eq"><code>Spend<sub>Tier1</sub> = 4,200,000 × ₹0.002 = ₹0.0084 Cr</code></p>
 
   
-<p class="inf-eq"><code>Spend_Tier2 = 4,300,000 × ₹0.040 = ₹0.1720 Cr</code></p>
+<p class="inf-eq"><code>Spend<sub>Tier2</sub> = 4,300,000 × ₹0.040 = ₹0.1720 Cr</code></p>
 
   
-<p class="inf-eq"><code>Spend_Tier3 = 1,500,000 × ₹0.850 = ₹1.2750 Cr</code></p>
+<p class="inf-eq"><code>Spend<sub>Tier3</sub> = 1,500,000 × ₹0.850 = ₹1.2750 Cr</code></p>
 
   
-<p class="inf-eq"><code>Total Spend = ₹0.0084 + ₹0.1720 + ₹1.2750 = ₹1.4554 crore/month</code></p>
+<p class="inf-eq"><code>Total Spend = ₹0.0084 + ₹0.1720 + ₹1.2750 = <strong>₹1.4554 crore/month</strong></code></p>
 
-- **Net Monthly Financial Savings:** $\text{₹}8.500\text{ Cr} - \text{₹}1.4554\text{ Cr} = \mathbf{\text{₹}7.0446\text{ crore/month}}\quad (\mathbf{82.9\%\text{ reduction}})$.
+- **Net Monthly Financial Savings:** ₹8.500 Cr − ₹1.4554 Cr = <strong>₹7.0446 crore/month</strong> (<strong>82.9% reduction</strong>).
 - **Weighted Average Latency:**
   
-<p class="inf-eq"><code>\barL = (0.42 × 45) + (0.43 × 240) + (0.15 × 1,850) = 18.9 + 103.2 + 277.5 = 399.6 ms</code></p>
+<p class="inf-eq"><code>L̄ = (0.42 × 45) + (0.43 × 240) + (0.15 × 1,850) = 18.9 + 103.2 + 277.5 = <strong>399.6 ms</strong></code></p>
 
   (An **81.0% improvement** from the 2,100ms baseline).
 
@@ -225,24 +225,24 @@ An enterprise B2B LegalTech platform analyzes 300-page complex commercial contra
 #### Unit economics comparison
 1. *Vector RAG Economics:*
    - Vector database search and document chunking amortized cost = $0.0035 per query.
-   - Model input tokens: 5 chunks $\times 500 = 2{,}500$ context tokens + 500 query tokens = 3,000 tokens ($3.00/M tokens = $0.0090).
+   - Model input tokens: 5 chunks × 500 = 2,500 context tokens + 500 query tokens = 3,000 tokens ($3.00/M tokens = $0.0090).
    - Output tokens: 400 tokens ($15.00/M tokens = $0.0060).
-   - Pure Token Cost: $\$0.0035 + \$0.0090 + \$0.0060 = \mathbf{\$0.0185\text{ per query}}$.
-   - Downstream Risk Liability: A 14% hallucination rate requires senior legal counsel intervention, with an average rectification cost of $25.00 per error ($0.14 \times \$25.00 = \$3.50$ per query risk premium).
-   - **Risk-Adjusted RAG Cost:** $\$0.0185 + \$3.5000 = \mathbf{\$3.5185\text{ per query}}$.
+   - Pure Token Cost: $0.0035 + $0.0090 + $0.0060 = <strong>$0.0185 per query</strong>.
+   - Downstream Risk Liability: A 14% hallucination rate requires senior legal counsel intervention, with an average rectification cost of $25.00 per error (0.14 × $25.00 = $3.50 per query risk premium).
+   - **Risk-Adjusted RAG Cost:** $0.0185 + $3.5000 = <strong>$3.5185 per query</strong>.
 2. *Long-Context Prompt Caching Economics:*
-   - Cache Creation Fee (Write): 120,000 tokens $\times \$3.75/1\text{M tokens} = \mathbf{\$0.450}$ (one-time write fee per 5-minute TTL).
-   - Cache Read Fee (Hit): 120,000 tokens $\times \$0.30/1\text{M tokens} = \mathbf{\$0.0360}$.
-   - Query + output token fee: $(1{,}000 \times \$3.00/1\text{M}) + (400 \times \$15.00/1\text{M}) = \$0.0090$.
-   - Pure Token Cost per Query: $\$0.0360 + \$0.0090 = \mathbf{\$0.0450\text{ per query}}$.
-   - Downstream Risk Liability: Near-perfect retrieval recall across the 120,000 tokens compresses hallucinations to 0.8% ($0.008 \times \$25.00 = \$0.20$ risk premium).
-   - **Risk-Adjusted Cached Cost:** $\$0.0450 + \$0.2000 = \mathbf{\$0.2450\text{ per query}}$.
-3. *Break-Even Derivation ($Q^*$):*
+   - Cache Creation Fee (Write): 120,000 tokens × $3.75/1M tokens = <strong>$0.450</strong> (one-time write fee per 5-minute TTL).
+   - Cache Read Fee (Hit): 120,000 tokens × $0.30/1M tokens = <strong>$0.0360</strong>.
+   - Query + output token fee: (1,000 × $3.00/1M) + (400 × $15.00/1M) = $0.0090.
+   - Pure Token Cost per Query: $0.0360 + $0.0090 = <strong>$0.0450 per query</strong>.
+   - Downstream Risk Liability: Near-perfect retrieval recall across the 120,000 tokens compresses hallucinations to 0.8% (0.008 × $25.00 = $0.20 risk premium).
+   - **Risk-Adjusted Cached Cost:** $0.0450 + $0.2000 = <strong>$0.2450 per query</strong>.
+3. *Break-Even Derivation (Q&#42;):*
    
-<p class="inf-eq"><code>Cost_Cache(Q) ≤ Cost_RAG(Q)</code></p>
+<p class="inf-eq"><code>Cost<sub>Cache</sub>(Q) ≤ Cost<sub>RAG</sub>(Q)</code></p>
 
    
-<p class="inf-eq"><code>$0.450 + Q × $0.2450 ≤ Q × $3.5185 \implies Q ≥ (0.450) / (3.5185 - 0.2450) = (0.450) / (3.2735) ≈ 0.14 queries</code></p>
+<p class="inf-eq"><code>$0.450 + Q × $0.2450 ≤ Q × $3.5185 ⇒ Q ≥ 0.450 / (3.5185 − 0.2450) = 0.450 / 3.2735 ≈ <strong>0.14 queries</strong></code></p>
 
    Long-context prompt caching delivers a **14.3x risk-adjusted cost advantage** from the very first question!
 
@@ -257,24 +257,24 @@ An enterprise B2B LegalTech platform analyzes 300-page complex commercial contra
 
 #### The situation
 An enterprise accounts payable automation platform processes 500,000 supplier invoices monthly, ranging from ₹50,000 to ₹25,00,000 per invoice.
-- Releasing an incorrect or fraudulent payment carries catastrophic financial blast radius: an average unrecoverable loss of 45% of face value in legal disputes and vendor defaults ($C_{\text{FP}} = 0.45 \times \text{₹}1{,}80{,}000 = \text{₹}81{,}000$).
-- Escalating a valid invoice to human clerical review costs ₹180 in finance staff time ($C_{\text{FN}} = \text{₹}180$).
-- Cost asymmetry ratio: $\frac{C_{\text{FP}}}{C_{\text{FN}}} = \frac{\text{₹}81{,}000}{\text{₹}180} = \mathbf{450:1}$.
+- Releasing an incorrect or fraudulent payment carries catastrophic financial blast radius: an average unrecoverable loss of 45% of face value in legal disputes and vendor defaults (C<sub>FP</sub> = 0.45 × ₹1,80,000 = ₹81,000).
+- Escalating a valid invoice to human clerical review costs ₹180 in finance staff time (C<sub>FN</sub> = ₹180).
+- Cost asymmetry ratio: C<sub>FP</sub> / C<sub>FN</sub> = ₹81,000 / ₹180 = <strong>450:1</strong>.
 
 #### Bayes optimal threshold derivation
-Let model confidence score for invoice match validity be $p \in [0, 1]$. Let the baseline fraud/error rate be $1 - \pi = 0.03$ (3% base rate).
-The optimal operating threshold $\theta^*$ that minimizes total enterprise loss is derived from Bayes decision theory:
+Let model confidence score for invoice match validity be p ∈ &#91;0, 1&#93;. Let the baseline fraud/error rate be 1 − π = 0.03 (3% base rate).
+The optimal operating threshold θ* that minimizes total enterprise loss is derived from Bayes decision theory:
 
-<p class="inf-eq"><code>\theta^* = \frac{C_FP · (1 - \pi)}{C_FP · (1 - \pi) + C_FN · \pi} = \frac{81,000 × 0.03}{(81,000 × 0.03) + (180 × 0.97)} = \frac{2,430}{2,430 + 174.6} = 0.933</code></p>
+<p class="inf-eq"><code>θ* = (C<sub>FP</sub> · (1 − π)) / (C<sub>FP</sub> · (1 − π) + C<sub>FN</sub> · π) = (81,000 × 0.03) / ((81,000 × 0.03) + (180 × 0.97)) = 2,430 / (2,430 + 174.6) = <strong>0.933</strong></code></p>
 
 To minimize enterprise financial losses, the automated agent must not auto-approve any invoice unless its confidence exceeds **93.3%**!
 
 #### Graduated blast radius tiering
 | Tier | Transaction Face Value | Confidence Cutoff | Autonomous Rate | Governance Gate |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1 (Low)** | $< \text{₹}10{,}000$ | $\theta_1 = 0.75$ | 88% (264,000 invoices) | Auto-execute + ambient audit log |
-| **Tier 2 (Medium)** | $\text{₹}10{,}000\text{--}\text{₹}2{,}00{,}000$ | $\theta_2 = 0.933$ | 68% (108,800 invoices) | 32% single-clerk review diff HUD |
-| **Tier 3 (High)** | $> \text{₹}2{,}00{,}000$ | $\theta_3 = 1.000$ | **0% (0 invoices)** | Mandatory dual-key sign-off |
+| **Tier 1 (Low)** | &lt; ₹10,000 | θ<sub>1</sub> = 0.75 | 88% (264,000 invoices) | Auto-execute + ambient audit log |
+| **Tier 2 (Medium)** | ₹10,000–₹2,00,000 | θ<sub>2</sub> = 0.933 | 68% (108,800 invoices) | 32% single-clerk review diff HUD |
+| **Tier 3 (High)** | &gt; ₹2,00,000 | θ<sub>3</sub> = 1.000 | **0% (0 invoices)** | Mandatory dual-key sign-off |
 
 Total human reviews drop from 500,000 to 127,200 monthly—a 74.6% reduction in clerical labor that saves ₹6.71 crore monthly while eliminating payment leakage on high-value contracts.
 
@@ -288,31 +288,31 @@ Total human reviews drop from 500,000 to 127,200 monthly—a 74.6% reduction in 
 <p class="inf-box__label">Case · Estimation 1: Multi-agent customer support latency budgeting</p>
 
 #### The estimation prompt
-An enterprise e-commerce platform designs an autonomous customer support agent executing a 5-step loop: Intent Classification $\to$ Context Retrieval & Order DB Lookup $\to$ Multi-Agent Reasoning / Tool Call $\to$ Response Synthesis & Streaming. Model the end-to-end latency budget against human cognitive wait tolerance thresholds (Card Moran Newell Psychology HCI). Identify the operational bottleneck and engineer a compliant architecture.
+An enterprise e-commerce platform designs an autonomous customer support agent executing a 5-step loop: Intent Classification → Context Retrieval & Order DB Lookup → Multi-Agent Reasoning / Tool Call → Response Synthesis & Streaming. Model the end-to-end latency budget against human cognitive wait tolerance thresholds (Card Moran Newell Psychology HCI). Identify the operational bottleneck and engineer a compliant architecture.
 
 #### Mathematical decomposition
 1. *Unoptimized Sequential Execution Breakdown:*
-   - Client network transit & TLS handshake ($T_{\text{net}}$): $120\text{ms}$.
-   - Intent classification (LLM call): $650\text{ms}$.
-   - Vector RAG search & SQL order lookup ($T_{\text{data}}$): $450\text{ms}$.
+   - Client network transit & TLS handshake (T<sub>net</sub>): 120ms.
+   - Intent classification (LLM call): 650ms.
+   - Vector RAG search & SQL order lookup (T<sub>data</sub>): 450ms.
    - Multi-agent reasoning (2 sequential uncached LLM calls with 12,000 context tokens):
-     - Attention prefill compute: $2 \times 1{,}400\text{ms} = 2{,}800\text{ms}$.
-     - Generation decode (300 tokens each @ 50 TPS): $2 \times \frac{300}{50} = 12{,}000\text{ms}$.
-   - Final synthesis and markdown streaming (200 tokens @ 50 TPS): $\frac{200}{50} = 4{,}000\text{ms}$.
+     - Attention prefill compute: 2 × 1,400ms = 2,800ms.
+     - Generation decode (300 tokens each @ 50 TPS): 2 × 300 / 50 = 12,000ms.
+   - Final synthesis and markdown streaming (200 tokens @ 50 TPS): 200 / 50 = 4,000ms.
    - **Total End-to-End Latency:**
      
-<p class="inf-eq"><code>T_total = 120 + 650 + 450 + 2,800 + 12,000 + 4,000 = \mathbf{20,020 ms}\quad (20.02 seconds)</code></p>
+<p class="inf-eq"><code>T<sub>total</sub> = 120 + 650 + 450 + 2,800 + 12,000 + 4,000 = <strong>20,020 ms</strong> (<strong>20.02 seconds</strong>)</code></p>
 
    - *Operational Bottleneck:* 20.02 seconds breaches the 10-second cognitive abandonment boundary (Card Moran Newell Psychology HCI), causing 42% of mobile users to drop off.
 2. *Re-Architected Latency-Budgeted Pipeline:*
-   - Parallel Speculative Prefetch: Run intent classification and SQL order prefetch concurrently in $150\text{ms}$.
-   - KV Prompt Caching: System instructions and tool schemas cached in memory; prefill drops from 1,400ms to $280\text{ms}$.
-   - Speculative Decoding: Deploy small draft models to accelerate generation decode from 50 TPS to $160\text{ TPS}$.
-   - Progressive Status Chips: Render micro-status chips ("Checking order history...") within $200\text{ms}$.
+   - Parallel Speculative Prefetch: Run intent classification and SQL order prefetch concurrently in 150ms.
+   - KV Prompt Caching: System instructions and tool schemas cached in memory; prefill drops from 1,400ms to 280ms.
+   - Speculative Decoding: Deploy small draft models to accelerate generation decode from 50 TPS to 160 TPS.
+   - Progressive Status Chips: Render micro-status chips ("Checking order history...") within 200ms.
    - **Optimized Performance:**
-     - Time-to-First-Token ($TTFT$): $120\text{ms} + 150\text{ms} + 280\text{ms} = \mathbf{550\text{ ms}}$ ($\le 1.0\text{s}$ conversational SLA satisfied!).
-     - Generation duration: $\frac{200}{160} = 1{,}250\text{ms}$.
-     - Complete response rendered in $\mathbf{1{,}800\text{ ms}}$ (1.8s vs. 20.02s; a **91% latency collapse**).
+     - Time-to-First-Token (TTFT): 120ms + 150ms + 280ms = <strong>550 ms</strong> (≤ 1.0s conversational SLA satisfied!).
+     - Generation duration: 200 / 160 = 1,250ms.
+     - Complete response rendered in <strong>1,800 ms</strong> (1.8s vs. 20.02s; a **91% latency collapse**).
 
 </aside>
 
@@ -322,36 +322,36 @@ An enterprise e-commerce platform designs an autonomous customer support agent e
 <p class="inf-box__label">Case · Estimation 2: Enterprise eval harness ROI and sample sizing</p>
 
 #### The estimation prompt
-Calculate the minimum sample size required for an automated CI/CD golden eval suite to detect a 1.5% regression in model faithfulness (from 98.0% baseline to 96.5%) at 95% confidence ($\alpha = 0.05$) and 80% statistical power ($\beta = 0.20$). Calculate the daily financial cost of running this harness across 20 engineering pull requests.
+Calculate the minimum sample size required for an automated CI/CD golden eval suite to detect a 1.5% regression in model faithfulness (from 98.0% baseline to 96.5%) at 95% confidence (α = 0.05) and 80% statistical power (β = 0.20). Calculate the daily financial cost of running this harness across 20 engineering pull requests.
 
 #### Mathematical derivation
 1. *Two-Proportion Z-Test Sample Sizing Formula:*
    
-<p class="inf-eq"><code>n = \frac{\left(z_\alpha/2\sqrt{2\barp(1-\barp)} + z_\beta√(p_1(1-p_1) + p_2(1-p_2))\right)^2}(p_1 - p_2)^2</code></p>
+<p class="inf-eq"><code>n = ((z<sub>α/2</sub>√(2p̄(1−p̄)) + z<sub>β</sub>√(p<sub>1</sub>(1−p<sub>1</sub>) + p<sub>2</sub>(1−p<sub>2</sub>)))<sup>2</sup>) / ((p<sub>1</sub> − p<sub>2</sub>)<sup>2</sup>)</code></p>
 
-   - Parameters: $p_1 = 0.980$, $p_2 = 0.965$, $\Delta = 0.015$, Pooled proportion $\bar{p} = 0.9725$.
-   - Critical values: $z_{\alpha/2} = 1.96$ (for $\alpha = 0.05$), $z_\beta = 0.84$ (for power $0.80$).
+   - Parameters: p<sub>1</sub> = 0.980, p<sub>2</sub> = 0.965, Δ = 0.015, Pooled proportion p̄ = 0.9725.
+   - Critical values: z<sub>α/2</sub> = 1.96 (for α = 0.05), z<sub>β</sub> = 0.84 (for power 0.80).
    - Arithmetic:
      
-<p class="inf-eq"><code>\barp(1-\barp) = 0.9725 × 0.0275 = 0.026744 \implies √(2 × 0.026744) = 0.23127</code></p>
+<p class="inf-eq"><code>p̄(1-p̄) = 0.9725 × 0.0275 = 0.026744 ⇒ √(2 × 0.026744) = 0.23127</code></p>
 
      
-<p class="inf-eq"><code>√(p_1(1-p_1) + p_2(1-p_2)) = √((0.98 × 0.02) + (0.965 × 0.035)) = √(0.053375) = 0.23103</code></p>
+<p class="inf-eq"><code>√(p<sub>1</sub>(1-p<sub>1</sub>) + p<sub>2</sub>(1-p<sub>2</sub>)) = √((0.98 × 0.02) + (0.965 × 0.035)) = √(0.053375) = 0.23103</code></p>
 
      
-<p class="inf-eq"><code>Numerator = (1.96 × 0.23127 + 0.84 × 0.23103)^2 = (0.45329 + 0.19407)^2 = (0.64736)^2 ≈ 0.41908</code></p>
+<p class="inf-eq"><code>Numerator = (1.96 × 0.23127 + 0.84 × 0.23103)<sup>2</sup> = (0.45329 + 0.19407)<sup>2</sup> = (0.64736)<sup>2</sup> ≈ 0.41908</code></p>
 
      
-<p class="inf-eq"><code>Denominator = (0.015)^2 = 0.000225</code></p>
+<p class="inf-eq"><code>Denominator = (0.015)<sup>2</sup> = 0.000225</code></p>
 
      
-<p class="inf-eq"><code>n = (0.41908) / (0.000225) ≈ \mathbf{1,863 test cases}</code></p>
+<p class="inf-eq"><code>n = 0.41908 / 0.000225 ≈ <strong>1,863 test cases</strong></code></p>
 
-2. *The Small-Sample Delusion:* If a team tests only 50 sample prompts ($n=50$) and observes 49 successes (98.0%), the 95% Wilson score confidence interval is $[89.5\%, 99.6\%]$. The 10.1% confidence band is seven times larger than the 1.5% regression, leaving the team blind to catastrophic failure!
+2. *The Small-Sample Delusion:* If a team tests only 50 sample prompts ($n=50$) and observes 49 successes (98.0%), the 95% Wilson score confidence interval is &#91;89.5%, 99.6%&#93;. The 10.1% confidence band is seven times larger than the 1.5% regression, leaving the team blind to catastrophic failure!
 3. *Daily CI/CD Compute Cost:*
    - 20 PRs daily evaluated via fast evaluator model (Claude 3.5 Haiku at $0.80/M input, $4.00/M output; 1,500 input, 300 output tokens per case).
-   - Cost per run: $(1{,}863 \times 1{,}500 \times \$0.80/1\text{M}) + (1{,}863 \times 300 \times \$4.00/1\text{M}) = \$2.24 + \$2.24 = \mathbf{\$4.48}$.
-   - Daily spend across 20 PRs: $20 \times \$4.48 = \mathbf{\$89.60\text{/day}}$ ($\approx \$2{,}688\text{/month}$ or ₹2.28 lakh/month).
+   - Cost per run: (1,863 × 1,500 × $0.80/1M) + (1,863 × 300 × $4.00/1M) = $2.24 + $2.24 = <strong>$4.48</strong>.
+   - Daily spend across 20 PRs: 20 × $4.48 = <strong>$89.60/day</strong> (≈ $2,688/month or ₹2.28 lakh/month).
 
 </aside>
 
@@ -367,17 +367,17 @@ A product team requires 50,000 verified, labeled edge cases to train and benchma
 
 #### Mathematical decomposition
 1. *Option A: Pure Human Expert Annotation:*
-   - Domain experts cost ₹350 per hour and analyze 12 complex claims hourly $\implies \text{₹}29.17$ per record.
-   - Dual-annotator agreement protocol with 20% tie-breaker adjudication: $2.2 \times \text{₹}29.17 = \mathbf{\text{₹}64.17\text{ per verified record}}$.
-   - Total Cost: $50{,}000 \times \text{₹}64.17 = \mathbf{\text{₹}32{,}08{,}500}$ ($\approx \$37{,}750$).
+   - Domain experts cost ₹350 per hour and analyze 12 complex claims hourly ⇒ ₹29.17 per record.
+   - Dual-annotator agreement protocol with 20% tie-breaker adjudication: 2.2 × ₹29.17 = <strong>₹64.17 per verified record</strong>.
+   - Total Cost: 50,000 × ₹64.17 = <strong>₹32,08,500</strong> (≈ $37,750).
    - Production Timeline: 10 annotators working 40 hours weekly require **10.4 weeks** (2.5 months).
 2. *Option B: Synthetic Generation with Programmatic Filtering:*
-   - Seed perturbation via frontier model ($1{,}200$ prompt, $400$ completion tokens) costs ₹0.82 per candidate; automated schema/AST filtering costs ₹0.15.
+   - Seed perturbation via frontier model (1,200 prompt, 400 completion tokens) costs ₹0.82 per candidate; automated schema/AST filtering costs ₹0.15.
    - Rejection rate: 35% of synthetic samples fail schema, consistency, or diversity checks.
-   - Raw volume generated: $N_{\text{raw}} = \frac{50{,}000}{0.65} = 76{,}923$ candidates $\implies 76{,}923 \times (\text{₹}0.82 + \text{₹}0.15) = \mathbf{\text{₹}7{,}46{,}153}$.
-   - Stratified Human Audit Panel (5% spot-check = 2,500 records @ ₹64.17): $\mathbf{\text{₹}1{,}60{,}425}$.
-   - Total Hybrid Spend: $\text{₹}7{,}46{,}153 + \text{₹}1{,}60{,}425 = \mathbf{\text{₹}9{,}06{,}578}$ ($\approx \$10{,}665$).
-   - **Cost Savings:** $\text{₹}32.09\text{L} - \text{₹}9.07\text{L} = \mathbf{\text{₹}23.02\text{ lakh}}$ (**71.8% savings**).
+   - Raw volume generated: N<sub>raw</sub> = 50,000 / 0.65 = 76,923 candidates ⇒ 76,923 × (₹0.82 + ₹0.15) = <strong>₹7,46,153</strong>.
+   - Stratified Human Audit Panel (5% spot-check = 2,500 records @ ₹64.17): <strong>₹1,60,425</strong>.
+   - Total Hybrid Spend: ₹7,46,153 + ₹1,60,425 = <strong>₹9,06,578</strong> (≈ $10,665).
+   - **Cost Savings:** ₹32.09L − ₹9.07L = <strong>₹23.02 lakh</strong> (**71.8% savings**).
    - **Time to Delivery:** 48 hours of cloud compute versus 10.4 weeks of human labeling.
 3. *Accuracy Frontier:* Pure synthetic yields 91.2% accuracy due to mode collapse; hybrid (95% filtered synthetic + 5% human audit) achieves **97.8% verified accuracy**, rivaling the 98.1% pure human baseline.
 
@@ -389,25 +389,25 @@ A product team requires 50,000 verified, labeled edge cases to train and benchma
 <p class="inf-box__label">Case · Estimation 4: Self-hosted GPU cluster versus frontier API TCO crossover volume</p>
 
 #### The estimation prompt
-A healthcare network processes 50,000 inpatient medical records monthly (2,500 input tokens, 400 output tokens for ICD-10 diagnostic coding). Compare the Total Cost of Ownership (TCO) between Option A: Commercial Frontier API versus Option B: Self-Hosted Fine-Tuned 70B Model on AWS. Calculate the volume crossover point ($V^*$).
+A healthcare network processes 50,000 inpatient medical records monthly (2,500 input tokens, 400 output tokens for ICD-10 diagnostic coding). Compare the Total Cost of Ownership (TCO) between Option A: Commercial Frontier API versus Option B: Self-Hosted Fine-Tuned 70B Model on AWS. Calculate the volume crossover point (V&#42;).
 
 #### Mathematical derivation
 1. *Option A: Commercial Frontier API (Claude 3.5 Sonnet):*
    - Token pricing: $3.00/1M input, $15.00/1M output.
    - Variable cost per document:
      
-<p class="inf-eq"><code>c_API = \left(\frac{2,500}1M × $3.00\right) + \left((400) / (1M) × $15.00\right) = $0.0075 + $0.0060 = $0.0135 per record\quad (≈ ₹1.15)</code></p>
+<p class="inf-eq"><code>c<sub>API</sub> = (2,500 / 1M × $3.00) + (400 / 1M × $15.00) = $0.0075 + $0.0060 = <strong>$0.0135 per record</strong> (≈ ₹1.15)</code></p>
 
-   - Monthly Spend at 50,000 documents: $50{,}000 \times \$0.0135 = \mathbf{\$675\text{/month}}$ ($\approx \text{₹}57{,}375\text{/month}$).
+   - Monthly Spend at 50,000 documents: 50,000 × $0.0135 = <strong>$675/month</strong> (≈ ₹57,375/month).
 2. *Option B: Self-Hosted Fine-Tuned 70B Model (vLLM Cluster on AWS):*
-   - 1x `g6e.12xlarge` instance (4x NVIDIA L40S 48GB GPUs) 1-year reserved = $\mathbf{\$3{,}850\text{/month}}$.
-   - High-throughput NVMe storage, VPC networking, and logging = $\mathbf{\$450\text{/month}}$.
-   - Fine-tuning dataset pipeline and continuous retraining amortized = $\mathbf{\$1{,}250\text{/month}}$.
-   - Dedicated MLOps maintenance (0.25 FTE loaded engineer @ $14,000/mo) = $\mathbf{\$3{,}500\text{/month}}$.
-   - Fixed Monthly Self-Hosted TCO: $F_{\text{self}} = \$3{,}850 + \$450 + \$1{,}250 + \$3{,}500 = \mathbf{\$9{,}050\text{/month}}$ ($\approx \text{₹}7{,}69{,}250\text{/month}$).
-3. *Volume Crossover Point ($V^*$):*
+   - 1x `g6e.12xlarge` instance (4x NVIDIA L40S 48GB GPUs) 1-year reserved = <strong>$3,850/month</strong>.
+   - High-throughput NVMe storage, VPC networking, and logging = <strong>$450/month</strong>.
+   - Fine-tuning dataset pipeline and continuous retraining amortized = <strong>$1,250/month</strong>.
+   - Dedicated MLOps maintenance (0.25 FTE loaded engineer @ $14,000/mo) = <strong>$3,500/month</strong>.
+   - Fixed Monthly Self-Hosted TCO: F<sub>self</sub> = $3,850 + $450 + $1,250 + $3,500 = <strong>$9,050/month</strong> (≈ ₹7,69,250/month).
+3. *Volume Crossover Point (V&#42;):*
    
-<p class="inf-eq"><code>V^* × c_API = F_self \implies V^* = \frac{F_self}{c_API} = \frac{$9,050}$0.0135 ≈ \mathbf{670,370 records/month}</code></p>
+<p class="inf-eq"><code>V* × c<sub>API</sub> = F<sub>self</sub> ⇒ V* = F<sub>self</sub> / c<sub>API</sub> = $9,050 / $0.0135 ≈ <strong>670,370 records/month</strong></code></p>
 
    At 50,000 records, self-hosting is **13.4x more expensive** than using a frontier API! Self-hosting destroys capital until monthly volume exceeds 670,000 records.
 
@@ -431,7 +431,7 @@ In AI product management, unit margins are architectural choices. A product mana
 
 <p class="inf-box__label">Lens · consulting</p>
 
-Management consultants evaluating AI transformation roadmaps must audit vendor claims against the 8 quantitative archetypes. When an enterprise software vendor pitches a custom self-hosted GPU cluster, consultants calculate the crossover volume ($V^*$) to determine whether the proposal creates enterprise value or burns capital.
+Management consultants evaluating AI transformation roadmaps must audit vendor claims against the 8 quantitative archetypes. When an enterprise software vendor pitches a custom self-hosted GPU cluster, consultants calculate the crossover volume (V&#42;) to determine whether the proposal creates enterprise value or burns capital.
 
 </aside>
 
@@ -511,15 +511,15 @@ Read: *openai evals framework*
 
 <p class="inf-box__label">Answers</p>
 
-1. Auto-approving low-risk claims ($s < \theta_L$) eliminates human review expenses (₹24 per ticket) and compresses customer wait time from 18 minutes to under 3 seconds. The resulting reduction in customer churn among high-LTV cohorts dramatically outweighs the tiny residual fraud leakage (under 0.6%), generating ₹54.1 crore in net annual enterprise value.
-2. An evaluation suite of 50 test cases produces a wide 95% Wilson score confidence interval span of 10.1% ($[89.5\%, 99.6\%]$). Because this uncertainty interval is nearly seven times larger than the 1.5% regression, the test suite is statistically underpowered and will fail to detect real production regressions. Detecting a 1.5% shift at 80% power requires $n=1{,}863$ test cases.
+1. Auto-approving low-risk claims (s &lt; θ<sub>L</sub>) eliminates human review expenses (₹24 per ticket) and compresses customer wait time from 18 minutes to under 3 seconds. The resulting reduction in customer churn among high-LTV cohorts dramatically outweighs the tiny residual fraud leakage (under 0.6%), generating ₹54.1 crore in net annual enterprise value.
+2. An evaluation suite of 50 test cases produces a wide 95% Wilson score confidence interval span of 10.1% (&#91;89.5%, 99.6%&#93;). Because this uncertainty interval is nearly seven times larger than the 1.5% regression, the test suite is statistically underpowered and will fail to detect real production regressions. Detecting a 1.5% shift at 80% power requires n=1,863 test cases.
 3. Pure token break-even is:
    
-<p class="inf-eq"><code>Q^* = \frac{C_write - C_read}{C_uncached - C_read} = ($3.75 - $0.30) / ($3.00 - $0.30) = ($3.45) / ($2.70) ≈ 1.28 queries</code></p>
+<p class="inf-eq"><code>Q* = (C<sub>write</sub> − C<sub>read</sub>) / (C<sub>uncached</sub> − C<sub>read</sub>) = ($3.75 − $0.30) / ($3.00 − $0.30) = $3.45 / $2.70 ≈ <strong>1.28 queries</strong></code></p>
 
    Within any 5-minute TTL window, the moment a user asks two questions against the same document, prompt caching is cheaper than uncached input.
-4. The product manager derives the optimal confidence threshold $\theta^*$ using Bayes decision theory: $\theta^* = \frac{C_{\text{FP}}(1 - \pi)}{C_{\text{FP}}(1 - \pi) + C_{\text{FN}}\pi}$. If the downstream liability of a misclassified dispute ($C_{\text{FP}}$) is high relative to human review costs ($C_{\text{FN}}$), $\theta^*$ must be set high (e.g., $\ge 0.88$), routing ambiguous queries to the frontier model while capturing the 80%+ volume savings on routine cases.
-5. Reject the proposal. At 40,000 monthly transactions, commercial frontier APIs cost approximately $540 monthly (₹45,900/month). A dedicated GPU cluster carries fixed hardware, networking, and MLOps maintenance costs exceeding $9,050 monthly (₹7,69,250/month). Self-hosting destroys capital until monthly transaction volume crosses $V^* \approx 670{,}370$ records.
+4. The product manager derives the optimal confidence threshold θ* using Bayes decision theory: θ* = (C<sub>FP</sub>(1 − π)) / (C<sub>FP</sub>(1 − π) + C<sub>FN</sub>π). If the downstream liability of a misclassified dispute (C<sub>FP</sub>) is high relative to human review costs (C<sub>FN</sub>), θ* must be set high (e.g., ≥ 0.88), routing ambiguous queries to the frontier model while capturing the 80%+ volume savings on routine cases.
+5. Reject the proposal. At 40,000 monthly transactions, commercial frontier APIs cost approximately $540 monthly (₹45,900/month). A dedicated GPU cluster carries fixed hardware, networking, and MLOps maintenance costs exceeding $9,050 monthly (₹7,69,250/month). Self-hosting destroys capital until monthly transaction volume crosses V* ≈ 670,370 records.
 
 </aside>
 

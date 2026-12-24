@@ -263,7 +263,7 @@ The following market-sizing and infrastructure estimations illustrate how to app
   6. *Query Intensity:* Segment DAUs into two behavioral cohorts:
      - *Light / Occasional Users (70% = 7.84 million):* 4 prompts per day (email drafting, quick lookups) = 31.4 million prompts.
      - *Power Users / Developers / Students (30% = 3.36 million):* 25 prompts per day (coding, research, content creation) = 84.0 million prompts.
-  7. *Total Daily Prompts:* $31.4\text{ million} + 84.0\text{ million} = 115.4\text{ million prompts per day}$.
+  7. *Total Daily Prompts:* 31.4 million + 84.0 million = 115.4 million prompts per day.
 - **Sanity Check:** 115 million prompts across 1.4 billion people represents roughly 0.08 prompts per capita daily. This reflects India's status as a high absolute volume market with low per-capita saturation (Anthropic ranks India 101st out of 116 countries per capita) (Anthropic India Brief).
 
 ### Guesstimate 2: Monthly Token Bill for a Bank's Credit Memo Assistant
@@ -284,8 +284,8 @@ The following market-sizing and infrastructure estimations illustrate how to app
 <p class="inf-eq"><code>Output Tokens per Memo = 8 × 400 × 1.3 ≈ 4,160 tokens (round to 4,500)</code></p>
 
   4. *Total Monthly Token Volume:*
-     - Input Tokens: $7{,}200 \times 75{,}000 = 540\text{ million input tokens}$.
-     - Output Tokens: $7{,}200 \times 4{,}500 = 32.4\text{ million output tokens}$.
+     - Input Tokens: 7,200 × 75,000 = 540 million input tokens.
+     - Output Tokens: 7,200 × 4,500 = 32.4 million output tokens.
   5. *Pricing Application:* Using standard enterprise tier-1 pricing (Claude Sonnet 5.5 at $2 per million input tokens and $10 per million output tokens) (Anthropic API Pricing):
      
 <p class="inf-eq"><code>Input Cost = 540 × $2.00 = $1,080</code></p>
@@ -309,10 +309,10 @@ The following market-sizing and infrastructure estimations illustrate how to app
   1. *Daily Query Volume:* 10 million students submit an average of 5 academic queries daily = 50 million queries per day.
   2. *Peak Concurrency:* Query distribution is concentrated in evening study hours (6:00 PM to 10:00 PM). Assume 40% of daily volume (20 million queries) arrives during this 4-hour window:
      
-<p class="inf-eq"><code>Peak Queries per Hour = \frac{20,000,000}4 = 5,000,000 queries/hour</code></p>
+<p class="inf-eq"><code>Peak Queries per Hour = 20,000,000 / 4 = 5,000,000 queries/hour</code></p>
 
      
-<p class="inf-eq"><code>Peak Queries per Second = \frac{5,000,000}{3,600} ≈ 1,389 queries/second</code></p>
+<p class="inf-eq"><code>Peak Queries per Second = 5,000,000 / 3,600 ≈ 1,389 queries/second</code></p>
 
   3. *Token Generation Requirements:* Each query generates an average of 400 output tokens. To maintain a smooth conversational reading speed of 40 tokens per second per active user stream:
      
@@ -321,7 +321,7 @@ The following market-sizing and infrastructure estimations illustrate how to app
   4. *GPU Serving Capacity:* A modern server equipped with an optimized 8-GPU node running an open-source 70B parameter model with tensor parallelism generates approximately 1,200 tokens per second across batched concurrent streams.
   5. *Hardware Sizing:*
      
-<p class="inf-eq"><code>Required 8-GPU Nodes = \frac{55,560}{1,200} ≈ 46.3 nodes (round to 48 nodes)</code></p>
+<p class="inf-eq"><code>Required 8-GPU Nodes = 55,560 / 1,200 ≈ 46.3 nodes (round to 48 nodes)</code></p>
 
      
 <p class="inf-eq"><code>Total Active GPUs = 48 × 8 = 384 GPUs</code></p>
@@ -352,7 +352,7 @@ The following market-sizing and infrastructure estimations illustrate how to app
 
   6. *Percentage Share:*
      
-<p class="inf-eq"><code>Share of National Capacity = \frac68.1 MW{1,789 MW} ≈ 3.81%</code></p>
+<p class="inf-eq"><code>Share of National Capacity = (68.1 MW) / (1,789 MW) ≈ 3.81%</code></p>
 
 - **Sanity Check:** <mark class="inf-mark">The IndiaAI compute pool accounts for approximately 3.8% of the country's total energized data centre capacity, showing that sovereign AI infrastructure remains a focused, high-density fraction of a broader cloud market.</mark> This aligns with industry observations that sovereign AI infrastructure represents a focused, high-density fraction of a broader cloud computing market dominated by standard enterprise banking, retail, and government workloads.
 
@@ -382,7 +382,7 @@ The following market-sizing and infrastructure estimations illustrate how to app
 - **Step-by-Step Calculation:**
   1. *Staffing Breakdown:* In a 5,000-person practice, assume 60% are junior analysts and associates (3,000 staff), 25% are engagement managers (1,250 staff), and 15% are partners and directors (750 staff).
   2. *Working Hours Baseline:* An associate works an average of 48 weeks annually at 50 hours per week = 2,400 working hours per year per associate.
-  3. *Total Junior Labor Base:* $3{,}000 \times 2{,}400 = 7{,}200{,}000\text{ total working hours annually}$.
+  3. *Total Junior Labor Base:* 3,000 × 2,400 = 7,200,000 total working hours annually.
   4. *Task Exposure & Speedup:* Boston Consulting Group's empirical trial (Dell'Acqua et al., 2026) demonstrated a 25.1% speedup on tasks inside the technological frontier (Dellacqua Jagged Orgsci). Assuming 40% of an associate's working hours involve tasks within AI's capability frontier (research synthesis, initial deck structuring, Excel financial modeling):
      
 <p class="inf-eq"><code>Exposed Hours = 7,200,000 × 0.40 = 2,880,000 hours</code></p>
@@ -410,7 +410,7 @@ The following market-sizing and infrastructure estimations illustrate how to app
      - A tier-1 customer service agent costs the enterprise ₹45,000 per month (including salary, facility overhead, workstations, and supervisor management).
      - The agent works 22 days per month, resolving an average of 65 tickets daily (with an average handle time of 6 minutes per ticket) = 1,430 tickets per month.
      
-<p class="inf-eq"><code>Cost per Human Resolution = \frac{₹45,000}{1,430} ≈ ₹31.47 per ticket</code></p>
+<p class="inf-eq"><code>Cost per Human Resolution = ₹45,000 / 1,430 ≈ ₹31.47 per ticket</code></p>
 
   2. *AI-Automated Pipeline:*
      - *Token Consumption:* An average support ticket requires a 4-turn conversational exchange: total input tokens = 3,500 (user chat history, system prompt, customer order context); total output tokens = 600.
@@ -423,7 +423,7 @@ The following market-sizing and infrastructure estimations illustrate how to app
      - The AI assistant achieves a true [containment rate](/inference/glossary/#term-containment-rate) of 70% (resolving inquiries completely).
      - The remaining 30% of complex inquiries escalate to a human agent, incurring the human cost:
        
-<p class="inf-eq"><code>Blended Effective Cost per Ticket = (0.70 × ₹0.40) + [0.30 × (₹0.40 + ₹31.47)]</code></p>
+<p class="inf-eq"><code>Blended Effective Cost per Ticket = (0.70 × ₹0.40) + &#91;0.30 × (₹0.40 + ₹31.47)&#93;</code></p>
 
        
 <p class="inf-eq"><code>Blended Cost = ₹0.28 + (0.30 × ₹31.87) = ₹0.28 + ₹9.56 = ₹9.84 per ticket</code></p>
@@ -440,23 +440,23 @@ The following market-sizing and infrastructure estimations illustrate how to app
   1. *Daily Volume Anchor:* Unified Payments Interface (UPI) processes approximately 600 million transactions daily during standard operating periods.
   2. *Peak Concurrency:* Peak transaction activity occurs between 12:00 PM and 2:00 PM and 7:00 PM and 9:00 PM (retail shopping and dining hours). Assume 35% of daily volume (210 million transactions) arrives across these 4 peak hours:
      
-<p class="inf-eq"><code>Peak Transactions per Hour = \frac{210,000,000}4 = 52,500,000 tx/hour</code></p>
+<p class="inf-eq"><code>Peak Transactions per Hour = 210,000,000 / 4 = 52,500,000 tx/hour</code></p>
 
      
-<p class="inf-eq"><code>Peak Transactions per Second (TPS) = \frac{52,500,000}{3,600} ≈ 14,583 TPS (round to 15,000 TPS)</code></p>
+<p class="inf-eq"><code>Peak Transactions per Second (TPS) = 52,500,000 / 3,600 ≈ 14,583 TPS (round to 15,000 TPS)</code></p>
 
   3. *Inference Latency Budget:* A fraud model must score transactions without delaying payment processing at checkout. The algorithmic inference budget is strictly capped at 20 milliseconds (ms) per transaction.
-  4. *Core Concurrency:* If each score occupies 1 CPU core for 20 ms, a single core can process 50 transaction scores per second ($1{,}000\text{ ms} / 20\text{ ms} = 50$).
+  4. *Core Concurrency:* If each score occupies 1 CPU core for 20 ms, a single core can process 50 transaction scores per second (1,000 ms / 20 ms = 50).
   5. *Required Computing Cores:*
      
-<p class="inf-eq"><code>Dedicated Cores at Peak = \frac{15,000 TPS}50 TPS/core = 300 dedicated compute cores</code></p>
+<p class="inf-eq"><code>Dedicated Cores at Peak = (15,000 TPS) / (50 TPS/core) = 300 dedicated compute cores</code></p>
 
   6. *Server Infrastructure:* A standard enterprise rack server houses dual 64-core processors (128 cores per server). Accounting for a 3x redundancy multiplier for high-availability failover and geo-redundancy across Mumbai and Hyderabad:
      
 <p class="inf-eq"><code>Required Cores with Redundancy = 300 × 3 = 900 cores</code></p>
 
      
-<p class="inf-eq"><code>Total Enterprise Servers = (900) / (128) ≈ 7 enterprise servers</code></p>
+<p class="inf-eq"><code>Total Enterprise Servers = 900 / 128 ≈ 7 enterprise servers</code></p>
 
 - **Sanity Check:** Real-time fraud scoring for 600 million daily payments requires only 7 to 10 standard enterprise servers because predictive ML models (gradient-boosted trees) are computationally lightweight, executing in milliseconds compared to resource-intensive large language models.
 
@@ -500,7 +500,7 @@ The following market-sizing and infrastructure estimations illustrate how to app
 - **Objective:** Estimate the total capital expenditure (capex) required to construct a 50-megawatt (MW) high-density AI data centre facility in the Navi Mumbai technology corridor.
 - **Decomposition Tree:**
   
-<p class="inf-eq"><code>Total Capex = Land & Core Building + Electrical Substation Infrastructure + Liquid Cooling Plant + Fit-Out Overhead</code></p>
+<p class="inf-eq"><code>Total Capex = Land &amp; Core Building + Electrical Substation Infrastructure + Liquid Cooling Plant + Fit-Out Overhead</code></p>
 
 - **Step-by-Step Calculation:**
   1. *Energized Capacity Anchor:* 50 megawatts of utility power provisioning.

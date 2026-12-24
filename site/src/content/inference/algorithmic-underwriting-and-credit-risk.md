@@ -22,7 +22,7 @@ Modern credit decisioning operates under statutory international treaties and ce
 2. **[Exposure at Default (EAD)](/inference/glossary/#term-exposure-at-default):** The gross rupee exposure outstanding when default occurs, including drawn loans and committed but undrawn credit lines.
 3. **[Loss Given Default (LGD)](/inference/glossary/#term-loss-given-default):** The economic percentage of the exposure written off as unrecoverable following asset liquidation and legal recovery proceedings:
    
-<p class="inf-eq"><code>LGD = 1 - Recovery Rate</code></p>
+<p class="inf-eq"><code>LGD = 1 − Recovery Rate</code></p>
 
 
 Under the International Financial Reporting Standard 9 (Ifrs 9 ECL Standard 2014), financial institutions cannot wait for a borrower to stop paying before recognizing economic loss. Instead, accounting standards enforce forward-looking [Expected Credit Loss (ECL)](/inference/glossary/#term-expected-credit-loss):
@@ -31,18 +31,18 @@ Under the International Financial Reporting Standard 9 (Ifrs 9 ECL Standard 2014
 <p class="inf-eq"><code>ECL = EAD × PD × LGD</code></p>
 
 
-For a retail term loan with an outstanding balance of ₹10,00,000 ($EAD$), an estimated annual default probability of $3.5\%$ ($PD$), and historical collateral recovery yielding $40\%$ ($LGD = 60\%$), the bank records an upfront expected credit loss provision:
+For a retail term loan with an outstanding balance of ₹10,00,000 (EAD), an estimated annual default probability of 3.5% (PD), and historical collateral recovery yielding 40% (LGD = 60%), the bank records an upfront expected credit loss provision:
 
 
-<p class="inf-eq"><code>ECL = ₹10,00,000 × 0.035 × 0.60 = \mathbf{₹21,000}</code></p>
+<p class="inf-eq"><code>ECL = ₹10,00,000 × 0.035 × 0.60 = <strong>₹21,000</strong></code></p>
 
 
 IFRS 9 classifies every credit exposure across three dynamic stages:
 
 | Stage | Asset Quality Status | Recognition Horizon | ECL Formula | Balance Sheet Impact |
 |---|---|---|---|---|
-| **Stage 1** | Performing (No significant increase in credit risk) | 12-Month ECL | $ECL = EAD \times PD_{12\text{m}} \times LGD$ | Baseline provisioning; income recognized on gross carrying amount |
-| **Stage 2** | Underperforming (Significant Increase in Credit Risk — SICR) | Lifetime ECL | $ECL = \sum_{t=1}^{T} \frac{EAD_t \times PD_t \times LGD_t}{(1 + r)^t}$ | Provision jumps $3\times\text{--}8\times$; direct hit to Tier 1 capital equity |
+| **Stage 1** | Performing (No significant increase in credit risk) | 12-Month ECL | ECL = EAD × PD<sub>12m</sub> × LGD | Baseline provisioning; income recognized on gross carrying amount |
+| **Stage 2** | Underperforming (Significant Increase in Credit Risk — SICR) | Lifetime ECL | ECL = ∑<sub>t=1</sub><sup>T</sup> (EAD<sub>t</sub> × PD<sub>t</sub> × LGD<sub>t</sub>) / ((1 + r)<sup>t</sup>) | Provision jumps 3×–8×; direct hit to Tier 1 capital equity |
 | **Stage 3** | Credit-Impaired (Default / $>90$ days past due) | Lifetime ECL | Discounted lifetime cash shortfall | Full provisioning; interest income calculated on net carrying amount |
 
 When macroeconomic conditions sour or a borrower's financial signals deteriorate, the account shifts from Stage 1 to Stage 2. <mark class="inf-mark">Under IFRS 9, credit provisioning is inherently non-linear: a borrower migrating from Stage 1 to Stage 2 triggers a sudden jump from twelve-month to lifetime expected credit losses, instantly draining bank equity capital.</mark>
@@ -52,7 +52,7 @@ When macroeconomic conditions sour or a borrower's financial signals deteriorate
 
 <p class="inf-box__label">Principle · The credit risk and explainability trade-off</p>
 
-1. Credit underwriting is an asymmetric payoff problem: maximum upside is strictly bounded by the agreed interest spread ($2\%\text{--}4\%$), while downside risk is total capital loss ($100\%$).
+1. Credit underwriting is an asymmetric payoff problem: maximum upside is strictly bounded by the agreed interest spread (2%–4%), while downside risk is total capital loss (100%).
 2. Prudential banking regulations (Basel III/IV IRB and RBI master directions) mandate that risk parameters directly dictate statutory capital reserves and Risk-Weighted Assets (RWA).
 3. Non-linear machine learning ensembles (such as XGBoost or LightGBM) capture complex feature interactions, consistently outperforming classical linear scorecards in discriminatory power.
 4. Autonomous deep neural networks and generative models function as statistical black boxes whose internal token weights cannot guarantee monotonic risk behavior.
@@ -77,29 +77,29 @@ When macroeconomic conditions sour or a borrower's financial signals deteriorate
 
 For six decades, credit risk modeling relied on logistic regression paired with Weight of Evidence binning (BIS ML Credit Risk 2021). The approach was engineered for auditability. Regulators and credit risk committees demanded that every scorecard satisfy three tests: transparency, stability across economic cycles, and strict monotonicity.
 
-To build a classical scorecard, continuous variables (such as debt-to-income ratio or bureau score) are discretized into distinct bins. For each bin $i$, analysts compute the [Weight of Evidence (WoE)](/inference/glossary/#term-weight-of-evidence):
+To build a classical scorecard, continuous variables (such as debt-to-income ratio or bureau score) are discretized into distinct bins. For each bin i, analysts compute the [Weight of Evidence (WoE)](/inference/glossary/#term-weight-of-evidence):
 
 
-<p class="inf-eq"><code>WoE_i = \ln \left( (% Non-Defaults_i) / (% Defaults_i) \right) = \ln \left( \frac{Good_i / Good_total}{Bad_i / Bad_total} \right)</code></p>
+<p class="inf-eq"><code>WoE<sub>i</sub> = ln ( (% Non-Defaults<sub>i</sub>) / (% Defaults<sub>i</sub>) ) = ln ( (Good<sub>i</sub> / Good<sub>total</sub>) / (Bad<sub>i</sub> / Bad<sub>total</sub>) )</code></p>
 
 
-A positive $\text{WoE}_i$ indicates that the bin contains a higher proportion of creditworthy borrowers than defaulters. To determine whether a candidate variable possesses predictive power, risk modelers calculate its Information Value ($IV$):
+A positive WoE<sub>i</sub> indicates that the bin contains a higher proportion of creditworthy borrowers than defaulters. To determine whether a candidate variable possesses predictive power, risk modelers calculate its Information Value (IV):
 
 
-<p class="inf-eq"><code>IV = \sum_i=1^m \left( \fracGood_i{Good_total} - \fracBad_i{Bad_total} \right) × WoE_i</code></p>
+<p class="inf-eq"><code>IV = ∑<sub>i=1</sub><sup>m</sup> ( Good<sub>i</sub> / Good<sub>total</sub> − Bad<sub>i</sub> / Bad<sub>total</sub> ) × WoE<sub>i</sub></code></p>
 
 
 By convention:
-- $IV < 0.02$: Unpredictive; discarded.
-- $0.02 \le IV < 0.10$: Weak predictive power.
-- $0.10 \le IV < 0.30$: Medium predictive power; candidate for inclusion.
-- $0.30 \le IV \le 0.50$: Strong predictive power.
-- $IV > 0.50$: Suspicious; typically indicates data leakage or overfitting.
+- IV &lt; 0.02: Unpredictive; discarded.
+- 0.02 ≤ IV &lt; 0.10: Weak predictive power.
+- 0.10 ≤ IV &lt; 0.30: Medium predictive power; candidate for inclusion.
+- 0.30 ≤ IV ≤ 0.50: Strong predictive power.
+- IV &gt; 0.50: Suspicious; typically indicates data leakage or overfitting.
 
 Variables with high Information Value are fed into a standard multivariate logistic regression:
 
 
-<p class="inf-eq"><code>\ln\left((PD) / (1 - PD)\right) = \beta_0 + \sum_j=1^k \beta_j · WoE_j(x)</code></p>
+<p class="inf-eq"><code>ln(PD / (1 − PD)) = β<sub>0</sub> + ∑<sub>j=1</sub><sup>k</sup> β<sub>j</sub> · WoE<sub>j</sub>(x)</code></p>
 
 
 This linear combination yields an intuitive scoring sheet. Each bin carries an integer point value, and a credit officer tallies the score by hand. Crucially, logistic scorecards guarantee **monotonicity**: if an applicant's monthly income increases, their estimated default probability strictly decreases or stays flat. It can never jump upward due to spurious correlation.
@@ -113,7 +113,7 @@ In empirical benchmarks published by the Bank for International Settlements (BIS
 | Dimension | Classical WoE Scorecard | Gradient Boosted Trees (GBDT) | Multimodal Foundation Models |
 |---|---|---|---|
 | **Underlying Math** | Linear logistic regression over binned log-odds | Ensembles of shallow decision trees minimizing log-loss | Autoregressive transformer attention across text and image tokens |
-| **Discriminatory Power (AUC)** | Baseline: $0.72\text{--}0.78$ | Superior: $0.79\text{--}0.86$ ($+4\text{ to }+8$ percentage points) | Tabular: $0.68\text{--}0.74$; Unstructured docs: High ($>0.92$) |
+| **Discriminatory Power (AUC)** | Baseline: 0.72–0.78 | Superior: 0.79–0.86 (+4 to +8 percentage points) | Tabular: 0.68–0.74; Unstructured docs: High ($>0.92$) |
 | **Monotonicity Guarantees** | Intrinsic by design (strictly enforced via linear binning) | Enforceable via monotonic tree split constraints | None; stochastic outputs susceptible to prompt drift |
 | **Unstructured Data Ingestion** | Incompatible; requires manual feature engineering | Incompatible; requires pre-extracted tabular features | Direct ingestion of PDF bank statements, GST invoices, court filings |
 | **Regulatory Auditability** | Basel IRB Tier 1 compliant; approved by global central banks | Compliant with TreeSHAP attributions and monotonicity constraints | Fails statutory adverse action notice audits if used autonomously |
@@ -134,20 +134,20 @@ A 50 basis point reduction in gross default rates on a ₹50,000 crore balance s
 
 When an algorithmic model declines a credit application, the lender cannot simply return an internal model score. Under the Reserve Bank of India Digital Lending Guidelines (RBI Digital Lending Guidelines 2022) and international fair lending statutes, regulated financial entities must issue an [adverse action notice](/inference/glossary/#term-adverse-action-notice). The letter must articulate the exact, verifiable factors that caused the credit rejection.
 
-Telling an entrepreneur, *"Our 500-layer neural network assigned you an approval probability of 0.38,"* triggers immediate regulatory sanctions. The lender must state: *"Your loan was declined primarily due to: (1) high credit card revolving utilization ($82\%$), (2) three cheque bounces in the preceding ninety days, and (3) an unstable debt-to-income ratio ($58\%$) relative to requested principal."*
+Telling an entrepreneur, *"Our 500-layer neural network assigned you an approval probability of 0.38,"* triggers immediate regulatory sanctions. The lender must state: *"Your loan was declined primarily due to: (1) high credit card revolving utilization (82%), (2) three cheque bounces in the preceding ninety days, and (3) an unstable debt-to-income ratio (58%) relative to requested principal."*
 
 To extract local feature attributions from non-linear ensembles, quantitative teams rely on [Explainable AI (XAI)](/inference/glossary/#term-explainable-ai-finance), specifically [SHAP (SHapley Additive exPlanations)](/inference/glossary/#term-shap-attribution) (Lundberg LEE Shap 2017) grounded in cooperative game theory.
 
-For an underwriting model predicting a credit default probability $f(x)$, SHAP calculates the marginal contribution $\phi_i(x)$ of feature $i$ across all possible feature subsets $S$:
+For an underwriting model predicting a credit default probability f(x), SHAP calculates the marginal contribution φ<sub>i</sub>(x) of feature i across all possible feature subsets S:
 
 
-<p class="inf-eq"><code>\phi_i(x) = \sum_{S \subseteq F \setminus \i\} (|S|!(|F| - |S| - 1)!) / (|F|!) \left[ f(S \cup \i\) - f(S) \right]</code></p>
+<p class="inf-eq"><code>φ<sub>i</sub>(x) = ∑<sub>S ⊆ F ∖ {i}</sub> (&#124;S&#124;!(&#124;F&#124; − &#124;S&#124; − 1)!) / &#124;F&#124;! &#91; f(S ∪ {i}) − f(S) &#93;</code></p>
 
 
-Here, $F$ represents the total set of input features. Shapley values satisfy four mathematical axioms:
-1. **Efficiency:** The sum of feature contributions equals the difference between model output and base rate expectation: $\sum_{i} \phi_i(x) = f(x) - E[f(x)]$.
+Here, F represents the total set of input features. Shapley values satisfy four mathematical axioms:
+1. **Efficiency:** The sum of feature contributions equals the difference between model output and base rate expectation: ∑<sub>i</sub> φ<sub>i</sub>(x) = f(x) − E&#91;f(x)&#93;.
 2. **Symmetry:** If two features contribute identically across all coalitions, their attributions are equal.
-3. **Dummy:** A feature that does not change the model output across any subset receives zero attribution: $\phi_i = 0$.
+3. **Dummy:** A feature that does not change the model output across any subset receives zero attribution: φ<sub>i</sub> = 0.
 4. **Additivity:** When combining independent ensemble models, feature attributions sum linearly.
 
 While Local Interpretable Model-agnostic Explanations (LIME) (Ribeiro Lime 2016) samples local perturbations around an applicant's data point, it produces unstable explanations that fluctuate between runs. TreeSHAP provides exact, deterministic polynomial-time explanations for tree ensembles, rendering GBDTs fully compliant with statutory adverse action notice mandates.
@@ -251,7 +251,7 @@ The system separates perceptual extraction from statutory risk decisioning:
 ### Core A: Structured Classical Risk Engine (Downstream)
 - **Monotonic Tabular Ensemble:** An auditable, calibrated GBDT (LightGBM/XGBoost) ingests structured bureau variables alongside the verified features emitted by Core B.
 - **Monotonic Split Enforcement:** Monotonic constraints are mathematically hard-coded into tree splits. An increase in verified debt obligations can never decrease calculated default risk.
-- **Statutory Decisioning:** The engine calculates deterministic $PD$, $LGD$, and $EAD$, computes regulatory capital requirements, and generates local TreeSHAP attributions for statutory adverse action reporting.
+- **Statutory Decisioning:** The engine calculates deterministic PD, LGD, and EAD, computes regulatory capital requirements, and generates local TreeSHAP attributions for statutory adverse action reporting.
 
 <mark class="inf-mark">Modern credit underwriting does not replace deterministic risk scorecards with generative AI; it uses foundation models as an unstructured document perception radar that feeds verified features into an auditable classical risk core.</mark>
 
@@ -275,10 +275,10 @@ For these reasons, the Reserve Bank of India Digital Lending Guidelines strictly
 #### The situation
 An Indian private sector bank manages a ₹12,000 crore commercial SME loan portfolio across 8,000 corporate borrowers, with an average ticket size of ₹1.5 crore. The bank's credit underwriting turnaround time (TAT) is eighteen business days. Credit analysts spend 80% of their time manually transcribing paper bank statements, matching GSTN GSTR-3B filings against audited balance sheets, and searching state court portals for civil litigation.
 
-The portfolio carries a Gross Non-Performing Asset (GNPA) ratio of 3.80% (₹456 crore in defaulted loans). Assuming historical recovery yields 50% ($LGD = 50\%$), the bank's annual credit provisioning write-off totals:
+The portfolio carries a Gross Non-Performing Asset (GNPA) ratio of 3.80% (₹456 crore in defaulted loans). Assuming historical recovery yields 50% (LGD = 50%), the bank's annual credit provisioning write-off totals:
 
 
-<p class="inf-eq"><code>Annual Credit Loss = ₹12,000 Cr × 0.038 × 0.50 = ₹228.00 crore/year</code></p>
+<p class="inf-eq"><code>Annual Credit Loss = ₹12,000 Cr × 0.038 × 0.50 = <strong>₹228.00 crore/year</strong></code></p>
 
 
 Compounding the problem, prime SME borrowers with pristine credit metrics abandon their applications due to the eighteen-day waiting period, leaving the bank adverse-selected with higher-risk applicants.
@@ -292,10 +292,10 @@ The bank's executive committee approves a ₹6.5 crore capital investment to dep
 #### Your move
 Calculate the direct financial and balance sheet impact after twelve months of deployment:
 - **Turnaround Time (TAT):** Drops from 18 business days to **48 hours**, driving a 22% increase in prime SME application volume.
-- **Default Compression:** Better fraud detection and cash flow triangulation reduces GNPA by 65 basis points, from $3.80\%$ to **$3.15\%$**.
+- **Default Compression:** Better fraud detection and cash flow triangulation reduces GNPA by 65 basis points, from 3.80% to **3.15%**.
 - **Credit Loss Savings:**
   
-<p class="inf-eq"><code>\Delta Credit Loss = ₹12,000 Cr × 0.0065 × 0.50 = ₹39.00 crore/year</code></p>
+<p class="inf-eq"><code>Δ Credit Loss = ₹12,000 Cr × 0.0065 × 0.50 = <strong>₹39.00 crore/year</strong></code></p>
 
 - **Capital Relief:** Under Basel III rules, reducing risk-weighted assets releases statutory Tier 1 equity capital, allowing the bank to originate ₹480 crore in incremental commercial credit without raising external capital.
 - **Payback:** Against a ₹6.5 crore implementation cost, the system delivers ₹39 crore in direct annual provisioning savings, achieving complete capital payback in under two months.
@@ -401,8 +401,8 @@ Read: *ifrs 9 ecl standard 2014*
 
 <p class="inf-box__label">Answers</p>
 
-1. Expected Credit Loss is the product of Exposure at Default ($EAD$), Probability of Default ($PD$), and Loss Given Default ($LGD$). For Stage 1 assets (performing), the bank recognizes a 12-month expected credit loss. When an asset experiences a Significant Increase in Credit Risk (Stage 2), the bank must recognize lifetime expected credit loss across the remaining loan maturity, causing statutory provisions to jump sharply.
-2. Given $EAD = \text{₹}40{,}00{,}000$, $PD = 4.0\% = 0.04$, and Recovery Rate $= 35\%$, the Loss Given Default is $LGD = 1 - 0.35 = 0.65$ ($65\%$). The Expected Credit Loss provision is $ECL = \text{₹}40{,}00{,}000 \times 0.04 \times 0.65 = \mathbf{\text{₹}1{,}04{,}000}$.
+1. Expected Credit Loss is the product of Exposure at Default (EAD), Probability of Default (PD), and Loss Given Default (LGD). For Stage 1 assets (performing), the bank recognizes a 12-month expected credit loss. When an asset experiences a Significant Increase in Credit Risk (Stage 2), the bank must recognize lifetime expected credit loss across the remaining loan maturity, causing statutory provisions to jump sharply.
+2. Given EAD = ₹40,00,000, PD = 4.0% = 0.04, and Recovery Rate = 35%, the Loss Given Default is LGD = 1 − 0.35 = 0.65 (65%). The Expected Credit Loss provision is ECL = ₹40,00,000 × 0.04 × 0.65 = <strong>₹1,04,000</strong>.
 3. GBDTs dominate tabular credit scoring because decision tree splits partition structured continuous and categorical variables along axis-aligned hyperplanes without requiring arbitrary normalization, capturing non-linear interactions naturally. Monotonic constraints force tree splits to respect financial physics: higher debt or leverage must strictly increase default probability, preventing spurious correlations from generating dangerous credit approvals during distribution shifts.
 4. An unconstrained neural network cannot articulate why a specific loan was declined, violating statutory adverse action notice requirements. TreeSHAP solves this by calculating exact Shapley attribution values from cooperative game theory in polynomial time across tree ensembles. This decomposes the final credit prediction into additive feature contributions, allowing the lender to state the exact financial drivers that pushed the applicant past the rejection threshold.
 5. While alternative telemetry data offers short-term discriminatory lift on thin-file borrowers, it presents severe structural risks: (1) covariate shift renders behavioral correlations useless during macroeconomic downturns; (2) algorithms quickly learn proxies for protected socioeconomic classes, triggering fair lending enforcement; and (3) RBI Digital Lending Guidelines explicitly forbid access to mobile hardware, contact books, and device telemetry, restricting underwriting to verified financial flows.
@@ -415,7 +415,7 @@ Read: *ifrs 9 ecl standard 2014*
 <p class="inf-box__label">Recap · The night-before page</p>
 
 1. Credit risk is asymmetric: lending ₹100 captures ₹3 in margin but risks ₹100 in principal; a 50 bps reduction in default rate directly preserves ₹250 crore on a ₹50,000 crore portfolio.
-2. Under IFRS 9, Expected Credit Loss equals $EAD \times PD \times LGD$; loans migrating from Stage 1 to Stage 2 shift to lifetime provisioning, immediately hitting bank equity.
+2. Under IFRS 9, Expected Credit Loss equals EAD × PD × LGD; loans migrating from Stage 1 to Stage 2 shift to lifetime provisioning, immediately hitting bank equity.
 3. Monotonic GBDTs outperform both classical logistic regression and deep neural networks on tabular ledgers, capturing non-linear interactions while enforcing strict risk monotonicity.
 4. Rejection letters require statutory adverse action notices; TreeSHAP decomposes complex ensemble decisions into mathematically auditable local feature attributions.
 5. Deploy a dual-core architecture: use multimodal foundation models as an upstream document perception radar, feeding verified signals into a deterministic, auditable risk core.

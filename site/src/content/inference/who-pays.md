@@ -113,7 +113,7 @@ The same dynamic governs [inference costs](/inference/glossary/#term-inference-c
 1. An AI model requires compute hardware (GPUs, power, cooling) both to train its weights and to generate output tokens during inference.
 2. Technological innovation and architectural optimization dramatically reduce the cost required to generate an individual token: 280-fold in 18 months for baseline tasks (Stanford AI Index 2025 RD).
 3. Lower token costs expand the addressable commercial use cases: tasks that were economically impractical at $20 per million tokens become profitable at $0.07 per million tokens.
-4. Total compute demand is the product of unit price and query volume ($\text{Total Spend} = \text{Price} \times \text{Volume}$).
+4. Total compute demand is the product of unit price and query volume (Total Spend = Price × Volume).
 5. Because volume expands faster than unit price declines (high price elasticity of demand), aggregate demand for compute power surges.
 6. <mark class="inf-mark">Cheaper tokens do not reduce infrastructure spend; they fuel massive capital spending by cloud providers racing to secure chips, land, and power.</mark>
 

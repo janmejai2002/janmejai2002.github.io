@@ -53,20 +53,20 @@ Resumes arrive in wildly divergent visual layouts: single-column academic format
 Once structured, candidates are scored using vector embeddings in high-dimensional semantic spaces. In modern enterprise architecture, ranking models utilize two distinct neural configurations:
 
 1. **Bi-Encoder Architecture (High-Speed Retrieval):**
-   The resume text and the target job description are processed through separate transformer encoders to produce independent dense vectors $\vec{u}_{\text{candidate}} \in \mathbb{R}^{d}$ and $\vec{v}_{\text{job}} \in \mathbb{R}^{d}$. Their similarity is computed via dot product or cosine angle:
+   The resume text and the target job description are processed through separate transformer encoders to produce independent dense vectors u⃗<sub>candidate</sub> ∈ ℝ<sup>d</sup> and v⃗<sub>job</sub> ∈ ℝ<sup>d</sup>. Their similarity is computed via dot product or cosine angle:
    
-<p class="inf-eq"><code>Score = \cos(\theta) = \frac{\vecu_candidate · \vecv_job}{\|\vecu_candidate\| \|\vecv_job\|}</code></p>
+<p class="inf-eq"><code>Score = cos(θ) = (u⃗<sub>candidate</sub> · v⃗<sub>job</sub>) / (‖u⃗<sub>candidate</sub>‖ ‖v⃗<sub>job</sub>‖)</code></p>
 
    Bi-encoders allow pre-computing and indexing candidate vectors in vector databases using Approximate Nearest Neighbor (ANN) graphs (such as HNSW or FAISS), enabling an ATS to rank 1,00,000 resumes in under two seconds. However, bi-encoders cannot model cross-attention interactions between specific candidate achievements and role requirements.
 
 2. **Cross-Encoder Architecture (High-Precision Reranking):**
    The candidate resume and job description are concatenated into a single token sequence:
    
-<p class="inf-eq"><code>x = [CLS] \circ t_resume \circ [SEP] \circ t_job \circ [SEP]</code></p>
+<p class="inf-eq"><code><strong>x</strong> = &#91;CLS&#93; ° <strong>t</strong><sub>resume</sub> ° &#91;SEP&#93; ° <strong>t</strong><sub>job</sub> ° &#91;SEP&#93;</code></p>
 
-   The sequence passes through all multi-head cross-attention layers of a transformer model, allowing every token in the resume to attend directly to every requirement in the job description. While cross-encoders deliver superior ranking precision, their computational latency ($O(N)$ transformer inference passes) forces enterprises to deploy them only on the top 500 candidates pre-filtered by bi-encoders.
+   The sequence passes through all multi-head cross-attention layers of a transformer model, allowing every token in the resume to attend directly to every requirement in the job description. While cross-encoders deliver superior ranking precision, their computational latency (O(N) transformer inference passes) forces enterprises to deploy them only on the top 500 candidates pre-filtered by bi-encoders.
 
-In high-dimensional embedding spaces (typically 768 or 1,536 dimensions), words and phrases with similar contextual meanings cluster closely together. However, semantic similarity in language representations does not measure professional competency; it measures lexical and stylistic proximity. The target vector $\vec{v}_{\text{job}}$ is rarely an abstract, neutral job description. In enterprise recruiting engines, it is trained on the historical resumes of employees who previously received "exceeds expectations" ratings on internal performance reviews. If the historical cohort of high-performing senior engineers was 88% male and drawn predominantly from five elite metropolitan institutes, the model's semantic vector clusters tightly around those exact linguistic markers, vocabulary choices, and career trajectories.
+In high-dimensional embedding spaces (typically 768 or 1,536 dimensions), words and phrases with similar contextual meanings cluster closely together. However, semantic similarity in language representations does not measure professional competency; it measures lexical and stylistic proximity. The target vector v⃗<sub>job</sub> is rarely an abstract, neutral job description. In enterprise recruiting engines, it is trained on the historical resumes of employees who previously received "exceeds expectations" ratings on internal performance reviews. If the historical cohort of high-performing senior engineers was 88% male and drawn predominantly from five elite metropolitan institutes, the model's semantic vector clusters tightly around those exact linguistic markers, vocabulary choices, and career trajectories.
 
 ### 3. Asynchronous automated assessments
 Candidates passing the initial resume screen are routed to automated assessment platforms. While automated coding sandboxes test deterministic code execution (unit tests, time complexity), asynchronous video interview platforms historically applied computer vision and audio telemetry, scoring micro-facial movements, vocal inflections, and lexical choices. As regulatory scrutiny intensified, these proprietary video-scoring models faced severe backlash for penalizing neurodivergent applicants and non-native English accents, prompting direct statutory bans under global legislation.
@@ -90,26 +90,26 @@ When an AI screening tool is challenged under disparate impact, courts apply a s
 
 The formal administrative benchmark for establishing a prima facie case of adverse impact under EEOC Uniform Guidelines is the [Four-Fifths Rule](/inference/glossary/#term-four-fifths-rule) (or 80% rule) (Eeoc Uniform Guidelines Selection).
 
-### Deriving the Adverse Impact Ratio ($AIR$)
+### Deriving the Adverse Impact Ratio (AIR)
 
-Let $N_A$ and $N_B$ be the total number of applicants from demographic groups $A$ and $B$, and let $S_A$ and $S_B$ be the number of candidates selected from each group.
+Let N<sub>A</sub> and N<sub>B</sub> be the total number of applicants from demographic groups A and B, and let S<sub>A</sub> and S<sub>B</sub> be the number of candidates selected from each group.
 
-The **Selection Rate ($SR$)** for each group is defined as:
-
-
-<p class="inf-eq"><code>SR_A = (S_A) / (N_A), \quad SR_B = (S_B) / (N_B)</code></p>
+The **Selection Rate (SR)** for each group is defined as:
 
 
-Let $SR_{\text{highest}} = \max(SR_A, SR_B)$ represent the selection rate of the group with the highest pass rate. The **Adverse Impact Ratio ($AIR$)** for any comparison group is the ratio of its selection rate to the highest selection rate:
+<p class="inf-eq"><code>SR<sub>A</sub> = S<sub>A</sub> / N<sub>A</sub>, SR<sub>B</sub> = S<sub>B</sub> / N<sub>B</sub></code></p>
 
 
-<p class="inf-eq"><code>AIR = \frac{SR_group}{SR_highest}</code></p>
+Let SR<sub>highest</sub> = max(SR<sub>A</sub>, SR<sub>B</sub>) represent the selection rate of the group with the highest pass rate. The **Adverse Impact Ratio (AIR)** for any comparison group is the ratio of its selection rate to the highest selection rate:
+
+
+<p class="inf-eq"><code>AIR = SR<sub>group</sub> / SR<sub>highest</sub></code></p>
 
 
 Under the Uniform Guidelines, if:
 
 
-<p class="inf-eq"><code>AIR < 0.80 \quad (80%)</code></p>
+<p class="inf-eq"><code>AIR &lt; 0.80 (80%)</code></p>
 
 
 the selection process is considered to exhibit adverse impact against that group.
@@ -130,38 +130,38 @@ In judicial scrutiny of algorithmic hiring tools, meeting the four-fifths benchm
 
 Under the doctrine established by the U.S. Supreme Court in *Castaneda v. Partida* (1977) and *Hazelwood School District v. United States* (1977), courts apply a binomial distribution standard deviation test:
 
-Let $N_A$ and $N_B$ be the applicant pool sizes, with $S_A$ and $S_B$ selected candidates. The pooled selection rate is:
+Let N<sub>A</sub> and N<sub>B</sub> be the applicant pool sizes, with S<sub>A</sub> and S<sub>B</sub> selected candidates. The pooled selection rate is:
 
 
-<p class="inf-eq"><code>p = (S_A + S_B) / (N_A + N_B)</code></p>
+<p class="inf-eq"><code>p = (S<sub>A</sub> + S<sub>B</sub>) / (N<sub>A</sub> + N<sub>B</sub>)</code></p>
 
 
-The expected number of selections from Group $A$ under the null hypothesis of equal opportunity is $E[S_A] = N_A \cdot p$, with variance:
+The expected number of selections from Group A under the null hypothesis of equal opportunity is E&#91;S<sub>A</sub>&#93; = N<sub>A</sub> · p, with variance:
 
 
-<p class="inf-eq"><code>Var(S_A) = N_A · p · (1 - p)</code></p>
+<p class="inf-eq"><code>Var(S<sub>A</sub>) = N<sub>A</sub> · p · (1 − p)</code></p>
 
 
-The standard error deviation ($Z$-score) is:
+The standard error deviation (Z-score) is:
 
 
-<p class="inf-eq"><code>Z = \fracS_A - N_A · p√(N_A · p · (1 - p))</code></p>
+<p class="inf-eq"><code>Z = (S<sub>A</sub> − N<sub>A</sub> · p) / (√(N<sub>A</sub> · p · (1 − p)))</code></p>
 
 
 Under the *Hazelwood* rule, if:
 
 
-<p class="inf-eq"><code>|Z| > 2.0 \quad (approximately 1.96 standard deviations, corresponding to p < 0.05)</code></p>
+<p class="inf-eq"><code>&#124;Z&#124; &gt; 2.0 (approximately 1.96 standard deviations, corresponding to p &lt; 0.05)</code></p>
 
 
-the probability that the disparity resulted from random chance is less than 5%. In litigation, an adverse impact ratio $AIR < 0.80$ combined with $|Z| > 2.0$ creates an unrebutted presumption of illegal disparate impact. For example, in the campus screening worked example below ($N_{\text{Female}} = 4,000, S_{\text{Female}} = 240; N_{\text{Male}} = 6,000, S_{\text{Male}} = 600$), the pooled selection rate is $p = \frac{840}{10,000} = 8.4\%$. The expected female selections under equal opportunity are $E[S_{\text{Female}}] = 4,000 \times 0.084 = 336$, with standard deviation $\sigma = \sqrt{4,000 \times 0.084 \times 0.916} = 17.54$. The resulting disparity test produces $Z = \frac{240 - 336}{17.54} = -5.47$. Because $|-5.47| \gg 2.0$, the likelihood that this shortfall occurred by random sampling noise is less than one in a million, foreclosing any defense based on statistical fluke.
+the probability that the disparity resulted from random chance is less than 5%. In litigation, an adverse impact ratio AIR &lt; 0.80 combined with $|Z| > 2.0$ creates an unrebutted presumption of illegal disparate impact. For example, in the campus screening worked example below (N<sub>Female</sub> = 4,000, S<sub>Female</sub> = 240; N<sub>Male</sub> = 6,000, S<sub>Male</sub> = 600), the pooled selection rate is p = 840 / 10,000 = 8.4%. The expected female selections under equal opportunity are E&#91;S<sub>Female</sub>&#93; = 4,000 × 0.084 = 336, with standard deviation σ = √(4,000 × 0.084 × 0.916) = 17.54. The resulting disparity test produces Z = (240 − 336) / 17.54 = −5.47. Because &#124;-5.47&#124; ≫ 2.0, the likelihood that this shortfall occurred by random sampling noise is less than one in a million, foreclosing any defense based on statistical fluke.
 
 ## Psychometric validation standards: The EEOC tripartite framework
 
-Under the EEOC Uniform Guidelines on Employee Selection Procedures (29 CFR § 1607.5), if an employer's selection procedure exhibits adverse impact ($AIR < 0.80$), the employer must demonstrate that the tool is statistically validated (Eeoc Uniform Guidelines Selection). The law recognizes three distinct psychometric validation methodologies:
+Under the EEOC Uniform Guidelines on Employee Selection Procedures (29 CFR § 1607.5), if an employer's selection procedure exhibits adverse impact (AIR &lt; 0.80), the employer must demonstrate that the tool is statistically validated (Eeoc Uniform Guidelines Selection). The law recognizes three distinct psychometric validation methodologies:
 
 1. **Criterion-Related Validity (§ 1607.5(B)):**
-   The employer must demonstrate a statistically significant empirical correlation ($r \ge 0.30, p < 0.05$) between candidate test scores and actual subsequent job performance metrics (e.g., sales quotas achieved, error rates in software code, or verified supervisor ratings). In predictive AI screening, establishing criterion validity is notoriously difficult because historical supervisor ratings are themselves contaminated by subjective manager bias, creating a circular validation loop.
+   The employer must demonstrate a statistically significant empirical correlation (r ≥ 0.30, p &lt; 0.05) between candidate test scores and actual subsequent job performance metrics (e.g., sales quotas achieved, error rates in software code, or verified supervisor ratings). In predictive AI screening, establishing criterion validity is notoriously difficult because historical supervisor ratings are themselves contaminated by subjective manager bias, creating a circular validation loop.
 2. **Content Validity (§ 1607.5(C)):**
    The selection procedure must directly sample representative knowledge, skills, or behaviors required for successful job performance (e.g., a typing test for a transcriptionist, or an authentic coding sandbox for a software engineer). Unstructured resume parsing and video sentiment analysis completely fail content validation because an unformatted PDF resume is not a direct sample of job performance.
 3. **Construct Validity (§ 1607.5(D)):**
@@ -294,40 +294,40 @@ An Indian IT services corporation launches its annual campus hiring campaign acr
 #### The decision
 Following the initial automated cut, the Chief Human Resources Officer requests a demographic audit of the screening ranker's shortlisting decisions:
 
-| Demographic Cohort | Total Applicants ($N$) | Shortlisted Candidates ($S$) | Selection Rate ($SR$) | Adverse Impact Ratio ($AIR$) | Four-Fifths Compliance |
+| Demographic Cohort | Total Applicants (N) | Shortlisted Candidates (S) | Selection Rate (SR) | Adverse Impact Ratio (AIR) | Four-Fifths Compliance |
 |---|---|---|---|---|---|
-| **Male Applicants** | 60,000 | 4,200 | $7.00\%$ | $\frac{7.00\%}{7.00\%} = \mathbf{1.000}$ | Benchmark |
-| **Female Applicants** | 40,000 | 800 | $2.00\%$ | $\frac{2.00\%}{7.00\%} = \mathbf{0.286}$ | **Severe Violation** ($<0.80$) |
-| **Tier-1/2 Institutes** | 30,000 | 3,500 | $11.67\%$ | $\frac{11.67\%}{11.67\%} = \mathbf{1.000}$ | Benchmark |
-| **Tier-3 / Rural Institutes** | 70,000 | 1,500 | $2.14\%$ | $\frac{2.14\%}{11.67\%} = \mathbf{0.183}$ | **Severe Violation** ($<0.80$) |
+| **Male Applicants** | 60,000 | 4,200 | 7.00% | 7.00% / 7.00% = <strong>1.000</strong> | Benchmark |
+| **Female Applicants** | 40,000 | 800 | 2.00% | 2.00% / 7.00% = <strong>0.286</strong> | **Severe Violation** ($<0.80$) |
+| **Tier-1/2 Institutes** | 30,000 | 3,500 | 11.67% | 11.67% / 11.67% = <strong>1.000</strong> | Benchmark |
+| **Tier-3 / Rural Institutes** | 70,000 | 1,500 | 2.14% | 2.14% / 11.67% = <strong>0.183</strong> | **Severe Violation** ($<0.80$) |
 
 The audit reveals an extreme adverse impact violation:
-- The female selection rate is $2.00\%$, compared to $7.00\%$ for male candidates.
+- The female selection rate is 2.00%, compared to 7.00% for male candidates.
 - The resulting Adverse Impact Ratio is:
   
-<p class="inf-eq"><code>AIR_Female = (2.00%) / (7.00%) = 0.286</code></p>
+<p class="inf-eq"><code>AIR<sub>Female</sub> = 2.00% / 7.00% = <strong>0.286</strong></code></p>
 
-  This is far below the statutory $0.80$ four-fifths benchmark.
-- An institutional audit reveals an even wider gap: candidates from Tier-3 engineering colleges face an $AIR$ of $0.183$ relative to metropolitan peers.
+  This is far below the statutory 0.80 four-fifths benchmark.
+- An institutional audit reveals an even wider gap: candidates from Tier-3 engineering colleges face an AIR of 0.183 relative to metropolitan peers.
 
 **Calculating Statistical Significance (The Hazelwood Z-Score):**
 - Pooled selection rate:
   
-<p class="inf-eq"><code>p = \frac{4,200 + 800}{60,000 + 40,000} = \frac{5,000}{100,000} = 0.05 \quad (5.0%)</code></p>
+<p class="inf-eq"><code>p = (4,200 + 800) / (60,000 + 40,000) = 5,000 / 100,000 = 0.05 (5.0%)</code></p>
 
 - Expected female selections under equal opportunity:
   
-<p class="inf-eq"><code>E[S_Female] = 40,000 × 0.05 = 2,000</code></p>
+<p class="inf-eq"><code>E&#91;S<sub>Female</sub>&#93; = 40,000 × 0.05 = 2,000</code></p>
 
 - Standard deviation:
   
-<p class="inf-eq"><code>\sigma = \sqrt{40,000 × 0.05 × 0.95} = \sqrt{1,900} ≈ 43.59</code></p>
+<p class="inf-eq"><code>σ = √(40,000 × 0.05 × 0.95) = √(1,900) ≈ 43.59</code></p>
 
-- The Hazelwood $Z$-score is:
+- The Hazelwood Z-score is:
   
-<p class="inf-eq"><code>Z = \frac{800 - 2,000}43.59 = \frac{-1,200}43.59 = -27.53</code></p>
+<p class="inf-eq"><code>Z = (800 − 2,000) / 43.59 = (−1,200) / 43.59 = <strong>−27.53</strong></code></p>
 
-  Because $|-27.53| \gg 2.0$, the probability that the shortfall of 1,200 female candidates occurred by random sampling variation is less than $10^{-50}$, legally establishing prima facie statutory disparate impact.
+  Because &#124;-27.53&#124; ≫ 2.0, the probability that the shortfall of 1,200 female candidates occurred by random sampling variation is less than 10<sup>-50</sup>, legally establishing prima facie statutory disparate impact.
 
 #### Your move
 A forensic review of feature weights explains the bias:
@@ -350,27 +350,27 @@ Regulators worldwide have recognized automated hiring tools as a high-stakes are
 Effective July 2023 and enforced by the Department of Consumer and Worker Protection (DCWP) under NYC Administrative Code § 20-870, Local Law 144 represents the world's first mandatory statutory bias audit regime for [Automated Employment Decision Tools (AEDTs)](/inference/glossary/#term-automated-employment-decision-tools) (NYC Dcwp Local LAW 144):
 - **Mandatory Annual Bias Audit:** Employers using an AEDT must undergo an independent, third-party statistical bias audit within one year prior to using the tool.
 - **Selection Rate vs. Scoring Rate Metrics:** Under DCWP final rules (Title 6 Rules of the City of New York § 5-300), the auditor must calculate distinct metrics based on the tool's function:
-  - *Selection Rate:* If the tool selects or classifies candidates into a shortlist, the auditor computes $SR = \frac{\text{Selected}}{\text{Total}}$ and the resulting Adverse Impact Ratio for each demographic category.
+  - *Selection Rate:* If the tool selects or classifies candidates into a shortlist, the auditor computes SR = Selected / Total and the resulting Adverse Impact Ratio for each demographic category.
   - *Scoring Rate:* If the tool assigns a continuous numeric score (such as a 1-to-100 rating), the auditor calculates the proportion of candidates in each group whose score exceeds the median of the distribution:
     
 <p class="inf-eq"><code>Scoring Rate = (Candidates in Group Scoring Above Sample Median) / (Total Candidates in Group)</code></p>
 
-    The Impact Ratio is then computed as $\frac{\text{Scoring Rate}_{\text{group}}}{\text{Scoring Rate}_{\text{highest}}}$.
+    The Impact Ratio is then computed as (Scoring Rate<sub>group</sub>) / (Scoring Rate<sub>highest</sub>).
 
 #### The Anatomy of an NYC Local Law 144 Published Audit Summary
 Under Title 6 RCNY § 5-300, employers must publish a standardized audit table on the public careers section of their website. Consider an illustrative published summary:
 
-| EEO Demographic Category | Total Applicants ($N$) | Candidates Selected / Above Median ($S$) | Selection / Scoring Rate | Adverse Impact Ratio ($AIR$) |
+| EEO Demographic Category | Total Applicants (N) | Candidates Selected / Above Median (S) | Selection / Scoring Rate | Adverse Impact Ratio (AIR) |
 |---|---|---|---|---|
-| **Male** | 24,500 | 4,900 | $20.0\%$ | $\frac{20.0\%}{20.0\%} = \mathbf{1.000}$ (Benchmark) |
-| **Female** | 18,200 | 3,276 | $18.0\%$ | $\frac{18.0\%}{20.0\%} = \mathbf{0.900}$ (Compliant) |
-| **Non-Binary / Intersectional** | 450 | 72 | $16.0\%$ | $\frac{16.0\%}{20.0\%} = \mathbf{0.800}$ (Threshold) |
-| **Hispanic or Latino** | 6,800 | 1,224 | $18.0\%$ | $\frac{18.0\%}{21.0\%} = \mathbf{0.857}$ (Compliant) |
-| **White** | 19,400 | 4,074 | $21.0\%$ | $\frac{21.0\%}{21.0\%} = \mathbf{1.000}$ (Benchmark) |
-| **Black or African American** | 8,100 | 1,377 | $17.0\%$ | $\frac{17.0\%}{21.0\%} = \mathbf{0.810}$ (Compliant) |
-| **Asian** | 7,600 | 1,596 | $21.0\%$ | $\frac{21.0\%}{21.0\%} = \mathbf{1.000}$ (Benchmark) |
+| **Male** | 24,500 | 4,900 | 20.0% | 20.0% / 20.0% = <strong>1.000</strong> (Benchmark) |
+| **Female** | 18,200 | 3,276 | 18.0% | 18.0% / 20.0% = <strong>0.900</strong> (Compliant) |
+| **Non-Binary / Intersectional** | 450 | 72 | 16.0% | 16.0% / 20.0% = <strong>0.800</strong> (Threshold) |
+| **Hispanic or Latino** | 6,800 | 1,224 | 18.0% | 18.0% / 21.0% = <strong>0.857</strong> (Compliant) |
+| **White** | 19,400 | 4,074 | 21.0% | 21.0% / 21.0% = <strong>1.000</strong> (Benchmark) |
+| **Black or African American** | 8,100 | 1,377 | 17.0% | 17.0% / 21.0% = <strong>0.810</strong> (Compliant) |
+| **Asian** | 7,600 | 1,596 | 21.0% | 21.0% / 21.0% = <strong>1.000</strong> (Benchmark) |
 
-- **Intersectional Reporting and Simpson's Paradox:** DCWP rules require auditors to compute separate impact ratios for intersectional demographic categories (e.g., Black Female, Asian Male, Hispanic Female) to identify compounding biases obscured by aggregate sex or race data. Under aggregate evaluations, an algorithm might show $AIR = 0.900$ for female applicants ($\frac{18.0\%}{20.0\%}$) and $AIR = 0.810$ for Black applicants ($\frac{17.0\%}{21.0\%}$), appearing fully compliant on isolated single-variable dimensions. However, when the auditor computes the cross-tabulated intersectional selection rate, Black female applicants may exhibit a selection rate of only $11.0\%$ against the White male baseline of $22.0\%$, producing an intersectional $AIR = \frac{11.0\%}{22.0\%} = 0.500$. This dramatic drop violates the four-fifths rule and creates actionable legal liability. Simpson's Paradox frequently allows systemic demographic penalties to hide within benign aggregate averages unless intersectional slicing is enforced by law.
+- **Intersectional Reporting and Simpson's Paradox:** DCWP rules require auditors to compute separate impact ratios for intersectional demographic categories (e.g., Black Female, Asian Male, Hispanic Female) to identify compounding biases obscured by aggregate sex or race data. Under aggregate evaluations, an algorithm might show AIR = 0.900 for female applicants (18.0% / 20.0%) and AIR = 0.810 for Black applicants (17.0% / 21.0%), appearing fully compliant on isolated single-variable dimensions. However, when the auditor computes the cross-tabulated intersectional selection rate, Black female applicants may exhibit a selection rate of only 11.0% against the White male baseline of 22.0%, producing an intersectional AIR = 11.0% / 22.0% = 0.500. This dramatic drop violates the four-fifths rule and creates actionable legal liability. Simpson's Paradox frequently allows systemic demographic penalties to hide within benign aggregate averages unless intersectional slicing is enforced by law.
 - **Candidate Pre-Notice:** Employers must provide job applicants residing in New York City at least ten business days' advance notice prior to using an AEDT, specifying that an automated tool will assess their candidacy and detailing the specific job qualifications the tool evaluates.
 - **What is NOT published:** The law does not require enterprises to publish source code, neural network model weights, or proprietary training datasets; it audits purely the statistical output distribution.
 
@@ -396,33 +396,33 @@ According to Deloitte India's *Campus Workforce Trends 2026*, eighty-six percent
 
 ## Algorithmic debiasing: Pre-processing, in-processing, and post-processing
 
-When an enterprise audit detects adverse impact ($AIR < 0.80$), talent engineering teams apply three distinct mathematical interventions across the machine learning lifecycle:
+When an enterprise audit detects adverse impact (AIR &lt; 0.80), talent engineering teams apply three distinct mathematical interventions across the machine learning lifecycle:
 
 ### 1. Pre-Processing: Data-Level Re-weighting and Representation Repair
 Pre-processing interventions modify the training dataset before model training begins:
 - **Demographic Parity Re-weighting:** Instances from historically under-represented cohorts (e.g., female engineering applicants) are assigned higher sample weights in the empirical loss function, forcing the optimization algorithm to penalize classification errors on the minority group more heavily.
-- **Latent Space Fair Representations:** Techniques like adversarial debiasing train an encoder to produce candidate embeddings $\vec{z} = g(\mathbf{x})$ that retain predictive task information while minimizing the mutual information $I(\vec{z}; A)$ between the embedding and the protected attribute $A$. If an adversary network cannot predict gender or caste from the embedding vector $\vec{z}$, the representation is mathematically decorrelated from the protected demographic.
+- **Latent Space Fair Representations:** Techniques like adversarial debiasing train an encoder to produce candidate embeddings z⃗ = g(<strong>x</strong>) that retain predictive task information while minimizing the mutual information I(z⃗; A) between the embedding and the protected attribute A. If an adversary network cannot predict gender or caste from the embedding vector z⃗, the representation is mathematically decorrelated from the protected demographic.
 
 ### 2. In-Processing: Fairness-Constrained Optimization
-In-processing techniques modify the objective function during model training. Rather than minimizing unconstrained empirical risk $\min_\theta \frac{1}{N} \sum_{i=1}^N \mathcal{L}(f_\theta(\mathbf{x}_i), y_i)$, the model solves a constrained optimization problem:
+In-processing techniques modify the objective function during model training. Rather than minimizing unconstrained empirical risk min<sub>θ</sub> 1 / N ∑<sub>i=1</sub><sup>N</sup> L(f<sub>θ</sub>(<strong>x</strong><sub>i</sub>), y<sub>i</sub>), the model solves a constrained optimization problem:
 
 
-<p class="inf-eq"><code>\min_\theta \mathcalL_task(\theta) \quad subject to \quad \left| P(f_\theta(x) = 1 \mid A = 0) - P(f_\theta(x) = 1 \mid A = 1) \right| ≤ \epsilon</code></p>
+<p class="inf-eq"><code>min<sub>θ</sub> L<sub>task</sub>(θ) subject to &#124; P(f<sub>θ</sub>(<strong>x</strong>) = 1 &#124; A = 0) − P(f<sub>θ</sub>(<strong>x</strong>) = 1 &#124; A = 1) &#124; ≤ ε</code></p>
 
 
-Where $\epsilon$ represents the allowable disparity tolerance under the four-fifths rule. By adding a Lagrangian multiplier or adversarial loss penalty, the optimization algorithm trades off a minor degree of training accuracy on historical labels to guarantee demographic parity or equalized odds across demographic groups in production.
+Where ε represents the allowable disparity tolerance under the four-fifths rule. By adding a Lagrangian multiplier or adversarial loss penalty, the optimization algorithm trades off a minor degree of training accuracy on historical labels to guarantee demographic parity or equalized odds across demographic groups in production.
 
 ### 3. Post-Processing: Subgroup Threshold Calibration
-Post-processing adjustments accept a pre-trained scoring model $S(\mathbf{x}) \in [0, 1]$ and calibrate group-specific classification cutoffs $\tau_A$ and $\tau_B$:
+Post-processing adjustments accept a pre-trained scoring model S(<strong>x</strong>) ∈ &#91;0, 1&#93; and calibrate group-specific classification cutoffs τ<sub>A</sub> and τ<sub>B</sub>:
 
 
-<p class="inf-eq"><code>\haty = \begincases 1 & if S(x) ≥ \tau_group \\ 0 & otherwise \endcases</code></p>
+<p class="inf-eq"><code>ŷ = 1 if S(<strong>x</strong>) ≥ τ<sub>group</sub>; 0 otherwise</code></p>
 
 
 By establishing group-specific score thresholds such that:
 
 
-<p class="inf-eq"><code>(P(S(x) ≥ \tau_B \mid A = B)) / (P(S(x) ≥ \tau_A \mid A = A)) ≥ 0.80</code></p>
+<p class="inf-eq"><code>(P(S(<strong>x</strong>) ≥ τ<sub>B</sub> &#124; A = B)) / (P(S(<strong>x</strong>) ≥ τ<sub>A</sub> &#124; A = A)) ≥ 0.80</code></p>
 
 
 the enterprise guarantees statutory four-fifths compliance. However, post-processing threshold adjustments face legal complexity in jurisdictions like the United States, where Section 106 of the Civil Rights Act of 1991 prohibits altering cutoff scores on the basis of race, color, religion, sex, or national origin. Consequently, global enterprise compliance architectures prefer pre-processing and in-processing debiasing, alongside standardized blind work-sample evaluations.
@@ -491,7 +491,7 @@ In human capital consulting (Deloitte HCM, EY People Advisory, Mercer), talent a
 
 <p class="inf-box__label">Lens · product</p>
 
-Product managers designing HR technology platforms must architect bias audits into the core telemetry of the system. An enterprise talent product cannot treat fairness as an optional configuration toggle; it must compute running selection rate ratios across EEO categories, display automated warnings when an $AIR$ drops below $0.80$, and provide transparent audit export logs for corporate compliance officers.
+Product managers designing HR technology platforms must architect bias audits into the core telemetry of the system. An enterprise talent product cannot treat fairness as an optional configuration toggle; it must compute running selection rate ratios across EEO categories, display automated warnings when an AIR drops below 0.80, and provide transparent audit export logs for corporate compliance officers.
 
 </aside>
 
@@ -516,7 +516,7 @@ From a corporate risk perspective, deploying un-audited algorithmic screening to
 **What they are testing.** The interviewer is evaluating whether you think like a transactional administrator who only cares about recruiter hours saved, or a senior business leader who balances operational efficiency against regulatory compliance, statistical integrity, and candidate experience.
 
 **A strong structure.**
-1. **Statistical Verification & Bias Audit:** Demand the vendor's most recent third-party independent bias audit under NYC Local Law 144 standards. Examine their Adverse Impact Ratios across protected demographic categories. If their historical $AIR$ is below $0.80$, the tool is disqualified.
+1. **Statistical Verification & Bias Audit:** Demand the vendor's most recent third-party independent bias audit under NYC Local Law 144 standards. Examine their Adverse Impact Ratios across protected demographic categories. If their historical AIR is below 0.80, the tool is disqualified.
 2. **Feature Architecture & Proxy Inspection:** Require full transparency into the model's feature extraction layer. Reject vendors that score unstructured video telemetry (banned under EU AI Act Article 5(1)(f)) or use historical tenure and institute pedigree as heavy scoring proxies.
 3. **Resilience to Generative AI Gaming:** Ask how the vendor's engine handles AI-generated resumes and keyword stuffing. If the vendor relies purely on semantic keyword density, the tool is already obsolete. Insist on synchronous, blind, standardized work-sample testing.
 4. **Contractual Indemnification & Governance:** Ensure the contract includes explicit indemnification against regulatory fines arising from disparate impact, guarantees candidate pre-notice compliance under DPDP and local labor rules, and ensures human recruiters retain final authority over all rejection decisions.
@@ -562,9 +562,9 @@ Read: *dastin amazon recruiting bias 2018*
 
 <p class="inf-box__label">Check · Check yourself</p>
 
-1. Under the US EEOC Uniform Guidelines, what is the mathematical formula for the Adverse Impact Ratio ($AIR$), and what threshold indicates prima facie adverse impact? <span class="lvl">recall</span>
+1. Under the US EEOC Uniform Guidelines, what is the mathematical formula for the Adverse Impact Ratio (AIR), and what threshold indicates prima facie adverse impact? <span class="lvl">recall</span>
 2. Explain why removing candidate name, gender, and photograph from a training dataset fails to prevent machine learning models from exhibiting discriminatory selection behavior. <span class="lvl">explain</span>
-3. In a campus recruitment drive of 10,000 applicants (6,000 male and 4,000 female), an automated screening tool shortlists 600 male candidates and 240 female candidates. Calculate the Selection Rate for each group, determine the $AIR$, and state whether the tool complies with the four-fifths rule. <span class="lvl">apply</span>
+3. In a campus recruitment drive of 10,000 applicants (6,000 male and 4,000 female), an automated screening tool shortlists 600 male candidates and 240 female candidates. Calculate the Selection Rate for each group, determine the AIR, and state whether the tool complies with the four-fifths rule. <span class="lvl">apply</span>
 4. Contrast the disclosure requirements of NYC Local Law 144 with the regulatory requirements for high-risk employment systems under Annex III of the EU AI Act. <span class="lvl">transfer</span>
 5. As Head of Talent Acquisition at a multinational enterprise, your technical team proposes using generative AI to conduct automated one-way video interviews to score candidate emotional intelligence and confidence. Evaluate this proposal across legal, ethical, and predictive validity dimensions. <span class="lvl">judge</span>
 
@@ -575,9 +575,9 @@ Read: *dastin amazon recruiting bias 2018*
 
 <p class="inf-box__label">Answers</p>
 
-1. The Adverse Impact Ratio is calculated as $AIR = \frac{SR_{\text{group}}}{SR_{\text{highest}}}$, where $SR$ is the selection rate ($\frac{\text{Selected}}{\text{Applied}}$) for a demographic group, and $SR_{\text{highest}}$ is the selection rate of the most favored group. An $AIR < 0.80$ (less than four-fifths or 80%) establishes prima facie evidence of adverse impact.
+1. The Adverse Impact Ratio is calculated as AIR = SR<sub>group</sub> / SR<sub>highest</sub>, where SR is the selection rate (Selected / Applied) for a demographic group, and SR<sub>highest</sub> is the selection rate of the most favored group. An AIR &lt; 0.80 (less than four-fifths or 80%) establishes prima facie evidence of adverse impact.
 2. High-dimensional feature spaces contain dense webs of correlated proxy variables. Even without explicit demographic labels, neural networks identify patterns in educational institutions, geographic postal codes, community involvement, sports, linguistic style, and employment gaps that correlate strongly with protected attributes, effectively reconstructing the demographic identity.
-3. For male applicants: $SR_{\text{Male}} = \frac{600}{6,000} = 10.0\%$. For female applicants: $SR_{\text{Female}} = \frac{240}{4,000} = 6.0\%$. Highest selection rate is $10.0\%$. The Adverse Impact Ratio is $AIR_{\text{Female}} = \frac{6.0\%}{10.0\%} = 0.60$ (or $60\%$). Because $0.60 < 0.80$, the screening tool violates the four-fifths rule and creates prima facie adverse impact against female applicants.
+3. For male applicants: SR<sub>Male</sub> = 600 / 6,000 = 10.0%. For female applicants: SR<sub>Female</sub> = 240 / 4,000 = 6.0%. Highest selection rate is 10.0%. The Adverse Impact Ratio is AIR<sub>Female</sub> = 6.0% / 10.0% = 0.60 (or 60%). Because $0.60 < 0.80$, the screening tool violates the four-fifths rule and creates prima facie adverse impact against female applicants.
 4. NYC Local Law 144 focuses on statistical output audits: employers must conduct an annual third-party bias audit, publish the resulting selection rates and impact ratios publicly on their careers website, and give candidates ten business days' pre-notice. The EU AI Act (Annex III, Point 4) imposes much broader structural and operational obligations: mandatory conformity assessments, fundamental rights impact assessments, continuous human oversight, automated activity logging for six months, and strict data governance over training datasets. Furthermore, Article 5(1)(f) of the EU AI Act bans emotion recognition in workplaces, except for narrow medical or safety applications.
 5. The proposal should be immediately rejected on three grounds: (a) **Legal:** The EU AI Act explicitly prohibits AI systems that infer emotions in workplace settings under Article 5(1)(f) (outside narrow medical or safety exemptions), and the DPDP Act restricts processing biometric telemetry without clear lawful basis. (b) **Scientific & Predictive:** Psychometric research demonstrates that automated video analysis of micro-expressions and acoustic pitch lacks construct validity, frequently scoring neurodivergence, physical disability, or non-native accents as low confidence or poor emotional intelligence. (c) **Ethical & Brand:** Subjecting candidates to opaque algorithmic emotion scoring destroys candidate trust, alienates top talent, and creates severe brand liability when public scrutiny ensues.
 
@@ -589,7 +589,7 @@ Read: *dastin amazon recruiting bias 2018*
 <p class="inf-box__label">Recap · The night-before page</p>
 
 1. A resume screening model is not a neutral evaluator of capability; it is a mathematical policy that replicates and scales the historical hiring preferences embedded in its training data.
-2. Adverse impact is evaluated via the four-fifths rule: if a demographic group's selection rate is less than 80% of the highest group's rate ($AIR = \frac{SR_{\text{group}}}{SR_{\text{highest}}} < 0.80$), the test is legally presumed discriminatory.
+2. Adverse impact is evaluated via the four-fifths rule: if a demographic group's selection rate is less than 80% of the highest group's rate (AIR = SR<sub>group</sub> / SR<sub>highest</sub> &lt; 0.80), the test is legally presumed discriminatory.
 3. "Fairness through blindness" fails because machine learning models readily reconstruct protected attributes from correlated proxies like college pedigree, athletic clubs, and career gaps.
 4. NYC Local Law 144 mandates annual independent statistical audits and published impact ratios; the EU AI Act classifies employment AI as high-risk (Annex III) and bans workplace emotion recognition (Article 5(1)(f), exempting only medical and safety use).
 5. To counter generative AI resume flood, organizations should pivot away from asynchronous resume parsing toward synchronous, proctored, blind work-sample assessments.
