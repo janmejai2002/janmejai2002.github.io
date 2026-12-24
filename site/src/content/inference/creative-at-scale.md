@@ -130,9 +130,9 @@ In this architecture, the product itself is never left to a generative model's i
   <polygon class="ink" points="528,67 522,63 522,71"/>
   <!-- Step 5: Ad Networks -->
   <rect class="acc" x="528" y="38" width="95" height="58"/>
-  <text x="575" y="60" text-anchor="middle" font-size="12" class="t-display paper">Ad Delivery</text>
-  <text x="575" y="76" text-anchor="middle" font-size="9" class="paper">Meta Advantage+</text>
-  <text x="575" y="87" text-anchor="middle" font-size="9" class="paper">Google PMax</text>
+  <text x="575" y="60" text-anchor="middle" font-size="12" class="t-display">Ad Delivery</text>
+  <text x="575" y="76" text-anchor="middle" font-size="9">Meta Advantage+</text>
+  <text x="575" y="87" text-anchor="middle" font-size="9">Google PMax</text>
   <!-- Feedback / Wearout loop -->
   <polyline class="ink-s" points="575,96 575,138 200,138 200,98" fill="none" stroke-width="1.2" stroke-dasharray="4 3"/>
   <polygon class="ink" points="200,96 196,102 204,102"/>
