@@ -128,7 +128,7 @@ const processedHtml = renderedHtml ? injectMidCallout(renderedHtml) : '';
       </div>
 
       {hasContents && (
-        <aside class="lc-a__side">
+        <aside class="lc-a__side" aria-label="Beside this unit">
           <nav class="lc-a__toc" aria-label="In this unit">
             <p class="lc-k">In this unit</p>
             <ol>{sections.map((s) => <li><a href={`#${s.slug}`} data-toc-link={s.slug}>{s.text}</a></li>)}</ol>

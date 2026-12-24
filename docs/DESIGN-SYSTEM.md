@@ -11,6 +11,8 @@ Last changed: 24 December 2026. Built in `site/src/styles/look-c.css` (the kit),
 
 1. **Two voices.** Fraunces, weight 400, for headings and nothing else. Inter for everything
    you read or press, at 400 or 600. A monospace face appears only inside code.
+   The heading font is one fixed cut (`src/styles/fraunces.css`): Safari's engine drew the adjustable
+   one far too heavy. Check new pages in WebKit as well as Chromium.
 2. **One set of sizes.** Use `--t-small`, `--t-body`, `--t-lead`, `--t-h4`, `--t-h3`, `--t-h2`,
    `--t-h1`. Nothing is smaller than `--t-small` (15px). No capitals-only labels, no letterspacing.
 3. **Black, white, and one amber.** `--spark` is a mark: a dot, an underline, the accent in a
