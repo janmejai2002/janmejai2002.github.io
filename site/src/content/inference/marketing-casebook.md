@@ -46,40 +46,31 @@ Modern commercial strategy cases cluster into four distinct problem archetypes a
 <svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The marketing AI casebook taxonomy: The four strategic case archetypes on the left, and the quantitative estimation models on the right.">
   <text class="t-display" x="20" y="26" font-size="15">Four Strategic Marketing Cases</text>
   <text class="t-display" x="350" y="26" font-size="15">Four Quantitative Sizing Models</text>
-
   <!-- Left: 4 Case Archetypes -->
   <rect class="paper acc-s" x="20" y="42" width="300" height="46" rx="4" stroke-width="1.5"/>
   <text x="32" y="60" font-size="10.5" font-weight="bold">1. FMCG Indic Voice Commerce</text>
   <text x="32" y="75" font-size="8.5">1.2M kirana universe, ASR/TTS unit economics, 25.3x ROI</text>
-
   <rect class="paper acc-s" x="20" y="94" width="300" height="46" rx="4" stroke-width="1.5"/>
   <text x="32" y="112" font-size="10.5" font-weight="bold">2. D2C Creative In-Housing Economics</text>
   <text x="32" y="127" font-size="8.5">Agency retainer vs. AI engine, hit-rate, CAC drop</text>
-
   <rect class="paper acc-s" x="20" y="146" width="300" height="46" rx="4" stroke-width="1.5"/>
   <text x="32" y="164" font-size="10.5" font-weight="bold">3. Marketplace Dynamic Coupon Uplift</text>
   <text x="32" y="179" font-size="8.5">CATE causal uplift, stopping &#8377;103.6Cr subsidy leakage</text>
-
   <rect class="paper acc-s" x="20" y="198" width="300" height="46" rx="4" stroke-width="1.5"/>
   <text x="32" y="216" font-size="10.5" font-weight="bold">4. Telecom Churn &amp; Retention Outreach</text>
   <text x="32" y="231" font-size="8.5">XGBoost scoring: &#8377;1.80 voice bot vs. &#8377;180 call centre</text>
-
   <!-- Divider -->
   <line class="rule-s" x1="335" x2="335" y1="20" y2="255" stroke-width="1"/>
-
   <!-- Right: 4 Guesstimates -->
   <rect class="paper acc-s" x="350" y="42" width="270" height="46" rx="4" stroke-width="1.5"/>
   <text x="362" y="59" font-size="10" font-weight="bold">Guesstimate 1: Personalization</text>
   <text x="362" y="74" font-size="8">1.2B impressions: &#8377;3.08L compositing vs. $48M API</text>
-
   <rect class="paper acc-s" x="350" y="94" width="270" height="46" rx="4" stroke-width="1.5"/>
   <text x="362" y="111" font-size="10" font-weight="bold">Guesstimate 2: Bayesian MMM</text>
   <text x="362" y="126" font-size="8">&#8377;60Cr budget, Hill saturation &amp; mROAS balancing</text>
-
   <rect class="paper acc-s" x="350" y="146" width="270" height="46" rx="4" stroke-width="1.5"/>
   <text x="362" y="163" font-size="10" font-weight="bold">Guesstimate 3: Synthetic Focus Groups</text>
   <text x="362" y="178" font-size="8">1,000 FGDs: &#8377;2.53L (35 min) vs. &#8377;5.64Cr (4.5 mo)</text>
-
   <rect class="wash acc-s" x="350" y="198" width="270" height="46" rx="4" stroke-width="2"/>
   <text class="t-display" x="362" y="215" font-size="10">Guesstimate 4: Creative Fatigue Decay</text>
   <text x="362" y="230" font-size="8">Frequency saturation, CTR decay, &gt;2,000x refresh ROI</text>
