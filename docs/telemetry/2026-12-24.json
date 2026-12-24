@@ -1,0 +1,573 @@
+{
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T08:58:38.136Z",
+  "sources": {
+    "bing": {
+      "present": true,
+      "properties": [
+        "https://janmejai.in/",
+        "https://janmejai2002.github.io/"
+      ],
+      "window": "2026-08-27 .. 2026-12-22 (118 days)",
+      "impressions": 304,
+      "clicks": 6,
+      "ctr": 1.9737,
+      "distinctQueries": 188,
+      "distinctPages": 41
+    },
+    "gsc": {
+      "present": true,
+      "properties": [
+        "sc-domain:janmejai.in"
+      ],
+      "window": "2026-09-25 .. 2026-12-24",
+      "impressions": 7963,
+      "clicks": 28,
+      "ctr": 0.3516,
+      "distinctQueries": 328,
+      "distinctPages": 274,
+      "position": 17,
+      "weeks": [
+        {
+          "weekStart": "2026-11-23",
+          "impressions": 613,
+          "clicks": 1,
+          "complete": true
+        },
+        {
+          "weekStart": "2026-11-30",
+          "impressions": 3961,
+          "clicks": 7,
+          "complete": true
+        },
+        {
+          "weekStart": "2026-12-07",
+          "impressions": 1532,
+          "clicks": 8,
+          "complete": true
+        },
+        {
+          "weekStart": "2026-12-14",
+          "impressions": 1407,
+          "clicks": 12,
+          "complete": true
+        },
+        {
+          "weekStart": "2026-12-21",
+          "impressions": 450,
+          "clicks": 0,
+          "complete": false
+        }
+      ],
+      "pages": [
+        {
+          "page": "https://janmejai.in/news/",
+          "impressions": 3409,
+          "clicks": 3
+        },
+        {
+          "page": "https://janmejai.in/blog/mckinsey-outcome-based-pricing-billable-hour/",
+          "impressions": 129,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/pinterest-4b-journey-llm-gpu-cost-autopsy/",
+          "impressions": 115,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/what-is-temperature-in-ai/",
+          "impressions": 108,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/llm-temperature-and-top-p-explained/",
+          "impressions": 98,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/the-big-four-blame-ai-for-the-graduate-hiring-cuts-the-wider/",
+          "impressions": 97,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/ai-tool-calling-explained-plain-english/",
+          "impressions": 96,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/uber-querygpt-text-to-sql-case-study/",
+          "impressions": 96,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/agent-benchmark-design-cs329z/",
+          "impressions": 90,
+          "clicks": 0
+        },
+        {
+          "page": "https://deckpilot.janmejai.in/",
+          "impressions": 85,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/",
+          "impressions": 85,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/dont-build-agents-build-skills/",
+          "impressions": 81,
+          "clicks": 4
+        },
+        {
+          "page": "https://janmejai.in/blog/eeg-foundation-models-generalization-subject-identity/",
+          "impressions": 80,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/ghostscript-cve-2026-125396-pdf-upload-hardening/",
+          "impressions": 77,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/structured-outputs-latency-overhead/",
+          "impressions": 76,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/canary-tokens-llm-inference-prompt-theft-zdr/",
+          "impressions": 72,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/mcp-server-prompt-injection-security/",
+          "impressions": 70,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/openai-keeps-deleting-models-you-depend-on-here-s-the-archit/",
+          "impressions": 68,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/query-key-value-attention-explained-simply/",
+          "impressions": 61,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/lora-adapters-explained-freezing-base-weights/",
+          "impressions": 59,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/morgan-stanley-debrief-ai-autopsy/",
+          "impressions": 56,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/llmjacking-enterprise-cloud-security/",
+          "impressions": 55,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/mixture-of-experts-explained-simple/",
+          "impressions": 48,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/speculative-decoding-agent-tool-calling/",
+          "impressions": 48,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/autonomous-ai-patch-diffing-exploits/",
+          "impressions": 46,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/salesforce-token-caps-enterprise-ai-budgets/",
+          "impressions": 41,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/rag-chunking-size-overlap-ai/",
+          "impressions": 41,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/ai-coding-remediation-five-budgets/",
+          "impressions": 40,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/vector-embeddings-explained-simple/",
+          "impressions": 40,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/enterprise-ai-subprocessor-security-breach/",
+          "impressions": 39,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/gitlab-duo-ai-gateway-autopsy/",
+          "impressions": 39,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/persistent-state-ai-agents-youra-verification-architecture/",
+          "impressions": 39,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/inference/",
+          "impressions": 39,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/system-prompts-vs-user-prompts-prompt-injection/",
+          "impressions": 38,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/agent-framework-20-year-old-bugs/",
+          "impressions": 36,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/ai-agent-eval-harness-ci-cd/",
+          "impressions": 35,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/atlassian-rovo-mcp-teamwork-graph-autopsy/",
+          "impressions": 35,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/stanford-cs329z-gepa-vs-grpo-distillation/",
+          "impressions": 35,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/news/2026-07/",
+          "impressions": 34,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/commonwealth-bank-ai-fraud-detection/",
+          "impressions": 33,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/test-time-compute-scaling-frontier/",
+          "impressions": 33,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/wix-base44-base-1-gross-margin-autopsy/",
+          "impressions": 33,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/ai-attacks-hijack-bank-approvals-cert-in-rbi/",
+          "impressions": 31,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/citi-1-5b-devin-claim-vendor-roi-attribution-gaps/",
+          "impressions": 30,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/llm-quantization-explained-simply/",
+          "impressions": 30,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/uber-software-factory-code-mode-autopsy/",
+          "impressions": 30,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/about/",
+          "impressions": 29,
+          "clicks": 5
+        },
+        {
+          "page": "https://janmejai.in/blog/agent-memory-filesystem/",
+          "impressions": 29,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/airbnb-glowc-classifier-autopsy/",
+          "impressions": 29,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/byte-pair-encoding-explained-simple/",
+          "impressions": 29,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/datadog-bits-ai-scout-mcp-autopsy/",
+          "impressions": 29,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/enterprise-ai-bill-rising-token-price-falling/",
+          "impressions": 28,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/andrew-ng-ai-agents-evals-sandboxes-cs329z/",
+          "impressions": 27,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/it-rules-2026-ai-takedown-compliance/",
+          "impressions": 27,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/why-coding-agents-replace-rag-local-search/",
+          "impressions": 27,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/handshake-ai-rl-environments-frontier-data/",
+          "impressions": 26,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/stanford-cs329z-when-multi-agent-systems-hurt/",
+          "impressions": 26,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/intuit-genos-financial-llm-autopsy/",
+          "impressions": 25,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/hugging-face-openrouter-llm-routing/",
+          "impressions": 25,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/snowflake-atlassian-ai-budget-overrun-governance/",
+          "impressions": 25,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/what-is-mcp-model-context-protocol/",
+          "impressions": 25,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/why-ai-hallucinates-next-token-exam/",
+          "impressions": 25,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/ai-coding-agent-search-api-malware-websec-benchmark/",
+          "impressions": 24,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/context-rot-lost-in-the-middle-explained/",
+          "impressions": 23,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/enterprise-ai-api-spend-visibility/",
+          "impressions": 23,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/klarna-ai-customer-service-graded-honestly/",
+          "impressions": 23,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/positional-encoding-rope-word-order-explained/",
+          "impressions": 23,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/garry-tan-gstack-thin-harness-skills/",
+          "impressions": 22,
+          "clicks": 1
+        },
+        {
+          "page": "https://janmejai.in/blog/coding-agent-diff-application-failure/",
+          "impressions": 22,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/llm-as-a-judge-ai-agents-cs329z/",
+          "impressions": 22,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/fine-tuning-vs-prompting-when/",
+          "impressions": 21,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/shopify-sidekick-task-experts-autopsy/",
+          "impressions": 21,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/terminal-bench-harbor-agent-evals/",
+          "impressions": 21,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/",
+          "impressions": 20,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/ai-agent-safety-camel-cs329z/",
+          "impressions": 20,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/chief-ai-officer-budget-authority-kill-gates/",
+          "impressions": 20,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/overfitting-ai-memorizes-answers-instead-of-rules/",
+          "impressions": 20,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/agent-memory-memgpt-kv-cache-memoryarena/",
+          "impressions": 19,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/block-ai-champions-program-goose/",
+          "impressions": 19,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/enterprise-ai-agent-roi/",
+          "impressions": 19,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/spotify-generative-recommendation-tensorrt-llm-autopsy/",
+          "impressions": 19,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/cloudflare-workers-ai-gateway-code-mode-autopsy/",
+          "impressions": 18,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/deepseek-v4-1-flash-1214-terminal-bench-3bit-exl3/",
+          "impressions": 18,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/news/2026-11/",
+          "impressions": 18,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/ai-latency-ttft-for-product-teams/",
+          "impressions": 17,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/enterprise-ai-measurable-roi-gap-kpmg-insurance-outlook/",
+          "impressions": 17,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/kv-cache-explained/",
+          "impressions": 17,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/mcp-stateless-spec-2026-migration-guide/",
+          "impressions": 17,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/musk-yc-ai-startup-school-talk/",
+          "impressions": 17,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/prefix-caching-agent-harness/",
+          "impressions": 17,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/snowflake-cortex-gross-margin-ai-credits-autopsy/",
+          "impressions": 17,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/synthetic-data-trains-ai-without-model-collapse/",
+          "impressions": 17,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/why-ai-gives-different-answers-every-time/",
+          "impressions": 17,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/doordash-ask-assistant-autopsy/",
+          "impressions": 16,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/figma-ai-agent-mcp-margin-autopsy/",
+          "impressions": 16,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/gemini-3-7-flash-deepseek-v4-cheap-vision-models/",
+          "impressions": 16,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/open-weight-vs-closed-api-total-cost-ownership/",
+          "impressions": 16,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/rethinking-claude-code-sandboxed-loops/",
+          "impressions": 16,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/openai-agent-stack-computer-use/",
+          "impressions": 15,
+          "clicks": 0
+        },
+        {
+          "page": "https://janmejai.in/blog/self-hosted-claude-managed-agents-enterprise/",
+          "impressions": 15,
+          "clicks": 0
+        }
+      ]
+    }
+  },
+  "totals": {
+    "impressions": 8267,
+    "clicks": 34,
+    "ctr": 0.4113,
+    "distinctQueries": 512,
+    "distinctPages": 310
+  }
+}
