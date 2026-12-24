@@ -212,9 +212,10 @@ export function formatTelemetryReport(data, { site, startDate, endDate, days }) 
         : '(no query rows returned)',
     );
   } else {
-    for (const row of tableRows) {
+    for (const row of tableRows.slice(0, 25)) {
       lines.push(formatRow(row));
     }
+    if (tableRows.length > 25) lines.push(`... and ${tableRows.length - 25} more`);
   }
 
   lines.push('');
@@ -325,13 +326,29 @@ export async function run(
           startDate,
           endDate,
           dimensions: ['query'],
-          rowLimit: 25,
-          orderBy: [{ field: 'clicks', direction: 'descending' }],
+          rowLimit: 1000,
         }),
       },
       'Search Analytics query',
       fetchImpl,
     );
+
+    // Pages and days: which article moved, and in which week.
+    const breakdown = async (dimension) => {
+      const res = await postOrFail(
+        queryUrl,
+        {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ startDate, endDate, dimensions: [dimension], rowLimit: 1000 }),
+        },
+        `Search Analytics ${dimension} query`,
+        fetchImpl,
+      );
+      return Array.isArray(res?.rows) ? res.rows : [];
+    };
+    const pageRows = await breakdown('page');
+    const dateRows = await breakdown('date');
 
     const rawTotals =
       Array.isArray(aggregateData?.rows) && aggregateData.rows.length > 0
@@ -344,7 +361,7 @@ export async function run(
       position: Number(rawTotals?.position ?? 0),
     };
     const rowCount = Array.isArray(analyticsData?.rows) ? analyticsData.rows.length : 0;
-    const dataWithTotals = { ...analyticsData, totals };
+    const dataWithTotals = { ...analyticsData, totals, pageRows, dateRows };
     triedSites.push({
       site: candidate,
       visible: true,

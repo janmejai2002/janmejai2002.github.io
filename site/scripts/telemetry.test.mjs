@@ -492,6 +492,9 @@ test('search-telemetry run: falls back to second default property with rows and 
           { status: 200 },
         );
       }
+      if (['page', 'date'].includes(reqBody.dimensions[0])) {
+        return new Response(JSON.stringify({}), { status: 200 });
+      }
       assert.deepEqual(reqBody.dimensions, ['query']);
       return new Response(JSON.stringify({ rows: rowsBySite[siteUrl] ?? [] }), { status: 200 });
     }
@@ -825,5 +828,43 @@ test('telemetry-summary: merges Bing + GSC real shapes, enforces <=10 && clicks=
     assert.throws(() => parseSummaryArgs(['--date=not-a-date']), /--date must be a valid/);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('telemetry-summary: uses the Google property total, not the sum of query rows, and reports weeks and pages', () => {
+  const gsc = parseGscReports([
+    {
+      name: 'search-telemetry.json',
+      data: {
+        site: 'sc-domain:janmejai.in',
+        startDate: '2026-09-22',
+        endDate: '2026-12-21',
+        totals: { clicks: 27, impressions: 7103, ctr: 27 / 7103, position: 17.9 },
+        rows: [{ keys: ['a search'], clicks: 0, impressions: 58, position: 9 }],
+        pageRows: [{ keys: ['https://janmejai.in/news/'], clicks: 3, impressions: 3409 }],
+        dateRows: [
+          { keys: ['2026-12-07'], clicks: 2, impressions: 100 },
+          { keys: ['2026-12-13'], clicks: 3, impressions: 200 },
+          { keys: ['2026-12-14'], clicks: 1, impressions: 50 },
+        ],
+      },
+    },
+  ]);
+  assert.equal(gsc.impressions, 7103);
+  assert.equal(gsc.clicks, 27);
+  assert.equal(gsc.position.toFixed(1), '17.9');
+  assert.equal(gsc.pages[0].impressions, 3409);
+  assert.deepEqual(gsc.weeks, [
+    { weekStart: '2026-12-07', impressions: 300, clicks: 5, complete: true },
+    { weekStart: '2026-12-14', impressions: 50, clicks: 1, complete: false },
+  ]);
+});
+
+test('both weekly telemetry workflows read both engines before writing the shared summary', () => {
+  for (const name of ['search-telemetry.yml', 'bing-telemetry.yml']) {
+    const yml = readFileSync(new URL(`../../.github/workflows/${name}`, import.meta.url), 'utf8');
+    const summary = yml.indexOf('telemetry-summary.mjs');
+    assert.ok(yml.indexOf('scripts/search-telemetry.mjs') < summary && yml.includes('scripts/search-telemetry.mjs'), name);
+    assert.ok(yml.indexOf('scripts/bing-telemetry.mjs') < summary && yml.includes('scripts/bing-telemetry.mjs'), name);
   }
 });

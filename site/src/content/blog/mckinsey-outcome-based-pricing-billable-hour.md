@@ -1,6 +1,6 @@
 ---
-title: McKinsey ends billable hours? What the 25% outcome-based shift means
-description: 'A quarter of McKinsey''s fees now come from outcome-based pricing, not hours. What the contract contains, where attribution breaks, and what buyers should ask.'
+title: 'Did McKinsey end billable hours? No, but 25% of fees ride on results'
+description: 'No. About a quarter of McKinsey''s fees now depend on a measured result. What the contract measures, where it goes wrong, and what buyers should ask.'
 pubDate: 2026-08-27
 track: business
 question: McKinsey is moving off billable hours — what actually replaced them, and what does the contract say?

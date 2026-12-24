@@ -44,6 +44,16 @@ jobs:
           name: search-telemetry
           path: site/reports/search-telemetry.json
 
+      # Both Monday jobs write the same dated summary. Each reads both engines, so
+      # the later job no longer replaces the earlier one with "missing".
+      - name: Run Bing Webmaster telemetry script
+        continue-on-error: true
+        working-directory: site
+        env:
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          BING_WEBMASTER_API_KEY_2: ${{ secrets.BING_WEBMASTER_API_KEY_2 }}
+        run: node scripts/bing-telemetry.mjs
+
       - name: Generate telemetry summary
         run: node site/scripts/telemetry-summary.mjs
 
