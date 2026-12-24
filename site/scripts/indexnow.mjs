@@ -70,6 +70,7 @@ function readInferenceSlugs(repoRoot) {
 const EXACT_PAGE_MAP = {
   'site/src/pages/index.astro': ['/'],
   'site/public/about/index.html': ['/about/'],
+  'site/public/punchcard/index.html': ['/punchcard/'],
   'site/src/pages/blog/index.astro': ['/blog/'],
   'site/src/pages/questions.astro': ['/questions/'],
   'site/src/pages/news/index.astro': ['/news/'],

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This page reads your files, so the browser is told to block every connection it could send them over. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc42e">
+<title>Make your punchcard</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="ask">
+    <div class="two wide">
+      <div class="words">
+        <h1>Find your folder, drop it here</h1>
+        <ol>
+          <li id="step1"></li>
+          <li>Drag <code>.claude</code> onto this page. If you see <code>.codex</code> or <code>.gemini</code>, drag those in together with it.</li>
+        </ol>
+        <p class="note">This page sends nothing. It also tells your browser to block uploads from it. Don’t take my word for it: turn off your Wi-Fi first, and it still works.</p>
+      </div>
+      <div class="drop" id="drop">
+        <h2 id="state">Drop your folders here</h2>
+        <div class="bar" id="bar" hidden><i id="fill"></i></div>
+        <p id="detail" class="small" role="status">or choose one folder at a time</p>
+        <button type="button" class="b main" id="pick">Choose a folder</button>
+        <input type="file" id="files" webkitdirectory multiple hidden>
+        <button type="button" class="b" id="done" hidden>That’s all of them</button>
+      </div>
+    </div>
+    <footer>
+      <details><summary>What does it read?</summary><p>The date, time and length of each prompt you typed in 2026, which tool it was in, and whether it said things like “please” or “not working”. It keeps the counts and drops the words. Prompts from scripts are left out where the tool marks them. A long message repeated more than ten times counts as a script too.</p></details>
+      <details><summary>Why does mine start so late?</summary><p>Claude Code deletes most chats after 30 days, so older months can be missing. Your card shows the dates it really covers. To keep more for next year, add <code>"cleanupPeriodDays": 400</code> to <code>.claude/settings.json</code>.</p></details>
+      <details><summary>I use Cursor</summary><p>Not yet. Cursor doesn’t save a time with most prompts, and I didn’t want to guess your hours.</p></details>
+    </footer>
+  </section>
+
+  <section id="result" hidden>
+    <div class="two">
+      <canvas id="card" width="1080" height="1350" role="img" aria-label="Your punch card"></canvas>
+      <div class="words">
+        <h1 id="done1" tabindex="-1">There you are</h1>
+        <div class="row">
+          <button type="button" class="b main" id="share" hidden>Share picture</button>
+          <button type="button" class="b main" id="save">Save picture</button>
+          <button type="button" class="b" id="copypic" hidden>Copy picture</button>
+        </div>
+        <div class="row">
+          <button type="button" class="b" id="tophone">Get it on my phone</button>
+          <button type="button" class="b" id="other" hidden>Try another title</button>
+        </div>
+        <p class="small" id="said" role="status"></p>
+        <div id="qrbox" hidden><img class="qr" id="qr" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Code to open this card on your phone"><p class="small">Point your phone’s camera at this. The card is inside the code itself, so it isn’t stored on any server.</p></div>
+        <p class="small" id="partial" hidden></p>
+        <p class="small">The picture shows the hours you worked, a few counts and nothing you typed. <a href="#" id="link">Copy a link to this card</a> or <a href="#" id="again">start again</a>.</p>
+      </div>
+    </div>
+    <div class="offer" id="offer" hidden>
+      <div class="two">
+        <canvas id="poster" role="img" aria-label="Preview of your poster"></canvas>
+        <div class="words" id="buy">
+          <h2>The whole year, for your wall</h2>
+          <p>The card squeezes your year into weeks. The poster has every single day, each on its own line, in the same colours. That’s your actual poster on the left.</p>
+          <p>You get a print-ready A3 picture file (3508 × 4961). Any print shop can print it. No paper is posted to you.</p>
+          <div class="row"><a class="b main" id="paylink"></a></div>
+          <p class="small" id="terms">You pay once. The file is made on this laptop, so your card’s counts are kept in this browser until you save the poster. Come back to this same browser after paying.</p>
+        </div>
+        <div class="words" id="paid" hidden>
+          <h2>Thank you. Here’s your poster</h2>
+          <div class="row"><button type="button" class="b main" id="getposter">Save the A3 poster</button></div>
+          <p class="small" id="postersaid" role="status">Pick your title above first if you want a different one. You can save it as often as you like.</p>
+        </div>
+      </div>
+    </div>
+    <footer>Made by <a href="https://janmejai.in">Janmejai</a>. Not connected to Anthropic, OpenAI or Google.</footer>
+  </section>
+</main>
+<noscript><p>The card is made in your browser, so this page needs JavaScript switched on.</p></noscript>
+<script type="module" src="make.js"></script>
+</body>
+</html>
