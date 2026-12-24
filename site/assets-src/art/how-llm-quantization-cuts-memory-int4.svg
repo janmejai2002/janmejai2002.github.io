@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Mapping continuous floating-point weights to discrete INT8 and INT4 grids</title>
+  <desc>Three stacked horizontal number lines representing FP16, INT8, and INT4 quantization levels with vertical projection lines and a single far-right outlier in plum stretching the quantization range.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <line x1="160" y1="230" x2="1120" y2="230" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1120" y1="230" x2="1440" y2="230" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="160" y1="450" x2="1440" y2="450" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="160" y1="670" x2="1440" y2="670" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="160" y1="210" x2="160" y2="250" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="200" y1="218" x2="200" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="240" y1="218" x2="240" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="280" y1="218" x2="280" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="320" y1="218" x2="320" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="360" y1="218" x2="360" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="400" y1="218" x2="400" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="440" y1="218" x2="440" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="480" y1="218" x2="480" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="520" y1="218" x2="520" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="560" y1="218" x2="560" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="600" y1="218" x2="600" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="640" y1="210" x2="640" y2="250" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="680" y1="218" x2="680" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="720" y1="218" x2="720" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="760" y1="218" x2="760" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="800" y1="218" x2="800" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="840" y1="218" x2="840" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="880" y1="218" x2="880" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="920" y1="218" x2="920" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="960" y1="218" x2="960" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1000" y1="218" x2="1000" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1040" y1="218" x2="1040" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1080" y1="218" x2="1080" y2="242" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="210" x2="1120" y2="250" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="295" cy="230" r="6" fill="{{ink}}"/>
+  <circle cx="430" cy="230" r="6" fill="{{ink}}"/>
+  <circle cx="515" cy="230" r="6" fill="{{ink}}"/>
+  <circle cx="640" cy="230" r="6" fill="{{ink}}"/>
+  <circle cx="775" cy="230" r="6" fill="{{ink}}"/>
+  <circle cx="945" cy="230" r="6" fill="{{ink}}"/>
+  <circle cx="1410" cy="230" r="9" fill="{{plum}}"/>
+  <line x1="160" y1="432" x2="160" y2="468" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="240" y1="436" x2="240" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="320" y1="436" x2="320" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="400" y1="436" x2="400" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="480" y1="436" x2="480" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="560" y1="436" x2="560" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="640" y1="432" x2="640" y2="468" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="720" y1="436" x2="720" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="800" y1="436" x2="800" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="880" y1="436" x2="880" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="960" y1="436" x2="960" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="1040" y1="436" x2="1040" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="1120" y1="436" x2="1120" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="1200" y1="436" x2="1200" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="1280" y1="436" x2="1280" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="1360" y1="436" x2="1360" y2="464" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="1440" y1="432" x2="1440" y2="468" stroke="{{plum}}" stroke-width="2.5"/>
+  <line x1="160" y1="645" x2="160" y2="695" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="320" y1="645" x2="320" y2="695" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="480" y1="645" x2="480" y2="695" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="640" y1="645" x2="640" y2="695" stroke="{{ink}}" stroke-width="2.5"/>
+  <line x1="800" y1="645" x2="800" y2="695" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="960" y1="645" x2="960" y2="695" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1120" y1="645" x2="1120" y2="695" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1280" y1="645" x2="1280" y2="695" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1440" y1="645" x2="1440" y2="695" stroke="{{plum}}" stroke-width="3"/>
+  <polyline points="295,230 320,450 320,670" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <polyline points="430,230 400,450 480,670" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <polyline points="515,230 480,450 480,670" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <polyline points="640,230 640,450 640,670" fill="none" stroke="{{ink}}" stroke-width="1.5"/>
+  <polyline points="775,230 800,450 800,670" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <polyline points="945,230 960,450 960,670" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <polyline points="1410,230 1440,450 1440,670" fill="none" stroke="{{plum}}" stroke-width="2.5"/>
+  <circle cx="320" cy="670" r="6" fill="{{ink}}"/>
+  <circle cx="480" cy="670" r="8" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <circle cx="640" cy="670" r="6" fill="{{ink}}"/>
+  <circle cx="800" cy="670" r="6" fill="{{ink}}"/>
+  <circle cx="960" cy="670" r="6" fill="{{ink}}"/>
+  <circle cx="1440" cy="670" r="9" fill="{{plum}}"/>
+  <polyline points="160,740 160,765 1440,765 1440,740" fill="none" stroke="{{plum}}" stroke-width="1.5"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
