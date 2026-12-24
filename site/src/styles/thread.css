@@ -9,7 +9,7 @@
   --display: 'Shippori Antique B1', var(--serif);
 }
 
-::selection { background: color-mix(in srgb, var(--ochre) 38%, transparent); color: inherit; }
+::selection { background: color-mix(in srgb, var(--spark) 45%, transparent); color: inherit; }
 :where(a, button, input, select, summary, [tabindex]):focus-visible { outline-color: var(--ochre); }
 
 /* ---------- editorial display voice: inked, deliberate, single 400 weight ---------- */

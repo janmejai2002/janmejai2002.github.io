@@ -153,7 +153,7 @@ main .apage .ahead h1,
   html.js .plateart__break {
     display: block; z-index: 2; position: absolute; right: 2.5rem; bottom: -.35rem; min-height: 44px; padding: 0 .1rem;
     background: none; border: 0; cursor: pointer; font: inherit; font-size: .875rem; font-weight: 600; color: var(--tldr-dim);
-    text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 4px;
+    text-decoration: underline; text-decoration-color: var(--spark); text-underline-offset: 4px;
   }
   html.js .plateart__break:hover { color: var(--tldr-ink); }
 }
@@ -183,11 +183,11 @@ main .apage .ahead h1,
   font-size: .9375rem; line-height: 1.58; color: color-mix(in srgb, var(--tldr-ink) 76%, transparent);
 }
 .ahead .tldr li { break-inside: avoid; margin-bottom: .8rem; }
-.ahead .tldr li::before { background: var(--ochre); }
+.ahead .tldr li::before { background: var(--spark); }
 .brief__more { display: none; }
 .resume {
   display: inline-block; margin-top: .4rem; padding-block: .6rem; font-size: .9375rem; font-weight: 600; color: var(--tldr-ink);
-  text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 4px;
+  text-decoration: underline; text-decoration-color: var(--spark); text-underline-offset: 4px;
 }
 
 /* ---------- the page you read ---------- */
@@ -333,7 +333,7 @@ html:not(.js) .keeper { display: none; }
   display: block; padding: .45rem 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3;
   color: var(--ink); text-decoration: none;
 }
-.related li a:hover { text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: .16em; }
+.related li a:hover { text-decoration: underline; text-decoration-color: var(--spark); text-underline-offset: .16em; }
 .related__topics { margin: .9rem 0 0; font-size: .9375rem; color: var(--ink-soft); }
 .related__topics a { color: var(--ink); }
 
@@ -354,13 +354,13 @@ html:not(.js) .keeper { display: none; }
   font-family: var(--serif); font-weight: 500; font-size: clamp(1.75rem, 3.4vw, 2.875rem);
   line-height: 1.14; letter-spacing: -.012em; text-wrap: pretty; color: var(--tldr-ink);
 }
-.aend__next:hover .aend__ask { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; text-underline-offset: .14em; }
+.aend__next:hover .aend__ask { text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .14em; }
 .aend__t { display: block; margin-top: .9rem; font-size: 1rem; font-weight: 600; color: var(--tldr-dim); }
 .aend__share { display: none; }
 html.js .aend__share {
   display: inline-block; min-height: 44px; margin-top: 1rem; padding: 0; background: none; border: 0; cursor: pointer;
   font: inherit; font-size: 1rem; font-weight: 600; color: var(--tldr-ink);
-  text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 4px;
+  text-decoration: underline; text-decoration-color: var(--spark); text-underline-offset: 4px;
 }
 /* The goodbye: the piece's character, and one line with the real count. */
 .aend__crew { --seat: 3rem; display: flex; align-items: center; gap: .6rem; min-height: 3rem; margin: 1.1rem 0 0; color: var(--tldr-ink); }
@@ -423,7 +423,7 @@ html:not(.js) .aend__crew { display: none; }
 }
 
 /* ---------- reading progress: only where the contents seam is not on screen ---------- */
-#reading-progress { background: var(--ochre); }
+#reading-progress { background: var(--spark); }
 @media (min-width: 64.01rem) { #reading-progress { display: none; } }
 
 /* ---------- narrower screens ---------- */
@@ -464,7 +464,7 @@ html:not(.js) .aend__crew { display: none; }
   html.js .brief__more {
     display: block; min-height: 44px; padding: 0; margin-top: -.15rem; background: none; border: 0;
     font: inherit; font-size: .9375rem; font-weight: 600; color: var(--tldr-ink); cursor: pointer;
-    text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 4px;
+    text-decoration: underline; text-decoration-color: var(--spark); text-underline-offset: 4px;
   }
   .reading .body { font-size: 1.125rem; line-height: 1.54; }
   .reading .body > p:first-of-type { font-size: 1.3125rem; line-height: 1.4; }
