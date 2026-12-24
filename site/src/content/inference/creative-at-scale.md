@@ -21,27 +21,27 @@ To evaluate how generative production alters marketing economics, start with the
 In physical studio production, every additional creative variation carries a substantial fixed and variable penalty. If a brand wants six regional cuts with local actors and distinct linguistic nuances, costs scale linearly with each physical shoot day and edit suite booking:
 
 
-<p class="inf-eq"><code>C_traditional = F_studio + \sum_i=1^n v_edit, i</code></p>
+<p class="inf-eq"><code>C<sub>traditional</sub> = F<sub>studio</sub> + ∑<sub>i=1</sub><sup>n</sup> v<sub>edit, i</sub></code></p>
 
 
-Here $F_{\text{studio}}$ represents the fixed expense of studio hire, camera gear, lighting technicians, director retainers, and primary talent contracts (typically ₹25,00,000 to ₹50,00,000). The variable term $v_{\text{edit}, i}$ captures the manual re-editing, sound engineering, color grading, and dubbing for each language variant $i$ (ranging from ₹50,000 to ₹1,50,000 per cut). Producing fifteen micro-targeted variations quickly exhausts a brand's quarterly production budget before buying any media.
+Here F<sub>studio</sub> represents the fixed expense of studio hire, camera gear, lighting technicians, director retainers, and primary talent contracts (typically ₹25,00,000 to ₹50,00,000). The variable term v<sub>edit, i</sub> captures the manual re-editing, sound engineering, color grading, and dubbing for each language variant i (ranging from ₹50,000 to ₹1,50,000 per cut). Producing fifteen micro-targeted variations quickly exhausts a brand's quarterly production budget before buying any media.
 
 Generative production replaces physical soundstages with compute clusters and foundation models:
 
 
-<p class="inf-eq"><code>C_gen = F_seed + n · \big(c_diffusion + c_speech + c_sync\big)</code></p>
+<p class="inf-eq"><code>C<sub>gen</sub> = F<sub>seed</sub> + n · (c<sub>diffusion</sub> + c<sub>speech</sub> + c<sub>sync</sub>)</code></p>
 
 
-The upfront investment $F_{\text{seed}}$ covers building an accurate master 3D asset (an OpenUSD digital twin mesh of the product packaging) and fine-tuning a Low-Rank Adaptation (LoRA) checkpoint on brand visual guidelines (typically ₹1,50,000 to ₹3,00,000). Once that seed exists, the variable production cost per 15-second localized video asset drops to compute inference:
+The upfront investment F<sub>seed</sub> covers building an accurate master 3D asset (an OpenUSD digital twin mesh of the product packaging) and fine-tuning a Low-Rank Adaptation (LoRA) checkpoint on brand visual guidelines (typically ₹1,50,000 to ₹3,00,000). Once that seed exists, the variable production cost per 15-second localized video asset drops to compute inference:
 
 
-<p class="inf-eq"><code>c_asset = c_diffusion + c_speech + c_sync ≈ $0.05 to $0.20 ≈ ₹4 to ₹17</code></p>
+<p class="inf-eq"><code>c<sub>asset</sub> = c<sub>diffusion</sub> + c<sub>speech</sub> + c<sub>sync</sub> ≈ $0.05 to $0.20 ≈ ₹4 to ₹17</code></p>
 
 
-As the volume of generated assets $n$ expands, the marginal cost of producing an additional creative variant approaches zero:
+As the volume of generated assets n expands, the marginal cost of producing an additional creative variant approaches zero:
 
 
-<p class="inf-eq"><code>\lim_n → \infty \frac{\partial C_gen}\partial n = c_asset → 0</code></p>
+<p class="inf-eq"><code>lim<sub>n → ∞</sub> (∂ C<sub>gen</sub>) / (∂ n) = c<sub>asset</sub> → 0</code></p>
 
 
 
@@ -49,9 +49,9 @@ As the volume of generated assets $n$ expands, the marginal cost of producing an
 
 <p class="inf-box__label">Principle · The collapse of marginal creative cost</p>
 
-1. Traditional commercial production relies on physical hardware, studio stages, and human talent, imposing high fixed costs ($F_{\text{studio}} \ge \text{₹}25,00,000$) and significant variable costs per language cut ($v_{\text{edit}} \ge \text{₹}50,000$).
-2. Generative workflows replace physical staging with digital seeds (3D master meshes and LoRA weights), where marginal asset creation consists of GPU diffusion sampling and speech token inference ($c_{\text{asset}} \approx \text{₹}4\text{ to }\text{₹}17$).
-3. As creative production scales ($n \to \infty$), marginal asset generation cost collapses toward zero ($\frac{\partial C_{\text{gen}}}{\partial n} \to 0$).
+1. Traditional commercial production relies on physical hardware, studio stages, and human talent, imposing high fixed costs (F<sub>studio</sub> ≥ ₹25,00,000) and significant variable costs per language cut (v<sub>edit</sub> ≥ ₹50,000).
+2. Generative workflows replace physical staging with digital seeds (3D master meshes and LoRA weights), where marginal asset creation consists of GPU diffusion sampling and speech token inference (c<sub>asset</sub> ≈ ₹4 to ₹17).
+3. As creative production scales (n → ∞), marginal asset generation cost collapses toward zero ((∂ C<sub>gen</sub>) / (∂ n) → 0).
 4. Because the price of producing an image or video drops to the cost of compute, brands can generate thousands of candidate creatives for the budget of one traditional commercial.
 5. Production scarcity gives way to distribution scrutiny: the real expense is the media spend burned by ad auctions testing low-converting synthetic variants.
 
@@ -193,18 +193,18 @@ Digital ad platforms run continuous automated auctions. Every second, algorithms
 <p class="inf-eq"><code>eCPM = Bid × P(Click) × P(Conversion) + Quality Score</code></p>
 
 
-The auction heavily rewards expected click-through rate ($P(\text{Click})$) and conversion probability ($P(\text{Conversion})$). When an audience is repeatedly shown the same creative, or when low-quality synthetic variations fail to engage viewers, [creative fatigue](/inference/glossary/#term-creative-fatigue) sets in. Click-through rates decay following an exponential wearout pattern:
+The auction heavily rewards expected click-through rate (P(Click)) and conversion probability (P(Conversion)). When an audience is repeatedly shown the same creative, or when low-quality synthetic variations fail to engage viewers, [creative fatigue](/inference/glossary/#term-creative-fatigue) sets in. Click-through rates decay following an exponential wearout pattern:
 
 
-<p class="inf-eq"><code>CTR(t) = CTR_0 · e^-\lambda(f(t) - 1)</code></p>
+<p class="inf-eq"><code>CTR(t) = CTR<sub>0</sub> · e<sup>−λ(f(t) − 1)</sup></code></p>
 
 
-Where $\text{CTR}_0$ is the initial click-through rate of a fresh creative, $f(t)$ is the average frequency of exposure within the target audience segment, and $\lambda$ is the creative decay constant (typically $0.20 \le \lambda \le 0.35$ in high-frequency consumer categories).
+Where CTR<sub>0</sub> is the initial click-through rate of a fresh creative, f(t) is the average frequency of exposure within the target audience segment, and λ is the creative decay constant (typically 0.20 ≤ λ ≤ 0.35 in high-frequency consumer categories).
 
 Because effective clearing cost depends inversely on click-through rate:
 
 
-<p class="inf-eq"><code>CPC(t) = (CPM) / (1000 · CTR(t))</code></p>
+<p class="inf-eq"><code>CPC(t) = CPM / (1000 · CTR(t))</code></p>
 
 
 A drop in CTR from 2.5% to 1.0% causes effective cost per click to jump by 250% for the exact same audience.
@@ -342,9 +342,9 @@ Read: *asci genai guidelines*
 
 <p class="inf-box__label">Answers</p>
 
-1. Marginal creative production cost collapses toward zero when physical soundstages, camera packages, and human crews are replaced by digital seeds (master 3D meshes and fine-tuned model checkpoints), reducing the incremental expense of each additional asset to GPU inference and token generation ($\lim_{n \to \infty} \frac{\partial C_{\text{gen}}}{\partial n} = c_{\text{asset}} \approx \text{₹}4\text{ to }\text{₹}17$).
+1. Marginal creative production cost collapses toward zero when physical soundstages, camera packages, and human crews are replaced by digital seeds (master 3D meshes and fine-tuned model checkpoints), reducing the incremental expense of each additional asset to GPU inference and token generation (lim<sub>n → ∞</sub> (∂ C<sub>gen</sub>) / (∂ n) = c<sub>asset</sub> ≈ ₹4 to ₹17).
 2. Retainers based on human hours assume that delivering more creative volume requires hiring more art directors and copywriters. Because generative tools allow a single designer to produce hundreds of assets in hours, clients refuse to pay for bloated staffing hours. If the agency charges by the hour, its revenue declines; to survive, the agency must transition to pricing based on strategic positioning, creative hit rate, and verified business outcomes.
-3. Using the formula $\text{CPC} = \frac{\text{CPM}}{1000 \cdot \text{CTR}}$, at the initial 2.4% CTR, $\text{CPC} = \frac{240}{1000 \times 0.024} = \text{₹}10.00$. When creative fatigue drops CTR to 0.8%, $\text{CPC} = \frac{240}{1000 \times 0.008} = \text{₹}30.00$. Effective cost per click triples (a 200% increase), draining ad spend and reducing campaign ROAS.
+3. Using the formula CPC = CPM / (1000 · CTR), at the initial 2.4% CTR, CPC = 240 / (1000 × 0.024) = ₹10.00. When creative fatigue drops CTR to 0.8%, CPC = 240 / (1000 × 0.008) = ₹30.00. Effective cost per click triples (a 200% increase), draining ad spend and reducing campaign ROAS.
 4. An OpenUSD 3D digital twin provides an exact, mathematically locked volumetric representation of the product and its packaging, guaranteeing that brand logos, typography, and nutritional disclosures never distort. A diffusion model synthesizes background environments, lighting, and human actors around that locked product asset, providing creative variation without risking packaging hallucinations.
 5. Completely eliminating the external agency creates severe risks: (1) Brand dilution through synthetic homogenization, where in-house prompt designers produce generic, derivative visuals lacking cultural depth; (2) Algorithmic budget waste, as internal teams flood ad auctions with unvetted assets that drive up CPCs; and (3) Legal and regulatory liability under ASCI guidelines and copyright law, since specialized agencies provide indemnification, clearance of third-party IP, and compliance monitoring that casual in-house prompting overlooks.
 
@@ -355,7 +355,7 @@ Read: *asci genai guidelines*
 
 <p class="inf-box__label">Recap · The night-before page</p>
 
-1. Marginal creative asset production cost collapses toward zero ($C_{\text{asset}} \to 0$), shifting the competitive bottleneck from physical production capacity to editorial selection judgment and distribution efficiency.
+1. Marginal creative asset production cost collapses toward zero (C<sub>asset</sub> → 0), shifting the competitive bottleneck from physical production capacity to editorial selection judgment and distribution efficiency.
 2. Enterprise pipelines separate product geometry from environmental generation: master 3D digital twins (OpenUSD) preserve brand packaging integrity, while diffusion models generate dynamic backgrounds and lighting.
 3. Authentic localization requires native Indic phonology (such as Sarvam Bulbul V4 Flash across 11 Indian languages with under 250ms latency); literal translation read by standard text-to-speech engines triggers instant consumer rejection.
 4. Unscreened creative volume burns capital: automated ad networks penalize low-relevance synthetic ads through decaying CTRs, directly inflating effective Cost Per Click in the auction.

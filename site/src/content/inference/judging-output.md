@@ -95,7 +95,7 @@ Consider an illustrative example from enterprise operations. A mid-sized Indian 
 
 The distributor tests an AI auditing tool. The vendor demonstrates two performance metrics:
 - **Sensitivity (True Positive Rate):** The tool catches 90% of real errors. Out of 20 bad invoices, it flags 18. It misses 2 (False Negatives).
-- **False Positive Rate:** The tool mistakenly flags only 5% of clean invoices. Out of 980 clean invoices, it flags $0.05 \times 980 = 49$ clean documents (False Positives).
+- **False Positive Rate:** The tool mistakenly flags only 5% of clean invoices. Out of 980 clean invoices, it flags 0.05 × 980 = 49 clean documents (False Positives).
 
 
 <figure class="diagram">
@@ -168,7 +168,7 @@ The system produces 67 alerts on the manager's dashboard. How many of those flag
 The [precision](/inference/glossary/#term-precision) of the tool (the probability that a flagged item is a real error) is:
 
 
-<p class="inf-eq"><code>Precision = (True Positives) / (True Positives + False Positives) = (18) / (18 + 49) = (18) / (67) ≈ 0.269 \quad (26.9%)</code></p>
+<p class="inf-eq"><code>Precision = (True Positives) / (True Positives + False Positives) = 18 / (18 + 49) = 18 / 67 ≈ 0.269 (26.9%)</code></p>
 
 
 Despite a "90% accuracy" headline, nearly three out of every four alerts (73.1%) are false alarms.
@@ -225,7 +225,7 @@ Anthropic outlines three primary grading mechanisms for evals (Anthropic Demysti
 
 For an enterprise analytics team, building an evaluation suite does not require complex software. Practitioner Hamel Husain advises teams to start simply: collect 20 to 50 concrete failure examples from real business operations, run model iterations against those exact tasks, and review outputs by hand with binary pass/fail ratings (Husain Evals). Looking at real data directly is the only reliable way to understand where models fail (Husain Evals).
 
-Anthropic recommends tracking metrics like $pass@k$ (at least one success in $k$ tries, useful for brainstorming) and $pass^k$ (all $k$ attempts succeed simultaneously, essential for client-facing workflows) (Anthropic Demystifying Evals).
+Anthropic recommends tracking metrics like pass@k (at least one success in k tries, useful for brainstorming) and pass<sup>k</sup> (all k attempts succeed simultaneously, essential for client-facing workflows) (Anthropic Demystifying Evals).
 
 
 <aside class="inf-box inf-box--case">
@@ -241,9 +241,9 @@ In month one, the tool flags 340 invoices for suspected non-compliance. Accounts
 The CFO halts the payment freeze and audits the base rate:
 1. True GST non-compliance occurs on only 1% of invoices (50 out of 5,000).
 2. The AI caught 46 of the 50 bad invoices (92% sensitivity).
-3. On the 4,950 clean invoices, the tool had a 6% false positive rate, incorrectly flagging $0.06 \times 4,950 = 297$ clean documents.
+3. On the 4,950 clean invoices, the tool had a 6% false positive rate, incorrectly flagging 0.06 × 4,950 = 297 clean documents.
 4. Total flags generated: $46 + 297 = 343$.
-5. True precision: $46 / 343 \approx 13.4\%$. Over 86% of the flagged suppliers were compliant.
+5. True precision: 46 / 343 ≈ 13.4%. Over 86% of the flagged suppliers were compliant.
 
 The CFO restructures the process:
 - **Triage by vendor profile:** Flawless long-term suppliers are paid on schedule with asynchronous background audits.
@@ -288,7 +288,7 @@ In corporate credit underwriting, loan decisions require strict adherence to len
 
 **A strong structure.**
 1. **Explain the mathematical trap:** In fraud detection, violations are rare (a low base rate, such as 1% to 2%). Even a small false positive rate on the clean majority produces more false alarms than true detections.
-2. **Walk through the arithmetic:** If fraud is 2% (20 in 1,000), a 90% detection rate catches 18 true cases. If the tool has a 5% false positive rate on the 980 clean cases, it creates 49 false alarms. Total flags = 67. True precision is $18 / 67 \approx 27\%$; nearly three out of four flags are false alarms.
+2. **Walk through the arithmetic:** If fraud is 2% (20 in 1,000), a 90% detection rate catches 18 true cases. If the tool has a 5% false positive rate on the 980 clean cases, it creates 49 false alarms. Total flags = 67. True precision is 18 / 67 ≈ 27%; nearly three out of four flags are false alarms.
 3. **Analyze business consequences:** Indiscriminately penalizing vendors based on a 27% precision signal alienates suppliers, causes supply disruption, and overwhelms audit staff.
 4. **Recommend an action plan:** Audit the vendor's false positive rate; route AI flags to an internal review queue rather than automatic penalties; and build an internal evaluation suite of known good and bad transactions to monitor performance.
 
@@ -348,7 +348,7 @@ Read: *anthropic demystifying evals*
 
 1. A drop of approximately 19 percentage points in correctness (falling from 84.5% among consultants working without AI to 70.6% with GPT-4, and 60.0% with GPT-4 plus prompting guidance).
 2. Automation bias is the human tendency to over-trust automated systems and overlook their errors. Because large language models produce grammatically flawless, authoritative, and structured prose, they create an illusion of competence that causes users to suspend critical verification.
-3. True Positives: $0.90 \times 100 = 90$. Clean scans: 9,900. False Positives: $0.08 \times 9,900 = 792$. Total flags: $90 + 792 = 882$. Precision = $90 / 882 \approx 0.102$ (or 10.2%). Roughly 9 out of 10 positive flags are false alarms.
+3. True Positives: 0.90 × 100 = 90. Clean scans: 9,900. False Positives: 0.08 × 9,900 = 792. Total flags: $90 + 792 = 882$. Precision = 90 / 882 ≈ 0.102 (or 10.2%). Roughly 9 out of 10 positive flags are false alarms.
 4. LLM judges suffer from positional bias (favoring whichever candidate answer is presented first in the prompt), verbosity bias (rating longer, more detailed responses higher regardless of content accuracy), and self-enhancement bias (rating outputs generated by their own model family higher than competitors).
 5. The recommendation is flawed. Empirical research shows that training and instructions alone do not eliminate automation bias. In the BCG field experiment, consultants who received prompt guidance performed even worse on tasks outside the frontier (60.0% correct) than those using standard AI (70.6%) or no AI (84.5%). The solution is not prompting training; it is establishing a structured evaluation protocol (Prompt, Review, Challenge, Decide) and verifying outputs against external primary data.
 

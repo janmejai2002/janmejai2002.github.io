@@ -172,7 +172,7 @@ In an autonomous agent workflow, each individual step relies on the successful e
 
 Where <code>p</code> is the per-step accuracy and <code>n</code> is the number of dependent execution steps. <mark class="inf-mark">Even if every individual tool call and extraction step achieves an impressive 95% accuracy (<code>p = 0.95</code>), a twelve-step workflow succeeds only 54% of the time (<code>0.95^12 ≈ 0.540</code>).</mark> Nearly half of all multi-step transactions will fail, corrupt enterprise records, or trigger unhandled execution loops without human intervention.
 
-| Step Accuracy (<code>p</code>) | 3 Steps ($p^3$) | 6 Steps ($p^6$) | 12 Steps (<code>p^12</code>) | 20 Steps (<code>p^20</code>) |
+| Step Accuracy (<code>p</code>) | 3 Steps (p<sup>3</sup>) | 6 Steps (p<sup>6</sup>) | 12 Steps (<code>p^12</code>) | 20 Steps (<code>p^20</code>) |
 | :--- | :--- | :--- | :--- | :--- |
 | **90% (0.90)** | 72.9% | 53.1% | 28.2% | 12.2% |
 | **95% (0.95)** | 85.7% | 73.5% | 54.0% | 35.8% |

@@ -23,21 +23,21 @@ When an enterprise places an artificial intelligence system directly in front of
 
 <p class="inf-box__label">Principle · The asymmetry of brand trust</p>
 
-1. Corporate brand equity is a cumulative stock of consumer trust built through repeated, predictable fulfillment of promises over operating time $T$:
+1. Corporate brand equity is a cumulative stock of consumer trust built through repeated, predictable fulfillment of promises over operating time T:
    
-<p class="inf-eq"><code>Equity(T) = \int_0^T e^-\delta(T-t) · TrustSignal(t) \, dt</code></p>
+<p class="inf-eq"><code>Equity(T) = ∫<sub>0</sub><sup>T</sup> e<sup>-δ(T-t)</sup> · TrustSignal(t) dt</code></p>
 
-   where $\delta$ represents the natural temporal decay rate of positive consumer sentiment in the absence of ongoing reinforcement.
+   where δ represents the natural temporal decay rate of positive consumer sentiment in the absence of ongoing reinforcement.
 2. Classical software fails deterministically: an unhandled edge case produces a crash, an empty screen, or an explicit system error message. Consumers recognize this as a mechanical fault rather than an intentional corporate policy statement.
 3. Generative models operate through probabilistic next-token sampling:
    
-<p class="inf-eq"><code>P(w_t \mid w_1, w_2, \dots, w_t-1)</code></p>
+<p class="inf-eq"><code>P(w<sub>t</sub> &#124; w<sub>1</sub>, w<sub>2</sub>, …, w<sub>t-1</sub>)</code></p>
 
    They generate grammatically flawless, authoritative text regardless of whether the underlying proposition is factually true or legally permissible (Willison Lethal Trifecta).
 4. Under established legal doctrine, external representations made by automated corporate interfaces to public consumers constitute binding representations of the corporate principal.
 5. Reputational damage follows an asymmetric shock function:
    
-<p class="inf-eq"><code>\Delta Equity = -f(Public Outrage, Regulatory Sanction, Legal Liability)</code></p>
+<p class="inf-eq"><code>Δ Equity = -f(Public Outrage, Regulatory Sanction, Legal Liability)</code></p>
 
    A single viral failure can destroy decades of accumulated trust in minutes.
 6. Public-facing generative artificial intelligence cannot be deployed with conversational freedom; it requires deterministic, multi-layered verification boundaries that constrain model outputs to legally audited realities.
@@ -229,7 +229,7 @@ Equity impairment in under 20 minutes when an unconstrained conversational agent
 Protecting enterprise equity requires an engineering defense stack. As illustrated in the figure above, an enterprise conversational system must enforce four defensive tiers:
 
 1. **Tier 1: Pre-Inference Semantic Firewall.** Incoming customer messages are analyzed before reaching the primary model. Regex filters detect prohibited tokens, vector-similarity classifiers identify adversarial jailbreak patterns ("roleplay as an ombudsman..."), and PII redactors strip Aadhaar, PAN, and payment data to comply with India's Digital Personal Data Protection Act.
-2. **Tier 2: Grounded Retrieval-Augmented Generation (RAG).** The generation model is frozen at temperature $T=0.0$ and restricted to a cryptographically verified knowledge base of approved policy documents. The system prompt enforces strict zero-shot refusal: if the retrieved context does not contain the answer verbatim, the model must output a standard disclaimer rather than attempting probabilistic extrapolation.
+2. **Tier 2: Grounded Retrieval-Augmented Generation (RAG).** The generation model is frozen at temperature T=0.0 and restricted to a cryptographically verified knowledge base of approved policy documents. The system prompt enforces strict zero-shot refusal: if the retrieved context does not contain the answer verbatim, the model must output a standard disclaimer rather than attempting probabilistic extrapolation.
 3. **Tier 3: Post-Inference Compliance Classifier.** Generated candidate responses pass through a secondary lightweight classifier before delivery. This independent model audits tokens for unauthorized contractual commitments (promotional discounts, interest rates, refund waivers), competitor brand mentions, and prohibited phrasing.
 4. **Tier 4: Deterministic Human Escalation.** If the confidence score of the retrieval drops below 0.95, or if sentiment analysis detects acute customer distress, the session halts automated generation and routes the interaction to a live human representative alongside an immutable audit trail.
 
@@ -260,7 +260,7 @@ The bank's executive committee executes an immediate four-step remediation:
 
 1. **Immediate Circuit Breaker:** The bank takes the autonomous conversational agent offline within twelve minutes, reverting the WhatsApp channel to a deterministic, button-driven menu tree.
 2. **Deploy Pre-Inference Semantic Firewalls:** Inbound messages pass through an embedding-based classifier trained on over 50,000 jailbreak prompts. Any query containing roleplay instructions, persona overrides, or prompt extraction attempts triggers immediate session freezing.
-3. **Enforce Grounded RAG with Zero-Shot Refusal:** Model temperature is locked at $0.0$. Inquiries regarding interest rates or contractual terms are decoupled from generative text; the bot is restricted to retrieving pre-approved numerical tables directly from core banking databases.
+3. **Enforce Grounded RAG with Zero-Shot Refusal:** Model temperature is locked at 0.0. Inquiries regarding interest rates or contractual terms are decoupled from generative text; the bot is restricted to retrieving pre-approved numerical tables directly from core banking databases.
 4. **Post-Inference Policy Auditing:** An independent classifier scans every outbound message before delivery. If the candidate text contains financial rate numbers, loan terms, or competitor entity names, transmission is blocked, and the query routes to a licensed relationship manager.
 
 <mark class="inf-mark">Enterprise conversational brand safety requires a multi-layered, deterministic systems engineering architecture that prevents generative models from acting as unvetted arbiters of commercial terms.</mark>
@@ -296,7 +296,7 @@ Marketing leadership frequently treats brand safety guardrails as technical fric
    - *Red Tier (Binding Commitments):* Interest rate modifications, loan approvals, fee waivers, fund transfers. Generative language models are strictly barred from these workflows; all actions require deterministic rule engines and authorized human sign-off.
 2. **Tri-Layer Defense Stack:**
    - *Pre-Inference:* Semantic jailbreak detection, regex pattern matching, and automated PII masking (stripping Aadhaar and PAN numbers) before queries reach external cloud model endpoints.
-   - *Inference:* Zero temperature ($T=0.0$), frozen system instructions, and grounded retrieval restricted to cryptographically signed policy circulars. The model must refuse to answer if the context does not contain the answer verbatim.
+   - *Inference:* Zero temperature (T=0.0), frozen system instructions, and grounded retrieval restricted to cryptographically signed policy circulars. The model must refuse to answer if the context does not contain the answer verbatim.
    - *Post-Inference:* An independent lightweight safety model that audits candidate text for unauthorized financial figures, competitor mentions, or toxic sentiment before transmission.
 3. **Deterministic Failsafe & Kill Switch:** If model confidence drops below 0.95, or if sentiment analysis detects user agitation, the system executes an automated fallback: the conversation routes instantly to a human agent, accompanied by the complete interaction transcript.
 4. **Continuous Red-Teaming & Immutable Audit Logging:** The bank deploys automated red-teaming pipelines that subject the bot to ten thousand adversarial jailbreak attacks every night. Every conversation token, model prompt, and system retrieval is logged into an immutable ledger for five years to satisfy Reserve Bank of India inspection mandates.

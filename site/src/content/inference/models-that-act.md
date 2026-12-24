@@ -33,7 +33,7 @@ An [agent](/inference/glossary/#term-agent) dynamically directs its own process 
 2. Tools give the model access to programs: APIs, database queries, web browsers, or calculators.
 3. In an autonomous loop, the model inspects the goal and its tools, generates a tool call, reads the software environment's response, and plans its next step.
 4. Each step carries uncertainty: selecting the right tool, supplying valid arguments, interpreting output, and preserving the goal across turns.
-5. In a chain of $n$ independent steps where each step has a success rate $p$, the probability of an error-free run is $p^n$.
+5. In a chain of n independent steps where each step has a success rate p, the probability of an error-free run is p<sup>n</sup>.
 6. <mark class="inf-mark">An autonomous agent directing a multi-step task experiences compounding failure: as steps increase, unassisted success drops sharply, even when single steps test well.</mark>
 
 </aside>
@@ -62,19 +62,19 @@ When teams evaluate an AI model on a single task (such as classifying an invoice
 If each step is independent and succeeds with probability $p = 0.95$, the chance of completing a 10-step chain cleanly is:
 
 
-<p class="inf-eq"><code>0.95^10 ≈ 0.599 \quad (59.9%)</code></p>
+<p class="inf-eq"><code>0.95<sup>10</sup> ≈ 0.599 (59.9%)</code></p>
 
 
 Over a 12-step chain, reliability falls to:
 
 
-<p class="inf-eq"><code>0.95^12 ≈ 0.540 \quad (54.0%)</code></p>
+<p class="inf-eq"><code>0.95<sup>12</sup> ≈ 0.540 (54.0%)</code></p>
 
 
 <mark class="inf-mark">A system with 95% single-step accuracy fails nearly half the time when asked to complete 12 steps unattended.</mark> Even if model tuning lifts per-step reliability to 99%, a 50-step chain achieves only:
 
 
-<p class="inf-eq"><code>0.99^50 ≈ 0.605 \quad (60.5%)</code></p>
+<p class="inf-eq"><code>0.99<sup>50</sup> ≈ 0.605 (60.5%)</code></p>
 
 
 In real operations, errors compound rather than halting cleanly. An incorrect vendor code selected in step 3 queries the wrong ledger rows in step 4, producing false entries in step 5, which the model attempts to rationalize in step 6 by inventing plausible adjustments.
@@ -273,10 +273,10 @@ In factory operations, supply chain management, and inventory logistics, compoun
 
 > "I would evaluate this as a security and probability problem rather than a model selection task: supplier emails are untrusted inputs capable of indirect prompt injection, and ERP updates are irreversible write actions with compounding error risks."
 
-**What they are testing.** Whether you recognize prompt injection in external data, understand read versus write permissions, apply compounding error probability ($p^n$), and design workflows with strict human gates.
+**What they are testing.** Whether you recognize prompt injection in external data, understand read versus write permissions, apply compounding error probability (p<sup>n</sup>), and design workflows with strict human gates.
 
 **A strong structure.**
-1. **Name the failure modes:** Indirect prompt injection (OWASP LLM01), where text inside emails or PDFs hijacks model instructions, and compounding errors across multi-step extraction ($p^n$).
+1. **Name the failure modes:** Indirect prompt injection (OWASP LLM01), where text inside emails or PDFs hijacks model instructions, and compounding errors across multi-step extraction (p<sup>n</sup>).
 2. **Apply the Lethal Trifecta:** Connecting untrusted external inputs (emails) to internal databases (ERP records) with automated action tools (ledger writes) creates severe vulnerability to fraud.
 3. **Scoping questions:** What is the financial cost of an erroneous ledger entry? Are ERP actions reversible? What proportion of invoices follow standard schemas?
 4. **Architectural fix:** Decompose into a workflow. Run extraction in a tool-less, sandboxed model; validate fields with deterministic code; require human sign-off for ledger writes above a conservative monetary limit; and remove outbound communication tools.
@@ -335,7 +335,7 @@ Read: *anthropic building effective agents*
 <p class="inf-box__label">Answers</p>
 
 1. A workflow orchestrates large language models and tools through predefined, fixed code paths written by software engineers. An agent dynamically directs its own process and chooses which tools to use at runtime.
-2. $0.95^{10} \approx 0.599$ (or 59.9%). The task will fail approximately 40% of the time.
+2. 0.95<sup>10</sup> ≈ 0.599 (or 59.9%). The task will fail approximately 40% of the time.
 3. The three conditions are: (1) access to private or sensitive data, (2) exposure to untrusted external content, and (3) external communication capabilities (such as sending emails or web requests). When all three exist, untrusted text can instruct the model to exfiltrate private data externally.
 4. Break the trifecta by removing external communication capabilities or isolating data access. The agent reading untrusted incoming tickets can be restricted to generating draft responses that are stored internally; a human customer service representative reviews and hits "send." Alternatively, use a tool-less classifier to categorize the ticket before passing sanitized parameters to an internal response generator.
 5. Reject the claim. Language models process control instructions and data inputs within the same natural language context stream, creating a fundamental architectural instruction-data conflation that cannot be completely eliminated by training alone. Empirical tests by labs like Anthropic show that while improved safeguards reduce attack success rates, no model is immune, and security must be enforced through system architecture rather than model promises.
@@ -348,7 +348,7 @@ Read: *anthropic building effective agents*
 <p class="inf-box__label">Recap · The night-before page</p>
 
 1. Workflows follow fixed code paths designed by engineers; agents dynamically direct their own processes and tool usage. Use workflows for predictable business processes and reserve agents for open-ended exploration.
-2. Single-step accuracy compounds geometrically into failure ($p^n$). A 12-step task at 95% accuracy per step fails roughly 46% of the time ($0.95^{12} \approx 54\%$).
+2. Single-step accuracy compounds geometrically into failure (p<sup>n</sup>). A 12-step task at 95% accuracy per step fails roughly 46% of the time (0.95<sup>12</sup> ≈ 54%).
 3. METR measures the 50%-task-completion time horizon: models solve short tasks under 4 minutes reliably, but software task success drops below 10% for tasks exceeding 4 hours.
 4. Prompt injection (OWASP LLM01) occurs because models process instructions and external data in the same natural language channel. Indirect prompt injection embeds malicious directives inside untrusted files, emails, or websites.
 5. Simon Willison's lethal trifecta: private data + untrusted content + external communication = vulnerability. Break the trifecta by removing external action tools, isolating untrusted data, or requiring human authorization for write actions.

@@ -62,7 +62,7 @@ This casebook is your executive flight simulator. <mark class="inf-mark">In huma
 <p class="inf-box__label">Principle · The quantitative laws of HR case interviews</p>
 
 1. Talent management is governed by probability and civil rights law: every algorithmic filter is a selection policy subject to adverse impact testing.
-2. In enterprise reskilling, internal redeployment almost always delivers superior Net Present Value over severance and lateral hiring: $(C_{\text{severance}} + C_{\text{rehiring}}) > C_{\text{reskilling}}$.
+2. In enterprise reskilling, internal redeployment almost always delivers superior Net Present Value over severance and lateral hiring: (C<sub>severance</sub> + C<sub>rehiring</sub>) &gt; C<sub>reskilling</sub>.
 3. Efficiency metrics can be toxic: a 90% helpdesk deflection rate or an 80% screening cut that destroys employee trust or invites regulatory fines is a net negative ROI.
 4. Human intimacy has non-negotiable boundaries: matters of sexual harassment, mental health crises, compassionate leave, and termination must remain strictly non-automated.
 5. In estimation guesstimates, structure beats arithmetic perfection: interviewers evaluate how you segment employee populations, identify seasonality, and establish sensitivity bounds.
@@ -76,9 +76,9 @@ This casebook is your executive flight simulator. <mark class="inf-mark">In huma
 
 **Plain words.** The four-fifths rule states that if the selection rate for any demographic group (women, under-represented institutes, minorities) is less than 80% of the selection rate for the most favored group, the selection tool is legally presumed discriminatory.
 
-**Analogy.** A qualifying test for a marathon where runners from sea-level cities have a 10% pass rate, but runners from high-altitude towns have a 40% pass rate. The ratio is $10\% / 40\% = 0.25$ (25%). Because 25% is far below 80%, the race organizers must legally prove that the test's specific format is strictly necessary for athletic qualification rather than an arbitrary barrier.
+**Analogy.** A qualifying test for a marathon where runners from sea-level cities have a 10% pass rate, but runners from high-altitude towns have a 40% pass rate. The ratio is 10% / 40% = 0.25 (25%). Because 25% is far below 80%, the race organizers must legally prove that the test's specific format is strictly necessary for athletic qualification rather than an arbitrary barrier.
 
-**Misconception.** "If a company didn't intend to discriminate, it isn't legally liable." In employment law across the US, UK, and European Union, disparate impact does not require discriminatory intent. Proof of discriminatory effect (an $AIR < 0.80$) shifts the full burden of proof to the employer to establish business necessity.
+**Misconception.** "If a company didn't intend to discriminate, it isn't legally liable." In employment law across the US, UK, and European Union, disparate impact does not require discriminatory intent. Proof of discriminatory effect (an AIR &lt; 0.80) shifts the full burden of proof to the employer to establish business necessity.
 
 </aside>
 
@@ -100,42 +100,42 @@ An internal pre-season review of the first batch of 50,000 evaluated candidates 
 - Tier-3 / Rural Colleges: 35,000; Shortlisted: 1,104.
 
 The CHRO asks you to:
-1. Calculate the Selection Rate ($SR$) and Adverse Impact Ratio ($AIR$) for gender and college cohorts.
+1. Calculate the Selection Rate (SR) and Adverse Impact Ratio (AIR) for gender and college cohorts.
 2. Determine whether the tool violates the statutory four-fifths rule.
 3. Design a comprehensive third-party bias audit plan aligned with NYC Local Law 144 standards and propose operational remediations before the national drive begins in 30 days.
 
 #### Step 1: Calculate Selection Rates and Adverse Impact Ratios
-The Selection Rate is defined as $SR = \frac{\text{Shortlisted Candidates}}{\text{Total Applicants}}$:
+The Selection Rate is defined as SR = (Shortlisted Candidates) / (Total Applicants):
 
 1. **Gender Cohort Analysis:**
    - Male Selection Rate:
      
-<p class="inf-eq"><code>SR_Male = \frac{2,400}{32,000} = 7.50%</code></p>
+<p class="inf-eq"><code>SR<sub>Male</sub> = 2,400 / 32,000 = <strong>7.50%</strong></code></p>
 
    - Female Selection Rate:
      
-<p class="inf-eq"><code>SR_Female = \frac504{18,000} = 2.80%</code></p>
+<p class="inf-eq"><code>SR<sub>Female</sub> = 504 / 18,000 = <strong>2.80%</strong></code></p>
 
    - Adverse Impact Ratio for Female Applicants:
      
-<p class="inf-eq"><code>AIR_Female = \frac{SR_Female}{SR_Male} = (2.80%) / (7.50%) = 0.373 \quad (37.3%)</code></p>
+<p class="inf-eq"><code>AIR<sub>Female</sub> = SR<sub>Female</sub> / SR<sub>Male</sub> = 2.80% / 7.50% = <strong>0.373</strong> (37.3%)</code></p>
 
    - **Compliance Verdict:** Because $0.373 < 0.80$, TalentRank-ML exhibits **severe adverse impact** against female applicants, operating at less than half the statutory four-fifths threshold.
 
 2. **College Tier Cohort Analysis:**
    - Tier-1/2 Selection Rate:
      
-<p class="inf-eq"><code>SR_Tier-1/2 = \frac{1,800}{15,000} = 12.00%</code></p>
+<p class="inf-eq"><code>SR<sub>Tier-1/2</sub> = 1,800 / 15,000 = <strong>12.00%</strong></code></p>
 
    - Tier-3 / Rural Selection Rate:
      
-<p class="inf-eq"><code>SR_Tier-3 = \frac{1,104}{35,000} = 3.15%</code></p>
+<p class="inf-eq"><code>SR<sub>Tier-3</sub> = 1,104 / 35,000 = <strong>3.15%</strong></code></p>
 
    - Adverse Impact Ratio for Tier-3 Candidates:
      
-<p class="inf-eq"><code>AIR_Tier-3 = \frac{SR_Tier-3}{SR_Tier-1/2} = (3.15%) / (12.00%) = 0.263 \quad (26.3%)</code></p>
+<p class="inf-eq"><code>AIR<sub>Tier-3</sub> = SR<sub>Tier-3</sub> / SR<sub>Tier-1/2</sub> = 3.15% / 12.00% = <strong>0.263</strong> (26.3%)</code></p>
 
-   - **Compliance Verdict:** Extreme adverse impact ($0.263 \ll 0.80$). The model disproportionately favors metropolitan students.
+   - **Compliance Verdict:** Extreme adverse impact (0.263 ≪ 0.80). The model disproportionately favors metropolitan students.
 
 #### Step 2: Root-Cause Feature Auditing
 A forensic decomposition of the embedding weights reveals the structural proxies generating this bias:
@@ -148,11 +148,11 @@ The candidate proposes a 4-point executive turnaround:
 1. **Immediate Algorithmic Freeze:** Cease using unconstrained semantic resume embeddings for shortlisting.
 2. **Replace Resume Parsing with Blind Work-Sample Testing:** Ingest all 1,20,000 applicants directly into a standardized, proctored 60-minute algorithmic coding and computational logic assessment. Evaluate candidates strictly on automated unit-test execution, functional correctness, and execution complexity.
 3. **Calibrated Subgroup Percentile Thresholds:** Rather than applying a single global cutoff score that reflects historical privilege, establish within-cohort percentile shortlists (e.g., top 10% of each institution and demographic cohort advance to interview rounds).
-4. **Independent Third-Party Audit (NYC LL144 Standard):** Engage an accredited external statistical auditor to calculate the post-intervention $AIR$ across demographic cohorts, publishing the certified results on the company's public portal before campus offers are rolled out.
+4. **Independent Third-Party Audit (NYC LL144 Standard):** Engage an accredited external statistical auditor to calculate the post-intervention AIR across demographic cohorts, publishing the certified results on the company's public portal before campus offers are rolled out.
 
 #### Recruiter Rubric: What Separates Candidates
-- **Mediocre Answer:** Talks vaguely about "debiasing the algorithm," suggests "asking the vendor to fix it," or proposes manual resume reviews for all 1,20,000 applicants (an operational impossibility). Does not calculate the $AIR$ formula.
-- **Top-Percentile Answer:** Instantly derives the exact math ($AIR = 0.373$ and $0.263$), cites the EEOC four-fifths threshold (29 CFR § 1607.4(D)) and NYC LL144 audit standards, recognizes that deleting gender labels does not solve proxy bias, and replaces subjective resume screening with standardized blind work-sample assessments.
+- **Mediocre Answer:** Talks vaguely about "debiasing the algorithm," suggests "asking the vendor to fix it," or proposes manual resume reviews for all 1,20,000 applicants (an operational impossibility). Does not calculate the AIR formula.
+- **Top-Percentile Answer:** Instantly derives the exact math (AIR = 0.373 and 0.263), cites the EEOC four-fifths threshold (29 CFR § 1607.4(D)) and NYC LL144 audit standards, recognizes that deleting gender labels does not solve proxy bias, and replaces subjective resume screening with standardized blind work-sample assessments.
 
 ---
 
@@ -168,32 +168,32 @@ The Vice President of Human Resources argues that mass layoffs will destroy inst
 You are asked to:
 1. Size the financial cost of mass severance combined with subsequent lateral hiring for emerging client needs.
 2. Design a 14-week "AI-Augmented Customer Specialist" reskilling academy and calculate its fully loaded cost.
-3. Formulate the Net Economic Benefit ($NEB$) equation and present an executive recommendation to the Board.
+3. Formulate the Net Economic Benefit (NEB) equation and present an executive recommendation to the Board.
 
 #### Step 1: Financial Sizing of Option A (Severance and Lateral Rehiring)
 Under Indian industrial labor practices and client contract transitions, the fully loaded cost of terminating 6,000 associates comprises:
 1. **Statutory Severance & Separation Pay:**
    - 3.5 months average salary under retrenchment compensation and accrued benefits:
      
-<p class="inf-eq"><code>C_severance = 3.5 × ₹35,000 = \mathbf{₹1,22,500 per employee}</code></p>
+<p class="inf-eq"><code>C<sub>severance</sub> = 3.5 × ₹35,000 = <strong>₹1,22,500 per employee</strong></code></p>
 
 2. **External Lateral Recruitment for Higher-Tier Roles:**
    - Over the subsequent 18 months, clients expand complex Tier-2 services (fraud investigation, wealth customer retention, technical exception management), requiring the BPO to recruit 4,500 new specialists externally.
-   - Agency search fees ($15\%$ of new ₹5,40,000 CTC): ₹81,000.
-   - Ramp-up productivity drag (3 months at 50% efficiency): $3 \times \text{₹}45{,}000 \times 0.50 = \text{₹}67{,}500$.
+   - Agency search fees (15% of new ₹5,40,000 CTC): ₹81,000.
+   - Ramp-up productivity drag (3 months at 50% efficiency): 3 × ₹45,000 × 0.50 = ₹67,500.
    - Fully loaded hiring and ramp cost per specialist:
      
-<p class="inf-eq"><code>C_rehiring = ₹81,000 + ₹67,500 = \mathbf{₹1,48,500 per recruit}</code></p>
+<p class="inf-eq"><code>C<sub>rehiring</sub> = ₹81,000 + ₹67,500 = <strong>₹1,48,500 per recruit</strong></code></p>
 
 3. **Total Cash Drain of Option A:**
    
-<p class="inf-eq"><code>Severance Cost = 6,000 × ₹1,22,500 = ₹73.50 crore</code></p>
+<p class="inf-eq"><code>Severance Cost = 6,000 × ₹1,22,500 = <strong>₹73.50 crore</strong></code></p>
 
    
-<p class="inf-eq"><code>Subsequent Rehiring Cost = 4,500 × ₹1,48,500 = ₹66.83 crore</code></p>
+<p class="inf-eq"><code>Subsequent Rehiring Cost = 4,500 × ₹1,48,500 = <strong>₹66.83 crore</strong></code></p>
 
    
-<p class="inf-eq"><code>Total Option A Drain = ₹73.50 Cr + ₹66.83 Cr = ₹140.33 crore</code></p>
+<p class="inf-eq"><code>Total Option A Drain = ₹73.50 Cr + ₹66.83 Cr = <strong>₹140.33 crore</strong></code></p>
 
 
 #### Step 2: Financial Sizing of Option B (The Internal Reskilling Academy)
@@ -203,23 +203,23 @@ Instead of terminating 6,000 agents, the firm transitions 4,500 agents through a
 2. **Absorbed Non-Productive Salary During Training:**
    - Learners spend 50% of their 40-hour work week in training over 14 weeks (equivalent to 7 weeks of full salary absorbed during non-billable training):
      
-<p class="inf-eq"><code>C_absorbed = (7) / (4.33) × ₹35,000 ≈ \mathbf{₹56,500 per learner}</code></p>
+<p class="inf-eq"><code>C<sub>absorbed</sub> = 7 / 4.33 × ₹35,000 ≈ <strong>₹56,500 per learner</strong></code></p>
 
 3. **Total Fully Loaded Reskilling Cost:**
    
-<p class="inf-eq"><code>C_reskilling = ₹28,000 + ₹56,500 = \mathbf{₹84,500 per employee}</code></p>
+<p class="inf-eq"><code>C<sub>reskilling</sub> = ₹28,000 + ₹56,500 = <strong>₹84,500 per employee</strong></code></p>
 
    For 4,500 transitioning employees:
    
-<p class="inf-eq"><code>Total Reskilling Investment = 4,500 × ₹84,500 = ₹38.03 crore</code></p>
+<p class="inf-eq"><code>Total Reskilling Investment = 4,500 × ₹84,500 = <strong>₹38.03 crore</strong></code></p>
 
    *(The remaining 1,500 surplus capacity is absorbed via natural annual attrition of 12-15% without severance payouts).*
 
 #### Step 3: Executive Net Economic Benefit Comparison
-The Net Economic Benefit ($NEB$) of choosing reskilling over severance and external hiring is:
+The Net Economic Benefit (NEB) of choosing reskilling over severance and external hiring is:
 
 
-<p class="inf-eq"><code>NEB = Option A Cost - Option B Cost = ₹140.33 crore - ₹38.03 crore = ₹102.30 crore in net cash savings</code></p>
+<p class="inf-eq"><code>NEB = Option A Cost − Option B Cost = ₹140.33 crore − ₹38.03 crore = <strong>₹102.30 crore in net cash savings</strong></code></p>
 
 
 Beyond the ₹102.30 crore net cash preservation, the qualitative business advantages are decisive:
@@ -286,7 +286,7 @@ A national lifestyle retail chain operates **600 stores across Tier-1 and Tier-2
 
 A people analytics vendor pitches the Vice President of Retail an off-the-shelf machine learning predictive engine ("TurnoverPredict"). The vendor claims:
 - Ingests store biometric badge swipes, Point-of-Sale (POS) scanning speed, daily break duration variance, and store camera traffic density.
-- Achieves an $82\%$ accuracy score in predicting which store associates will resign within forty-five days.
+- Achieves an 82% accuracy score in predicting which store associates will resign within forty-five days.
 - SaaS fee: ₹1.8 crore annually.
 
 The VP of Retail is excited and proposes purchasing the tool immediately, with plans to display flight-risk scores directly to Store Managers so they can "counsel or replace at-risk staff early."
@@ -300,7 +300,7 @@ As the Chief Human Resources Officer, you must evaluate this proposal:
 Displaying flight-risk scores to store managers triggers a disastrous feedback loop:
 1. **Managerial Confirmation Bias:** When a store manager sees an associate tagged as "78% Flight Risk," the manager subconsciously withdraws trust. The manager assigns the flagged associate to undesirable shifts (late-night closing, weekend stock room) and reserves prime commissions and training for "low-risk" favorites.
 2. **Induced Attrition:** The flagged employee, feeling marginalized and unfairly monitored, experiences rapid morale collapse and resigns. The model records a "True Positive", falsely validating its predictive power when it actually engineered the departure.
-3. **Goodhart's Law on the Shop Floor:** If POS scanning speed and break duration drive the risk score, cashiers focus on rushing barcode scans rather than engaging customers, degrading customer Net Promoter Score ($NPS$).
+3. **Goodhart's Law on the Shop Floor:** If POS scanning speed and break duration drive the risk score, cashiers focus on rushing barcode scans rather than engaging customers, degrading customer Net Promoter Score (NPS).
 
 #### Step 2: Legal and Regulatory Violations (DPDP Act 2023)
 Deploying TurnoverPredict creates massive statutory exposure under Indian privacy law:
@@ -332,7 +332,7 @@ The Constructive Retention Framework:
 **Financial Outcome:** By stabilizing shift rosters and addressing toxic store managers, frontline attrition drops from 65% to 48% within twelve months, saving the chain **₹7.8 crore net annually** without surveilling a single employee.
 
 #### Recruiter Rubric: What Separates Candidates
-- **Mediocre Answer:** Recommends buying the tool or building it in-house, focusing on improving the ML model's $F_1$ score and debating feature engineering without realizing the toxic behavioral dynamics it unleashes on the shop floor.
+- **Mediocre Answer:** Recommends buying the tool or building it in-house, focusing on improving the ML model's F<sub>1</sub> score and debating feature engineering without realizing the toxic behavioral dynamics it unleashes on the shop floor.
 - **Top-Percentile Answer:** Courageously recommends refusing the tool, details the self-fulfilling prophecy trap, cites DPDP Act data minimization violations, and pivots to systemic, root-cause operational retention levers that actually reduce turnover.
 
 ---
@@ -347,7 +347,7 @@ The Constructive Retention Framework:
 Estimate the annual recruiter hours and financial savings generated by deploying an automated AI resume triage engine for an enterprise receiving **50,000 applications per year** for professional engineering and sales roles.
 
 #### Step 1: Base Parameters and Assumptions
-- Total annual applicant volume: $N = 50{,}000$ resumes.
+- Total annual applicant volume: N = 50,000 resumes.
 - Manual Baseline Review: A human recruiter spends an average of **90 seconds** (1.5 minutes) conducting an initial scan of an unformatted resume.
 - Automated AI Triage Pipeline:
   - 100% of resumes parsed and scored by AI in seconds.
@@ -356,26 +356,26 @@ Estimate the annual recruiter hours and financial savings generated by deploying
   - Because the shortlisted resumes are pre-structured with automated milestone summaries, the recruiter spends **3 minutes** conducting a deeper, higher-quality review of these 15,000 candidates.
 - Recruiter Labor Economics:
   - Fully loaded recruiter cost: ₹9,60,000 annually (₹80,000/month).
-  - Working year: 240 days $\times$ 8 hours = **1,920 productive working hours per year** (₹500 per hour).
+  - Working year: 240 days × 8 hours = **1,920 productive working hours per year** (₹500 per hour).
 
 #### Step 2: Calculate Hours Consumed
 1. **Manual Baseline Hours:**
    
-<p class="inf-eq"><code>Manual Time = 50,000 × 1.5 minutes = 75,000 minutes = \mathbf{1,250 recruiter hours}</code></p>
+<p class="inf-eq"><code>Manual Time = 50,000 × 1.5 minutes = 75,000 minutes = <strong>1,250 recruiter hours</strong></code></p>
 
 2. **AI-Assisted Triage Hours:**
    - Bottom 70%: 0 human hours.
    - Top 30% (15,000 candidates):
      
-<p class="inf-eq"><code>AI Assisted Time = 15,000 × 3.0 minutes = 45,000 minutes = 750 recruiter hours</code></p>
+<p class="inf-eq"><code>AI Assisted Time = 15,000 × 3.0 minutes = 45,000 minutes = <strong>750 recruiter hours</strong></code></p>
 
 3. **Net Recruiter Hours Saved:**
    
-<p class="inf-eq"><code>Hours Saved = 1,250 hrs - 750 hrs = 500 recruiter hours saved annually</code></p>
+<p class="inf-eq"><code>Hours Saved = 1,250 hrs − 750 hrs = <strong>500 recruiter hours saved annually</strong></code></p>
 
 
 #### Step 3: Financial Value and Strategic Value
-- Direct cash savings: $500\text{ hours} \times \text{₹}500/\text{hr} = \mathbf{\text{₹}2,50,000}$.
+- Direct cash savings: 500 hours × ₹500/hr = <strong>₹2,50,000</strong>.
 - **The Strategic Value Dividend:** The primary return is not the modest ₹2.5 lakh cash saving. It is that recruiters reallocate 500 hours away from mechanical document scanning into high-touch candidate engagement, improving interview offer-acceptance rates from 68% to 84%, saving the firm millions in unfilled vacancy costs.
 
 #### Recruiter Rubric: What Separates Candidates
@@ -395,17 +395,17 @@ Calculate the fully loaded unit cost of reskilling a mid-level software develope
 
 #### Step 2: Sizing Option A (Severance + External Rehiring)
 1. **Statutory & Separation Severance:**
-   - 4 months severance under company policy: $4 \times \text{₹}70{,}000 = \mathbf{\text{₹}2{,}80{,}000}$.
+   - 4 months severance under company policy: 4 × ₹70,000 = <strong>₹2,80,000</strong>.
 2. **Recruitment Agency Commission:**
-   - $15\%$ of target ₹12,00,000 CTC: $0.15 \times \text{₹}12{,}00{,}000 = \mathbf{\text{₹}1{,}80{,}000}$.
+   - 15% of target ₹12,00,000 CTC: 0.15 × ₹12,00,000 = <strong>₹1,80,000</strong>.
 3. **Ramp-Up Productivity Drag:**
    - External hire requires 4 months to reach full productivity (assumed 50% productivity during onboarding drag):
      
-<p class="inf-eq"><code>Ramp Drag = 4 × ₹1,00,000 × 0.50 = \mathbf{₹2,00,000}</code></p>
+<p class="inf-eq"><code>Ramp Drag = 4 × ₹1,00,000 × 0.50 = <strong>₹2,00,000</strong></code></p>
 
 4. **Total Severance + Rehiring Unit Cost:**
    
-<p class="inf-eq"><code>Total Option A = ₹2,80,000 + ₹1,80,000 + ₹2,00,000 = \mathbf{₹6,60,000 per position}</code></p>
+<p class="inf-eq"><code>Total Option A = ₹2,80,000 + ₹1,80,000 + ₹2,00,000 = <strong>₹6,60,000 per position</strong></code></p>
 
 
 #### Step 3: Sizing Option B (Internal Reskilling Academy)
@@ -414,18 +414,18 @@ Calculate the fully loaded unit cost of reskilling a mid-level software develope
 2. **Absorbed Non-Productive Salary During Training:**
    - Employee spends 12 weeks full-time in academy (3 months salary absorbed by firm):
      
-<p class="inf-eq"><code>Absorbed Salary = 3 × ₹70,000 = \mathbf{₹2,10,000}</code></p>
+<p class="inf-eq"><code>Absorbed Salary = 3 × ₹70,000 = <strong>₹2,10,000</strong></code></p>
 
 3. **Post-Reskilling Salary Calibration:**
-   - Merit increment post-certification (+25% raise to ₹10,50,000 CTC): Cost difference over first 6 months = $6 \times \text{₹}17{,}500 = \mathbf{\text{₹}1{,}05{,}000}$.
+   - Merit increment post-certification (+25% raise to ₹10,50,000 CTC): Cost difference over first 6 months = 6 × ₹17,500 = <strong>₹1,05,000</strong>.
 4. **Total Reskilling Unit Cost:**
    
-<p class="inf-eq"><code>Total Option B = ₹45,000 + ₹2,10,000 + ₹1,05,000 = \mathbf{₹3,60,000 per position}</code></p>
+<p class="inf-eq"><code>Total Option B = ₹45,000 + ₹2,10,000 + ₹1,05,000 = <strong>₹3,60,000 per position</strong></code></p>
 
 
 #### Step 4: Net Economic Benefit
 
-<p class="inf-eq"><code>Net Benefit per Employee = ₹6,60,000 - ₹3,60,000 = \mathbf{₹3,00,000 net savings per role}</code></p>
+<p class="inf-eq"><code>Net Benefit per Employee = ₹6,60,000 − ₹3,60,000 = <strong>₹3,00,000 net savings per role</strong></code></p>
 
 
 Reskilling costs **45% less** than external churn, while preserving institutional domain knowledge.
@@ -441,34 +441,34 @@ Estimate the annual and monthly HR helpdesk inquiry volume for an Indian diversi
 - Average annual inquiries per employee: **1.8 inquiries/year** across an enterprise workforce (benchmarked from enterprise shared-services studies).
 - Total Annual Inquiries:
   
-<p class="inf-eq"><code>N_annual = 50,000 × 1.8 = \mathbf{90,000 inquiries per year}</code></p>
+<p class="inf-eq"><code>N<sub>annual</sub> = 50,000 × 1.8 = <strong>90,000 inquiries per year</strong></code></p>
 
 - Average Monthly Inquiries:
   
-<p class="inf-eq"><code>N_monthly = \frac{90,000}12 = \mathbf{7,500 inquiries per month}</code></p>
+<p class="inf-eq"><code>N<sub>monthly</sub> = 90,000 / 12 = <strong>7,500 inquiries per month</strong></code></p>
 
 
 #### Step 2: Seasonality Distribution
 Inquiry volume is not evenly distributed:
-- **Peak Months (Appraisal & Tax Seasons: March, April, July):** $1.6\times$ baseline $= \mathbf{12{,}000\text{ tickets/month}}$ (tax declarations, promotion letters, bonus payouts).
-- **Trough Months (August, November):** $0.7\times$ baseline $= \mathbf{5{,}250\text{ tickets/month}}$.
+- **Peak Months (Appraisal & Tax Seasons: March, April, July):** 1.6× baseline = <strong>12,000 tickets/month</strong> (tax declarations, promotion letters, bonus payouts).
+- **Trough Months (August, November):** 0.7× baseline = <strong>5,250 tickets/month</strong>.
 
 #### Step 3: Complexity Categorization & Deflection Potential
 Segment the 90,000 annual inquiries across the Tri-Zone Matrix:
 
 | Category | Typical Inquiries | % of Total | Annual Volume | Realistic Deflection | Deflected Volume |
 |---|---|---|---|---|---|
-| **Tier-1 Routine (Green Zone)** | Leave balance, tax forms, insurance hospitals, holiday calendar | $60\%$ | 54,000 | $85\%$ | 45,900 |
-| **Tier-2 Supervised (Amber Zone)** | Transfer requests, loan subsidies, review milestone queries | $25\%$ | 22,500 | $40\%$ (assisted) | 9,000 |
-| **Tier-3 Complex (Red Zone)** | Disciplinary, POSH, bereavement, compensation disputes | $15\%$ | 13,500 | $0\%$ (forbidden) | 0 |
+| **Tier-1 Routine (Green Zone)** | Leave balance, tax forms, insurance hospitals, holiday calendar | 60% | 54,000 | 85% | 45,900 |
+| **Tier-2 Supervised (Amber Zone)** | Transfer requests, loan subsidies, review milestone queries | 25% | 22,500 | 40% (assisted) | 9,000 |
+| **Tier-3 Complex (Red Zone)** | Disciplinary, POSH, bereavement, compensation disputes | 15% | 13,500 | 0% (forbidden) | 0 |
 | **Total** | — | **100%** | **90,000** | — | **54,900 (61%)** |
 
 #### Step 4: Sizing the Deflection Dividend
-- Total autonomous resolution: **54,900 tickets per year** ($61.0\%$ net deflection).
+- Total autonomous resolution: **54,900 tickets per year** (61.0% net deflection).
 - Human shared-services workload drops from 90,000 tickets to 35,100 tickets.
 - At an average human resolution time of 20 minutes per ticket, the copilot saves:
   
-<p class="inf-eq"><code>Hours Saved = 54,900 × (20) / (60) = \mathbf{18,300 human HR hours annually (9.5 FTEs freed)}</code></p>
+<p class="inf-eq"><code>Hours Saved = 54,900 × 20 / 60 = <strong>18,300 human HR hours annually (9.5 FTEs freed)</strong></code></p>
 
 
 ---
@@ -487,29 +487,29 @@ In high-volume remote campus hiring (hiring 5,000 engineers annually from 1,00,0
 #### Step 2: Fraud Attack Vectors & Defense Architecture Costs
 1. **Stage 1: Automated Assessment Proctoring (30,000 Candidates):**
    - AI proctoring tool (browser lockdown, dual-monitor detection, keystroke cadence, webcam room scan): ₹120 per test.
-   - Cost: $30{,}000 \times \text{₹}120 = \mathbf{\text{₹}36{,}00,000}$.
+   - Cost: 30,000 × ₹120 = <strong>₹36,00,000</strong>.
 2. **Stage 2: Video Interview Authentication (10,000 Candidates):**
    - Biometric ID cross-verification (matching Aadhaar/passport photo against live webcam frame to eliminate proxy impostors): ₹80 per candidate.
-   - Cost: $10{,}000 \times \text{₹}80 = \mathbf{\text{₹}8{,}00,000}$.
+   - Cost: 10,000 × ₹80 = <strong>₹8,00,000</strong>.
 3. **Stage 3: Real-Time LLM Whisper Detection & Audio Watermarking:**
    - Detecting audio telemetry latency and synthetic whisper overlays during live technical interviews: ₹150 per interview.
-   - Cost: $10{,}000 \times \text{₹}150 = \mathbf{\text{₹}15{,}00,000}$.
+   - Cost: 10,000 × ₹150 = <strong>₹15,00,000</strong>.
 4. **Stage 4: Post-Offer Pre-Onboarding Background Verification (5,000 Hires):**
    - Thorough digital verification of university transcripts, degree records, and criminal background checks: ₹1,200 per hire.
-   - Cost: $5{,}000 \times \text{₹}1{,}200 = \mathbf{\text{₹}60{,}00,000}$.
+   - Cost: 5,000 × ₹1,200 = <strong>₹60,00,000</strong>.
 
 #### Step 3: Total Program Investment and Cost Per Hire
 - Total Annual Fraud Prevention Capex + Opex:
   
-<p class="inf-eq"><code>Total Cost = ₹36L + ₹8L + ₹15L + ₹60L = \mathbf{₹1,19,00,000 (₹1.19 crore)}</code></p>
+<p class="inf-eq"><code>Total Cost = ₹36L + ₹8L + ₹15L + ₹60L = <strong>₹1,19,00,000 (₹1.19 crore)</strong></code></p>
 
 - **Fully Loaded Fraud Detection Cost Per Completed Hire:**
   
-<p class="inf-eq"><code>Unit Cost per Hire = \frac{₹1,19,00,000}{5,000 hires} = \mathbf{₹2,380 per hire}</code></p>
+<p class="inf-eq"><code>Unit Cost per Hire = ₹1,19,00,000 / (5,000 hires) = <strong>₹2,380 per hire</strong></code></p>
 
 
 #### Step 4: ROI Context (Illustrative Payback)
-In this illustrative estimation, if an un-caught fraudulent recruit costs an enterprise an estimated **₹4,50,000** in discarded training, client penalties, and emergency re-staffing, catching just twenty-seven fraudulent impostors annually ($27 \times \text{₹}4.5\text{L} = \text{₹}1.21\text{ Cr}$) fully pays for the entire ₹1.19 crore anti-fraud infrastructure.
+In this illustrative estimation, if an un-caught fraudulent recruit costs an enterprise an estimated **₹4,50,000** in discarded training, client penalties, and emergency re-staffing, catching just twenty-seven fraudulent impostors annually (27 × ₹4.5L = ₹1.21 Cr) fully pays for the entire ₹1.19 crore anti-fraud infrastructure.
 
 ---
 
@@ -523,15 +523,15 @@ The following eight interview scenarios represent the toughest questions asked i
 > **Strong Opening:** "A 95% correlation with past high-performers is not proof of quality; it is prime suspect evidence of uncorrected historical survivorship bias. Before deployment, I would subject the algorithm to an independent adverse-impact audit under the EEOC four-fifths rule and NYC Local Law 144 standards."
 
 **Structure of a Strong Answer:**
-1. **Compute Selection Rates ($SR$) across cohorts:** Calculate $SR = S / N$ across gender, geographic region, and institute tiers.
-2. **Apply the Four-Fifths Test:** Derive the Adverse Impact Ratio $AIR = SR_{\text{group}} / SR_{\text{highest}}$. If $AIR < 0.80$, the model is legally indefensible.
+1. **Compute Selection Rates (SR) across cohorts:** Calculate SR = S / N across gender, geographic region, and institute tiers.
+2. **Apply the Four-Fifths Test:** Derive the Adverse Impact Ratio AIR = SR<sub>group</sub> / SR<sub>highest</sub>. If AIR &lt; 0.80, the model is legally indefensible.
 3. **Audit Correlated Proxies:** Strip out features that act as demographic proxies (sports clubs, postal codes, continuous enrollment requirements).
 4. **Shift to Standardized Work-Samples:** Replace resume pattern matching with objective, blind business case assessments.
 
 ### Question 2: BPO Reskilling vs. Severance (Deloitte HCM / EY)
 **Q.** *"A client's BPO unit is automating 35% of frontline agent hours via customer service copilots. The CFO wants an immediate 35% headcount cut. How do you convince the CFO that internal reskilling yields higher cash return than mass layoffs?"*
 
-> **Strong Opening:** "I would present the CFO with the Net Economic Benefit equation: $(C_{\text{severance}} + C_{\text{rehiring}}) - C_{\text{reskilling}}$. Laying off experienced agents destroys institutional memory and incurs massive severance cash drain, only to re-hire expensive external talent twelve months later."
+> **Strong Opening:** "I would present the CFO with the Net Economic Benefit equation: (C<sub>severance</sub> + C<sub>rehiring</sub>) − C<sub>reskilling</sub>. Laying off experienced agents destroys institutional memory and incurs massive severance cash drain, only to re-hire expensive external talent twelve months later."
 
 **Structure of a Strong Answer:**
 1. **Model Severance Cash Drain:** 3 to 4 months salary + legal overhead.
@@ -557,7 +557,7 @@ The following eight interview scenarios represent the toughest questions asked i
 
 **Structure of a Strong Answer:**
 1. **Diagnose the Metric Failure:** Explain how bot abandonment is miscounted as self-service resolution.
-2. **Re-anchor on Authentic Metrics:** Replace deflection with First-Contact Resolution ($FCR$), unforced escalation rate, and post-session CSAT.
+2. **Re-anchor on Authentic Metrics:** Replace deflection with First-Contact Resolution (FCR), unforced escalation rate, and post-session CSAT.
 3. **Institute the Prominent Human Bridge:** Add a permanently visible "Connect with a Human HR Partner" button on every screen.
 4. **Review Sensitive Intent Routing:** Ensure the bot escalates complex personal and medical inquiries immediately.
 
@@ -614,8 +614,8 @@ Read: *nyc dcwp local law 144*
 
 1. Under NYC Local Law 144, what specific metrics must an employer publish on its public website before deploying an automated employment decision tool (AEDT)? <span class="lvl">recall</span>
 2. Explain the mechanism of the "Self-Fulfilling Prophecy Trap" when predictive employee flight-risk scores are displayed directly to frontline team managers. <span class="lvl">explain</span>
-3. In a campus recruitment drive of 20,000 applicants (14,000 male and 6,000 female), an algorithmic resume ranker shortlists 1,050 male candidates and 270 female candidates. Calculate the Selection Rate for each group, the Adverse Impact Ratio ($AIR$), and state whether the tool passes the EEOC four-fifths benchmark. <span class="lvl">apply</span>
-4. In an illustrative customer operations unit: an enterprise automates 45% of frontline agent hours via a GenAI copilot. Compare the total cash cost of terminating 1,000 agents ($C_{\text{severance}} = \text{₹}1,40,000$ per head, subsequent external specialist rehiring cost = ₹1,80,000 per head) against an internal 12-week reskilling academy costing ₹95,000 per employee. Calculate the Net Economic Benefit ($NEB$). <span class="lvl">transfer</span>
+3. In a campus recruitment drive of 20,000 applicants (14,000 male and 6,000 female), an algorithmic resume ranker shortlists 1,050 male candidates and 270 female candidates. Calculate the Selection Rate for each group, the Adverse Impact Ratio (AIR), and state whether the tool passes the EEOC four-fifths benchmark. <span class="lvl">apply</span>
+4. In an illustrative customer operations unit: an enterprise automates 45% of frontline agent hours via a GenAI copilot. Compare the total cash cost of terminating 1,000 agents (C<sub>severance</sub> = ₹1,40,000 per head, subsequent external specialist rehiring cost = ₹1,80,000 per head) against an internal 12-week reskilling academy costing ₹95,000 per employee. Calculate the Net Economic Benefit (NEB). <span class="lvl">transfer</span>
 5. As Chief People Officer of a global technology firm, you are asked by the board whether to acquire an AI startup that claims to monitor employee Zoom video calls and Slack messages to compute a real-time "Team Collaboration and Psychological Well-Being Index." Deliver your definitive verdict, evaluating legal, ethical, and organizational consequences. <span class="lvl">judge</span>
 
 </aside>
@@ -625,10 +625,10 @@ Read: *nyc dcwp local law 144*
 
 <p class="inf-box__label">Answers</p>
 
-1. Under NYC Local Law 144, employers must publicly publish a summary of an independent third-party bias audit conducted within the previous 12 months, disclosing: (a) the selection rates for all demographic cohorts (by sex, race, and ethnicity); and (b) the Adverse Impact Ratios ($AIR$) for each comparison group relative to the highest-scoring group.
+1. Under NYC Local Law 144, employers must publicly publish a summary of an independent third-party bias audit conducted within the previous 12 months, disclosing: (a) the selection rates for all demographic cohorts (by sex, race, and ethnicity); and (b) the Adverse Impact Ratios (AIR) for each comparison group relative to the highest-scoring group.
 2. Displaying flight-risk probabilities to frontline managers induces subconscious confirmation bias: managers perceive flagged employees as disloyal or already disengaged, withdrawing mentorship, high-visibility projects, and promotion support. This marginalization frustrates the employee, precipitating the exact resignation the model forecasted, and generating a toxic feedback loop that inflates model accuracy while destroying retention.
-3. Male Selection Rate: $SR_{\text{Male}} = \frac{1,050}{14,000} = 7.50\%$. Female Selection Rate: $SR_{\text{Female}} = \frac{270}{6,000} = 4.50\%$. The Adverse Impact Ratio is $AIR_{\text{Female}} = \frac{4.50\%}{7.50\%} = \mathbf{0.60} \quad (60.0\%)$. Because $0.60 < 0.80$, the ranker fails the four-fifths rule and creates prima facie legal adverse impact against female applicants.
-4. Total Severance + Rehiring Cost (Option A): $(C_{\text{severance}} + C_{\text{rehiring}}) = \text{₹}1{,}40{,}000 + \text{₹}1{,}80{,}000 = \text{₹}3{,}20{,}000$ per employee. For 1,000 employees, total Option A cost = ₹32.00 crore. Total Reskilling Cost (Option B): $1{,}000 \times \text{₹}95{,}000 = \text{₹}9.50$ crore. The Net Economic Benefit is $NEB = \text{₹}32.00\text{ Cr} - \text{₹}9.50\text{ Cr} = \mathbf{\text{₹}22.50\text{ crore in net cash savings}}$, while preserving institutional culture and domain knowledge.
+3. Male Selection Rate: SR<sub>Male</sub> = 1,050 / 14,000 = 7.50%. Female Selection Rate: SR<sub>Female</sub> = 270 / 6,000 = 4.50%. The Adverse Impact Ratio is AIR<sub>Female</sub> = 4.50% / 7.50% = <strong>0.60</strong> (60.0%). Because $0.60 < 0.80$, the ranker fails the four-fifths rule and creates prima facie legal adverse impact against female applicants.
+4. Total Severance + Rehiring Cost (Option A): (C<sub>severance</sub> + C<sub>rehiring</sub>) = ₹1,40,000 + ₹1,80,000 = ₹3,20,000 per employee. For 1,000 employees, total Option A cost = ₹32.00 crore. Total Reskilling Cost (Option B): 1,000 × ₹95,000 = ₹9.50 crore. The Net Economic Benefit is NEB = ₹32.00 Cr − ₹9.50 Cr = <strong>₹22.50 crore in net cash savings</strong>, while preserving institutional culture and domain knowledge.
 5. The CPO should deliver a definitive **VERDICT: REJECT AND REFUSE ACQUISITION**. (a) **Legal:** Under the EU AI Act (Article 5(1)(f)), AI systems that infer emotions in the workplace are strictly prohibited, exposing the firm to fines up to €35 million or 7% of worldwide turnover; under India's DPDP Act 2023, continuous biometric and communication surveillance violates Section 6/8 data minimization mandates. (b) **Scientific:** Acoustic and facial telemetry for emotion recognition lacks psychometric validity, confusing physical fatigue or introversion with poor collaboration. (c) **Organizational:** Pervasive surveillance destroys psychological safety, suppresses authentic employee voice and whistleblowing, and drives top-tier engineering talent directly to competitors that respect worker dignity.
 
 </aside>
@@ -638,8 +638,8 @@ Read: *nyc dcwp local law 144*
 
 <p class="inf-box__label">Recap · The night-before page</p>
 
-1. In HR case interviews, every algorithmic filter is an employment selection policy: compute the Adverse Impact Ratio ($AIR = \frac{SR_{\text{group}}}{SR_{\text{highest}}}$); an $AIR < 0.80$ violates the four-fifths rule.
-2. In enterprise workforce planning, internal reskilling consistently beats severance and lateral hiring: $(C_{\text{severance}} + C_{\text{rehiring}}) > C_{\text{reskilling}}$, preserving critical domain knowledge.
+1. In HR case interviews, every algorithmic filter is an employment selection policy: compute the Adverse Impact Ratio (AIR = SR<sub>group</sub> / SR<sub>highest</sub>); an AIR &lt; 0.80 violates the four-fifths rule.
+2. In enterprise workforce planning, internal reskilling consistently beats severance and lateral hiring: (C<sub>severance</sub> + C<sub>rehiring</sub>) &gt; C<sub>reskilling</sub>, preserving critical domain knowledge.
 3. Helpdesk deflection rates are easily gamed by burying human escalation links; track verified First-Contact Resolution and unforced escalation friction.
 4. Tri-Zone Trust Boundaries must be programmatically enforced: routine policy queries in the Green Zone; review drafting in the Amber Zone; harassment, mental health, and termination strictly in the Forbidden Red Zone.
 5. Emotion recognition in the workplace is banned under the EU AI Act (Article 5(1)(f)); employee surveillance violates DPDP data minimization and requires European Works Council co-determination.

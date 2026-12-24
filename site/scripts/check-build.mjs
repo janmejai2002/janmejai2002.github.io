@@ -171,6 +171,13 @@ function check(path, html) {
       fail('contains uncompiled LaTeX math syntax in prose — write in clean Unicode/code blocks instead', 'G-LATEX');
     }
   }
+
+  // 11b. Library chapters: no TeX command or {,} separator may reach the reader.
+  if (/^inference[\\/]read[\\/].+[\\/]index\.html$/.test(rel)) {
+    const words = body.replace(/<(script|style|pre)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+    const tex = words.match(/\\[a-zA-Z]{2,}|\{,\}/);
+    if (tex) fail(`shows raw maths code ("${tex[0]}") in a Library chapter`, 'G-LATEX');
+  }
 }
 
 walk(dist);

@@ -95,44 +95,44 @@ A major passenger vehicle OEM operates a robotic body-in-white (BIW) welding sho
 - Gross contribution margin per vehicle: ₹1,80,000.
 - Loaded cost of line downtime:
   
-<p class="inf-eq"><code>Downtime Cost = 1 vehicle/min × ₹1,80,000 = ₹1.80 lakh per minute</code></p>
+<p class="inf-eq"><code>Downtime Cost = 1 vehicle/min × ₹1,80,000 = <strong>₹1.80 lakh per minute</strong></code></p>
 
-- Annual unplanned downtime: $45\text{ minutes/day} \times 300\text{ days} = \mathbf{13{,}500\text{ minutes/year}}$ (225 hours).
+- Annual unplanned downtime: 45 minutes/day × 300 days = <strong>13,500 minutes/year</strong> (225 hours).
 - Total annual downtime margin destruction:
   
-<p class="inf-eq"><code>Annual Loss = 13,500 min × ₹1,80,000 = ₹24.30 crore/year</code></p>
+<p class="inf-eq"><code>Annual Loss = 13,500 min × ₹1,80,000 = <strong>₹24.30 crore/year</strong></code></p>
 
 
 #### Step 2: Audit Feasibility and Realistic Interception
 Root-cause engineering analysis reveals downtime causes across the weld shop:
-- Mechanical bearing wear, weld gun servo actuator backlash, and gearbox fatigue: **$55\%$** of downtime (inspectable via vibration/acoustic P-F curve).
-- Electrical communication glitches, weld tip spatter jams, and operator safety fence trips: **$45\%$** (cannot be prevented by vibration sensors).
+- Mechanical bearing wear, weld gun servo actuator backlash, and gearbox fatigue: **55%** of downtime (inspectable via vibration/acoustic P-F curve).
+- Electrical communication glitches, weld tip spatter jams, and operator safety fence trips: **45%** (cannot be prevented by vibration sensors).
 
-Realistic mechanical downtime addressable: $55\% \times \text{₹}24.30\text{ Cr} = \mathbf{\text{₹}13.365\text{ crore/year}}$.
-Assuming the AI predictive maintenance platform achieves an $80\%$ capture rate on mechanical failures:
+Realistic mechanical downtime addressable: 55% × ₹24.30 Cr = <strong>₹13.365 crore/year</strong>.
+Assuming the AI predictive maintenance platform achieves an 80% capture rate on mechanical failures:
 
-<p class="inf-eq"><code>Annual Recovered Margin = ₹13.365 Cr × 0.80 = ₹10.692 crore/year</code></p>
+<p class="inf-eq"><code>Annual Recovered Margin = ₹13.365 Cr × 0.80 = <strong>₹10.692 crore/year</strong></code></p>
 
-(This represents a net plant downtime reduction of $\frac{10.692}{24.30} \approx \mathbf{44.0\%}$, proving the vendor's 60% claim was slightly inflated but the economic prize remains immense).
+(This represents a net plant downtime reduction of 10.692 / 24.30 ≈ <strong>44.0%</strong>, proving the vendor's 60% claim was slightly inflated but the economic prize remains immense).
 
 #### Step 3: Cash Flow and 3-Year NPV Calculation
 - Year 0 Capex: **-₹3.20 crore**.
 - Years 1, 2, and 3 Net Annual Cash Flow:
   
-<p class="inf-eq"><code>Net Annual Cash Flow = ₹10.692 Cr (recovered margin) - ₹0.45 Cr (SaaS) = ₹10.242 crore/year</code></p>
+<p class="inf-eq"><code>Net Annual Cash Flow = ₹10.692 Cr (recovered margin) − ₹0.45 Cr (SaaS) = <strong>₹10.242 crore/year</strong></code></p>
 
-- Discounted Cash Flows (at $r = 12\%$):
-  - Year 1: $\frac{\text{₹}10.242}{1.12} = \mathbf{\text{₹}9.145\text{ Cr}}$
-  - Year 2: $\frac{\text{₹}10.242}{(1.12)^2} = \mathbf{\text{₹}8.165\text{ Cr}}$
-  - Year 3: $\frac{\text{₹}10.242}{(1.12)^3} = \mathbf{\text{₹}7.290\text{ Cr}}$
-  - Total Present Value of Cash Flows: $9.145 + 8.165 + 7.290 = \mathbf{\text{₹}24.60\text{ crore}}$
+- Discounted Cash Flows (at r = 12%):
+  - Year 1: ₹10.242 / 1.12 = <strong>₹9.145 Cr</strong>
+  - Year 2: ₹10.242 / (1.12)<sup>2</sup> = <strong>₹8.165 Cr</strong>
+  - Year 3: ₹10.242 / (1.12)<sup>3</sup> = <strong>₹7.290 Cr</strong>
+  - Total Present Value of Cash Flows: 9.145 + 8.165 + 7.290 = <strong>₹24.60 crore</strong>
 - Net Present Value:
   
-<p class="inf-eq"><code>NPV = ₹24.60 Cr - ₹3.20 Cr = ₹21.40 crore</code></p>
+<p class="inf-eq"><code>NPV = ₹24.60 Cr − ₹3.20 Cr = <strong>₹21.40 crore</strong></code></p>
 
 - Payback Period:
   
-<p class="inf-eq"><code>Payback = (₹3.20 Cr) / (₹10.242 Cr/year) ≈ 0.312 years (≈ 3.7 months)</code></p>
+<p class="inf-eq"><code>Payback = (₹3.20 Cr) / (₹10.242 Cr/year) ≈ 0.312 years (<strong>≈ 3.7 months</strong>)</code></p>
 
 
 ---
@@ -146,47 +146,47 @@ A quick-commerce unicorn operates 80 dark stores across Bengaluru and Mumbai, ea
 - Operating window: 16 hours per day (6:00 AM to 10:00 PM), equivalent to two 8-hour shift blocks.
 - Current picking time required per day:
   
-<p class="inf-eq"><code>Total Daily Pick Time = 1,800 orders × 160 seconds = 288,000 seconds = 80.0 picker-hours/day</code></p>
+<p class="inf-eq"><code>Total Daily Pick Time = 1,800 orders × 160 seconds = 288,000 seconds = <strong>80.0 picker-hours/day</strong></code></p>
 
-- Accounting for human fatigue, bin restocking delays, and bag sealing, effective picker utilization is benchmarked at $75\%$ (45 productive minutes per 60-minute hour):
+- Accounting for human fatigue, bin restocking delays, and bag sealing, effective picker utilization is benchmarked at 75% (45 productive minutes per 60-minute hour):
   
-<p class="inf-eq"><code>Scheduled Picker Hours Needed = (80.0 productive hours) / (0.75) ≈ 106.67 hours/day</code></p>
+<p class="inf-eq"><code>Scheduled Picker Hours Needed = (80.0 productive hours) / 0.75 ≈ <strong>106.67 hours/day</strong></code></p>
 
 - Headcount per store (across two 8-hour shifts):
   
-<p class="inf-eq"><code>Pickers Needed per Store = (106.67 hours) / (8 hours/picker) ≈ 13.33 \longrightarrow 14 pickers per store</code></p>
+<p class="inf-eq"><code>Pickers Needed per Store = (106.67 hours) / (8 hours/picker) ≈ <strong>13.33</strong> → <strong>14 pickers per store</strong></code></p>
 
 
 #### Step 2: Sizing Labor Demand Under Spatial AI Optimization
 - Optimized picking time per order: **85 seconds**.
 - New total daily pick time required:
   
-<p class="inf-eq"><code>New Daily Pick Time = 1,800 × 85 seconds = 153,000 seconds = 42.5 productive hours/day</code></p>
+<p class="inf-eq"><code>New Daily Pick Time = 1,800 × 85 seconds = 153,000 seconds = <strong>42.5 productive hours/day</strong></code></p>
 
-- At $75\%$ effective labor utilization:
+- At 75% effective labor utilization:
   
-<p class="inf-eq"><code>New Scheduled Picker Hours = (42.5) / (0.75) ≈ 56.67 hours/day</code></p>
+<p class="inf-eq"><code>New Scheduled Picker Hours = 42.5 / 0.75 ≈ <strong>56.67 hours/day</strong></code></p>
 
 - New required headcount per store:
   
-<p class="inf-eq"><code>New Pickers Needed = (56.67) / (8) ≈ 7.08 \longrightarrow 8 pickers per store</code></p>
+<p class="inf-eq"><code>New Pickers Needed = 56.67 / 8 ≈ <strong>7.08</strong> → <strong>8 pickers per store</strong></code></p>
 
-- Net picker headcount saved per dark store: $14 - 8 = \mathbf{6\text{ pickers per store}}$.
+- Net picker headcount saved per dark store: 14 − 8 = <strong>6 pickers per store</strong>.
 
 #### Step 3: Network Financial and EBITDA Impact
 - Annual fully-loaded labor cost per picker:
   
-<p class="inf-eq"><code>Annual Cost per Picker = ₹22,000 × 12 months × 1.15 (benefits/uniforms) = ₹3.036 lakh/year</code></p>
+<p class="inf-eq"><code>Annual Cost per Picker = ₹22,000 × 12 months × 1.15 (benefits/uniforms) = <strong>₹3.036 lakh/year</strong></code></p>
 
 - Store-level annual labor savings:
   
-<p class="inf-eq"><code>Store Savings = 6 pickers × ₹3.036 lakh = ₹18.216 lakh/year</code></p>
+<p class="inf-eq"><code>Store Savings = 6 pickers × ₹3.036 lakh = <strong>₹18.216 lakh/year</strong></code></p>
 
 - Network-wide EBITDA expansion across all 80 dark stores:
   
-<p class="inf-eq"><code>Network Annual Savings = 80 stores × ₹18.216 lakh = ₹14.57 crore/year</code></p>
+<p class="inf-eq"><code>Network Annual Savings = 80 stores × ₹18.216 lakh = <strong>₹14.57 crore/year</strong></code></p>
 
-- Rider Fleet Synergy: Reducing store dwell time from 160 seconds to 85 seconds shaves 75 seconds off total delivery turnaround. Over an 8-hour shift, each delivery rider completes 2.4 additional drops, expanding fleet capacity by $12\%$ without adding delivery vehicles.
+- Rider Fleet Synergy: Reducing store dwell time from 160 seconds to 85 seconds shaves 75 seconds off total delivery turnaround. Over an 8-hour shift, each delivery rider completes 2.4 additional drops, expanding fleet capacity by 12% without adding delivery vehicles.
 
 ---
 
@@ -196,73 +196,73 @@ A continuous specialty chemicals plant in Gujarat operates three exothermic batc
 
 #### Step 1: Energy Cost Reduction
 - Annual baseline heating and energy expenditure: **₹80.00 crore**.
-- Realized energy efficiency reduction: $14\%$.
+- Realized energy efficiency reduction: 14%.
 - Annual direct fuel and steam savings:
   
-<p class="inf-eq"><code>Annual Energy Savings = ₹80.00 Cr × 0.14 = ₹11.20 crore/year</code></p>
+<p class="inf-eq"><code>Annual Energy Savings = ₹80.00 Cr × 0.14 = <strong>₹11.20 crore/year</strong></code></p>
 
 
 #### Step 2: Yield Expansion and Raw Material Savings
 - Plant annual finished production: 50,000 metric tonnes.
-- Baseline raw material consumed to produce 50,000 tonnes at $88.5\%$ yield:
+- Baseline raw material consumed to produce 50,000 tonnes at 88.5% yield:
   
-<p class="inf-eq"><code>Raw Material Ingested = \frac{50,000 tonnes}0.885 ≈ \mathbf{56,497.18 tonnes}</code></p>
+<p class="inf-eq"><code>Raw Material Ingested = (50,000 tonnes) / 0.885 ≈ <strong>56,497.18 tonnes</strong></code></p>
 
-- Optimized raw material consumed to produce 50,000 tonnes at $91.2\%$ yield:
+- Optimized raw material consumed to produce 50,000 tonnes at 91.2% yield:
   
-<p class="inf-eq"><code>New Raw Material Ingested = \frac{50,000 tonnes}0.912 ≈ \mathbf{54,824.56 tonnes}</code></p>
+<p class="inf-eq"><code>New Raw Material Ingested = (50,000 tonnes) / 0.912 ≈ <strong>54,824.56 tonnes</strong></code></p>
 
 - Net raw material volume saved:
   
-<p class="inf-eq"><code>\Delta Raw Material = 56,497.18 - 54,824.56 = \mathbf{1,672.62 metric tonnes}</code></p>
+<p class="inf-eq"><code>Δ Raw Material = 56,497.18 − 54,824.56 = <strong>1,672.62 metric tonnes</strong></code></p>
 
 - Financial value of avoided raw material consumption:
   
-<p class="inf-eq"><code>Raw Material Savings = 1,672.62 tonnes × ₹52,000/tonne = ₹8.70 crore/year</code></p>
+<p class="inf-eq"><code>Raw Material Savings = 1,672.62 tonnes × ₹52,000/tonne = <strong>₹8.70 crore/year</strong></code></p>
 
 
 #### Step 3: Total Annual P&L Impact
 - Total direct annual financial improvement:
   
-<p class="inf-eq"><code>Total Annual Value = ₹11.20 Cr (energy) + ₹8.70 Cr (raw material) = ₹19.90 crore/year</code></p>
+<p class="inf-eq"><code>Total Annual Value = ₹11.20 Cr (energy) + ₹8.70 Cr (raw material) = <strong>₹19.90 crore/year</strong></code></p>
 
-- Environmental and ESG Impact: Cutting 14% natural gas consumption reduces carbon emissions by approximately 9,400 tonnes of $\text{CO}_2$ equivalent annually.
+- Environmental and ESG Impact: Cutting 14% natural gas consumption reduces carbon emissions by approximately 9,400 tonnes of CO<sub>2</sub> equivalent annually.
 
 ---
 
 ### Case 4: Cold-Chain Pharmaceutical Logistics & Excursion Rerouting
 #### The Prompt
-A pharmaceutical manufacturer distributes biological insulin and vaccines across 3,000 transit routes connecting four manufacturing hubs to 450 regional depots across India. Products must be maintained within a strict cold-chain window of **$2^\circ\text{C}$ to $8^\circ\text{C}$**. Annually, the firm ships ₹1,200 crore worth of temperature-sensitive drugs via third-party refrigerated trucks. Historical telemetry shows that **2.2% of transit shipments** suffer temperature excursions ($>8^\circ\text{C}$ for $>90\text{ minutes}$), resulting in total product spoilage and disposal under Central Drugs Standard Control Organization (CDSCO) regulations. An IoT logistics platform proposes installing real-time cellular temperature loggers with thermal rise predictive agents. The agent detects early refrigeration failure and dynamically reroutes distressed trucks to the nearest GatiShakti cold-storage facility within 45 minutes, reducing spoilage by **75%**. Annual hardware lease and telemetry fees total **₹3.6 crore**. Calculate the net financial return and cost-benefit ratio.
+A pharmaceutical manufacturer distributes biological insulin and vaccines across 3,000 transit routes connecting four manufacturing hubs to 450 regional depots across India. Products must be maintained within a strict cold-chain window of **2°C to 8°C**. Annually, the firm ships ₹1,200 crore worth of temperature-sensitive drugs via third-party refrigerated trucks. Historical telemetry shows that **2.2% of transit shipments** suffer temperature excursions (&gt;8°C for &gt;90 minutes), resulting in total product spoilage and disposal under Central Drugs Standard Control Organization (CDSCO) regulations. An IoT logistics platform proposes installing real-time cellular temperature loggers with thermal rise predictive agents. The agent detects early refrigeration failure and dynamically reroutes distressed trucks to the nearest GatiShakti cold-storage facility within 45 minutes, reducing spoilage by **75%**. Annual hardware lease and telemetry fees total **₹3.6 crore**. Calculate the net financial return and cost-benefit ratio.
 
 #### Step 1: Calculate Baseline Annual Spoilage Loss
 - Total annual temperature-sensitive shipment value: **₹1,200 crore**.
-- Baseline temperature excursion rate: $2.2\%$.
+- Baseline temperature excursion rate: 2.2%.
 - Annual gross inventory destroyed:
   
-<p class="inf-eq"><code>Baseline Spoilage Loss = ₹1,200 Cr × 0.022 = ₹26.40 crore/year</code></p>
+<p class="inf-eq"><code>Baseline Spoilage Loss = ₹1,200 Cr × 0.022 = <strong>₹26.40 crore/year</strong></code></p>
 
 
 #### Step 2: Sizing Spoilage Avoidance and Dynamic Logistics Costs
-- Realized reduction in spoilage: $75\%$.
+- Realized reduction in spoilage: 75%.
 - Inventory value preserved:
   
-<p class="inf-eq"><code>Preserved Inventory = ₹26.40 Cr × 0.75 = ₹19.80 crore/year</code></p>
+<p class="inf-eq"><code>Preserved Inventory = ₹26.40 Cr × 0.75 = <strong>₹19.80 crore/year</strong></code></p>
 
 - Additional logistics costs incurred during emergency rerouting:
-  - Total shipments experiencing excursions: $3{,}000\text{ annual shipments} \times 0.022 = 66\text{ trucks/year}$.
+  - Total shipments experiencing excursions: 3,000 annual shipments × 0.022 = 66 trucks/year.
   - Emergency cold-storage cross-docking and secondary refrigerated truck dispatch: ₹1.2 lakh per incident.
   
-<p class="inf-eq"><code>Annual Incident Mitigation Cost = 66 × ₹1,20,000 = ₹79.2 lakh/year (₹0.792 Cr)</code></p>
+<p class="inf-eq"><code>Annual Incident Mitigation Cost = 66 × ₹1,20,000 = <strong>₹79.2 lakh/year (₹0.792 Cr)</strong></code></p>
 
 
 #### Step 3: Net Annual Benefit and Cost-Benefit Ratio
 - Net annual financial savings:
   
-<p class="inf-eq"><code>Net Annual Benefit = ₹19.80 Cr (preserved inventory) - ₹0.792 Cr (rerouting) - ₹3.60 Cr (SaaS) = ₹15.408 crore/year</code></p>
+<p class="inf-eq"><code>Net Annual Benefit = ₹19.80 Cr (preserved inventory) − ₹0.792 Cr (rerouting) − ₹3.60 Cr (SaaS) = <strong>₹15.408 crore/year</strong></code></p>
 
-- Benefit-to-Cost Ratio ($BCR$):
+- Benefit-to-Cost Ratio (BCR):
   
-<p class="inf-eq"><code>BCR = (Gross Preserved Value) / (Total Cost of Program) = (₹19.80 Cr) / (₹3.60 Cr + ₹0.792 Cr) = (19.80) / (4.392) ≈ 4.51×</code></p>
+<p class="inf-eq"><code>BCR = (Gross Preserved Value) / (Total Cost of Program) = (₹19.80 Cr) / (₹3.60 Cr + ₹0.792 Cr) = 19.80 / 4.392 ≈ <strong>4.51×</strong></code></p>
 
   For every rupee invested in predictive cold-chain surveillance, the pharmaceutical enterprise recovers ₹4.51 in preserved lifesaving medication.
 
@@ -280,42 +280,42 @@ Estimate the number of Autonomous Mobile Robots (AMRs) required to handle peak o
    - Operating window: 20 hours per day (two 10-hour operating shifts; 4 hours reserved for maintenance and floor cleaning).
    - Required hourly pick velocity:
      
-<p class="inf-eq"><code>Throughput = \frac{150,000 picks}20 hours = \mathbf{7,500 picks/hour} = 125 picks/minute</code></p>
+<p class="inf-eq"><code>Throughput = (150,000 picks) / (20 hours) = <strong>7,500 picks/hour</strong> = <strong>125 picks/minute</strong></code></p>
 
 2. **Workstation Demand:**
    - Standard ergonomic pick rate at a robotic G2P station: 375 picks/operator-hour (approx. 6.25 picks/minute, or 1 pick every 9.6 seconds).
    - Number of active picking stations required:
      
-<p class="inf-eq"><code>Stations = \frac{7,500 picks/hour}375 picks/hour/station = 20 picking stations</code></p>
+<p class="inf-eq"><code>Stations = (7,500 picks/hour) / (375 picks/hour/station) = <strong>20 picking stations</strong></code></p>
 
 3. **AMR Round-Trip Cycle Time Deconstruction:**
-   - Facility layout: 400,000 sq ft ($200\text{ m} \times 185\text{ m}$).
-   - Average travel distance from storage grid to picking station and return: $160\text{ meters}$.
-   - AMR loaded travel speed: $1.2\text{ meters/second}$.
+   - Facility layout: 400,000 sq ft (200 m × 185 m).
+   - Average travel distance from storage grid to picking station and return: 160 meters.
+   - AMR loaded travel speed: 1.2 meters/second.
      
-<p class="inf-eq"><code>Travel Time = (160 m) / (1.2 m/s) ≈ 133.3 seconds</code></p>
+<p class="inf-eq"><code>Travel Time = (160 m) / (1.2 m/s) ≈ <strong>133.3 seconds</strong></code></p>
 
-   - Pod lift and lower mechanical corkscrew time: $10\text{ seconds}$ lift $+ 10\text{ seconds}$ drop $= \mathbf{20\text{ seconds}}$.
+   - Pod lift and lower mechanical corkscrew time: 10 seconds lift + 10 seconds drop = <strong>20 seconds</strong>.
    - Presentation dwell time at picking station (human pick): **15 seconds**.
-   - Total AMR cycle time ($T_{\text{cycle}}$):
+   - Total AMR cycle time (T<sub>cycle</sub>):
      
-<p class="inf-eq"><code>T_cycle = 133.3 + 20 + 15 = 168.3 seconds (approx. 2.8 minutes)</code></p>
+<p class="inf-eq"><code>T<sub>cycle</sub> = 133.3 + 20 + 15 = <strong>168.3 seconds (approx. 2.8 minutes)</strong></code></p>
 
 4. **Active Fleet Sizing via Little's Law:**
    
-<p class="inf-eq"><code>N_active = Arrival Rate (\lambda) × Cycle Time (W)</code></p>
+<p class="inf-eq"><code>N<sub>active</sub> = Arrival Rate (λ) × Cycle Time (W)</code></p>
 
    
-<p class="inf-eq"><code>\lambda = 125 pods/minute = (125) / (60) ≈ 2.083 pods/second</code></p>
+<p class="inf-eq"><code>λ = 125 pods/minute = 125 / 60 ≈ 2.083 pods/second</code></p>
 
    
-<p class="inf-eq"><code>N_active = 2.083 × 168.3 ≈ 351 active AMRs</code></p>
+<p class="inf-eq"><code>N<sub>active</sub> = 2.083 × 168.3 ≈ <strong>351 active AMRs</strong></code></p>
 
 5. **Operational Buffer Allocation:**
    - Robots require charging (opportunity charging during shift changes) and periodic preventive maintenance (suction cups, casters, LiDAR calibration).
-   - Fleet availability factor: $85\%$ ($15\%$ buffer for charging/standby).
+   - Fleet availability factor: 85% (15% buffer for charging/standby).
    
-<p class="inf-eq"><code>Total Fleet Sized = (351) / (0.85) ≈ 413 AMRs (approx. 410 to 420 robots)</code></p>
+<p class="inf-eq"><code>Total Fleet Sized = 351 / 0.85 ≈ <strong>413 AMRs (approx. 410 to 420 robots)</strong></code></p>
 
 
 ---
@@ -326,26 +326,26 @@ Estimate the 3-year Total Cost of Ownership (TCO) comparing automated computer v
 
 #### Structured Comparison Architecture
 1. **Manual Visual Inspection Baseline:**
-   - 6 high-speed assembly lines running 24/7 across 3 shifts (plus 1 relief shift) $= 4\text{ operators/line position}$.
-   - Each line requires 2 inspectors per shift to inspect both sides of the component $= 8\text{ inspectors/line}$.
-   - Total manual workforce: $6\text{ lines} \times 8\text{ inspectors} = \mathbf{48\text{ quality inspectors}}$.
+   - 6 high-speed assembly lines running 24/7 across 3 shifts (plus 1 relief shift) = 4 operators/line position.
+   - Each line requires 2 inspectors per shift to inspect both sides of the component = 8 inspectors/line.
+   - Total manual workforce: 6 lines × 8 inspectors = <strong>48 quality inspectors</strong>.
    - Fully loaded operator wage (wages, ESI, PF, factory transport, PPE): ₹4.2 lakh/year.
-   - Annual manual labor cost: $48 \times \text{₹}4.2\text{ lakh} = \mathbf{\text{₹}2.016\text{ crore/year}}$.
-   - **3-Year Manual Labor TCO:** $\text{₹}2.016\text{ Cr} \times 3 = \mathbf{\text{₹}6.048\text{ crore}}$.
+   - Annual manual labor cost: 48 × ₹4.2 lakh = <strong>₹2.016 crore/year</strong>.
+   - **3-Year Manual Labor TCO:** ₹2.016 Cr × 3 = <strong>₹6.048 crore</strong>.
 2. **Automated Optical Inspection (AOI) Edge Solution:**
-   - Hardware Capex per line: 2 high-speed 4K line-scan cameras, telecentric lenses, strobed LED bar lighting, industrial enclosure, pneumatic ejector $= \text{₹}16\text{ lakh/line}$.
-   - Edge Compute: Industrial GPU edge server (TensorRT inference) $= \text{₹}4\text{ lakh/line}$.
-   - Total Capex across 6 lines: $6 \times \text{₹}20\text{ lakh} = \mathbf{\text{₹}1.20\text{ crore}}$ (Year 0).
+   - Hardware Capex per line: 2 high-speed 4K line-scan cameras, telecentric lenses, strobed LED bar lighting, industrial enclosure, pneumatic ejector = ₹16 lakh/line.
+   - Edge Compute: Industrial GPU edge server (TensorRT inference) = ₹4 lakh/line.
+   - Total Capex across 6 lines: 6 × ₹20 lakh = <strong>₹1.20 crore</strong> (Year 0).
    - System integration, camera calibration, and mechanical mounting: **₹35 lakh**.
-   - Annual software maintenance, vision model drift retraining, and camera calibration: ₹18 lakh/year $= \mathbf{\text{₹}54\text{ lakh}}$ over 3 years.
-   - Retained human audit staff: 1 roving quality engineer across shifts (total 4 staff across shifts) to audit rejected parts: $4 \times \text{₹}6.0\text{ lakh/year} \times 3\text{ years} = \mathbf{\text{₹}72\text{ lakh}}$.
+   - Annual software maintenance, vision model drift retraining, and camera calibration: ₹18 lakh/year = <strong>₹54 lakh</strong> over 3 years.
+   - Retained human audit staff: 1 roving quality engineer across shifts (total 4 staff across shifts) to audit rejected parts: 4 × ₹6.0 lakh/year × 3 years = <strong>₹72 lakh</strong>.
    - **3-Year AOI System TCO:**
      
-<p class="inf-eq"><code>TCO_AOI = ₹1.20 Cr (hardware) + ₹0.35 Cr (integration) + ₹0.54 Cr (software) + ₹0.72 Cr (audit labor) = ₹2.81 crore</code></p>
+<p class="inf-eq"><code>TCO<sub>AOI</sub> = ₹1.20 Cr (hardware) + ₹0.35 Cr (integration) + ₹0.54 Cr (software) + ₹0.72 Cr (audit labor) = <strong>₹2.81 crore</strong></code></p>
 
 3. **Synthesis & Strategic Recommendation:**
    
-<p class="inf-eq"><code>3-Year Net Savings = ₹6.048 Cr - ₹2.810 Cr = ₹3.238 crore (53.5% cost reduction)</code></p>
+<p class="inf-eq"><code>3−Year Net Savings = ₹6.048 Cr − ₹2.810 Cr = <strong>₹3.238 crore (53.5% cost reduction)</strong></code></p>
 
    Beyond direct labor savings, AOI operates continuously without eye fatigue, reducing customer defect escape rates by over 80%.
 
@@ -359,37 +359,37 @@ Calculate the permanent working capital cash released by reducing supplier lead-
 1. **Network Inventory Baseline:**
    - Enterprise annual sales turnover: **₹2,000 crore**.
    - Average inventory carrying base: **₹500 crore** (approx. 91.25 days of inventory).
-   - Of total inventory, safety stock represents approximately **$40\%$** (the remainder being cycle stock and transit pipeline stock):
+   - Of total inventory, safety stock represents approximately **40%** (the remainder being cycle stock and transit pipeline stock):
      
-<p class="inf-eq"><code>Baseline Safety Stock Value = ₹500 Cr × 0.40 = ₹200 crore</code></p>
+<p class="inf-eq"><code>Baseline Safety Stock Value = ₹500 Cr × 0.40 = <strong>₹200 crore</strong></code></p>
 
 2. **Mathematical Sensitivity Analysis:**
    - From the dual stochastic safety stock formulation:
      
-<p class="inf-eq"><code>SS = Z · √(E[L] · \sigma_D^2 + (E[D])^2 · \sigma_L^2)</code></p>
+<p class="inf-eq"><code>SS = Z · √(E&#91;L&#93; · σ<sub>D</sub><sup>2</sup> + (E&#91;D&#93;)<sup>2</sup> · σ<sub>L</sub><sup>2</sup>)</code></p>
 
-   - In industrial supply chains with distant suppliers (e.g. 10 to 18-day lead times), lead-time variance accounts for approximately **$80\%$** of total radical variance ($0.80 \times \sigma_{\text{total}}^2$), while demand variance accounts for **$20\%$**.
-   - If logistics tracking (FASTag API + GatiShakti corridor scheduling) compresses lead-time standard deviation $\sigma_L$ by **$35\%$**:
+   - In industrial supply chains with distant suppliers (e.g. 10 to 18-day lead times), lead-time variance accounts for approximately **80%** of total radical variance (0.80 × σ<sub>total</sub><sup>2</sup>), while demand variance accounts for **20%**.
+   - If logistics tracking (FASTag API + GatiShakti corridor scheduling) compresses lead-time standard deviation σ<sub>L</sub> by **35%**:
      
-<p class="inf-eq"><code>\sigma_L' = 0.65 · \sigma_L \implies (\sigma_L')^2 = (0.65)^2 · \sigma_L^2 ≈ 0.4225 · \sigma_L^2</code></p>
+<p class="inf-eq"><code>σ<sub>L</sub>' = 0.65 · σ<sub>L</sub> ⇒ (σ<sub>L</sub>')<sup>2</sup> = (0.65)<sup>2</sup> · σ<sub>L</sub><sup>2</sup> ≈ <strong>0.4225 · σ<sub>L</sub><sup>2</sup></strong></code></p>
 
-     (Lead-time variance drops by $57.75\%$).
+     (Lead-time variance drops by 57.75%).
    - The new radical variance becomes:
      
-<p class="inf-eq"><code>Var' = 0.20 + (0.80 × 0.4225) = 0.20 + 0.338 = 0.538 of baseline variance</code></p>
+<p class="inf-eq"><code>Var' = 0.20 + (0.80 × 0.4225) = 0.20 + 0.338 = <strong>0.538 of baseline variance</strong></code></p>
 
    - Taking the square root to determine standard deviation compression:
      
-<p class="inf-eq"><code>(SS') / (SS) = √(0.538) ≈ 0.7335 \implies a 26.65% reduction in total safety stock</code></p>
+<p class="inf-eq"><code>SS' / SS = √(0.538) ≈ <strong>0.7335 ⇒ a 26.65% reduction in total safety stock</strong></code></p>
 
 3. **Cash Flow and Balance Sheet Impact:**
    - Permanent working capital cash released:
      
-<p class="inf-eq"><code>\Delta Cash = ₹200 crore × 0.2665 = ₹53.30 crore</code></p>
+<p class="inf-eq"><code>Δ Cash = ₹200 crore × 0.2665 = <strong>₹53.30 crore</strong></code></p>
 
-   - At a weighted average cost of capital ($WACC$) and storage holding rate of $14\%$:
+   - At a weighted average cost of capital (WACC) and storage holding rate of 14%:
      
-<p class="inf-eq"><code>Recurring Annual P&L Savings = ₹53.30 Cr × 0.14 = ₹7.46 crore/year</code></p>
+<p class="inf-eq"><code>Recurring Annual P&amp;L Savings = ₹53.30 Cr × 0.14 = <strong>₹7.46 crore/year</strong></code></p>
 
 
 ---
@@ -402,21 +402,21 @@ Estimate the annual fuel and turnaround savings achieved by replacing static fix
 1. **Fleet Fleet Baseline:**
    - Active fleet size: **120 delivery trucks** (operating 310 days per year).
    - Current static routing: Each truck follows a pre-assigned geographic zone regardless of daily order density, averaging **140 kilometers per day**.
-   - Total daily fleet distance: $120 \times 140\text{ km} = \mathbf{16{,}800\text{ km/day}}$ ($5,208,000\text{ km/year}$).
-   - Fleet diesel fuel efficiency: $4.5\text{ km/liter}$.
-   - Daily diesel consumed: $\frac{16{,}800}{4.5} \approx \mathbf{3{,}733.33\text{ liters/day}}$.
+   - Total daily fleet distance: 120 × 140 km = <strong>16,800 km/day</strong> (5,208,000 km/year).
+   - Fleet diesel fuel efficiency: 4.5 km/liter.
+   - Daily diesel consumed: 16,800 / 4.5 ≈ <strong>3,733.33 liters/day</strong>.
    - Commercial diesel cost: ₹92 per liter.
    - Baseline annual fuel expenditure:
      
-<p class="inf-eq"><code>Annual Fuel Cost = 3,733.33 L/day × ₹92/L × 310 days = ₹10.648 crore/year</code></p>
+<p class="inf-eq"><code>Annual Fuel Cost = 3,733.33 L/day × ₹92/L × 310 days = <strong>₹10.648 crore/year</strong></code></p>
 
 2. **Dynamic AI Route Optimization:**
    - Deploying dynamic Capacitated Vehicle Routing Problem (CVRP) clustering algorithms ingesting daily delivery stop weights, traffic congestion vectors, and customer delivery time-windows.
    - Empirical route optimization benchmarks achieve a **16% reduction in total kilometers traveled** while maintaining customer drop SLAs.
-   - Distance saved per day: $16{,}800\text{ km} \times 0.16 = \mathbf{2{,}688\text{ km/day}}$.
+   - Distance saved per day: 16,800 km × 0.16 = <strong>2,688 km/day</strong>.
    - Direct annual diesel savings:
      
-<p class="inf-eq"><code>Annual Fuel Savings = ₹10.648 Cr × 0.16 = ₹1.704 crore/year</code></p>
+<p class="inf-eq"><code>Annual Fuel Savings = ₹10.648 Cr × 0.16 = <strong>₹1.704 crore/year</strong></code></p>
 
 3. **Fleet Turnaround Time (TAT) and Asset Rationalization:**
    - Shorter routes reduce daily driving time by an average of 50 minutes per vehicle, enabling the fleet to absorb a 15% expansion in daily customer delivery volume with the exact same 120 trucks—avoiding ₹3.8 crore in capital expenditure for 18 new commercial vehicles.
@@ -444,7 +444,7 @@ Estimate the annual fuel and turnaround savings achieved by replacing static fix
 | Assessment Dimension | Unsatisfactory Response | Competent Response | Exceptional / Hire+ Response |
 |---|---|---|---|
 | **Problem Prioritization** | Proposes working on all three simultaneously; treats software development as primary timeline driver | Prioritizes OEE first because "manufacturing comes before supply chain" | Sequences triage by external liability: Quality gate first (stop legal bleeding), OEE second (restore supply predictability), MEIO third (harvest working capital cash) |
-| **Mathematical Rigor** | Mentions generic terms: "computer vision," "predictive maintenance," "forecasting" | Calculates basic OEE ($A \times P \times Q$) and mentions safety stock formulas | Derives P-F intervals, FFT bearing frequencies, dual-stochastic safety stock ($SS = Z \sqrt{L\sigma_D^2 + D^2\sigma_L^2}$), and Type I vs II inspection loss trade-offs |
+| **Mathematical Rigor** | Mentions generic terms: "computer vision," "predictive maintenance," "forecasting" | Calculates basic OEE (A × P × Q) and mentions safety stock formulas | Derives P-F intervals, FFT bearing frequencies, dual-stochastic safety stock (SS = Z √(Lσ<sub>D</sub><sup>2</sup> + D<sup>2</sup>σ<sub>L</sub><sup>2</sup>)), and Type I vs II inspection loss trade-offs |
 | **Shop-Floor Reality** | Assumes factory workers will happily adopt tablet apps and computer vision dashboards | Recognizes union labor resistance and suggests training programs | Identifies physical edge constraints: sensor heat ratings, Wi-Fi blindspots in steel plants, pneumatic air-knife latency, and mechanical cycle-time balances |
 | **Financial Synthesis** | Quotes vendor software pricing; ignores capital payback metrics | Calculates high-level cost savings over a 5-year horizon | Constructs a rigorous 3-year cash flow table: Capex, SaaS, labor redeployment, working capital release, and calculates exact NPV and payback period |
 
@@ -460,17 +460,17 @@ Estimate the annual fuel and turnaround savings achieved by replacing static fix
 Use any spreadsheet modeling tool or Python script to simulate a three-stage manufacturing flow and model how machine downtime cascades across buffer storage.
 
 Line Architecture:
-- Stage 1 (CNC Rough Machining): Cycle time = 45 seconds/part. Mean Time Between Failures ($MTBF$) = 180 minutes; Mean Time to Repair ($MTTR$) = 20 minutes.
+- Stage 1 (CNC Rough Machining): Cycle time = 45 seconds/part. Mean Time Between Failures (MTBF) = 180 minutes; Mean Time to Repair (MTTR) = 20 minutes.
 - Inter-Stage Buffer 1: Storage capacity = 15 parts.
-- Stage 2 (Precision Grinding — Pacemaker): Cycle time = 52 seconds/part. $MTBF$ = 300 minutes; $MTTR$ = 40 minutes.
+- Stage 2 (Precision Grinding — Pacemaker): Cycle time = 52 seconds/part. MTBF = 300 minutes; MTTR = 40 minutes.
 - Inter-Stage Buffer 2: Storage capacity = 10 parts.
-- Stage 3 (Automated Quality Inspection & Packaging): Cycle time = 40 seconds/part. $MTBF$ = 600 minutes; $MTTR$ = 15 minutes.
+- Stage 3 (Automated Quality Inspection & Packaging): Cycle time = 40 seconds/part. MTBF = 600 minutes; MTTR = 15 minutes.
 
 Exercise Steps:
 1. Identify the theoretical line bottleneck: compare nameplate cycle times across stages (Grinding at 52s is the theoretical pacemaker).
-2. Model Availability: Calculate individual machine availability ($A_i = \frac{MTBF_i}{MTBF_i + MTTR_i}$) for each of the three stages.
+2. Model Availability: Calculate individual machine availability (A<sub>i</sub> = MTBF<sub>i</sub> / (MTBF<sub>i</sub> + MTTR<sub>i</sub>)) for each of the three stages.
 3. Simulate Buffer Starvation: When Stage 1 fails for 20 minutes, calculate how quickly Buffer 1 (15 parts) starves, forcing Stage 2 to sit idle.
-4. Predict Value of Predictive Maintenance: Model the effect of installing predictive sensors on Stage 2 that cut unplanned downtime ($MTTR$) by 50%. Calculate the net expansion in total shift output (finished parts/day) and determine whether Buffer 1 capacity should be expanded.
+4. Predict Value of Predictive Maintenance: Model the effect of installing predictive sensors on Stage 2 that cut unplanned downtime (MTTR) by 50%. Calculate the net expansion in total shift output (finished parts/day) and determine whether Buffer 1 capacity should be expanded.
 
 </aside>
 
@@ -487,8 +487,8 @@ Exercise Steps:
 
 1. State the fundamental operational principle that dictates whether investing in predictive maintenance on a specific machine will expand total plant manufacturing throughput. <span class="lvl">recall</span>
 2. A robotic welding line experiences 30 minutes of unplanned downtime per shift across two shifts per day (300 operating days/year). The plant produces 45 units/hour, each generating ₹2,40,000 in gross margin. Calculate the annual financial value of recovering 40% of this lost downtime. <span class="lvl">apply</span>
-3. In warehouse logistics, explain why Little's Law ($L = \lambda W$) is essential for sizing Autonomous Mobile Robot (AMR) fleets, and identify the three physical components of robot cycle time ($W$). <span class="lvl">explain</span>
-4. Contrast the economic loss functions of Type I error (false rejection) and Type II error (customer escape) on an automotive electronic component assembly line. Explain why the optimal classification threshold $\theta^*$ is significantly lower than 0.50. <span class="lvl">transfer</span>
+3. In warehouse logistics, explain why Little's Law (L = λ W) is essential for sizing Autonomous Mobile Robot (AMR) fleets, and identify the three physical components of robot cycle time (W). <span class="lvl">explain</span>
+4. Contrast the economic loss functions of Type I error (false rejection) and Type II error (customer escape) on an automotive electronic component assembly line. Explain why the optimal classification threshold θ* is significantly lower than 0.50. <span class="lvl">transfer</span>
 5. A supply chain startup pitches a CEO: *"Our generative AI agent uses large language models to autonomously rewrite warehouse master schedules every five minutes in real time."* Critique this proposal using manufacturing stability, physical inertia, and shop-floor ergonomics. <span class="lvl">judge</span>
 
 </aside>
@@ -499,16 +499,16 @@ Exercise Steps:
 <p class="inf-box__label">Answers</p>
 
 1. The Theory of Constraints dictates that throughput expands *only* if the sensorized machine is the pacemaker bottleneck of the entire production line. Improving the uptime or speed of a non-bottleneck asset merely accumulates unworked buffer inventory in front of downstream constraints without producing a single additional finished salable product.
-2. Production run rate: 45 units/hour $= 0.75\text{ units/minute}$.
-   - Downtime cost per minute: $0.75 \times \text{₹}2{,}40{,}000 = \mathbf{\text{₹}1.80\text{ lakh per minute}}$.
-   - Total annual downtime: $30\text{ min/shift} \times 2\text{ shifts/day} \times 300\text{ days} = \mathbf{18{,}000\text{ minutes/year}}$.
-   - Total baseline downtime loss: $18{,}000 \times \text{₹}1{,}80{,}000 = \mathbf{\text{₹}32.40\text{ crore/year}}$.
-   - Value of recovering $40\%$ of lost downtime:
+2. Production run rate: 45 units/hour = 0.75 units/minute.
+   - Downtime cost per minute: 0.75 × ₹2,40,000 = <strong>₹1.80 lakh per minute</strong>.
+   - Total annual downtime: 30 min/shift × 2 shifts/day × 300 days = <strong>18,000 minutes/year</strong>.
+   - Total baseline downtime loss: 18,000 × ₹1,80,000 = <strong>₹32.40 crore/year</strong>.
+   - Value of recovering 40% of lost downtime:
      
-<p class="inf-eq"><code>Recovered Value = ₹32.40 Cr × 0.40 = ₹12.96 crore per year</code></p>
+<p class="inf-eq"><code>Recovered Value = ₹32.40 Cr × 0.40 = <strong>₹12.96 crore per year</strong></code></p>
 
-3. Little's Law states that average inventory ($L$, the active robot fleet size) equals average arrival rate ($\lambda$, required pick throughput in pods/second) multiplied by average cycle time ($W$, the total duration an AMR takes to complete one pod journey). The three physical components of cycle time are: (1) loaded and unloaded travel transit time between the storage grid and the picking station; (2) mechanical corkscrew pod lift and drop docking time; and (3) station presentation dwell time while the human operator extracts the SKU.
-4. Type I error ($\alpha$, False Positive) rejects a conforming part, incurring scrap or re-inspection labor cost ($C_{\text{Type I}}$). Type II error ($\beta$, False Negative) allows a defective part to ship to the customer, incurring warranty claims, OEM penalty fines, and vehicle recall liabilities ($C_{\text{Type II}}$). Because $C_{\text{Type II}}$ is typically $100\times$ to $1,000\times$ higher than $C_{\text{Type I}}$, the cost-minimizing Bayesian threshold $\theta^* = \frac{C_{\text{Type I}}(1-p)}{C_{\text{Type I}}(1-p) + C_{\text{Type II}}p}$ drops far below $0.50$, forcing the vision system to be hyper-sensitive to protect against catastrophic customer escapes.
+3. Little's Law states that average inventory (L, the active robot fleet size) equals average arrival rate (λ, required pick throughput in pods/second) multiplied by average cycle time (W, the total duration an AMR takes to complete one pod journey). The three physical components of cycle time are: (1) loaded and unloaded travel transit time between the storage grid and the picking station; (2) mechanical corkscrew pod lift and drop docking time; and (3) station presentation dwell time while the human operator extracts the SKU.
+4. Type I error (α, False Positive) rejects a conforming part, incurring scrap or re-inspection labor cost (C<sub>Type I</sub>). Type II error (β, False Negative) allows a defective part to ship to the customer, incurring warranty claims, OEM penalty fines, and vehicle recall liabilities (C<sub>Type II</sub>). Because C<sub>Type II</sub> is typically 100× to 1,000× higher than C<sub>Type I</sub>, the cost-minimizing Bayesian threshold θ* = (C<sub>Type I</sub>(1-p)) / (C<sub>Type I</sub>(1-p) + C<sub>Type II</sub>p) drops far below 0.50, forcing the vision system to be hyper-sensitive to protect against catastrophic customer escapes.
 5. Continuously rewriting production schedules every five minutes is catastrophic for physical manufacturing: (1) physical machines require setup, tool changes, and thermal equilibrium; constantly thrashing schedules creates massive setup changeover losses; (2) upstream suppliers cannot adjust raw material delivery trucks every five minutes; and (3) human operators cannot work under unstable, shifting work orders. Generative LLMs are stochastic and hallucinate; plant master schedules require deterministic, constraint-based linear programming run on stable shift or daily horizons.
 
 </aside>
@@ -521,7 +521,7 @@ Exercise Steps:
 1. Operations AI cases are math problems in disguise: always quantify line cycle times, loaded downtime cost per minute, and bottleneck constraints before proposing algorithms.
 2. In predictive maintenance ROI, decompose downtime root causes: AI sensors inspect mechanical fatigue (50%–60% of failures), not human setup errors or electrical outages.
 3. Quick-commerce dark stores achieve sub-90s picks through spatial AI: Golden Zone velocity slotting, serpentine TSP pathfinding, and predictive rider dispatch.
-4. Sizing robotic AMR fleets uses Little's Law: $N = \text{Throughput} \times T_{\text{cycle}}$; always budget a 15% operational reserve for opportunity battery charging and maintenance.
-5. In quality vision gates, calibrate for asymmetric economic loss: Type II customer escapes cost $100\times$ more than Type I scrap alarms, forcing hyper-sensitive decision thresholds.
+4. Sizing robotic AMR fleets uses Little's Law: N = Throughput × T<sub>cycle</sub>; always budget a 15% operational reserve for opportunity battery charging and maintenance.
+5. In quality vision gates, calibrate for asymmetric economic loss: Type II customer escapes cost 100× more than Type I scrap alarms, forcing hyper-sensitive decision thresholds.
 
 </aside>

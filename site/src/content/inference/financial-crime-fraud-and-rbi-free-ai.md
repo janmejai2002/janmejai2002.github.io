@@ -25,8 +25,8 @@ Yet deploying AI in fraud and anti-money laundering (AML) operations introduces 
 
 <p class="inf-box__label">Principle · The base rate dilemma and asymmetric loss</p>
 
-1. Financial crime in modern electronic payment rails is an extreme rare-event problem, where fraudulent transactions represent a minute fraction (often below $0.01\%$) of total network traffic.
-2. In low base-rate regimes, unconditional classification accuracy is a deceptive metric: a classifier with $99\%$ sensitivity and $99\%$ specificity produces an alert queue dominated by false positives.
+1. Financial crime in modern electronic payment rails is an extreme rare-event problem, where fraudulent transactions represent a minute fraction (often below 0.01%) of total network traffic.
+2. In low base-rate regimes, unconditional classification accuracy is a deceptive metric: a classifier with 99% sensitivity and 99% specificity produces an alert queue dominated by false positives.
 3. The business cost matrix in financial fraud is deeply asymmetric: freezing a legitimate customer's account destroys customer lifetime value and invites regulatory complaints, whereas missing an AML layering ring incurs severe statutory penalties under the Prevention of Money Laundering Act (PMLA).
 4. Organized criminal syndicates evade isolated tabular classifiers through micro-structuring (smurfing) across thousands of [mule accounts](/inference/glossary/#term-mule-account-detection); detecting them requires analyzing relational network topologies rather than standalone transaction attributes.
 5. Therefore, production AML architectures require multi-stage cascading funnels: fast heuristic filters feed streaming [Graph Neural Networks](/inference/glossary/#term-graph-neural-networks), calibrated Bayesian threshold tuners, and explainable generative dossiers submitted for mandatory human sign-off.
@@ -39,38 +39,38 @@ Enterprise software vendors routinely pitch fraud detection platforms with impre
 
 This breakdown stems from the [base rate fallacy](/inference/glossary/#term-base-rate-fallacy): the cognitive and statistical error of ignoring the underlying prevalence of an event when evaluating conditional probability.
 
-Consider the mathematics under Bayes' theorem. Let $F$ represent the event that a given transaction is fraudulent, and $\neg F$ represent the event that the transaction is legitimate. Let $\text{Alert}$ represent the event that the diagnostic model flags the transaction as suspicious. 
+Consider the mathematics under Bayes' theorem. Let F represent the event that a given transaction is fraudulent, and ¬ F represent the event that the transaction is legitimate. Let Alert represent the event that the diagnostic model flags the transaction as suspicious. 
 
-The bank wishes to determine the posterior precision—the probability that a transaction is truly fraudulent given that the model raised an alert, $P(F \mid \text{Alert})$:
+The bank wishes to determine the posterior precision—the probability that a transaction is truly fraudulent given that the model raised an alert, P(F &#124; Alert):
 
 
-<p class="inf-eq"><code>P(F \mid Alert) = (P(Alert \mid F) · P(F)) / (P(Alert \mid F) · P(F) + P(Alert \mid \neg F) · P(\neg F))</code></p>
+<p class="inf-eq"><code>P(F &#124; Alert) = (P(Alert &#124; F) · P(F)) / (P(Alert &#124; F) · P(F) + P(Alert &#124; ¬ F) · P(¬ F))</code></p>
 
 
 Assume the vendor's advertised operational metrics hold true:
-- **True Positive Rate (Sensitivity):** $P(\text{Alert} \mid F) = 0.99$ ($99\%$ of genuine fraud events are detected).
-- **False Positive Rate ($1 - \text{Specificity}$):** $P(\text{Alert} \mid \neg F) = 0.01$ (only $1\%$ of clean transactions are mistakenly flagged).
+- **True Positive Rate (Sensitivity):** P(Alert &#124; F) = 0.99 (99% of genuine fraud events are detected).
+- **False Positive Rate (1 − Specificity):** P(Alert &#124; ¬ F) = 0.01 (only 1% of clean transactions are mistakenly flagged).
 
-Now, introduce the reality of a national digital payment rail: fraud is rare. Across India's retail payment infrastructure, strict multi-factor authentication, device binding, and tokenization keep the baseline fraud rate $\pi = P(F)$ to roughly one transaction in ten thousand: $\pi = 0.0001$ ($0.01\%$). Consequently, the legitimate transaction rate is $P(\neg F) = 0.9999$ ($99.99\%$).
+Now, introduce the reality of a national digital payment rail: fraud is rare. Across India's retail payment infrastructure, strict multi-factor authentication, device binding, and tokenization keep the baseline fraud rate π = P(F) to roughly one transaction in ten thousand: π = 0.0001 (0.01%). Consequently, the legitimate transaction rate is P(¬ F) = 0.9999 (99.99%).
 
 Substitute these values into Bayes' theorem:
 
 
-<p class="inf-eq"><code>P(F \mid Alert) = (0.99 × 0.0001) / (0.99 × 0.0001 + 0.01 × 0.9999)</code></p>
+<p class="inf-eq"><code>P(F &#124; Alert) = (0.99 × 0.0001) / (0.99 × 0.0001 + 0.01 × 0.9999)</code></p>
 
 
 
-<p class="inf-eq"><code>P(F \mid Alert) = (0.000099) / (0.000099 + 0.009999) = (0.000099) / (0.010098) ≈ 0.009804 ≈ 0.98%</code></p>
+<p class="inf-eq"><code>P(F &#124; Alert) = 0.000099 / (0.000099 + 0.009999) = 0.000099 / 0.010098 ≈ 0.009804 ≈ 0.98%</code></p>
 
 
 The resulting [precision](/inference/glossary/#term-precision) is less than one percent. <mark class="inf-mark">When the true base rate of fraud is one in ten thousand transactions, an uncalibrated classifier operating at ninety-nine percent accuracy generates more than ninety-eight false alarms for every genuine fraud event detected.</mark>
 
-To see the operational devastation this causes, translate these probabilities into raw daily transaction volumes across an Indian retail bank or major payment aggregator processing $N = 40{,}000{,}000$ transactions daily:
+To see the operational devastation this causes, translate these probabilities into raw daily transaction volumes across an Indian retail bank or major payment aggregator processing N = 40,000,000 transactions daily:
 
 | Transaction Category | Population Count | Model Output: Alert | Model Output: Cleared | Category Outcome |
 | :--- | :--- | :--- | :--- | :--- |
-| **Actual Fraud ($\pi = 0.01\%$)** | 4,000 | 3,960 | 40 | 3,960 True Positives, 40 False Negatives |
-| **Legitimate Clean ($99.99\%$)** | 39,996,000 | 399,960 | 39,596,040 | 399,960 False Positives, 39,596,040 True Negatives |
+| **Actual Fraud (π = 0.01%)** | 4,000 | 3,960 | 40 | 3,960 True Positives, 40 False Negatives |
+| **Legitimate Clean (99.99%)** | 39,996,000 | 399,960 | 39,596,040 | 399,960 False Positives, 39,596,040 True Negatives |
 | **Total System Volume** | **40,000,000** | **403,920 Total Alerts** | **39,596,080 Cleared** | **Posterior Precision = 0.9804%** |
 
 The system produces 403,920 alerts every single day. Of those, only 3,960 are genuine criminal transactions. The remaining 399,960 alerts are legitimate customers buying groceries, paying school fees, or settling merchant bills.
@@ -88,23 +88,23 @@ Conversely, if the bank routes all alerts to human compliance officers for manua
 
 **Analogy.** An airport security metal detector calibrated so sensitively that it catches ninety-nine out of one hundred hidden weapons, but also beeps at belt buckles, coins, and wire-rim glasses on one percent of travelers. If only one in ten thousand passengers carries a weapon, ninety-nine out of every one hundred beeps force guards to search innocent commuters.
 
-**Misconception.** "If our AI vendor proves an $F_1$-score or area under the curve ($AUC$) of 0.98 on historical backtests, our operations team will only investigate genuine fraud." Standard accuracy metrics calculated on balanced validation sets hide the crushing volume of false alarms generated when the model faces the live 10,000:1 class imbalance of production payment rails.
+**Misconception.** "If our AI vendor proves an F<sub>1</sub>-score or area under the curve (AUC) of 0.98 on historical backtests, our operations team will only investigate genuine fraud." Standard accuracy metrics calculated on balanced validation sets hide the crushing volume of false alarms generated when the model faces the live 10,000:1 class imbalance of production payment rails.
 
 </aside>
 
 To escape this trap, risk engineering teams must abandon single-threshold classification and model the asymmetric operational loss function:
 
 
-<p class="inf-eq"><code>\mathcalL(\theta) = C_FP · FPR(\theta) · (1 - \pi) + C_FN · (1 - TPR(\theta)) · \pi</code></p>
+<p class="inf-eq"><code>L(θ) = C<sub>FP</sub> · FPR(θ) · (1 − π) + C<sub>FN</sub> · (1 − TPR(θ)) · π</code></p>
 
 
-Where $C_{\text{FP}}$ is the unit cost of a false positive (customer friction, transaction drop-off, call center triage), $C_{\text{FN}}$ is the cost of a false negative (unrecovered fraud loss, regulatory fine under PMLA), and $\theta$ is the decision threshold. The optimal decision boundary $\theta^*$ is:
+Where C<sub>FP</sub> is the unit cost of a false positive (customer friction, transaction drop-off, call center triage), C<sub>FN</sub> is the cost of a false negative (unrecovered fraud loss, regulatory fine under PMLA), and θ is the decision threshold. The optimal decision boundary θ* is:
 
 
-<p class="inf-eq"><code>\theta^* = \frac{C_FP · (1 - \pi)}{C_FP · (1 - \pi) + C_FN · \pi}</code></p>
+<p class="inf-eq"><code>θ* = (C<sub>FP</sub> · (1 − π)) / (C<sub>FP</sub> · (1 − π) + C<sub>FN</sub> · π)</code></p>
 
 
-Because $C_{\text{FN}}$ in banking is typically two orders of magnitude larger than $C_{\text{FP}}$, the system cannot rely on a single binary cutoff. It must implement a multi-layered screening funnel that progressively enriches features, filters clean traffic, and isolates complex relational patterns.
+Because C<sub>FN</sub> in banking is typically two orders of magnitude larger than C<sub>FP</sub>, the system cannot rely on a single binary cutoff. It must implement a multi-layered screening funnel that progressively enriches features, filters clean traffic, and isolates complex relational patterns.
 
 ## Mule accounts and streaming graph topology
 
@@ -141,31 +141,31 @@ The anomaly exists entirely in the graph topology.
  [Consolidator Merchant]   ◄── Layer 3 (Fan-In: Cash Drainage)
 ```
 
-In graph theory, the financial rail is a directed multigraph $G = (V, E, \mathcal{T})$, where the set of vertices $V$ represents entities (bank accounts, UPI virtual payment addresses, physical device IMEIs, IP subnets, PAN cards), the set of edges $E$ represents transactions, and $\mathcal{T}$ represents temporal timestamps and monetary weights.
+In graph theory, the financial rail is a directed multigraph G = (V, E, T), where the set of vertices V represents entities (bank accounts, UPI virtual payment addresses, physical device IMEIs, IP subnets, PAN cards), the set of edges E represents transactions, and T represents temporal timestamps and monetary weights.
 
-Tabular models see only the edge weight. A [Graph Neural Network](/inference/glossary/#term-graph-neural-networks) (GNN) inspects the local and global topology of $G$.
+Tabular models see only the edge weight. A [Graph Neural Network](/inference/glossary/#term-graph-neural-networks) (GNN) inspects the local and global topology of G.
 
-In a spatial-temporal GNN architecture, node representations are computed iteratively through message-passing layers. For node $v \in V$ at layer $k$, its embedding $h_v^{(k)}$ aggregates relational representations from its immediate neighbors $\mathcal{N}(v)$:
-
-
-<p class="inf-eq"><code>h_v^(k) = \sigma\left(W^(k) · CONCAT\left(h_v^(k-1), \sum_{u \in \mathcalN(v)} \alpha_uv · h_u^(k-1)\right)\right)</code></p>
+In a spatial-temporal GNN architecture, node representations are computed iteratively through message-passing layers. For node v ∈ V at layer k, its embedding h<sub>v</sub><sup>(k)</sup> aggregates relational representations from its immediate neighbors N(v):
 
 
-Where $W^{(k)}$ is a learnable parameter matrix, $\sigma$ is a non-linear activation function, and $\alpha_{uv}$ is an attention weight reflecting edge attributes such as transaction frequency and temporal proximity.
+<p class="inf-eq"><code>h<sub>v</sub><sup>(k)</sup> = σ(W<sup>(k)</sup> · CONCAT(h<sub>v</sub><sup>(k-1)</sup>, ∑<sub>u ∈ N(v)</sub> α<sub>uv</sub> · h<sub>u</sub><sup>(k-1)</sup>))</code></p>
+
+
+Where W<sup>(k)</sup> is a learnable parameter matrix, σ is a non-linear activation function, and α<sub>uv</sub> is an attention weight reflecting edge attributes such as transaction frequency and temporal proximity.
 
 Through multi-hop message passing, a 2-hop or 3-hop GNN uncovers topological signatures that are completely invisible to tabular models:
-- **Cyclic Transaction Loops:** Funds routed through $A \to B \to C \to A$ to generate fictitious business turnover or artificially inflate transaction credit scores.
+- **Cyclic Transaction Loops:** Funds routed through A → B → C → A to generate fictitious business turnover or artificially inflate transaction credit scores.
 - **Bipartite Density Anomalies:** Tight clusters of seemingly unconnected bank accounts that suddenly interact with an identical set of virtual payment addresses (VPAs) or share a single physical mobile device IMEI.
-- **Liquidity Drain Velocity ($R_{\text{velocity}}$):** The absolute ratio of incoming liquidity to outgoing liquidity over a compact temporal window $\Delta t$:
+- **Liquidity Drain Velocity (R<sub>velocity</sub>):** The absolute ratio of incoming liquidity to outgoing liquidity over a compact temporal window Δ t:
 
 
-<p class="inf-eq"><code>R_velocity = \frac{|\Delta B_in - \Delta B_out|}\Delta t</code></p>
+<p class="inf-eq"><code>R<sub>velocity</sub> = (&#124;Δ B<sub>in</sub> − Δ B<sub>out</sub>&#124;) / (Δ t)</code></p>
 
 
-A legitimate retail account maintains a buffer balance; salary arrives, and expenses dissipate over thirty days. A mule account exhibits a liquidity velocity where $R_{\text{velocity}} \to 0$ in balance retention over $\Delta t < 120\text{ seconds}$, leaving a near-zero closing balance:
+A legitimate retail account maintains a buffer balance; salary arrives, and expenses dissipate over thirty days. A mule account exhibits a liquidity velocity where R<sub>velocity</sub> → 0 in balance retention over Δ t &lt; 120 seconds, leaving a near-zero closing balance:
 
 
-<p class="inf-eq"><code>Balance_closing = Balance_opening + ∑ Inflow - ∑ Outflow ≈ 0</code></p>
+<p class="inf-eq"><code>Balance<sub>closing</sub> = Balance<sub>opening</sub> + ∑ Inflow − ∑ Outflow ≈ 0</code></p>
 
 
 <mark class="inf-mark">Mule account networks bypass legacy point-in-time velocity rules by structuring micro-transfers across thousands of accounts; detecting them requires streaming Graph Neural Networks that evaluate topological cycles and liquidity drainage in under fifty milliseconds.</mark>
@@ -384,7 +384,7 @@ To launder the stolen capital before the Monday banking clearing window, the syn
 #### The decision
 The payment gateway's risk engineering team switches execution to a newly deployed streaming Graph Neural Network (GNN) anomaly pipeline operating on an in-memory graph database:
 1. **Topological Feature Extraction:** In sub-30ms execution, the graph engine constructs a 2-hop transaction graph around all accounts receiving funds from the compromised corporate node.
-2. **Community Density & Velocity Scoring:** The GNN calculates an anomalous spike in graph community density ($> 0.82$) paired with an extreme liquidity velocity: $R_{\text{velocity}} = 0.994$ over $\Delta t < 90\text{ seconds}$ across 3,680 interconnected accounts. The model identifies that over 80% of these accounts share common device fingerprints and IP subnets in an offshore cluster.
+2. **Community Density & Velocity Scoring:** The GNN calculates an anomalous spike in graph community density ($> 0.82$) paired with an extreme liquidity velocity: R<sub>velocity</sub> = 0.994 over Δ t &lt; 90 seconds across 3,680 interconnected accounts. The model identifies that over 80% of these accounts share common device fingerprints and IP subnets in an offshore cluster.
 3. **Calibrated Action Funnel:** The bank does not execute a blanket freeze on all accounts. Instead, it triggers a dynamic settlement hold on the 3,680 high-confidence destination nodes while routing transactions to step-up biometric re-authentication.
 
 #### The verdict
@@ -401,7 +401,7 @@ Within twenty-eight minutes of the initial breach:
 
 <p class="inf-box__label">Lens · finance</p>
 
-In financial risk management, false positives and credit losses sit on the same balance sheet. Risk leaders must recognize that an over-aggressive fraud classifier destroys enterprise value just as rapidly as a credit write-off. When an algorithm freezes the account of a high-net-worth commercial customer or drops legitimate credit card transactions, customer lifetime value ($LTV$) collapses and customer acquisition costs ($CAC$) spike. Conversely, failing to catch money laundering rings invites punitive capital provisioning and regulatory embargoes from the central bank. Optimizing fraud AI requires calculating the true marginal business loss curve, proving that every basis point of precision gained preserves tangible shareholder equity.
+In financial risk management, false positives and credit losses sit on the same balance sheet. Risk leaders must recognize that an over-aggressive fraud classifier destroys enterprise value just as rapidly as a credit write-off. When an algorithm freezes the account of a high-net-worth commercial customer or drops legitimate credit card transactions, customer lifetime value (LTV) collapses and customer acquisition costs (CAC) spike. Conversely, failing to catch money laundering rings invites punitive capital provisioning and regulatory embargoes from the central bank. Optimizing fraud AI requires calculating the true marginal business loss curve, proving that every basis point of precision gained preserves tangible shareholder equity.
 
 </aside>
 
@@ -435,8 +435,8 @@ Data sovereignty is not merely a legal constraint—it is an unassailable strate
 **What they are testing.** Whether the candidate understands that regulatory scrutiny cannot be satisfied by technical evasion ("neural networks are naturally uninterpretable"), recognizes the legal teeth of the RBI FREE-AI 7 Sutras, understands counterfactual fairness testing, and can demonstrate an operational protocol for adverse action notices and customer contestability under Indian banking law.
 
 **A strong structure.**
-1. **Prove Statistical Parity & Counterfactual Fairness (Sutra 1):** Present the formal pre-deployment bias audit. Demonstrate that the model's feature weights were evaluated using disparate impact ratios ($DIR \ge 0.80$) across geographic zones. Show that agricultural harvest seasonality was explicitly incorporated into baseline turnover features, and demonstrate that running counterfactual tests (swapping regional identifiers while holding transaction velocity constant) produces identical risk distributions.
-2. **Present Local Subgraph Explainability (Sutra 3):** Demonstrate that every blocked account is tethered to an auditable feature attribution dossier. For the flagged cohort, show the visual graph evidence: cyclic money routing ($A \to B \to C \to A$), shared hardware IMEIs with known cyber-crime syndicates, and extreme liquidity drain velocities ($R_{\text{velocity}} > 0.95$ within 90 seconds). The intervention was driven by topological crime signatures, not geography.
+1. **Prove Statistical Parity & Counterfactual Fairness (Sutra 1):** Present the formal pre-deployment bias audit. Demonstrate that the model's feature weights were evaluated using disparate impact ratios (DIR ≥ 0.80) across geographic zones. Show that agricultural harvest seasonality was explicitly incorporated into baseline turnover features, and demonstrate that running counterfactual tests (swapping regional identifiers while holding transaction velocity constant) produces identical risk distributions.
+2. **Present Local Subgraph Explainability (Sutra 3):** Demonstrate that every blocked account is tethered to an auditable feature attribution dossier. For the flagged cohort, show the visual graph evidence: cyclic money routing (A → B → C → A), shared hardware IMEIs with known cyber-crime syndicates, and extreme liquidity drain velocities (R<sub>velocity</sub> &gt; 0.95 within 90 seconds). The intervention was driven by topological crime signatures, not geography.
 3. **Detail the Human Review & Contestability Protocol (Sutra 5):** Explain that automated scores did not execute irreversible cancellations; they placed temporary debit holds pending review. For the four hundred complainants, show that the bank's dedicated human-in-the-loop dispute channel reviewed agricultural receipts (APMC mandi receipts, PM-KISAN verification logs), successfully cleared legitimate farmers within twenty-four hours, and fed those verified edge cases back into the training corpus to prevent future misclassifications.
 4. **Demonstrate Board Governance & Audit Custody (Sutra 2):** Conclude by presenting the model risk management ledger signed by the Chief Risk Officer and Principal Officer, proving continuous monitoring, quarterly drift audits, and full alignment with Board-approved risk tolerance limits.
 
@@ -501,9 +501,9 @@ Read: *sebi algo trading consultation 2021*
 
 <p class="inf-box__label">Answers</p>
 
-1. Bayes' theorem states $P(\text{Fraud} \mid \text{Alert}) = \frac{P(\text{Alert} \mid \text{Fraud}) P(\text{Fraud})}{P(\text{Alert} \mid \text{Fraud}) P(\text{Fraud}) + P(\text{Alert} \mid \text{Legit}) P(\text{Legit})}$. When fraud prevalence is minute ($P(\text{Fraud}) = 0.0001$), the clean majority ($99.99\%$) produces $0.01 \times 0.9999 \approx 0.0100$ false alarms per transaction, while true detections generate only $0.99 \times 0.0001 = 0.000099$ flags. False alarms outnumber true fraud events by more than 100 to 1, collapsing posterior precision to $0.98\%$.
-2. Tabular models evaluate feature vectors isolated to a single row ($[\text{Amount}, \text{Timestamp}, \text{Merchant}]$). Fraud syndicates bypass tabular thresholds by structuring micro-transactions beneath reporting limits. Graph Neural Networks aggregate relational topology across multi-hop neighborhoods, identifying cyclic routing ($A \to B \to C \to A$), synthetic identity clusters sharing hardware fingerprints, and near-instantaneous liquidity drainage ($R_{\text{velocity}}$).
-3. True fraud transactions: $10{,}000{,}000 \times 0.0002 = 2{,}000$. True positives: $2{,}000 \times 0.95 = 1{,}900$. Clean transactions: $9{,}998{,}000$. False positives: $9{,}998{,}000 \times 0.005 = 49{,}990$. Total daily alerts = $1{,}900 + 49{,}990 = 51{,}890$. Posterior precision = $1{,}900 / 51{,}890 \approx 3.66\%$.
+1. Bayes' theorem states P(Fraud &#124; Alert) = (P(Alert &#124; Fraud) P(Fraud)) / (P(Alert &#124; Fraud) P(Fraud) + P(Alert &#124; Legit) P(Legit)). When fraud prevalence is minute (P(Fraud) = 0.0001), the clean majority (99.99%) produces 0.01 × 0.9999 ≈ 0.0100 false alarms per transaction, while true detections generate only 0.99 × 0.0001 = 0.000099 flags. False alarms outnumber true fraud events by more than 100 to 1, collapsing posterior precision to 0.98%.
+2. Tabular models evaluate feature vectors isolated to a single row (&#91;Amount, Timestamp, Merchant&#93;). Fraud syndicates bypass tabular thresholds by structuring micro-transactions beneath reporting limits. Graph Neural Networks aggregate relational topology across multi-hop neighborhoods, identifying cyclic routing (A → B → C → A), synthetic identity clusters sharing hardware fingerprints, and near-instantaneous liquidity drainage (R<sub>velocity</sub>).
+3. True fraud transactions: 10,000,000 × 0.0002 = 2,000. True positives: 2,000 × 0.95 = 1,900. Clean transactions: 9,998,000. False positives: 9,998,000 × 0.005 = 49,990. Total daily alerts = 1,900 + 49,990 = 51,890. Posterior precision = 1,900 / 51,890 ≈ 3.66%.
 4. The proposal violates statutory compliance. Under the RBI Storage of Payment System Data directive (2018), end-to-end payment data must reside solely on servers located within India. Furthermore, under the DPDP Act 2023, financial identifiers constitute sensitive personal data whose cross-border transfer is constrained. Payload transmission to foreign cloud endpoints constitutes an actionable statutory breach punishable by regulatory fines and operating license suspension. The fintech must deploy self-hosted or sovereign VPC models within Indian data centers.
 5. The enforcement fails statutory standards under Sutra 1 (Fairness), Sutra 3 (Transparency & Explainability), and Sutra 5 (Consumer Protection & Contestability). Blanket automated freezes without human review violate PMLA rules and inflict severe customer harm. Remediation requires: (a) immediate unfreezing of accounts absent active court orders, replacing hard blocks with temporary debit holds or step-up authentication; (b) generating visual subgraph explainability dossiers for Principal Officer review; and (c) establishing a dedicated, zero-friction grievance redressal channel where affected customers can furnish legitimate source-of-funds evidence within 24 hours.
 

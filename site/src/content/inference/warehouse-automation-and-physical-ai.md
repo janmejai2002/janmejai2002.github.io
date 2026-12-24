@@ -51,13 +51,13 @@ AMR Natural SLAM Navigation Loop
   +-------------------------------------------------------------+
 ```
 
-1. **Environmental Perception:** Onboard safety LiDAR sensors (scanning a $270^\circ$ plane at 25 Hz) paired with 3D stereo vision cameras bounce laser pulses off stationary warehouse features: structural building columns, racking uprights, and perimeter walls.
+1. **Environmental Perception:** Onboard safety LiDAR sensors (scanning a 270° plane at 25 Hz) paired with 3D stereo vision cameras bounce laser pulses off stationary warehouse features: structural building columns, racking uprights, and perimeter walls.
 2. **Occupancy Grid Mapping:** The robot generates a probabilistic 2D occupancy grid where every ten-centimeter cell represents an open lane, an occupied wall, or unknown space.
 3. **Multi-Agent Path Finding (MAPF):** When an AMR is assigned to fetch a storage pod, central fleet management software (such as Amazon Robotics or GreyOrange systems) solves a high-dimensional conflict-based search (CBS). The central server reserves spatial-temporal reservations:
    
 <p class="inf-eq"><code>Reservation = (x, y, t)</code></p>
 
-   Robot $A$ is permitted to occupy grid coordinate $(42, 18)$ exclusively between timestamp $t = 12.4\text{s}$ and $t = 13.1\text{s}$. This coordinate reservation guarantees that dozens of AMRs crossing busy warehouse intersections never experience deadlocks or collisions.
+   Robot A is permitted to occupy grid coordinate $(42, 18)$ exclusively between timestamp t = 12.4s and t = 13.1s. This coordinate reservation guarantees that dozens of AMRs crossing busy warehouse intersections never experience deadlocks or collisions.
 4. **Local Obstacle Avoidance:** If a forklift operator drops a crate in an AMR's reserved lane, local Dynamic Window Approach (DWA) algorithms calculate an immediate local detour around the obstruction without requiring central server intervention.
 
 | Dimension | Legacy Automated Guided Vehicle (AGV) | Autonomous Mobile Robot (AMR) |
@@ -75,24 +75,24 @@ The economic breakthrough of warehouse robotics is the **Goods-to-Person (G2P)**
 The operational productivity gain is derived by decomposing order fulfillment cycle time:
 
 
-<p class="inf-eq"><code>T_order = T_travel + T_search + T_pick + T_pack</code></p>
+<p class="inf-eq"><code>T<sub>order</sub> = T<sub>travel</sub> + T<sub>search</sub> + T<sub>pick</sub> + T<sub>pack</sub></code></p>
 
 
 In manual warehousing:
-- $T_{\text{travel}} \approx 65\%$ of operator time (walking down aisles).
-- $T_{\text{search}} \approx 15\%$ of operator time (searching across dense multi-tier shelving).
-- $T_{\text{pick}} \approx 10\%$ of operator time (reaching for item and barcode scanning).
-- $T_{\text{pack}} \approx 10\%$ of operator time (bagging, labeling, and carton placement).
+- T<sub>travel</sub> ≈ 65% of operator time (walking down aisles).
+- T<sub>search</sub> ≈ 15% of operator time (searching across dense multi-tier shelving).
+- T<sub>pick</sub> ≈ 10% of operator time (reaching for item and barcode scanning).
+- T<sub>pack</sub> ≈ 10% of operator time (bagging, labeling, and carton placement).
 
 Under G2P robotics:
-- $T_{\text{travel}} \longrightarrow \mathbf{0\%}$ for the human operator (AMRs perform 100% of physical travel).
-- $T_{\text{search}} \longrightarrow \mathbf{2\%}$ (Pick-to-light LED pointers and computer vision HUDs illuminate the exact shelf cubby).
-- Net operator throughput jumps from **$80\text{--}100\text{ units/hour}$** in manual facilities to **$350\text{--}450\text{ units/hour}$** at robotic workstations—a $4\times$ expansion in labor productivity.
+- T<sub>travel</sub> → <strong>0%</strong> for the human operator (AMRs perform 100% of physical travel).
+- T<sub>search</sub> → <strong>2%</strong> (Pick-to-light LED pointers and computer vision HUDs illuminate the exact shelf cubby).
+- Net operator throughput jumps from **80–100 units/hour** in manual facilities to **350–450 units/hour** at robotic workstations—a 4× expansion in labor productivity.
 
 However, G2P throughput is mathematically bounded by **queueing balance**. If a facility operates 20 picking stations and each station completes one pick every 8 seconds, the fleet must deliver 150 pods per minute. If average AMR travel cycle time (pod travel + station presentation + return to storage) is 2.5 minutes (150 seconds), the fleet requires a minimum active fleet size:
 
 
-<p class="inf-eq"><code>N_robots = Pick Rate (pods/sec) × Cycle Time (sec) = \left((150) / (60)\right) × 150 = 375 AMRs</code></p>
+<p class="inf-eq"><code>N<sub>robots</sub> = Pick Rate (pods/sec) × Cycle Time (sec) = (150 / 60) × 150 = <strong>375 AMRs</strong></code></p>
 
 
 If the fleet drops to 300 AMRs due to battery recharging cycles or intersection congestion, picking stations starve for work, and expensive human labor stands idle.
@@ -170,7 +170,7 @@ To achieve sub-120-second order processing inside the dark store, platforms empl
 
 ## Automated Optical Inspection: Calibrating Type I versus Type II error losses
 
-On high-throughput discrete manufacturing assembly lines (such as automotive printed circuit boards, semiconductor packaging, or pharmaceutical blister packs), human visual quality inspection is a critical operational bottleneck. Human inspectors suffer from cognitive fatigue, eye strain, and perceptual drift; defect escape rates typically rise from $0.5\%$ during the first hour of a shift to over $3.0\%$ after four continuous hours.
+On high-throughput discrete manufacturing assembly lines (such as automotive printed circuit boards, semiconductor packaging, or pharmaceutical blister packs), human visual quality inspection is a critical operational bottleneck. Human inspectors suffer from cognitive fatigue, eye strain, and perceptual drift; defect escape rates typically rise from 0.5% during the first hour of a shift to over 3.0% after four continuous hours.
 
 Modern factories deploy **[Automated Optical Inspection (AOI)](/inference/glossary/#term-automated-optical-inspection)** using high-speed industrial line-scan cameras paired with edge deep learning vision models (NG Automated Optical Inspection 2023). High-speed lines move parts at 1,200 units per minute (20 units per second), leaving a maximum inference latency budget of **under 10 milliseconds per part**.
 
@@ -259,24 +259,24 @@ The Quality Inspection Error Matrix
 ```
 
 ### The Asymmetric Economic Loss Function
-1. **Type I Error ($\alpha$, False Positive / False Rejection):** A conforming, non-defective part is incorrectly classified as defective. The part is ejected to the scrap bin or routed to a manual re-inspection station.
+1. **Type I Error (α, False Positive / False Rejection):** A conforming, non-defective part is incorrectly classified as defective. The part is ejected to the scrap bin or routed to a manual re-inspection station.
    
-<p class="inf-eq"><code>Cost: C_Type I = Unit Scrap Cost or Manual Rework Labor Cost</code></p>
+<p class="inf-eq"><code>Cost: C<sub>Type I</sub> = Unit Scrap Cost or Manual Rework Labor Cost</code></p>
 
-2. **Type II Error ($\beta$, False Negative / Customer Escape):** A defective part (e.g. a cracked solder joint or an unsealed pharmaceutical blister pack) escapes the vision system and ships to the customer.
+2. **Type II Error (β, False Negative / Customer Escape):** A defective part (e.g. a cracked solder joint or an unsealed pharmaceutical blister pack) escapes the vision system and ships to the customer.
    
-<p class="inf-eq"><code>Cost: C_Type II = Warranty Claim + OEM Recall Penalty + Litigation Liability + Brand Destruction</code></p>
+<p class="inf-eq"><code>Cost: C<sub>Type II</sub> = Warranty Claim + OEM Recall Penalty + Litigation Liability + Brand Destruction</code></p>
 
 
-In automotive and aerospace manufacturing, $C_{\text{Type II}}$ is typically **$100\times\text{ to }1{,}000\times$** higher than $C_{\text{Type I}}$. An escaped defective brake caliper or battery cell connector can trigger an entire vehicle recall costing hundreds of crores of rupees.
+In automotive and aerospace manufacturing, C<sub>Type II</sub> is typically **100× to 1,000×** higher than C<sub>Type I</sub>. An escaped defective brake caliper or battery cell connector can trigger an entire vehicle recall costing hundreds of crores of rupees.
 
-Let $p = P(\text{Defect})$ represent the underlying base-rate defect probability of the manufacturing line. For a vision classifier outputting a defect confidence score $s \in [0, 1]$, the optimal Bayesian decision threshold $\theta^*$ that minimizes total expected economic cost is derived as:
-
-
-<p class="inf-eq"><code>\theta^* = \frac{C_Type I · (1 - p)}{C_Type I · (1 - p) + C_Type II · p}</code></p>
+Let p = P(Defect) represent the underlying base-rate defect probability of the manufacturing line. For a vision classifier outputting a defect confidence score s ∈ &#91;0, 1&#93;, the optimal Bayesian decision threshold θ* that minimizes total expected economic cost is derived as:
 
 
-Because $C_{\text{Type II}} \gg C_{\text{Type I}}$, the optimal decision threshold $\theta^*$ drops significantly below $0.50$ (often set to $\theta^* \approx 0.08\text{ to }0.15$). The vision system is intentionally biased toward hyper-sensitivity: it accepts a moderate false rejection rate (e.g., $1.5\%$ false scrap) to guarantee that the customer escape rate drops below six sigma boundaries ($<0.001\%$) (NG Automated Optical Inspection 2023).
+<p class="inf-eq"><code>θ* = (C<sub>Type I</sub> · (1 − p)) / (C<sub>Type I</sub> · (1 − p) + C<sub>Type II</sub> · p)</code></p>
+
+
+Because C<sub>Type II</sub> ≫ C<sub>Type I</sub>, the optimal decision threshold θ* drops significantly below 0.50 (often set to θ* ≈ 0.08 to 0.15). The vision system is intentionally biased toward hyper-sensitivity: it accepts a moderate false rejection rate (e.g., 1.5% false scrap) to guarantee that the customer escape rate drops below six sigma boundaries (&lt;0.001%) (NG Automated Optical Inspection 2023).
 
 
 <aside class="inf-box inf-box--stat">
@@ -295,13 +295,13 @@ An automotive electronics assembly plant deployed edge computer vision AOI runni
 
 #### The situation
 An automotive electronics tier-1 manufacturing plant in Pune produces Electronic Control Unit (ECU) connector headers. The high-speed automated stamping and injection molding line operates at a throughput of **1,200 parts per minute** (72,000 parts/hour) across 6,000 operating hours per year:
-- Annual production: $72{,}000 \times 6{,}000 = \mathbf{432{,}000{,}000\text{ units/year}}$.
+- Annual production: 72,000 × 6,000 = <strong>432,000,000 units/year</strong>.
 - Component value: ₹18.00 per connector header.
-- Defect base rate: Microscopic terminal pin bending and plastic flash occur at a base rate of $p = 0.80\%$ (approx. 3.45 million defective parts generated annually).
+- Defect base rate: Microscopic terminal pin bending and plastic flash occur at a base rate of p = 0.80% (approx. 3.45 million defective parts generated annually).
 - **Current Quality Control:** The plant employs 24 human visual inspectors across three 8-hour shifts (8 inspectors per shift), costing ₹4.5 lakh per inspector annually (total manual labor cost: ₹1.08 crore/year).
-- **The Escape Penalty:** Human visual inspection catches $77.5\%$ of defects, leaving a defect escape rate of $22.5\%$ of defects (an escaped defect rate of $0.80\% \times 0.225 = \mathbf{0.18\%}$). In automotive supply chains, an escaped defective connector jams the OEM's robotic vehicle wiring harness line. The automaker charges the tier-1 supplier an SLA penalty of **₹4,500 per escaped defect event**, resulting in annual warranty penalties:
+- **The Escape Penalty:** Human visual inspection catches 77.5% of defects, leaving a defect escape rate of 22.5% of defects (an escaped defect rate of 0.80% × 0.225 = <strong>0.18%</strong>). In automotive supply chains, an escaped defective connector jams the OEM's robotic vehicle wiring harness line. The automaker charges the tier-1 supplier an SLA penalty of **₹4,500 per escaped defect event**, resulting in annual warranty penalties:
   
-<p class="inf-eq"><code>Annual Escape Penalties = 432,000,000 × 0.0018 × ₹4,500 = ₹3.50 crore/year</code></p>
+<p class="inf-eq"><code>Annual Escape Penalties = 432,000,000 × 0.0018 × ₹4,500 = <strong>₹3.50 crore/year</strong></code></p>
 
 
 #### The decision
@@ -312,30 +312,30 @@ The VP of Manufacturing Operations installs an edge-based Automated Optical Insp
 4. Capital investment: ₹85 lakh for camera hardware, edge compute, lighting, and line mechanical modifications.
 
 #### The error calibration
-Management calibrates the classifier's decision threshold $\theta^*$ to aggressively suppress Type II customer escapes:
-- **Type II Escape Rate:** Defect escape rate drops from $0.18\%$ to **$0.012\%$** (a $93.3\%$ reduction in escaped defects).
-- **Type I False Rejection Rate:** The hyper-sensitive vision gate produces a false alarm rate of $0.60\%$ on conforming parts. Rejected parts are routed to a single dedicated human audit rework bench where conforming parts are verified and returned to line inventory, incurring ₹8.5 lakh in annual re-inspection labor.
+Management calibrates the classifier's decision threshold θ* to aggressively suppress Type II customer escapes:
+- **Type II Escape Rate:** Defect escape rate drops from 0.18% to **0.012%** (a 93.3% reduction in escaped defects).
+- **Type I False Rejection Rate:** The hyper-sensitive vision gate produces a false alarm rate of 0.60% on conforming parts. Rejected parts are routed to a single dedicated human audit rework bench where conforming parts are verified and returned to line inventory, incurring ₹8.5 lakh in annual re-inspection labor.
 
 #### Your move
 Calculate the net annual financial savings and investment payback:
 1. **Warranty and Penalty Reduction:**
    
-<p class="inf-eq"><code>Escaped Defect Penalty (Optimized) = 432,000,000 × 0.00012 × ₹4,500 = ₹23.33 lakh/year</code></p>
+<p class="inf-eq"><code>Escaped Defect Penalty (Optimized) = 432,000,000 × 0.00012 × ₹4,500 = <strong>₹23.33 lakh/year</strong></code></p>
 
    
-<p class="inf-eq"><code>Annual Penalty Savings = ₹350.00 Lakh - ₹23.33 Lakh = ₹326.67 lakh/year</code></p>
+<p class="inf-eq"><code>Annual Penalty Savings = ₹350.00 Lakh − ₹23.33 Lakh = <strong>₹326.67 lakh/year</strong></code></p>
 
 2. **Direct Labor Redeployment:** 18 of the 24 human inspectors are redeployed to higher-value mechanical sub-assembly stations, retaining only 6 inspectors across shifts for rework audits.
    
-<p class="inf-eq"><code>Labor Savings = 18 × ₹4.5 lakh = ₹81.00 lakh/year</code></p>
+<p class="inf-eq"><code>Labor Savings = 18 × ₹4.5 lakh = <strong>₹81.00 lakh/year</strong></code></p>
 
 3. **Total Annual Operational Savings:**
    
-<p class="inf-eq"><code>Net Annual Benefit = ₹326.67 L + ₹81.00 L - ₹8.50 L rework cost = ₹399.17 lakh/year (approx. ₹3.99 crore)</code></p>
+<p class="inf-eq"><code>Net Annual Benefit = ₹326.67 L + ₹81.00 L − ₹8.50 L rework cost = <strong>₹399.17 lakh/year (approx. ₹3.99 crore)</strong></code></p>
 
 4. **Payback Period:**
    
-<p class="inf-eq"><code>Payback = (₹85 lakh Capex) / (₹399.17 lakh/year) ≈ 0.213 years (≈ 2.5 months)</code></p>
+<p class="inf-eq"><code>Payback = (₹85 lakh Capex) / (₹399.17 lakh/year) ≈ 0.213 years (<strong>≈ 2.5 months</strong>)</code></p>
 
 
 </aside>
@@ -401,18 +401,18 @@ Use any spreadsheet modeling tool or Python environment to model classification 
 
 Inspection Parameters:
 - Production Throughput: 10,000 components produced per 8-hour shift.
-- Defect Base Rate ($p$): $2.0\%$ ($200$ defective parts per shift).
-- Cost of Scrap / Type I False Alarm ($C_{\text{Type I}}$): ₹40 per unit (cost to scrap or re-inspect a conforming part).
-- Cost of Customer Escape / Type II Defect ($C_{\text{Type II}}$): ₹2,500 per unit (warranty penalty and assembly line downtime).
+- Defect Base Rate (p): 2.0% (200 defective parts per shift).
+- Cost of Scrap / Type I False Alarm (C<sub>Type I</sub>): ₹40 per unit (cost to scrap or re-inspect a conforming part).
+- Cost of Customer Escape / Type II Defect (C<sub>Type II</sub>): ₹2,500 per unit (warranty penalty and assembly line downtime).
 
 Experiment Steps:
-1. Decision Threshold Sweep: Model a computer vision classifier outputting defect probabilities. Sweep the decision cutoff threshold $\theta$ from $0.05$ to $0.80$ in increments of $0.05$.
-2. Confusion Matrix Calculation: For each threshold $\theta$, calculate the corresponding False Positive Rate ($\alpha$) and False Negative Rate ($\beta$) using an empirical ROC curve.
+1. Decision Threshold Sweep: Model a computer vision classifier outputting defect probabilities. Sweep the decision cutoff threshold θ from 0.05 to 0.80 in increments of 0.05.
+2. Confusion Matrix Calculation: For each threshold θ, calculate the corresponding False Positive Rate (α) and False Negative Rate (β) using an empirical ROC curve.
 3. Total Economic Cost Calculation: For each threshold, compute the total economic loss per shift:
    
-<p class="inf-eq"><code>Total Cost(\theta) = (10,000 × (1 - p) × \alpha × C_Type I) + (10,000 × p × \beta × C_Type II)</code></p>
+<p class="inf-eq"><code>Total Cost(θ) = (10,000 × (1 − p) × α × C<sub>Type I</sub>) + (10,000 × p × β × C<sub>Type II</sub>)</code></p>
 
-4. Optimization: Identify the cost-minimizing threshold $\theta^*$. Explain why the financially optimal threshold is significantly lower than the standard default cutoff of $0.50$.
+4. Optimization: Identify the cost-minimizing threshold θ*. Explain why the financially optimal threshold is significantly lower than the standard default cutoff of 0.50.
 
 </aside>
 
@@ -443,14 +443,14 @@ Experiment Steps:
 1. AGVs follow fixed, physical floor guidance infrastructure (magnetic tape, embedded wires, optical reflectors). If an obstacle blocks its path, an AGV stops and waits passively. AMRs require zero physical floor infrastructure; they navigate autonomously using natural feature SLAM (LiDAR and stereo vision), mapping the dynamic environment and calculating local collision-avoidance detours around temporary obstructions in real time.
 2. Given 12 picking stations each operating at 1 pick every 10 seconds:
    
-<p class="inf-eq"><code>System Pick Demand = 12 × \left((1 pick) / (10 sec)\right) = 1.2 picks/second (72 pods/minute)</code></p>
+<p class="inf-eq"><code>System Pick Demand = 12 × ((1 pick) / (10 sec)) = 1.2 picks/second (72 pods/minute)</code></p>
 
-   Average AMR cycle time $= 3\text{ minutes} = 180\text{ seconds}$.
+   Average AMR cycle time = 3 minutes = 180 seconds.
    
-<p class="inf-eq"><code>Minimum Active Fleet Size N = Demand Rate × Cycle Time = 1.2 × 180 = 216 AMRs</code></p>
+<p class="inf-eq"><code>Minimum Active Fleet Size N = Demand Rate × Cycle Time = 1.2 × 180 = <strong>216 AMRs</strong></code></p>
 
    The facility must maintain at least 216 active robots on the floor (plus a 10%–15% buffer for battery charging and maintenance) to avoid idle picker starvation.
-3. In AOI, Type I error ($\alpha$, False Positive) occurs when a conforming good part is incorrectly rejected as defective, incurring a scrap or re-inspection labor cost ($C_{\text{Type I}}$). Type II error ($\beta$, False Negative) occurs when a defective part escapes inspection and ships to the customer, incurring warranty claims, recall liabilities, and brand damage ($C_{\text{Type II}}$). In automotive brake manufacturing, an escaped defective caliper can cause brake failure, fatal accidents, and global vehicle recalls ($C_{\text{Type II}} \gg C_{\text{Type I}}$). Management intentionally tunes the classification decision threshold to be hyper-sensitive ($\theta^* \ll 0.50$), accepting a modest false scrap rate to guarantee zero customer defect escapes.
+3. In AOI, Type I error (α, False Positive) occurs when a conforming good part is incorrectly rejected as defective, incurring a scrap or re-inspection labor cost (C<sub>Type I</sub>). Type II error (β, False Negative) occurs when a defective part escapes inspection and ships to the customer, incurring warranty claims, recall liabilities, and brand damage (C<sub>Type II</sub>). In automotive brake manufacturing, an escaped defective caliper can cause brake failure, fatal accidents, and global vehicle recalls (C<sub>Type II</sub> ≫ C<sub>Type I</sub>). Management intentionally tunes the classification decision threshold to be hyper-sensitive (θ* ≪ 0.50), accepting a modest false scrap rate to guarantee zero customer defect escapes.
 4. Dark stores achieve sub-90 second picking through spatial optimization rather than human rushing: (1) Golden Zone slotting places the top 15% high-velocity SKUs (Class A items) at waist-to-chest shelf height along the central corridor, mere steps from the packing table; (2) solving a Traveling Salesperson Problem (TSP) using a serpentine routing heuristic ensures the picker traverses aisles in a single continuous loop without backtracking; and (3) mobile pick applications guide workers with exact bin coordinates, eliminating search latency.
 5. The claim confuses perceptual intelligence with physical dexterity and labor economics. First, while mobile navigation (AMRs) is largely solved, robotic manipulation of non-rigid, delicate, or varied items (such as ripe tomatoes, glass bottles, and bagged garments) remains an unsolved challenge for robotic grippers, requiring multi-million dollar robotic arms that are far slower than human hands. Second, in low-wage emerging markets like India, deploying a $100,000 robotic manipulation arm with high maintenance overhead has a capital payback exceeding 15 years, whereas human-in-the-loop hybrid systems (AMRs moving pods to ergonomic human pickers) provide optimal unit economics.
 
@@ -463,8 +463,8 @@ Experiment Steps:
 
 1. Physical AI in warehousing is bounded by spatial coordination and queueing balance; software speed cannot override mechanical travel times or human fatigue.
 2. AMRs use natural feature SLAM and multi-agent pathfinding, replacing rigid magnetic tape AGVs with agile, obstacle-avoiding autonomous fleets.
-3. Goods-to-Person (G2P) robotics eliminates walking time, boosting human picking velocity from 80–100 units/hr to 350–450 units/hr; fleet sizing requires $N = \text{Pick Rate} \times \text{Cycle Time}$.
+3. Goods-to-Person (G2P) robotics eliminates walking time, boosting human picking velocity from 80–100 units/hr to 350–450 units/hr; fleet sizing requires N = Pick Rate × Cycle Time.
 4. Dark store micro-fulfillment achieves sub-90 second dispatch via Golden Zone velocity slotting, serpentine TSP pick-path routing, and predictive rider arrival pacing.
-5. In Automated Optical Inspection (AOI), asymmetric economic losses dictate decision thresholds: Type II customer escapes cost $100\times$ more than Type I false alarms, forcing vision models to prioritize hyper-sensitive defect interception.
+5. In Automated Optical Inspection (AOI), asymmetric economic losses dictate decision thresholds: Type II customer escapes cost 100× more than Type I false alarms, forcing vision models to prioritize hyper-sensitive defect interception.
 
 </aside>
