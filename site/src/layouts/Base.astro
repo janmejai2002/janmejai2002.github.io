@@ -71,6 +71,8 @@ const year = new Date().getFullYear();
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    {/* The questions and the bug catcher. Without data-to it does nothing and shows nothing. */}
+    <script is:inline defer src="/me/listen.js" data-to="https://hear.janmejai.in"></script>
   </head>
   <body class:list={[isHome && 'v2-home']}>
     <a class="skip" href="#main">Skip to content</a>
@@ -122,6 +124,8 @@ const year = new Date().getFullYear();
             <a href="https://linkedin.com/in/janmejai" rel="me noopener">LinkedIn</a>
           </div>
         </nav>
+        <div data-ask="broken"></div>
+        <p class="lc-foot__small">If something breaks, this page tells me what broke, not who you are. If a search finds nothing, I see the words you searched for. A note you send me is kept for 180 days.</p>
         <p class="lc-foot__small">&copy; {year} Janmejai Singh Minhas. No cookies.</p>
       </div>
     </footer>
