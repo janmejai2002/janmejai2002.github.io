@@ -1,9 +1,10 @@
 ---
-title: 'Uber text to SQL: how QueryGPT picks the tables before it writes SQL'
-description: 'Uber text to SQL in production: QueryGPT routes each question to 7 vetted tables and 20 sample queries, cutting query authoring from 10 minutes to 3.'
+title: 'Uber text to SQL: how QueryGPT works, and the accuracy gap'
+description: 'QueryGPT picks the business area, then the tables, then the columns, and only then writes SQL. Uber says about 10 minutes fell to 3. It gives no accuracy rate.'
 pubDate: 2026-08-27
+updatedDate: 2026-12-25
 track: case-studies
-question: 'What did Uber''s QueryGPT actually build for text to SQL, and how accurate is it in production?'
+question: 'How does Uber''s QueryGPT turn plain English into SQL, and how accurate is it?'
 keywords:
   - natural language to SQL
   - text-to-SQL enterprise
@@ -21,6 +22,7 @@ notionId: '3c9ced67-050a-8131-a173-f662a3a1394d'
 
 ## Executive TL;DR
 
+- **QueryGPT** turns a plain-English question into SQL in steps. It picks the business area, proposes tables for you to confirm, drops the columns it doesn't need, and only then writes the query. [Uber's post](https://www.uber.com/us/en/blog/query-gpt/) gives no accuracy rate.
 - Uber built **QueryGPT**, an internal tool that converts plain-English questions into runnable SQL. It sits in front of a data platform that handles roughly **1.2 million interactive queries a month** (Uber Engineering, September 2024).
 - The design decision worth copying: the system **narrows the problem before it writes anything**. An LLM "intent agent" routes each question to a curated *workspace* of vetted tables and example queries — the first version used just **7 core tables and 20 sample queries** — rather than exposing the model to Uber's full warehouse.
 - Uber's published outcome figures: authoring a query drops from **"around 10 minutes" to "about 3 minutes"**; **~300 daily active users** in a limited release; **~78%** of those users said the generated queries reduced the time they would have spent writing SQL from scratch.
@@ -30,7 +32,7 @@ notionId: '3c9ced67-050a-8131-a173-f662a3a1394d'
 
 </div>
 
-Uber's QueryGPT turns plain-English questions into SQL by narrowing the problem first: an intent agent routes each question to a curated workspace of seven core tables and twenty sample queries, not Uber's whole warehouse. Uber reports query authoring dropping from about ten minutes to three, and publishes no accuracy rate.
+Uber's QueryGPT narrows the problem before it writes any SQL. One agent picks the business area, a second proposes the tables and lets you change them, and a third removes columns the question doesn't need. The first version knew only seven tables and twenty sample queries. Uber says writing a query went from about ten minutes to about three, and publishes no accuracy rate.
 
 ## What problem was Uber trying to solve?
 
@@ -100,6 +102,8 @@ What would raise this to a B: a before/after time study on matched queries, an e
 **Where it stops transferring:** Uber has a large, fairly consistent internal data model and expert users who can spot a wrong query on sight. If your users cannot read the SQL, "3 minutes to a query" becomes "3 minutes to a confident wrong answer." The documented failure mode is the silent one — plausible output from a subtly wrong join — and it does not throw an error.
 
 **First step:** instrument your current query tool to capture the natural-language intent people paste into ticket descriptions and the final SQL they ship. That paired corpus is the asset everything else is built on. Without it, you are guessing.
+
+Two pieces that help with the next step: [how to test an AI agent on every code change](/blog/ai-agent-eval-harness-ci-cd/), for turning that log of corrected queries into a test, and [what Uber's coding agents did to its costs](/blog/uber-software-factory-code-mode-autopsy/).
 
 ## Sources
 

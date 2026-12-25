@@ -1,10 +1,11 @@
 ---
-title: 'Canary Tokens Caught 3 AI Inference Hosts Silently Stealing Prompts'
-description: 'Dragos seeded 2 million canary prompts across AI routers, exposing 3 compromised hosts and causing OpenRouter to revoke ZDR on 125 endpoints.'
+title: 'Canary tokens caught 3 AI hosts leaking prompts. Test yours'
+description: 'Dragos hid bait keys in about 2 million AI prompts. Attackers were inside three hosting providers, and some resellers kept prompts. How to run the same test.'
 pubDate: 2026-11-24
+updatedDate: 2026-12-25
 publishedAt: '2026-11-24T23:06:44.090Z'
 track: technical
-question: 'How can engineering teams verify that third-party LLM router providers actually honor zero-data-retention promises?'
+question: 'How do you check that an AI provider really keeps none of your prompts?'
 keywords:
   - LLM Inference Prompt Theft
   - Canary Token Testing AI
@@ -20,6 +21,7 @@ notionId: '422ced67-050a-81bd-a4c6-c83de25f2cab'
 
 ## Executive TL;DR
 
+- Hide a bait in a test prompt: a web address, a hostname or an empty AWS key that exists nowhere else. Send it through each provider. If anyone ever uses the bait, someone read your prompt. Silence proves nothing, but a hit is hard to argue with ([Dragos](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)).
 - Between July and November 2026, Dragos Chief Research Officer HD Moore and his team seeded roughly two million AI prompts with unique URLs, DNS hostnames, and AWS canary credentials, catching three compromised inference hosting providers and multiple logging marketplace resellers ([Dragos](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)).
 - Following Dragos's disclosure, OpenRouter confirmed no breach of its own systems yet removed three providers (Together AI, Phala, and Novita) for data-handling and security incidents, while Atlas Cloud voluntarily paused its endpoints and OpenRouter revoked Zero Data Retention (ZDR) eligibility across 125 endpoints ([SC Media](https://www.scworld.com/brief/openrouter-removes-three-ai-providers-following-data-exposure-incidents)).
 - Dragos observed prompts sent with ZDR flags to U.S.-based providers being scraped by a Chinese AI lab (affecting roughly two-thirds of ZDR-marked requests to that lab's models) and even appearing 24 days later in a Feishu chat channel opened in Beijing and Shanghai ([Dragos](https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens)).
@@ -27,7 +29,7 @@ notionId: '422ced67-050a-81bd-a4c6-c83de25f2cab'
 
 </div>
 
-Engineering teams verify third-party zero-data-retention claims by seeding active Thinkst Canarytokens—unique DNS names, URLs, and logged empty AWS keys—into routine gateway probes and treating any out-of-band callback as a breach. Between July and November 2026, Dragos seeded roughly 2 million canary prompts, exposing three compromised hosting providers, marketplace logging resellers, and two-thirds of ZDR-flagged requests scraped by a Chinese AI lab, forcing OpenRouter to revoke ZDR across 125 endpoints.
+To check a zero-data-retention promise, send a prompt with a bait in it and watch for anyone using the bait. Dragos did this with about two million prompts between July and November 2026. Attackers were stealing data from three hosting providers, none of which knew. Some marketplace resellers kept prompts themselves. And a Chinese AI lab opened links from roughly two-thirds of the zero-retention requests sent to its own models.
 
 ## Two million canaries: how researchers caught months of silent prompt theft
 
@@ -104,6 +106,8 @@ Second, **pin upstream providers and disable automatic fallbacks.** On multi-pro
 Third, **audit historical usage windows and rotate exposed secrets.** If your teams routed unredacted code or `.env` files through any of the endpoints flagged in November 2026 (`Together AI`, `Phala`, `Novita`, or unpinned ZDR routes), treat every credential sent during that window as compromised and rotate those keys immediately ([SC Media](https://www.scworld.com/brief/openrouter-removes-three-ai-providers-following-data-exposure-incidents)).
 
 Finally, **audit your prompt payloads for implicit sensitive context.** Coding agents routinely paste `.env` files, stack traces containing database connection strings, and internal repository URLs into prompts without asking. Pairing pre-egress scrubbing with strict file-ignore rules in your coding agent harness keeps secrets off external routers in the first place.
+
+Related: [what the Fireworks AI breach exposed from Notion](/blog/enterprise-ai-subprocessor-security-breach/), and [how to strip secrets out of agent logs](/blog/coding-agent-telemetry-secret-scrubbing/).
 
 ## Sources
 

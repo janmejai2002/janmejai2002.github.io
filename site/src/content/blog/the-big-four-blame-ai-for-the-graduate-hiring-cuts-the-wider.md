@@ -1,9 +1,10 @@
 ---
-title: 'Big Four Blame AI for Graduate Cuts. The Data Doesn''t Agree'
-description: 'KPMG cut graduate hiring 29%, Deloitte 18%, but Indeed, ISE and Target Connect disagree, and PwC still hired thousands of grads last year.'
+title: 'Did AI cut Big Four graduate jobs? What the numbers show'
+description: 'KPMG went from 1,399 UK graduate hires to 942, Deloitte from 1,700 to 1,400. AI gets the blame, but four job trackers disagree on how far hiring fell.'
 pubDate: 2026-09-03
+updatedDate: 2026-12-25
 track: business
-question: 'Is AI really behind the Big Four''s graduate hiring cuts, or is the data telling a messier story?'
+question: 'Did AI cause the Big Four''s graduate job cuts?'
 keywords:
   - Big Four graduate hiring
   - AI graduate jobs
@@ -19,7 +20,8 @@ notionId: '3d0ced67-050a-81cc-8b73-c6cedc818e83'
 
 ## Executive TL;DR
 
-- KPMG cut its graduate recruitment scheme 29%, from 1,399 hires in 2023 to 942 last year ([Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks)).
+- Not proven. The cuts are real at all four firms, but their figures don't show that AI caused them, and the trackers of UK graduate jobs disagree about how far hiring fell.
+- KPMG cut its graduate scheme from 1,399 hires in 2023 to 942 in 2024. That was reported as 29%, but the two numbers work out to 33% ([Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks)).
 - Deloitte trimmed graduate intake 18%, from 1,700 to 1,400, and is planning flat recruitment ([Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks)).
 - Indeed shows UK graduate job postings down 12% year-on-year and Adzuna shows a 32% drop over three years, but the Institute of Student Employers, surveying 69 large employers, found vacancies down a milder 7%, and Target Connect logged postings up 8% ([Varsity](https://www.varsity.co.uk/features/30269)).
 - PwC still hired 1,300 graduates in the UK and 3,200 in the US last year, even as it cut more than 5,600 roles worldwide and scrapped a 2021 plan to add 100,000 staff over five years ([BBC](https://www.bbc.com/news/articles/cm272510e6jo)).
@@ -28,11 +30,20 @@ notionId: '3d0ced67-050a-81cc-8b73-c6cedc818e83'
 
 </div>
 
-KPMG cut graduate hiring 29% (1,399 to 942) and Deloitte cut 18% (1,700 to 1,400), yet wider data undercuts an AI-replacement story: PwC still hired 1,300 UK and 3,200 US graduates while scrapping a 100,000-hire plan and cutting 5,600 roles. Trackers split across Indeed (-12%), Adzuna (-32%), ISE (-7%), and Target Connect (+8%), while 20% of AI users see meaningful impact and 8% of financial-services firms scaled it.
+The cuts are real; the cause isn't settled. KPMG went from 1,399 graduate hires to 942 and Deloitte from 1,700 to 1,400, with smaller falls at EY and PwC. The wider market tells four different stories: Indeed down 12%, Adzuna down 32% over three years, the Institute of Student Employers down 7%, and Target Connect up 8%.
 
-## KPMG Cut Recruitment 29%. Deloitte Cut It 18%.
+## How many graduates did each Big Four firm cut?
 
-Start with the numbers the Big Four don't dispute. KPMG's graduate recruitment scheme fell from 1,399 hires in 2023 to 942 last year, a 29% cut, with roughly 1,000 expected this year ([Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks)). Deloitte moved from 1,700 graduate hires to 1,400, an 18% reduction, and is planning flat recruitment for this year ([Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks)). Between them, the Big Four employ around 100,000 people in the UK, and over the past two years they've cut hundreds of roles, concentrated at graduate and school-leaver level ([Public Practice Recruitment Ltd on LinkedIn](https://www.linkedin.com/pulse/big-four-replacing-graduates-ai-public-practice-recruitment-ltd-dclkc)). One LinkedIn post captured the whole pattern in a single headline number: AI, the post noted, was already being blamed in the press for a 30% drop in graduate roles at the Big Four before the post was even written ([Jo Whight on LinkedIn](https://www.linkedin.com/posts/jo-whight_ai-was-getting-the-blame-in-the-headlines-activity-7345300190897090560-dPeE)).
+| Firm | Before | After | Change |
+| --- | --- | --- | --- |
+| KPMG | 1,399 | 942 | down 33% (reported as 29%) |
+| Deloitte | 1,700 | 1,400 | down 18% |
+| EY | 1,800 | 1,600 | down 11% |
+| PwC | 1,600 | 1,500 | down 6% |
+
+UK graduate hires, as reported by [Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks) in June 2025. It dates only KPMG's figures, 2023 and 2024. The BBC gives PwC a lower UK figure of 1,300, and the two reports don't explain the difference.
+
+Start with the numbers the Big Four don't dispute. KPMG's graduate recruitment scheme fell from 1,399 hires in 2023 to 942 in 2024, with roughly 1,000 expected in 2025 ([Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks)). Deloitte moved from 1,700 graduate hires to 1,400, an 18% reduction, and planned flat recruitment for 2025 ([Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks)). Between them, the Big Four employ around 100,000 people in the UK, and over the past two years they've cut hundreds of roles, concentrated at graduate and school-leaver level ([Public Practice Recruitment Ltd on LinkedIn](https://www.linkedin.com/pulse/big-four-replacing-graduates-ai-public-practice-recruitment-ltd-dclkc)). One LinkedIn post captured the whole pattern in a single headline number: AI, the post noted, was already being blamed in the press for a 30% drop in graduate roles at the Big Four before the post was even written ([Jo Whight on LinkedIn](https://www.linkedin.com/posts/jo-whight_ai-was-getting-the-blame-in-the-headlines-activity-7345300190897090560-dPeE)).
 
 But the same post also included a number that complicates that blame.
 
@@ -59,6 +70,8 @@ CNBC's reporting on AI-linked layoffs names the pattern bluntly: firms are blami
 There's a stat in Whight's post worth sitting with longer than the rest. Only 38% of employees from lower socio-economic backgrounds have access to AI at work, against 48% from higher socio-economic backgrounds ([Jo Whight on LinkedIn](https://www.linkedin.com/posts/jo-whight_ai-was-getting-the-blame-in-the-headlines-activity-7345300190897090560-dPeE), citing Progress Together's RISE with AI report). If entry-level roles keep shrinking while AI access stays this uneven, the graduates most likely to lose the bottom rung are the ones least likely to have had a hand on the tool blamed for removing it.
 
 Ask a Big Four partner why the graduate scheme shrank, and AI is the answer that fits on a slide. Ask Indeed, ISE, and Target Connect the same question, and you get three different numbers and no consensus. The one figure everyone agrees on: nobody's hiring 100,000 people over five years anymore.
+
+Related: [95% of CEOs expect AI to change their firm, and 7% say it has](/blog/ceos-expect-ai-transformation-only-7-percent-have-it/), and [what is happening to billable hours at McKinsey](/blog/mckinsey-outcome-based-pricing-billable-hour/).
 
 ## Sources
 

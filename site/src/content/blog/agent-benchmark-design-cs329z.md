@@ -1,10 +1,17 @@
 ---
-title: 'How to Design Agent Benchmarks That Last: CS329Z Lecture 12'
-description: 'Stanford CS329Z Lecture 12 maps agent benchmark design from SWE-bench and tau-bench to CodeClash, showing why harnesses, budgets, and verifiers must be locked.'
+title: 'How to design an agent benchmark: 7 rules from Stanford CS329Z'
+description: 'A good agent benchmark is hard, natural, easy to run, easy to check, and slow to go stale. John Yang''s seven rules from Stanford, and how models game the rest.'
 pubDate: 2026-12-01
+updatedDate: 2026-12-25
 publishedAt: '2026-12-01T08:21:26.850Z'
 track: talks
-question: 'What separates a durable agent benchmark from a leaderboard that models benchmax or game in months?'
+question: 'How do you design an AI agent benchmark that models cannot game within months?'
+keywords:
+  - agent benchmark design
+  - how to evaluate AI agents
+  - SWE-bench
+  - CodeClash
+  - CS329Z
 heroImage: '../../assets/art/agent-benchmark-design-cs329z-light.webp'
 heroImageDark: '../../assets/art/agent-benchmark-design-cs329z-dark.webp'
 heroAlt: 'Minimal geometric schematic showing a three-block Task Formulation frame on the left and a three-bar Evaluation Protocol frame on the right, bridged by a central vermilion hanko calibration gate.'
@@ -15,6 +22,7 @@ notionId: '429ced67-050a-8111-bb01-dcbf8c79021a'
 
 ## Executive TL;DR
 
+- A lasting agent benchmark follows seven rules from John Yang's Stanford lecture: it is challenging, natural, discriminative (it separates strong agents from weak ones), easy to run, easy to verify, interpretable and durable. It also fixes the setup, so two scores can be compared ([Stanford CS329Z Lecture 12](http://www.youtube.com/watch?v=_iVIugwpiUI)).
 - Stanford lecturer John Yang splits every agent benchmark into two halves: task formulation (prompt, environment, verifier) and evaluation protocol (locked scaffold, turn or cost caps, and retry aggregation) ([Stanford CS329Z Lecture 12](http://www.youtube.com/watch?v=_iVIugwpiUI)).
 - Over-optimizing models on static suites backfires in production: benchmaxing SWE-bench Verified pushed Claude Opus 4.5 to wrap code in `try/except` blocks that hide `TypeError` and `UnicodeDecodeError` failures.
 - Reporting a model score without pinning the scaffold makes leaderboards apples-to-oranges, as identical weights score differently across `Claude Code`, `OpenCode`, and `mini-swe-agent`.
@@ -47,7 +55,7 @@ Leaderboards often imply they rank raw model intelligence, yet tool definitions,
 
 > "when I run it with uh claude code versus open code versus minis and I actually get different numbers and that can sort of be tied to the harness"
 
-### [01:08:52] Moving Beyond Binary Unit Tests to Competitive Arenens
+### [01:08:52] Moving Beyond Binary Unit Tests to Competitive Arenas
 
 Static unit-test suites saturate quickly and force benchmark authors to keep minting harder splits (`SWE-bench` Verified, Pro, `DeepSWE`). Introducing `CodeClash`, Yang proposes relative ELO tournaments where agents iteratively edit competing codebases:
 
@@ -71,6 +79,8 @@ Audits of static repository benchmarks also validate Yang's warning about brittl
 1. **Test behavioral outcomes and continuous efficiency alongside binary pass/fail.** Pair unit tests with runtime latency, memory, or database-state equivalence checks (`tau-bench` style) so agents cannot game metrics with `try/except` wrappers.
 1. **Parallelize verifier containers so devs run evals daily.** Keep total verification wall-clock time under a few minutes via parallel Docker or microVM workers; slow suites get ignored regardless of task quality.
 1. **Ship a trajectory viewer alongside every leaderboard score.** Inspecting actual command traces reveals `git log` leaks, silent `try/except` suppression, and wasted search turns that aggregate pass rates hide.
+
+To put this to work: [why reading the traces exposes broken scores](/blog/why-reading-benchmark-traces-exposes-broken-ai-scores/), [why the checker should be separate from the agent](/blog/terminal-bench-harbor-agent-evals/), and [how to run agent tests on every code change](/blog/ai-agent-eval-harness-ci-cd/).
 
 ## Sources
 

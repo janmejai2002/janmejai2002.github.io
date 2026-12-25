@@ -1,10 +1,11 @@
 ---
-title: 'Airbnb AI Autopsy: 35ms Classifiers and the 30 RPM GPU Crossover'
-description: 'Airbnb replaced 900ms frontier APIs with a fine-tuned 2B Gemma4 classifier on a single GPU, hitting 35ms latency, 1% cost, and a 17% support cost drop.'
+title: 'Airbnb GLOWC: how a small AI model matched big ones at 1% of the cost'
+description: 'GLOWC is how Airbnb trains and runs its own AI models. One small model on one GPU answers in 35ms, where GPT-6.1 Sol and Claude Sonnet 5.5 took about 900ms.'
 pubDate: 2026-11-14
+updatedDate: 2026-12-25
 publishedAt: '2026-11-14T19:51:21.469Z'
 track: case-studies
-question: 'When does fine-tuning a small self-hosted model beat frontier APIs on both latency and unit cost in production?'
+question: 'What is Airbnb''s GLOWC, and when does your own small model beat a paid API?'
 heroImage: '../../assets/art/airbnb-glowc-classifier-autopsy-light.webp'
 heroImageDark: '../../assets/art/airbnb-glowc-classifier-autopsy-dark.webp'
 heroAlt: 'Geometric chart contrasting a flat horizontal self-hosted GPU bar against a steep rising API vector crossing a broken moss green threshold gate.'
@@ -15,6 +16,7 @@ notionId: '418ced67-050a-81cd-b8e1-ee928e458c58'
 
 ## Executive TL;DR
 
+- **GLOWC** is Airbnb's internal framework for fine-tuning and serving its own models. In Airbnb's test, a small self-run model became cheaper than Claude Sonnet 5.5 at about 15 requests a minute and cheaper than GPT-6.1 Sol at about 30. Below that, the paid API costs less ([Airbnb](https://airbnb.tech/ai-ml/frontier-quality-at-1-of-the-cost-a-production-benchmark-of-llm-classifiers/)).
 - **99% inference cost cut**: In [Airbnb Engineering's November 2026 benchmark](https://airbnb.tech/ai-ml/frontier-quality-at-1-of-the-cost-a-production-benchmark-of-llm-classifiers/), a fine-tuned 2-billion effective parameter model (`Gemma4-E2B`) matched frontier API classification quality (0.902 max F1) at roughly 1% of the cost, running on a single NVIDIA RTX Pro 6000 GPU.
 - **35ms median vs. 900ms APIs**: Real-time publication screening enforces a strict 200ms server-side budget at thousands of requests per minute (RPM); Airbnb's fine-tuned classifier hit 35ms median latency (85ms p99), whereas `GPT-6.1 Sol` and `Claude Sonnet 5.5` took roughly 900ms at the median and multiple seconds at p99.
 - **The 30 RPM crossover rule**: Below 15 to 30 RPM, commercial frontier APIs are cheaper than renting a dedicated GPU; above 30 RPM, self-hosting wins, and at thousands of RPM frontier APIs cost 100 times more even when assuming an optimistic 71% prefix cache hit rate.
@@ -83,6 +85,8 @@ Engineering leads deciding between frontier APIs and self-hosted models can adop
 1. Extract logprobs instead of text verdicts for classifiers: Never pay for multi-token JSON or prose when you need a policy decision. Read first-token `logprobs` to obtain a continuous score so product teams can tune precision-recall tradeoffs dynamically via threshold sliders.
 1. Fine-tune on edge cases rather than stuffing 2,700-word prompts: Long few-shot prompts inflate prefill latency, raise API bills by 20% to 40%, and still fail to close the quality gap on small models. Invest in hundreds of thousands of labeled production examples to lift a 2B model from 0.563 to 0.902 F1.
 1. Benchmark attention kernels, not just parameter counts: Verify how your inference engine (`vLLM`, `TensorRT-LLM`) executes a model's exact attention architecture before committing to weights, as unoptimized hybrid linear-attention kernels can break sub-100ms SLAs.
+
+Before you rent a GPU, read [when running your own model costs more than an API](/blog/open-weight-vs-closed-api-total-cost-ownership/), and [what other companies saved by doing it](/blog/routing-self-hosting-cut-enterprise-ai-bills/).
 
 ## Sources
 

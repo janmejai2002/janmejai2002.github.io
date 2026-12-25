@@ -1,9 +1,10 @@
 ---
-title: What is temperature in AI? Randomness, and why 0 is not deterministic
-description: AI temperature scales how randomly a model picks each token. At 0 it always takes the likeliest token, yet identical prompts can still return different answers.
+title: 'What is temperature in AI? What it changes, and what 0 really does'
+description: 'Temperature sets how much chance goes into each word an AI picks. Go low for facts and code, high for ideas. Even at 0, you can get two different answers.'
 pubDate: 2026-09-01
+updatedDate: 2026-12-25
 track: basics
-question: What does AI temperature actually change, and is temperature 0 really deterministic?
+question: 'What does temperature change in AI, and does 0 give the same answer every time?'
 keywords:
   - what is temperature in AI
   - LLM temperature explained
@@ -19,7 +20,7 @@ notionId: '3ceced67-050a-81bd-a31a-f83afc2265b4'
 
 ## Executive TL;DR
 
-- Temperature is a dial that controls how much randomness a language model injects into its word-by-word predictions — [higher values produce more creative, varied phrasing; lower values stick to the most probable words](https://platform.claude.com/docs/en/about-claude/glossary).
+- Temperature sets how much chance goes into each word an AI picks. [Low values stick to the likeliest words; high values let in rarer ones](https://platform.claude.com/docs/en/about-claude/glossary). Use low for facts and code, high for ideas.
 - Setting temperature to 0 is supposed to be the "deterministic" option, but [Anthropic's own documentation admits identical inputs may still produce different outputs across API calls, even at temperature 0](https://platform.claude.com/docs/en/about-claude/glossary).
 - That non-determinism isn't limited to Anthropic's servers — [the same caveat applies whether you're running the model through Anthropic's first-party service or a third-party cloud provider](https://platform.claude.com/docs/en/about-claude/glossary).
 - Underneath temperature sits a smaller, less glamorous unit: the token. [For Claude, one token works out to roughly 3.5 English characters](https://platform.claude.com/docs/en/about-claude/glossary), and every prediction the temperature dial is nudging happens at that token level.
@@ -58,9 +59,19 @@ It's worth sitting with the token point for a second, because it reframes what t
 
 ## What should you actually do with temperature?
 
+| What you want | Temperature | Why |
+| --- | --- | --- |
+| A summary, code, or a factual answer | Low | The model keeps to its likeliest words |
+| Names, ad copy, or a poem | High | Rarer words get a chance |
+| The exact same text every time | No setting does this | Save the first answer and reuse it |
+
+**Try it.** If your tool lets you set temperature, run one prompt five times at 0, then five times at a high setting. Put the ten answers side by side. The first five should be close, and may not be identical.
+
 If you want the model to write a poem, brainstorm names, or draft five variations of ad copy, push temperature up — you're explicitly asking it to gamble on the less-obvious choice. If you want a summary, a code snippet, or an answer to a factual question, keep it low. But drop the idea that low temperature buys you a photocopier. What you actually get is a model that leans hard toward its best guess, run after run, without any guarantee of an identical transcript.
 
 Think of temperature as a bias toward or away from the obvious answer rather than a determinism switch. If your workflow genuinely needs identical output every time, you need something outside the model itself — caching the first response, or a deterministic post-processing layer — because the model, even at its coldest setting, will still occasionally surprise you.
+
+Next: [why the same question gets a different answer, even at 0](/blog/why-ai-gives-different-answers-every-time/), or [how temperature works together with top-p](/blog/llm-temperature-and-top-p-explained/), the other common setting.
 
 ## Sources
 

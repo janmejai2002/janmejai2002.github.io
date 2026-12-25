@@ -48,6 +48,27 @@ const edition = activeItems.slice(0, 5).map((item) => ({
 }));
 const [lead, ...others] = edition;
 
+// What a searcher sees: the edition's own date and its first headline. Both come
+// from the newest edition, so a day without news keeps the older, true date.
+const shortDate = activeDate
+  ? new Date(activeDate + 'T00:00:00Z').toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+  : '';
+const newsTitle = shortDate
+  ? `Business and AI news, ${shortDate}, in 3 minutes`
+  : 'Business and AI news in 3 minutes';
+const plainDescription =
+  'Business and AI news in short, with the question an interviewer would ask about each story. Finance, marketing, operations, product and consulting.';
+const leadDescription = lead
+  ? `${lead.headline.replace(/[.\s]+$/, '')}. Plus the rest of the day in short, with the question an interviewer would ask.`
+  : '';
+const newsDescription =
+  leadDescription && leadDescription.length <= 160 ? leadDescription : plainDescription;
+
 // Merged into the page's CollectionPage node by SEO.astro.
 const pageSchema = {
   about: [
@@ -65,6 +86,7 @@ const pageSchema = {
       '@type': 'ListItem',
       position: idx + 1,
       name: i.headline,
+      url: new URL(`/news/#story-${toSlug(i.headline)}`, Astro.site).href,
     })),
   },
 };
@@ -72,8 +94,8 @@ const pageSchema = {
 
 <Base
   card="news"
-  title="Daily Business & AI Brief | janmejai.in"
-  description="Daily business and AI brief across finance, marketing, operations, product and consulting, with optional questions for case and B-school interviews."
+  title={newsTitle}
+  description={newsDescription}
   section="Business & AI"
   keywords={[
     'daily business brief',

@@ -1,10 +1,11 @@
 ---
-title: 'Fireworks AI Breach Exposes the Enterprise AI Subprocessor Blind Spot'
-description: 'A breach at Notion subprocessor Fireworks AI exposed customer chat transcripts and API keys. Learn why Zero Data Retention fails across fourth-party AI clouds.'
+title: 'Fireworks AI breach: what leaked from Notion, and what to do now'
+description: 'Notion AI chats from under 1% of workspaces were exposed through a vendor, Fireworks AI. What leaked, the dates, and which passwords and keys to change.'
 pubDate: 2026-11-12
+updatedDate: 2026-12-25
 publishedAt: '2026-11-12T23:21:45.942Z'
 track: business
-question: 'How does a breach at a SaaS AI inference vendor expose our private corporate chats?'
+question: 'Did the Fireworks AI breach expose my Notion chats, and what should I do?'
 keywords:
   - Fireworks AI Data Breach
   - Enterprise AI Subprocessor Risk
@@ -20,6 +21,7 @@ notionId: '416ced67-050a-815c-a97e-e78a9700d27a'
 
 ## Executive TL;DR
 
+- Notion says fewer than 1% of workspaces were affected and that it contacted those customers on November 9. If you got that message, treat the chats as exposed and change every password or key anyone pasted into Notion AI. If you didn't, Notion says you need do nothing for now ([Notion advisory](https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor), checked December 25, 2026).
 - **Fourth-party AI breach hit Notion workspaces:** On November 10, 2026, [Notion disclosed in a security advisory](https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor) that a breach at its third-party inference and classification vendor **Fireworks AI** exposed Notion AI chat transcripts for fewer than 1% of Notion workspaces.
 - **Exposed transcripts contained live API keys:** On November 11, 2026, Notion confirmed it **revoked exposed Notion API keys** discovered directly inside affected user chat messages during its forensic review ([Notion Security Advisory](https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor); [BleepingComputer](https://www.bleepingcomputer.com/news/security/notion-says-fireworks-breach-exposed-customer-ai-chat-transcripts/)).
 - **Analytics and evaluation jobs bypassed Zero Data Retention:** While Fireworks AI stated its core inference API and Training SDK remained unaffected under Zero Data Retention (ZDR), attackers accessed **environment variables in evaluation jobs** on October 6 and a fifth-party R&D cloud host on October 23 to 24, reaching Notion's **Insights** classification dataset ([Ennote Security Timeline](https://ennote.io/blog/fireworks-notion-ai-incident-rotate-secrets/); [VentureBeat](https://venturebeat.com/security/attackers-breached-the-fireworks-ai-storage-where-notion-ai-chats-sat-outside-zero-data-retention)).
@@ -42,7 +44,7 @@ The breach unfolded across a multi-stage supply chain:
 | --- | --- | --- |
 | **Oct 6 (9:00 AM PDT)** | Fireworks AI Eval Jobs | Attackers used internal Fireworks credentials to access environment variables in customer evaluation jobs, capturing stored API keys and tokens ([Ennote Security](https://ennote.io/blog/fireworks-notion-ai-incident-rotate-secrets/)). |
 | **Oct 23–24** | 5th-Party R&D Cloud Host | A breach at a third-party cloud provider hosting Fireworks R&D machines allowed attackers to run an unauthorized workload on Fireworks development servers ([Ennote Security](https://ennote.io/blog/fireworks-notion-ai-incident-rotate-secrets/)). |
-| **Nov 2–3** | Notion & Fireworks Link | Fireworks alerted Notion to accessed synthetic test data. By the morning of Nov 3, Notion disconnected all systems from Fireworks and deleted stored data ([Notion Advisory](https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor)). |
+| **Nov 2–3** | Notion & Fireworks Link | Fireworks alerted Notion to accessed synthetic test data. By the morning of Nov 3, Notion disconnected all systems from Fireworks, and deleted its data there on Nov 4 ([Notion Advisory](https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor)). |
 | **Nov 6–8** | Notion Insights Dataset | Fireworks notified Notion of broader exposure and confirmed on Nov 8 that the breached dataset included **Notion AI chat transcripts** from the Insights feature ([Notion Advisory](https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor)). |
 | **Nov 9–11** | Notice & Key Revocation | Notion notified affected workspaces (<1% of total) on Nov 9 and **revoked exposed Notion API keys** found inside user chat messages on Nov 11 ([Notion Advisory](https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor)). |
 
@@ -76,7 +78,7 @@ Because **ZDR applies only to stateless, real-time token generation**. The momen
 
 Some security teams will react to the Fireworks-Notion incident by demanding that SaaS vendors route 100% of traffic exclusively to a single hyperscaler. That reaction misses both the economics and the engineering reality of modern SaaS products.
 
-Notion did not route classification jobs and open-weight models to Fireworks AI by accident; specialized inference engines run small 8B to 70B classification models at a fraction of the cost and latency of frontier models. In addition, Notion's containment response worked rapidly once alerted: Notion severed connectivity and deleted Fireworks-side data on **November 3**, within hours of the initial November 2 synthetic-data notice and five days before Fireworks confirmed customer transcript exposure on November 8 ([Notion Security Advisory](https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor)).
+Notion did not route classification jobs and open-weight models to Fireworks AI by accident; specialized inference engines run small 8B to 70B classification models at a fraction of the cost and latency of frontier models. In addition, Notion's containment response worked rapidly once alerted: Notion cut the connection on **November 3** and deleted its data at Fireworks on **November 4**, after the initial November 2 synthetic-data notice and four days before Fireworks confirmed customer transcript exposure on November 8 ([Notion Security Advisory](https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor)).
 
 The flaw was allowing **raw, unredacted customer chat transcripts containing live API keys** to be shipped to an external subprocessor for secondary analytics classification (`Insights`) where persistent dataset storage was used instead of ephemeral, in-memory processing.
 
@@ -88,6 +90,8 @@ CISOs, procurement directors, and legal teams should immediately execute a four-
 1. **Rotate Every Credential Ever Pasted into Notion AI or Fireworks Evals:** As [Ennote Security details](https://ennote.io/blog/fireworks-notion-ai-incident-rotate-secrets/), deleting a stored secret or transcript never invalidates the underlying token. Refresh Notion internal integration tokens (`Settings, Connections, Develop or manage connections, Refresh`) and rotate any AWS, GitHub, Stripe, or database keys pasted into chats during October and early November 2026.
 1. **Mandate Zero-Persistence Flow-Down Across All Subprocessor Tasks:** Require the primary SaaS vendor to warrant in your DPA that **all** downstream AI subprocessors operate exclusively in stateless, in-memory Zero Data Retention mode, explicitly covering **classification, routing, analytics, and evaluation jobs**, alongside pre-transfer regex secret scrubbing inside the primary vendor's VPC.
 1. **Deploy Client-Side Secret Redaction Before Prompts Leave the Browser:** Enforce DLP browser extensions or egress proxies that strip high-entropy strings and known key prefixes (`sk-`, `ntn_`, `ghp_`, `AKIA`) before the payload reaches the SaaS server.
+
+Related: [how to test whether an AI provider keeps your prompts](/blog/canary-tokens-llm-inference-prompt-theft-zdr/), and [what thieves do with stolen AI keys](/blog/llmjacking-enterprise-cloud-security/).
 
 ## Sources
 

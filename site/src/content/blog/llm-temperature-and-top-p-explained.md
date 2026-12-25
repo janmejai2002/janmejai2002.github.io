@@ -129,6 +129,8 @@ def sample_next_token(logits: torch.Tensor, temp: float = 1.0, top_p: float = 1.
     return int(torch.multinomial(probs / torch.sum(probs, dim=-1, keepdim=True), 1).item())
 ```
 
+New to this? Start with [what temperature is, and what 0 really does](/blog/what-is-temperature-in-ai/).
+
 ## Sources
 
 - [Holtzman et al. Nucleus Sampling (arXiv:1904.09751)](https://arxiv.org/abs/1904.09751), [Nguyen et al. Min-P Sampling (arXiv:2407.01082)](https://arxiv.org/abs/2407.01082), [Fan et al. Top-K Sampling (arXiv:1805.04833)](https://arxiv.org/abs/1805.04833), [OpenAI API Reference](https://developers.openai.com/api/reference/resources/completions/methods/create), [Anthropic Messages API Docs](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), [Anthropic OpenAI SDK Guide](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk), [Anthropic Deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), [Hugging Face Generation Docs](https://huggingface.co/docs/transformers/main_classes/text_generation), [Hugging Face Decoding Blog](https://huggingface.co/blog/how-to-generate), [Thinking Machines Lab Nondeterminism](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/), [LLM Nondeterminism Mitigation (arXiv:2609.25624)](https://arxiv.org/html/2609.25624v1).

@@ -1,10 +1,11 @@
 ---
-title: 'Salesforce 1,000-USD Token Caps End Unlimited AI Adoption'
-description: 'Salesforce capped monthly AI tokens at USD 1,000 for technical sales and USD 100 for sellers as data shows 10x token spend buys only 2x output.'
+title: 'Salesforce AI token limits: $1,000, $500 or $100 a month by role'
+description: 'A reported Salesforce memo sets monthly AI budgets by job, with a way to ask for more. How that compares with JPMorgan, Apple, Tesla and Coinbase.'
 pubDate: 2026-11-20
+updatedDate: 2026-12-25
 publishedAt: '2026-11-20T23:06:38.692Z'
 track: business
-question: 'How should enterprise leaders set role-based AI token budgets without stalling engineering output?'
+question: 'How much can each Salesforce employee spend on AI tokens a month?'
 keywords:
   - Enterprise AI Token Budgets
   - Role-Based AI Spend Caps
@@ -27,7 +28,7 @@ notionId: '41eced67-050a-8132-9be1-eb7c22d76f92'
 
 </div>
 
-Role-based AI budgets curb runaway spend without stalling builders by pairing monthly allowances—such as Salesforce's USD 1,000 for technical sales, USD 500 for delivery, and USD 100 for sellers—with a 20% manager overflow pool and 90-day outcome gates. Jellyfish telemetry shows top-decile spenders burn 10x the tokens for 2x the merged PRs (lifting PR cost from USD 0.26 to USD 25), explaining why 43% of leaders exceed budgets.
+A Salesforce memo, published by Business Insider, gives technical sales staff USD 1,000 of AI tokens a month, technical delivery staff USD 500, and sellers USD 100. Going over needs a manager's approval, and going far over needs a case for the return. The reason to have limits: in Jellyfish's data, the heaviest users burn about 10 times the tokens of a typical developer and get about twice as many code changes merged.
 
 ## From adoption to impact: inside Salesforce's 1,000-to-100 USD token memo
 
@@ -74,6 +75,8 @@ Finance and engineering leaders sizing 2027 AI budgets can avoid both runaway AP
 1. **Require outcome gates for 2x to 3x exceptions.** When an engineer or team requests a sustained budget above the 20 percent overflow pool, tie approval to a 90-day review measuring cost per accepted task (merged PRs, resolved customer escalations, or shipped deliverables) rather than raw token volume ([FourWeekMBA](https://fourweekmba.com/ai-salesforce-memo-caps-ai-tokens-at-1000-month-10x-sellers/); [Jellyfish](https://jellyfish.co/blog/ai-just-broke-your-engineering-metrics-now-what/)).
 
 For enterprise buyers in cost-sensitive markets like India's IT services and SaaS sectors, where per-seat margins are watched closely, this shift from unlimited experimentation to tiered T&E governance turns AI compute from an unpredictable variable expense into a controllable unit-economics line item.
+
+Related: [what Snowflake does when someone breaks the cap](/blog/snowflake-atlassian-ai-budget-overrun-governance/), and [how cheaper models cut the bill itself](/blog/routing-self-hosting-cut-enterprise-ai-bills/).
 
 ## Sources
 
