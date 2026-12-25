@@ -277,6 +277,8 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
 
         <div class="body prose"><Fragment set:html={prose} /></div>
 
+        <div data-ask="answered" style="--ln-ground: var(--paper); --ln-ink: var(--ink);"></div>
+
         {
           related.length > 0 && (
             <nav class="lc-a__related" aria-label="Related questions">
