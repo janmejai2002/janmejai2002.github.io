@@ -34,14 +34,14 @@ The cuts are real; the cause isn't settled. KPMG went from 1,399 graduate hires 
 
 ## How many graduates did each Big Four firm cut?
 
-| Firm | Before | After | Change |
-| --- | --- | --- | --- |
-| KPMG | 1,399 | 942 | down 33% (reported as 29%) |
-| Deloitte | 1,700 | 1,400 | down 18% |
-| EY | 1,800 | 1,600 | down 11% |
-| PwC | 1,600 | 1,500 | down 6% |
+| Firm | Hires | Fall |
+| --- | --- | --- |
+| KPMG | 1,399 to 942 | 33% |
+| Deloitte | 1,700 to 1,400 | 18% |
+| EY | 1,800 to 1,600 | 11% |
+| PwC | 1,600 to 1,500 | 6% |
 
-UK graduate hires, as reported by [Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks) in June 2025. It dates only KPMG's figures, 2023 and 2024. The BBC gives PwC a lower UK figure of 1,300, and the two reports don't explain the difference.
+UK graduate hires, as reported by [Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks) in June 2025. It printed KPMG's fall as 29%, but its own numbers make 33%. It dates only KPMG's figures, 2023 and 2024. The BBC gives PwC a lower UK figure of 1,300, and the two reports don't explain the difference.
 
 Start with the numbers the Big Four don't dispute. KPMG's graduate recruitment scheme fell from 1,399 hires in 2023 to 942 in 2024, with roughly 1,000 expected in 2025 ([Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks)). Deloitte moved from 1,700 graduate hires to 1,400, an 18% reduction, and planned flat recruitment for 2025 ([Scottish Financial News](https://www.scottishfinancialnews.com/articles/big-four-slash-graduate-jobs-as-ai-takes-over-entry-level-tasks)). Between them, the Big Four employ around 100,000 people in the UK, and over the past two years they've cut hundreds of roles, concentrated at graduate and school-leaver level ([Public Practice Recruitment Ltd on LinkedIn](https://www.linkedin.com/pulse/big-four-replacing-graduates-ai-public-practice-recruitment-ltd-dclkc)). One LinkedIn post captured the whole pattern in a single headline number: AI, the post noted, was already being blamed in the press for a 30% drop in graduate roles at the Big Four before the post was even written ([Jo Whight on LinkedIn](https://www.linkedin.com/posts/jo-whight_ai-was-getting-the-blame-in-the-headlines-activity-7345300190897090560-dPeE)).
 
