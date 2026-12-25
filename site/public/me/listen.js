@@ -29,7 +29,7 @@
   const css = document.createElement("style");
   css.textContent = `.ln{display:grid;gap:14px;margin-block:24px;max-width:560px;color:inherit;text-align:start}
 .ln [hidden]{display:none!important}
-.ln h3{font:400 clamp(28px,4vw,40px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.ln h3{font:400 clamp(28px,4vw,40px)/1.1 Fraunces,"Fraunces Variable",Georgia,serif;letter-spacing:-.015em;margin:0;text-wrap:balance}
 .ln p{margin:0;font-size:16px;line-height:1.5}
 .ln textarea{display:block;width:100%;min-height:112px;padding:14px 16px;border:2px solid currentColor;border-radius:18px;background:var(--ln-ground,#000);color:inherit;font:400 17px/1.45 Inter,system-ui,sans-serif;resize:vertical}
 .ln select{display:block;width:100%;min-height:48px;padding:0 14px;border:2px solid currentColor;border-radius:14px;background:var(--ln-ground,#000);color:inherit;font:400 17px/1.3 Inter,system-ui,sans-serif}
