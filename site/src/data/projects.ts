@@ -117,12 +117,6 @@ export const projects: WorkProject[] = [
         source: 'PyPI JSON metadata',
         checkedAt: '2026-12-03',
       },
-      {
-        label: 'Upstream PRs: anthropic-sdk-python#2053, instructor#2878/#2912',
-        href: 'https://github.com/janmejai2002/cordis',
-        source: 'cordis docs/CLAIMS.md',
-        checkedAt: '2026-11-30',
-      },
     ],
     caveats: [
       'The 5/5 benchmark is synthetic; real-repo false-positive rates are tracked separately.',
