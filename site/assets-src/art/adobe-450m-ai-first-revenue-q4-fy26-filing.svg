@@ -1,0 +1,14 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Adobe Q4 FY26 Revenue Base vs Subscription Cost Spike</title>
+<desc>Three wide dark base blocks and a flat pale slab sit on the left, while a single tall amber column rises on the right beside a margin block whose top cap has dropped downward.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="80" y="540" width="320" height="280" fill="{{ink}}"/>
+<rect x="440" y="540" width="320" height="280" fill="{{ink}}"/>
+<rect x="800" y="540" width="320" height="280" fill="{{ink}}"/>
+<rect x="80" y="420" width="1040" height="80" fill="{{border}}"/>
+<line x1="80" y1="360" x2="1120" y2="360" stroke="{{ink}}" stroke-width="12"/>
+<rect x="1180" y="100" width="140" height="720" fill="{{moss}}"/>
+<rect x="1360" y="340" width="160" height="480" fill="{{ink}}"/>
+<rect x="1360" y="220" width="160" height="80" fill="{{border}}"/>
+<line x1="1360" y1="160" x2="1520" y2="160" stroke="{{ink}}" stroke-width="12"/>
+</svg>
