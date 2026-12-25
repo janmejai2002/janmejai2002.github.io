@@ -108,7 +108,7 @@ function build(html, isTop) {
     '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">',
     `<meta property="og:description" content="${DESCRIPTION}">`,
     '<meta property="og:site_name" content="janmejai.in">',
-    '<meta property="og:image:alt" content="A hand made of white dots on black, on Janmejai Singh Minhas’s page.">',
+    '<meta property="og:image:alt" content="A hand on black, one half drawn in white dots and the other half in big pixels.">',
     `<script type="application/ld+json">${schema(projects)}</script>`,
     '<!-- found:end -->',
     '',
