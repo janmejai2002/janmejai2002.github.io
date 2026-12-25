@@ -1,5 +1,45 @@
 [
   {
+    "headline": "India astrology apps hit 19 Cr downloads as AI scales queries",
+    "date": "2026-12-25",
+    "category": "Product Management",
+    "summary": "Indian astrology apps crossed 19 crore downloads between January and November 2026, up 107% year-on-year and representing 67% of global downloads, while AI astrologer Rahasya Veda answered nearly 14 crore user questions. Category leader Astrotalk posted Rs 1,823 crore in FY26 revenue (up 55%) and Rs 222 crore net profit while spending Rs 823 crore on marketing, and Sensor Tower data shows roughly 80% of Android downloads for AI apps Astro99 and Reva came from paid acquisition.",
+    "angle": "A product panel will press you on unit economics when 80% of downloads come from paid ads and Astrotalk spends 45% of its revenue on marketing. Be ready to evaluate how replacing human consultants with AI chatbots improves gross margins while raising retention, trust, and consumer-protection risks.",
+    "source": "https://bestmediainfo.com/mediainfo/mediainfo-marketing/19-crore-astrology-app-downloads-but-who-is-checking-what-ai-astrologers-tell-indians-12942754"
+  },
+  {
+    "headline": "Indian startups cut 6,400 jobs in 2026 on AI redesigns",
+    "date": "2026-12-25",
+    "category": "Consulting",
+    "summary": "Longhouse data shows Indian startups cut nearly 6,400 jobs across 49 firms in 2026, down from about 9,000 in 2025, as companies shifted from funding-driven layoffs to AI-led operating-model redesigns led by Livspace (1,000), Flipkart (500), and Swiggy Instamart (340). Entry-level tech hiring fell 15% to 20% year-on-year in routine coding, testing, and support roles, while staffing firm Xpheno noted firms are cutting their bottom 10% of staff to fund AI, cloud, and compute budgets.",
+    "angle": "Consulting interviewers will frame this as an enterprise workforce-redesign case: if clients cut entry-level tech hiring by 15% to 20% to fund AI compute, where will their mid-level project managers come from in three years? Outline how advisory firms restructure client talent pyramids and price transformation work around productivity rather than headcount.",
+    "source": "https://hr.economictimes.indiatimes.com/news/trends/india-startups-cut-nearly-6400-jobs-in-2026-as-ai-adoption-reshapes-the-workforce/137000808"
+  },
+  {
+    "headline": "Morgan Stanley sees AI infrastructure debt up 25% to $940B",
+    "date": "2026-12-25",
+    "category": "Finance",
+    "summary": "Morgan Stanley projects global AI infrastructure debt issuance to rise 25% to $940 billion in 2027, up from over $660 billion across eight currencies in 2026, as total AI capital expenditure climbs from $1 trillion to over $1.6 trillion. Because incremental spending is shifting from 15-to-20-year data centre builds to chips and GPUs facing obsolescence, borrowers are moving toward shorter five-year debt, widening the credit gap between top-rated hyperscalers and weaker issuers.",
+    "angle": "Finance interviewers will test why matching a five-year bond maturity to GPU depreciation creates refinancing risk for free-cash-flow-negative AI firms compared with 20-year data centre project finance. Expect questions on how rising tech bond supply could crowd out lower-rated corporate borrowers.",
+    "source": "https://www.businessworld.in/article/ai-infrastructure-debt-issuance-to-rise-25-to-940-bn-in-2027-report-639738"
+  },
+  {
+    "headline": "MTR Foods cuts product concept testing from 3 months to 2 weeks",
+    "date": "2026-12-25",
+    "category": "Marketing",
+    "summary": "MTR Foods uses AI to shorten product concept and packaging testing from two to three months to under two weeks, while keeping regional television alongside digital to reach Karnataka's smallest villages for its core masala business. Chief Marketing and Growth Officer Anupam Nair also notes consumers are rejecting preservatives and palm oil while buying smaller portions of sweets, a shift he calls mindful indulgence.",
+    "angle": "Marketing panels will ask why an established FMCG brand still needs television in its home state when digital and quick commerce offer clearer sales attribution. Be ready to explain how category penetration dictates media mix and where AI speeds up R&D without replacing human consumer insight.",
+    "source": "https://bestmediainfo.com/mediainfo/mediainfo-marketing/why-mtr-foods-still-needs-television-in-its-biggest-market-12942813"
+  },
+  {
+    "headline": "US and China extend trade truce by 6 months to July 2027",
+    "date": "2026-12-25",
+    "category": "Operations",
+    "summary": "US Treasury Secretary Scott Bessent announced a six-month extension of the US-China trade truce to July 10, 2027, replacing a two-month pause set to expire in January. The original October 2025 truce lowered fentanyl-linked US tariffs on Chinese goods from 20% to 10%, suspended Section 301 fees on China-linked ships at US ports, and delayed China's rare-earth export controls by one year, though China's new commitments remain undisclosed.",
+    "angle": "Operations panels will ask whether a rolling six-month US-China trade truce slows down China-plus-one factory moves to India and Vietnam or simply buys importers time to rebuild rare-earth and component buffers. Discuss how supply chain leaders weigh tariff uncertainty against capital lock-in when choosing manufacturing hubs.",
+    "source": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/"
+  },
+  {
     "headline": "Centre lacks food safety data for quick-commerce dark stores",
     "date": "2026-12-24",
     "category": "Operations",
