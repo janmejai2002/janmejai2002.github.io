@@ -6,10 +6,10 @@
 <title>Janmejai Singh Minhas: things I’ve built with AI</title>
 <meta name="description" content="What Janmejai Singh Minhas has built with AI since 2020: Cordis, Runbay, DeckPilot, the free book INFERENCE, and a laptop that learned to see a hand.">
 <link rel="canonical" href="https://janmejai.in/me/">
-<meta property="og:title" content="It started with a hand.">
+<meta property="og:title" content="What is intelligence? And what is artificial?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://janmejai.in/me/">
-<meta property="og:image" content="https://janmejai.in/me/cards/top.png">
+<meta property="og:image" content="https://janmejai.in/me/cards/questions.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <!-- found:start -->
@@ -17,7 +17,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:description" content="What Janmejai Singh Minhas has built with AI since 2020: Cordis, Runbay, DeckPilot, the free book INFERENCE, and a laptop that learned to see a hand.">
 <meta property="og:site_name" content="janmejai.in">
-<meta property="og:image:alt" content="A hand made of white dots on black, on Janmejai Singh Minhas’s page.">
+<meta property="og:image:alt" content="A hand on black, one half drawn in white dots and the other half in big pixels.">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://janmejai.in/#person","name":"Janmejai Singh Minhas","alternateName":["Janmejai Singh","Janmejai Minhas"],"url":"https://janmejai.in/about/","affiliation":{"@type":"CollegeOrUniversity","name":"XLRI"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Panjab University"},"sameAs":["https://linkedin.com/in/janmejai","https://github.com/janmejai2002","https://orcid.org/0000-0003-2341-7872"]},{"@type":"ProfilePage","@id":"https://janmejai.in/me/","url":"https://janmejai.in/me/","name":"Janmejai Singh Minhas: things I’ve built with AI","description":"What Janmejai Singh Minhas has built with AI since 2020: Cordis, Runbay, DeckPilot, the free book INFERENCE, and a laptop that learned to see a hand.","inLanguage":"en","isPartOf":{"@id":"https://janmejai.in/#website"},"mainEntity":{"@id":"https://janmejai.in/#person"},"hasPart":[{"@type":"CreativeWork","name":"Cordis","url":"https://cordis.janmejai.in","creator":{"@id":"https://janmejai.in/#person"}},{"@type":"CreativeWork","name":"Runbay","url":"https://3harness.janmejai.in","creator":{"@id":"https://janmejai.in/#person"}},{"@type":"CreativeWork","name":"INFERENCE","url":"https://janmejai.in/inference/","creator":{"@id":"https://janmejai.in/#person"}},{"@type":"CreativeWork","name":"DeckPilot","url":"https://deckpilot.janmejai.in","creator":{"@id":"https://janmejai.in/#person"}},{"@type":"CreativeWork","name":"XLRI × CII Yi Silent Auction 2026","url":"https://silentauction2026.vercel.app","creator":{"@id":"https://janmejai.in/#person"}}]}]}</script>
 <!-- found:end -->
 <meta name="twitter:card" content="summary_large_image">
@@ -60,7 +60,8 @@ h1,h2,h3,main p{text-shadow:0 0 6px #000,0 0 14px #000}
 .intro{height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:max(30px,env(safe-area-inset-bottom));position:relative}
 .intro .slot{position:absolute;left:0;right:0;top:0;height:66%}
 .intro b{background:#000;padding:2px 8px;margin-left:-8px;position:absolute;left:var(--pad);top:24px;font-weight:400;font-size:15px}
-.intro p{margin-top:14px}
+.intro p{margin-top:14px}.intro .nm{margin-top:2px;font-size:15px}.nm a{display:inline-block;padding-block:12px;color:#fff;font-weight:600}
+.nudge{background:#000;padding-block:24vh 20vh}.nudge p{margin:14px 0 22px;font-size:20px}.nudge .b{display:inline-flex;align-items:center;text-decoration:none}
 
 .film{height:250vh;margin-top:55vh}
 .film .slot{position:relative;width:min(100vw,54svh);aspect-ratio:1;align-self:center;margin-inline:calc(-1*var(--pad))}
@@ -98,9 +99,10 @@ h1,h2,h3,main p{text-shadow:0 0 6px #000,0 0 14px #000}
 .who{display:grid;grid-template-columns:1fr 1fr;text-align:center;width:min(100%,420px);align-self:center;color:var(--soft)}
 .fine{font-size:15px;align-self:center}.fine a{display:inline-block;padding-block:10px;color:#fff}
 
-.ask{height:420vh;margin-top:40vh}
+.ask{height:420vh}
 .ask .slot{position:absolute;left:0;right:0;top:4svh;height:60svh}
 .ask p{position:absolute;left:var(--pad);right:var(--pad);bottom:16svh;font-size:22px;color:#fff}
+.ask small{display:block;margin-top:10px;font-size:15px;color:var(--soft)}
 .ask .q{position:absolute;left:var(--pad);right:var(--pad);bottom:max(40px,6svh);font-size:clamp(40px,8vw,112px);line-height:1}
 .ask .q span,.ask .q i{display:block}
 #q0,#q1,#q2{opacity:0;transition:opacity .25s}
@@ -224,11 +226,20 @@ dialog .b{width:100%}
 <canvas id="stage" aria-hidden="true"></canvas>
 <div class="tools"><a href="https://janmejai.in/blog/">Blog</a><a href="#want" id="wantlink">Want one?</a><button type="button" id="feel" aria-pressed="false">Feel it</button><button type="button" id="share">Share</button></div>
 <main>
+<section class="track ask" id="questions" data-title="What is intelligence? And what is artificial?">
+  <div class="stick">
+    <div class="slot" id="s-q"></div>
+    <p id="q0">At my MBA interview, a professor asked me two questions.<small>Janmejai Singh Minhas. Scroll to see them.</small></p>
+    <h2 class="q"><span id="q1">What is intelligence?</span> <i id="q2">And what is artificial?</i></h2>
+  </div>
+</section>
+
 <section class="intro" id="top" data-title="It started with a hand.">
   <div class="slot" id="s-hand" role="img" aria-label="White pixels form a moving hand, break apart into Janmejai at a webcam, a circuit, a book, a DJ deck and an auction card, and come back as the hand."></div>
   <b id="icap" aria-hidden="true">My hand, 2020</b>
   <h1>Janmejai Singh Minhas</h1>
   <p>It started with a hand. Go on, touch it.</p>
+  <p class="nm">Now I’m building a reminder app. Follow <a href="https://www.instagram.com/heynudgeme/">@heynudgeme</a>.</p>
 </section>
 
 <section class="track film" id="seeing" data-title="Teaching a laptop to see a hand.">
@@ -292,14 +303,6 @@ dialog .b{width:100%}
   <div class="stick"><h2>It didn’t stop at hands.</h2><div class="slot cells" id="s-years"></div><p>A lab, a fellowship, an internship. I kept asking what else a computer could learn to see.</p></div>
 </section>
 
-<section class="track ask" id="questions" data-title="What is intelligence? And what is artificial?">
-  <div class="stick">
-    <div class="slot" id="s-q"></div>
-    <p id="q0">At my MBA interview, a professor asked me two questions.</p>
-    <h2 class="q"><span id="q1">What is intelligence?</span> <i id="q2">And what is artificial?</i></h2>
-  </div>
-</section>
-
 <section class="track many" id="school" data-title="Then I went to business school.">
   <div class="stick"><h2>Then I went to business school. I kept building.</h2><div class="slot cells" id="s-school"></div><p>XLRI Delhi-NCR, since 2025. Some of it for class, some for campus.</p></div>
 </section>
@@ -314,6 +317,12 @@ dialog .b{width:100%}
 </section>
 
 <section class="projects" id="projects" data-title="Things I built to find out."><div class="cap" id="cordis"><div><h3>Can it cheat?</h3><p>Yes. Told to pass a test, an AI may change the test. Cordis catches it doing that.</p><a href="https://cordis.janmejai.in">Open Cordis</a></div></div><div class="cap" id="runbay"><div><h3>Can it work in a team?</h3><p>If each one gets its own desk, and nothing goes in until it passes. That’s Runbay, once called 3harness.</p><a href="https://3harness.janmejai.in">Open its old site</a></div></div><div class="cap" id="book"><div><h3>What does a thought cost?</h3><p>Every small piece takes power, time and money. INFERENCE is a free book about the bill.</p><a href="https://janmejai.in/inference/">Read INFERENCE</a></div></div><div class="cap" id="deck"><div><h3>Where does a song come apart?</h3><p>Voice, keys, bass, drums. DeckPilot helps a small DJ controller play with the parts.</p><a href="https://deckpilot.janmejai.in">Open DeckPilot</a></div></div><div class="cap" id="auction"><div><h3>Can it know who you are?</h3><p>From your bids, a little. I made 20 in our charity auction and won nothing, so I was the runner-up.</p><a href="https://silentauction2026.vercel.app">Open the auction</a></div></div></section>
+
+<section class="nudge" id="nudge">
+  <h2>Now I’m building Hey Nudge Me.</h2>
+  <p>It’s a reminder app you can say no to. I’m making it with a friend, and we’re testing it now.</p>
+  <a class="b" href="https://www.instagram.com/heynudgeme/">Follow @heynudgeme on Instagram</a>
+</section>
 
 <section class="blog" id="blog" data-title="265 questions about AI, one at a time.">
   <h2>I run a blog too. 265 questions about AI so far.</h2>
@@ -386,6 +395,7 @@ dialog .b{width:100%}
     <a href="https://janmejai.in/blog/">Blog <span>janmejai.in</span></a>
     <a href="mailto:janmejai2002@gmail.com">Email <span>janmejai2002@gmail.com</span></a>
     <a href="https://www.linkedin.com/in/janmejai">LinkedIn <span>in/janmejai</span></a>
+    <a href="https://www.instagram.com/heynudgeme/">Hey Nudge Me <span>@heynudgeme</span></a>
     <a href="https://github.com/janmejai2002">GitHub <span>janmejai2002</span></a>
   </nav>
 </footer>
@@ -411,7 +421,7 @@ const words=(t,w=200,ht=110,px=120,font="Fraunces,Georgia,serif")=>keep("t"+t+w,
 
 const hop=(a,b,r)=>{if(a===b||!a||calm.matches)return;const p=a.o,q=b.o;for(let i=0;i<N;i++){X[i]+=(q[i*2]-p[i*2])*r;Y[i]+=(q[i*2+1]-p[i*2+1])*r}};
 const scenes=[],A=new Float32Array(N*4),B=new Float32Array(N*4),OUT=new Float32Array(N*4),X=new Float32Array(N),Y=new Float32Array(N),VX=new Float32Array(N),VY=new Float32Array(N);
-const S={vw:0,vh:0,now:0,dt:16,a:0,t:0,glitch:0,p:{x:-999,y:-999,vx:0,vy:0,on:0,down:0},speed:0,sy:0,kick:[],onpart:[],onframe:[]};
+const S={vw:0,vh:0,now:0,dt:16,a:0,t:0,glitch:0,p:{x:-999,y:-999,vx:0,vy:0,on:0,down:0},speed:0,sy:0,kick:[],onpart:[],onframe:[],busy:[]};
 const put=(o,s,cx,cy,r,b=1,cell=s.cell*r*1.06)=>{const p=s.o;for(let i=0,k=0,q=0;i<N;i++,k+=4,q+=2){o[k]=cx+p[q]*r;o[k+1]=cy+p[q+1]*r;o[k+2]=cell;o[k+3]=b}};
 const mid=r=>[r.left+r.width/2,r.top+r.height/2];
 /** add a scene: el is where it sits, draw(o,rect,q) fills the dots, from/to are shares of a sticky track */
@@ -426,6 +436,14 @@ function measure(){
 }
 const at=(s,y)=>clamp((y-(s.top??s.a))/(s.len||1));
 function burst(x,y,r,f){if(calm.matches)return;S.kick.push([x,y,r,f]);wake()}
+
+/* nobody has touched the page for a while: the picture comes loose at its edges, drifts, and gathers again.
+   any touch, scroll or key ends it at once. It stops for good after five rounds, to spare the battery. */
+const IDLE={last:performance.now(),after:4000,round:13500,rounds:5,live:0};
+const touched=()=>{IDLE.last=performance.now();if(IDLE.live){IDLE.live=0;wake()}};
+for(const e of["pointerdown","pointermove","touchstart","touchmove","wheel","scroll","keydown","input"])addEventListener(e,touched,{passive:true,capture:true});
+function loose(n){if(calm.matches||document.hidden||S.card||S.busy.some(f=>f())||document.querySelector("dialog[open]"))return 0;const e=n-IDLE.last-IDLE.after;if(e<0||e>=IDLE.round*IDLE.rounds)return 0;const p=e%IDLE.round;return p<3200?ease(p/3200):p<8200?1:p<9000?1-ease((p-8200)/800):0}
+setInterval(()=>{if(!running&&loose(performance.now())>0)wake()},400);
 
 let running=false,prev=0,still=0,lastRect=[null,null],W4=0;
 function wake(){still=0;if(!running&&!document.hidden){running=true;prev=performance.now();requestAnimationFrame(frame)}}
@@ -442,6 +460,7 @@ function frame(now){
   if(la&&la[0]===i){da=ay-la[2];dax=ax-la[1]}if(rn&&lb&&lb[0]===i+1)db=by-lb[2];lastRect=[[i,ax,ay],rn?[i+1,bx,by]:null];
   const ride=calm.matches?1:.82,g=calm.matches?0:S.glitch,p=S.p,sub=Math.ceil(dt/14),q=dt/1000/sub,PR=S.vw<760?74:110,force=(p.on?1:0)*(p.down?2.4:1);
   const col=s.color||n?.color&&rn;S.glitch=Math.max(0,g-dt/420);p.vx*=.8;p.vy*=.8;
+  const lo=IDLE.live=loose(now),T=now/1000,GUST=Math.min(84,S.vw*.13);
   const kicks=S.kick.splice(0),ord=n?n.stagger:R1,gt=Math.floor(now/85);let most=0;
   for(let i=0,k=0;i<N;i++,k+=4){
     let tx,ty,sz,br,move;e0=t>=1?1:0;
@@ -450,6 +469,10 @@ function frame(now){
     else{const e=e0=ease(clamp((t-ord[i]*.55)/.45)),m=e*(1-e)*4,sw=S.vw*.09*m;
       tx=A[k]+(B[k]-A[k])*e+Math.sin(R2[i]*TAU+A[k+1]*.012)*sw;ty=A[k+1]+(B[k+1]-A[k+1])*e+Math.cos(R3[i]*TAU+A[k]*.012)*sw;
       sz=A[k+2]+(B[k+2]-A[k+2])*e;sz+=(1.6-sz)*m*.6;br=(A[k+3]+(B[k+3]-A[k+3])*e);br=Math.max(br,m*.75)*(1-.6*m);move=da+(db-da)*e}
+    if(lo&&br>.02){ // gusts that lift part of the picture to one side, and a faint dust over the whole screen
+      if(i%15){const u=Math.sin(ty*.017+tx*.006-T*.8)*Math.cos(tx*.016-T*.45+1)+.35*Math.sin(ty*.03-tx*.02+T*.6),m=clamp(.32+u*.95),g=lo*(m*m*Math.pow(R3[i],1.6)*GUST+1.5),a=Math.sin(T*.23)*1.3+Math.sin(ty*.009+T*.35)*.8+.5;
+        tx+=Math.cos(a+(R1[i]-.5)*.9)*g;ty+=Math.sin(a+(R1[i]-.5)*.9)*g+(R2[i]-.5)*4*lo*m;sz*=1-lo*(.12+.34*R2[i]);if(sz<1.3)sz=1.3}
+      else{const e=ease(lo);tx+=(((R1[i]*1.1+T*.004)%1)*S.vw-tx)*e;ty+=(R2[i]*S.vh-ty)*e;sz+=(1.4-sz)*e;br+=(.26-br)*e}}
     if(calm.matches){X[i]=tx;Y[i]=ty}
     else{
       Y[i]+=move*ride;const K=90+R2[i]*150,C=2*Math.sqrt(K)*.62;
@@ -465,8 +488,8 @@ function frame(now){
     OUT[k]=ox;OUT[k+1]=Y[i];OUT[k+2]=sz<1?1:sz;if(col&&br>.02){const j=i*3,a=s.color?A.c:0,b=n?.color&&rn?B.c:0,f=v=>{const p=a?a[j+v]:1,q=b?b[j+v]:1;return Math.round(clamp((p+(q-p)*e0)*br)*127)},cr=f(0),cg=f(1),cb=f(2);br=cr+cg+cb?2+cr*16384+cg*128+cb:0}OUT[k+3]=br;
   }
   paint();
-  const live=(t<1&&s.live)||(t>0&&n?.live);still=moved||live||most>3||g>0||S.beat?0:still+1;
-  if(still>40){running=false;return}requestAnimationFrame(frame);
+  const live=(t<1&&s.live)||(t>0&&n?.live);still=moved||live||most>3||g>0||S.beat||lo?0:still+1;
+  if(still>40){running=false;return}if(lo&&!moved)setTimeout(()=>requestAnimationFrame(frame),18);else requestAnimationFrame(frame);
 }
 
 let brush=null,brushName="";function paint(){brush?.(OUT)}
@@ -513,7 +536,7 @@ document.addEventListener("visibilitychange",()=>{if(!F.A)return;document.hidden
 let run=0,last=0,was=0;
 S.onframe.push((y)=>{
   const d=y-last;last=y;const q=scenes.find(s=>s.id==="q"),after=scenes.find(s=>s.id==="halves");if(!q||!F.on)return;
-  const k=clamp(y/q.a),past=y>=q.l;F.build=past?0:k;F.rise(d>0||Math.abs(S.speed)>.5?(past?0:Math.pow(k,3)*clamp(Math.abs(S.speed)/14)):0);
+  const k=clamp(y/q.l),past=y>=q.l;F.build=past?0:k;F.rise(d>0||Math.abs(S.speed)>.5?(past?0:Math.pow(k,3)*clamp(Math.abs(S.speed)/14)):0);
   if(y>q.l&&y<after.a-10)return;
   run+=Math.abs(d);const gap=past?150:150-116*k*k;if(run>gap&&S.now-was>38){run=0;was=S.now;F.tick(past?.12:k)}
 });
@@ -524,13 +547,24 @@ const fit=(r,k=1)=>Math.min(r.width,r.height)/2*k;
 const onpart=(id,f,out)=>S.onpart.push(s=>s.id===id?f():out?.());
 
 {
+const el=$("s-q"),qm=()=>keep("qm",()=>inked(G,G,x=>{x.font="400 200px Fraunces,Georgia,serif";x.textAlign="center";x.fillText("?",G/2,158)}));let best=0;
+const halves=()=>keep("halves",()=>{const b=bitsOf(BITS.paper),is=(x,y)=>x>=0&&y>=0&&x<G&&y<G&&!!(b[y*22+(x>>3)]&(128>>(x&7))),on=[],K=11;for(let y=0;y<G;y++)for(let x=0;x<G;x++){let k;if(x<84)k=is(x,y);else{const bx=Math.floor((x-84)/K)*K+84+5,by=Math.floor(y/K)*K+5;k=is(bx,by)&&(x-84)%K<9&&y%K<9}if(k)on.push((x+.5)/G*2-1+(x<84?-.03:.05),(y+.5)/G*2-1)}return flat(on,2/G)});
+scene("q",el,(o,r)=>{const[x,y]=mid(r);put(o,qm(),x,y,fit(r,1.02))},{from:0,to:.2});
+scene("point",el,(o,r)=>{const[x,y]=mid(r),z=9+Math.sin(S.now/24)*2;for(let i=0,k=0;i<N;i++,k+=4){const a=R1[i]*TAU,l=Math.sqrt(R2[i])*z;o[k]=x+Math.cos(a)*l;o[k+1]=y+Math.sin(a)*l;o[k+2]=2;o[k+3]=1}},{from:.36,to:.43,live:true});
+scene("halves",el,(o,r)=>{const[x,y]=mid(r),z=fit(r,1.02);put(o,halves(),x,y,z);if(S.card||calm.matches)return;const n=S.now/700;for(let i=0,k=0;i<N;i++,k+=4){const px=o[k]-x;if(px<0){const a=Math.min(1,-px/z*2.2);o[k]+=Math.sin(o[k+1]*.03+n+R1[i]*1.5)*9*a;o[k+1]+=Math.cos(o[k]*.03+n*1.3+R2[i]*1.5)*9*a}}},{from:.5,to:1,live:true});
+S.onpart.push(s=>{const i=scenes.indexOf(s);if(s.id==="halves"&&best===1){const r=el.getBoundingClientRect(),[x,y]=mid(r);burst(x,y,2200,5200);S.glitch=1;F.drop()}best=s.id==="point"?1:0;
+  $("q0").style.opacity=s.id==="q"||s.id==="point"?1:0;$("q1").style.opacity=$("q2").style.opacity=0});
+S.onframe.push(y=>{const s=scenes.find(s=>s.id==="halves");if(scenes[S.a]!==s)return;const q=at(s,y);$("q1").style.opacity=q>.47||calm.matches?1:0;$("q2").style.opacity=q>.62||calm.matches?1:0});
+}
+
+{
 const reel=[["jai","Me, 2020"],["scissors","Teaching a laptop"],["match","Losing to it"],["circuit","A circuit"],["cordis","A lie detector for code"],["runbay","A team of AIs"],["book","A book"],["deck","A DJ deck"],["auction","An auction"],["paper","My hand, 2020"]];
-let sh=pic("paper"),w=0,wt=0,idle=true,i=-1,next=0,taps=0,here=true;const cap=$("icap");
+let sh=pic("paper"),w=0,wt=0,idle=true,i=-1,next=0,taps=0,here=false;const cap=$("icap");
 const go=k=>{sh=pic(reel[k][0]);cap.textContent=reel[k][1];S.glitch=1;idle=false;buzz(8);wake()};
 scene("hand",$("s-hand"),(o,r)=>{const n=now();if(idle&&!calm.matches&&!S.card){if(n-wt>105){wt=n;w=(w+1)%(WAVE.length*2-2)}const a=sh;sh=wave(w<WAVE.length?w:WAVE.length*2-2-w);if(a.w)hop(a,sh,fit(r,S.vw<760?1.06:.98));sh.w=1}
   if(!S.card&&!calm.matches&&here){next||=n+1700;if(n>next){i++;if(i<reel.length){go(i);next=n+(i===0?1250:i===reel.length-1?1700:600)}else{idle=true;next=1/0;cap.textContent="My hand, 2020"}}}
-  const[x,y]=mid(r);put(o,S.card?pic("paper"):sh,x,y+(S.vw<760?18:0),fit(r,S.vw<760?1.06:.98))},{live:true,span:(y,ih)=>[-1,ih*.18]});
-onpart("hand",()=>here=true,()=>here=false);
+  const[x,y]=mid(r);put(o,S.card?pic("paper"):sh,x,y+(S.vw<760?18:0),fit(r,S.vw<760?1.06:.98))},{live:true,span:(y,ih)=>{const T=$("top").getBoundingClientRect().top+y;return[T-ih*.45,T+ih*.18]}});
+onpart("hand",()=>here=true,()=>here=false);S.busy.push(()=>here&&!idle);
 let x0,y0;const s=$("top");s.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY});s.addEventListener("click",e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)<10){next=1/0;go(taps++%reel.length);burst(e.clientX,e.clientY,260,900);F.hit(.7)}});
 }
 
@@ -600,16 +634,19 @@ L.frame=()=>{const vw=v.videoWidth,vh=v.videoHeight;if(!L.on||!vw)return;const s
 return L})();
 {
 const btn=$("mine"),say=$("minesay"),call=$("call"),TIP=say.textContent;let next=0,since=0,held=3,wait=0,busy=false,used=false,told=false;
+const inApp=/Instagram|FBA[NV]|FB_IAB|LinkedInApp|Line\//.test(navigator.userAgent),NOCAM=inApp?"This app’s browser won’t share the camera. Tap a hand instead, or open janmejai.in/me in Safari or Chrome.":"No camera here, so tap a hand instead. It’s the same game.";
 const off=t=>{LIVE.stop();$("game").classList.remove("live");btn.textContent="Use your real hand";say.textContent=t||TIP;call.textContent="Your hand. Tap one.";wake()},hide=()=>{btn.hidden=true;say.hidden=true};
 if(!navigator.mediaDevices?.getUserMedia)hide();
 window.claude?.use?.("permissions").then(async p=>{try{if(p&&await p.state("camera")==="unavailable")hide()}catch{}});
 btn.onclick=async()=>{
   if(busy)return;if(LIVE.on)return off();
   busy=true;say.textContent="Your browser will ask first.";
-  try{await LIVE.start()}catch{busy=false;return off("No camera here, so tap a hand instead. It’s the same game.")}
+  const slow=setTimeout(()=>say.textContent="No question on your screen? Tap a hand instead. It’s the same game.",7000);
+  try{await LIVE.start()}catch{busy=false;return off(NOCAM)}finally{clearTimeout(slow)}
   $("game").classList.add("live");$("game").scrollIntoView({behavior:calm.matches?"instant":"smooth"});btn.textContent="Stop the camera";call.textContent="That’s you, in dots.";say.textContent="Getting the hand reader…";wake();
   try{await LIVE.load();if(LIVE.on){told=false;say.textContent=TIP.split(". ")[0]+"."}}catch(e){if(LIVE.on)off("The hand reader didn’t load, so tap a hand instead. It’s the same game.")}
   busy=false};
+S.busy.push(()=>LIVE.on);
 S.onframe.push(()=>{
   if(!LIVE.on)return;S.letgo();if(S.now<next)return;const t=performance.now();LIVE.frame();next=S.now+Math.max(66,(performance.now()-t)*2.2); // a slow phone reads less often, and stays smooth
   if(!LIVE.ready)return;if(!told){told=true;call.textContent="Show me rock, paper or scissors."}
@@ -704,17 +741,6 @@ function many(id,el,slots){
   scene(id,el,draw,{live:true});
 }
 many("years",$("s-years"),[[["xray","Lungs, from X-rays","2020"],["digit","Handwriting","2021"]],[["face_","Faces, at the lab door","2021"],["letter","Sealed messages","2021"]],[["cells","Hot car batteries","2022"]],[["bill","Shop bills","2023"]]]);
-{
-const el=$("s-q"),qm=()=>keep("qm",()=>inked(G,G,x=>{x.font="400 200px Fraunces,Georgia,serif";x.textAlign="center";x.fillText("?",G/2,158)}));let best=0;
-const halves=()=>keep("halves",()=>{const b=bitsOf(BITS.paper),is=(x,y)=>x>=0&&y>=0&&x<G&&y<G&&!!(b[y*22+(x>>3)]&(128>>(x&7))),on=[],K=11;for(let y=0;y<G;y++)for(let x=0;x<G;x++){let k;if(x<84)k=is(x,y);else{const bx=Math.floor((x-84)/K)*K+84+5,by=Math.floor(y/K)*K+5;k=is(bx,by)&&(x-84)%K<9&&y%K<9}if(k)on.push((x+.5)/G*2-1+(x<84?-.03:.05),(y+.5)/G*2-1)}return flat(on,2/G)});
-scene("q",el,(o,r)=>{const[x,y]=mid(r);put(o,qm(),x,y,fit(r,1.02))},{from:0,to:.2});
-scene("point",el,(o,r)=>{const[x,y]=mid(r),z=9+Math.sin(S.now/24)*2;for(let i=0,k=0;i<N;i++,k+=4){const a=R1[i]*TAU,l=Math.sqrt(R2[i])*z;o[k]=x+Math.cos(a)*l;o[k+1]=y+Math.sin(a)*l;o[k+2]=2;o[k+3]=1}},{from:.36,to:.43,live:true});
-scene("halves",el,(o,r)=>{const[x,y]=mid(r),z=fit(r,1.02);put(o,halves(),x,y,z);if(S.card||calm.matches)return;const n=S.now/700;for(let i=0,k=0;i<N;i++,k+=4){const px=o[k]-x;if(px<0){const a=Math.min(1,-px/z*2.2);o[k]+=Math.sin(o[k+1]*.03+n+R1[i]*1.5)*9*a;o[k+1]+=Math.cos(o[k]*.03+n*1.3+R2[i]*1.5)*9*a}}},{from:.5,to:1,live:true});
-S.onpart.push(s=>{const i=scenes.indexOf(s);if(s.id==="halves"&&best===1){const r=el.getBoundingClientRect(),[x,y]=mid(r);burst(x,y,2200,5200);S.glitch=1;F.drop()}best=s.id==="point"?1:0;
-  $("q0").style.opacity=s.id==="q"||s.id==="point"?1:0;$("q1").style.opacity=$("q2").style.opacity=0});
-S.onframe.push(y=>{const s=scenes.find(s=>s.id==="halves");if(scenes[S.a]!==s)return;const q=at(s,y);$("q1").style.opacity=q>.47||calm.matches?1:0;$("q2").style.opacity=q>.62||calm.matches?1:0});
-}
-
 many("school",$("s-school"),[[["mic","TEDxXLRI speakers","2026"]],[["cup","Coffee, no queue","2026"]],[["crate","Crops to market","2025"]],[["calendar","Which class is next?","2026"]]]);
 onpart("score",minis);onpart("eye",minis);onpart("years",minis);onpart("school",minis);
 
@@ -761,7 +787,7 @@ PROJECTS.forEach((p,i)=>{const cap=$(p.id);scene(p.id,cap,(o,r,q)=>{const[x,y]=m
   span:(y,ih)=>{const t=cap.getBoundingClientRect().top+y;return[t-ih*.32,t+ih*.72]}});
   S.onframe.push(()=>{const c=scenes[S.i];cap.firstChild.style.opacity=c.id===p.id?1-clamp(S.t*2.4-.2):1});
   onpart(p.id,()=>{load(p.id);if(PROJECTS[i+1])load(PROJECTS[i+1].id);F.hit(.6)})});
-onpart("halves",()=>load(PROJECTS[0].id));onpart("still",()=>load(PROJECTS[0].id));
+onpart("school",()=>load(PROJECTS[0].id));onpart("still",()=>load(PROJECTS[0].id));
 }
 
 {
@@ -889,16 +915,17 @@ $("copymail").onclick=()=>navigator.clipboard.writeText(MAIL).then(()=>$("copied
 $("path").innerHTML=PATH.map(([y,t,s])=>`<li><time>${y}</time><div>${t}${s?`<small>${s}</small>`:""}</div></li>`).join("");
 
 const BASE=document.documentElement.dataset.base||"",START=document.documentElement.dataset.part;
-const PARTS=[["top","hand"],["seeing","film"],["courses","months"],["hands","wall"],["game","game"],["match-2020","score"],["lab","scan","eye","sight"],["after","years"],["questions","q","point","halves"],["school","school"],["mountain","summit"],["projects","still",...PROJECTS.map(p=>p.id)],["blog","blog"],["claims","claims"],["sort","sort"],["cat","cat"],["sea","beach"],["sunset","sunset"],["want","want"],["hello","bye","m0","m1","m2","m3","m4"]];
+const PARTS=[["questions","q","point","halves"],["top","hand"],["seeing","film"],["courses","months"],["hands","wall"],["game","game"],["match-2020","score"],["lab","scan","eye","sight"],["after","years"],["school","school"],["mountain","summit"],["projects","still",...PROJECTS.map(p=>p.id)],["blog","blog"],["claims","claims"],["sort","sort"],["cat","cat"],["sea","beach"],["sunset","sunset"],["want","want"],["hello","bye","m0","m1","m2","m3","m4"]];
+const home=p=>p==="questions"||p==="top";
 const partOf=id=>(PARTS.find(p=>p.includes(id,1))||PARTS[0])[0];
-S.onpart.push(s=>{const p=s.project?s.id:partOf(s.id);S.part=p;try{if(BASE)history.replaceState(null,"",BASE+(p==="top"?"":p+"/"));else if(p!=="top"||location.hash)history.replaceState(null,"","#"+p)}catch{}});
+S.onpart.push(s=>{const p=s.project?s.id:partOf(s.id);S.part=p;try{if(BASE)history.replaceState(null,"",BASE+(home(p)?"":p+"/")+location.search);else if(!home(p)||location.hash)history.replaceState(null,"","#"+p)}catch{}});
 {
 /* one thing you scrolled past: a part counts as seen after 1.5 seconds on it */
 const LIST=["game",...PROJECTS.map(p=>p.id),"sort","claims","seeing","lab","hands","match-2020","blog","mountain","cat","sea"];
 const seen=new Set;let on="",since=0;try{JSON.parse(sessionStorage.seen||"[]").forEach(p=>seen.add(p))}catch{}
 const say=p=>PROJECTS.find(x=>x.id===p)?.ask||$(p).dataset.title;
 const draw=()=>{const left=LIST.filter(p=>!seen.has(p)),p=left[0];$("mh").textContent=!p?"You found all of it.":seen.size?"You missed something.":"Start with this one.";$("mt").textContent=p?say(p):"I’ll make more.";$("mgo").textContent=p?"Show me":"Back to the start";
-  $("mgo").onclick=()=>$(p||"top").scrollIntoView({behavior:"instant"})};
+  $("mgo").onclick=()=>$(p||"questions").scrollIntoView({behavior:"instant"})};
 const count=()=>{if(on&&performance.now()-since>1500&&!seen.has(on)&&LIST.includes(on)){seen.add(on);try{sessionStorage.seen=JSON.stringify([...seen])}catch{}draw()}};
 S.onpart.push(s=>{const p=s.project?s.id:partOf(s.id);if(p!==on){count();on=p;since=performance.now()}});setInterval(count,800);draw();
 }
@@ -908,16 +935,16 @@ function makeCard(part,line,w=1080,ht=1350){
   S.card=true;sc.draw(o,box(wide?w*.52:(w-bw)/2,wide?(ht-bh)/2:ht*.07+(ht*.6-bh)/2,bw,bh),1,1);S.card=false;x.fillStyle="#fff";const z=Math.max(1,bw/420);for(let k=0;k<o.length;k+=4)if(o[k+3]>.3){if(sc.color){const j=k/4*3;x.fillStyle=`rgb(${o.c[j]*255},${o.c[j+1]*255},${o.c[j+2]*255})`}const q=Math.max(o[k+2],z*1.7);x.fillRect(o[k]-q/2,o[k+1]-q/2,q,q)}
   x.fillStyle="#fff";const px=wide?64:84,max=wide?w*.45:w*.88;x.font=`400 ${px}px Fraunces,Georgia,serif`;const ls=[];let l="";for(const t of title.split(" ")){if(x.measureText(l+t).width>max&&l){ls.push(l.trim());l=""}l+=t+" "}ls.push(l.trim());
   const lx=wide?56:64,b=wide?ht/2-(ls.length-1)*px*.53+px*.2:ht-130-(ls.length-1)*px*1.06;ls.forEach((t,i)=>x.fillText(t,lx,b+i*px*1.06));x.font="400 30px Inter,system-ui,sans-serif";x.fillStyle="#bdbdbd";x.fillText("Janmejai Singh Minhas",lx,ht-(wide?48:56));return c}
-async function share(part=S.part||"top",line){
+async function share(part=S.part||"questions",line){
   if(!line&&part==="sort")line=S.sorted;const c=makeCard(part,line),blob=await new Promise(r=>c.toBlob(r,"image/png")),file=new File([blob],`janmejai-${part}.png`,{type:"image/png"});
-  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:line||"",...(BASE?{url:BASE+(part==="top"?"":part+"/")}:{})});return}}catch(e){if(e.name==="AbortError")return}
+  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:line||"",...(BASE?{url:BASE+(home(part)?"":part+"/")}:{})});return}}catch(e){if(e.name==="AbortError")return}
   const d=$("card"),im=d.querySelector("img");im.src=c.toDataURL("image/png");$("cardsay").textContent="Hold the picture to save or send it.";d.showModal()}
 $("share").onclick=()=>share();$("cardx").onclick=()=>$("card").close();
 
 $("wantlink").onclick=e=>{e.preventDefault();$("want").scrollIntoView({behavior:"instant"})};
 
-if(location.hostname==="127.0.0.1"){window.__sc=()=>scenes.map(s=>[s.id,s.a,s.l]);window.__st=()=>({part:S.part||"top",brush:brushName,nan:X.filter(v=>!(Math.abs(v)<1e5)).length,running});window.__card=makeCard;window.__S=S;window.__L=LIVE;window.__out=()=>OUT}
-webgl();measure();if(START)$(START).scrollIntoView({behavior:"instant"});S.sy=scrollY;
+if(location.hostname==="127.0.0.1"){window.__sc=()=>scenes.map(s=>[s.id,s.a,s.l]);window.__st=()=>({part:S.part||"questions",brush:brushName,nan:X.filter(v=>!(Math.abs(v)<1e5)).length,running});window.__card=makeCard;window.__S=S;window.__L=LIVE;window.__out=()=>OUT}
+$("q0").style.opacity=1;webgl();measure();if(START)$(START).scrollIntoView({behavior:"instant"});S.sy=scrollY;
 {const s=scenes[0];s.draw(A,s.el.getBoundingClientRect(),0,1);for(let i=0;i<N;i++){X[i]=calm.matches?A[i*4]:S.vw*(R1[i]*1.6-.3);Y[i]=calm.matches?A[i*4+1]:innerHeight*(R2[i]*1.6-.3)}}
 new ResizeObserver(measure).observe(document.querySelector("main"));document.fonts.ready.then(()=>{for(const k in memo)if(/^(t|qm|s\d)/.test(k))delete memo[k];measure()});wake();
 if(!calm.matches)setTimeout(vgpu,600);
