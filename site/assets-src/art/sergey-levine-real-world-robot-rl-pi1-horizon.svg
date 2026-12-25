@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Simulation Loops vs Real-World Recovery</title>
+<desc>An upper row of four aligned blocks representing clean simulation steps contrasts with a lower row where a displaced amber block forces an active stepped recovery arc.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g>
+<rect x="180" y="180" width="220" height="140" fill="{{border}}"/>
+<rect x="520" y="180" width="220" height="140" fill="{{border}}"/>
+<rect x="860" y="180" width="220" height="140" fill="{{border}}"/>
+<rect x="1200" y="180" width="220" height="140" fill="{{border}}"/>
+<line x1="120" y1="250" x2="1480" y2="250" stroke="{{ink}}" stroke-width="12"/>
+</g>
+<g>
+<rect x="180" y="480" width="220" height="140" fill="{{ink}}"/>
+<rect x="520" y="480" width="220" height="140" fill="{{ink}}"/>
+<rect x="860" y="620" width="220" height="140" fill="{{hanko}}"/>
+<rect x="1200" y="480" width="220" height="140" fill="{{ink}}"/>
+<polyline points="120,550 740,550 740,690 1200,690 1200,550 1480,550" fill="none" stroke="{{hanko}}" stroke-width="16" stroke-linejoin="miter"/>
+</g>
+</svg>

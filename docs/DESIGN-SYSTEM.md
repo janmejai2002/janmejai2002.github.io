@@ -22,7 +22,8 @@ Last changed: 24 December 2026. Built in `site/src/styles/look-c.css` (the kit),
 5. **Lines, not boxes.** Lists are divided by a hairline, sections by space. A row of dots
    (`--dotline`) where a new section starts. No cards, shadows, gradients, pills with colours, or torn edges.
 6. **Motion once.** The dots gather when a picture comes into view and move out of the way of a finger.
-   Nothing else moves by itself. With reduced motion, the still picture is shown.
+   Nothing else moves by itself, except on `/me/`: when nobody has touched the page for four seconds,
+   the picture comes loose at its edges and gathers again. With reduced motion, the still picture is shown.
 7. **Phone first.** 390px wide is the real design. Everything pressable is 44px tall or more.
 
 ## The parts
