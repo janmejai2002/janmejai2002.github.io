@@ -149,6 +149,21 @@ h1,h2,h3,main p{text-shadow:0 0 6px #000,0 0 14px #000}
 .list li{border-bottom:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .list small{display:block;font-size:15px;color:var(--soft)}
 .list a{padding-block:4px}
+.want{padding-block:44vh 40px;display:grid;gap:16px;scroll-margin-top:-26vh}
+.want h2{font-size:clamp(38px,6vw,84px);max-width:9em}
+.want .slot{height:min(34svh,72vw);margin:6px 0;margin-inline:calc(-1*var(--pad) + 8px)}
+.lend{display:grid;gap:10px;max-width:460px}
+.lend label{font-weight:600}
+.lend input{width:100%;min-height:56px;padding:0 18px;border:2px solid #fff;border-radius:18px;background:#000;color:#fff;font:400 26px/1 Fraunces,Georgia,serif}
+.lend input::placeholder{color:#9a9a9a}
+.lend .b{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;min-height:56px}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:15px;color:var(--soft)}
+.addr button{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:#fff}
+.also,.missed{background:#000}.also{padding-block:70px 30px}.also h2{font-size:clamp(32px,4.6vw,64px);margin-bottom:26px}
+.also li{align-items:center;flex-wrap:nowrap;padding:18px 0}
+.also li b{display:block;font:400 26px/1.15 Fraunces,Georgia,serif;color:#fff;margin-bottom:4px}
+.also li a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #fff;border-radius:22px;text-decoration:none;font-weight:600;font-size:15px;background:#000}
+.missed{padding-block:14vh 14vh}.missed h2{font-size:clamp(32px,4.6vw,64px)}.missed p{margin:14px 0 20px;font-size:20px}
 .path{padding-block:60px 60px;background:#000}.path h2{margin-bottom:28px}
 .path li{display:grid;grid-template-columns:7em 1fr}.path time{color:var(--soft)}
 
@@ -192,12 +207,14 @@ dialog .b{width:100%}
   .sort>*{grid-column:1}.sort .deckbox,.sort .votes{grid-column:2;margin-inline:0;width:400px}.sort .deckbox{grid-row:1/4}.sort .votes{grid-row:4}.sort .list{grid-row:3/5;align-self:end}
   footer{position:relative}footer .slot{position:absolute;right:0;top:10vh;width:46%;height:70svh}footer h2{max-width:8em}footer nav{max-width:520px}
 }
+@media(max-width:479px){.tools button,.tools a{padding:0 12px;font-size:14px}.also li{align-items:flex-end}}
+@media(min-width:760px){.want{grid-template-columns:1fr 1.1fr;gap:16px 60px;align-items:start}.want h2{grid-column:1}.want .slot{grid-column:2;grid-row:1/4;height:60svh;margin:0}.want .lend{grid-column:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
-<div class="tools"><a href="https://janmejai.in/blog/">Blog</a><button type="button" id="feel" aria-pressed="false">Feel it</button><button type="button" id="share">Share</button></div>
+<div class="tools"><a href="https://janmejai.in/blog/">Blog</a><a href="#want" id="wantlink">Want one?</a><button type="button" id="feel" aria-pressed="false">Feel it</button><button type="button" id="share">Share</button></div>
 <main>
 <section class="intro" id="top" data-title="It started with a hand.">
   <div class="slot" id="s-hand" role="img" aria-label="White pixels form a moving hand, break apart into Janmejai at a webcam, a circuit, a book, a DJ deck and an auction card, and come back as the hand."></div>
@@ -325,6 +342,33 @@ dialog .b{width:100%}
 
 <section class="track sunset" id="sunset" data-title="The sun goes down.">
   <div class="stick"><div class="slot" id="s-sunset" role="img" aria-label="A sunset made of white dots. As you scroll, colour spreads out from the sun."></div><p class="stand">This sky is made in code.</p></div>
+</section>
+
+<section class="want" id="want" data-title="Want a page like this one?">
+  <h2>Want a page like this one?</h2>
+  <div class="slot" id="s-want" role="img" aria-label="The white dots spell the name you type."></div>
+  <div class="lend">
+    <label for="lendname">Type your name. I’ll lend you my dots.</label>
+    <input id="lendname" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name">
+    <p>If you want your story told this way, tell me who you are and what people should remember.</p>
+    <a class="b" id="wantmail" data-offer="page" href="mailto:janmejai2002@gmail.com">Email me about a page</a>
+    <div class="addr"><span>janmejai2002@gmail.com</span><button type="button" id="copymail">Copy address</button><span id="copied" role="status"></span></div>
+  </div>
+</section>
+
+<section class="list also" id="also">
+  <h2>Or bring me something else.</h2>
+  <ul>
+    <li><div><b>A job you do by hand every week</b><small>Tell me what it is. If a small tool can take it over, I’ll say how.</small></div><a data-offer="job" href="mailto:janmejai2002@gmail.com">Email me</a></li>
+    <li><div><b>An AI agent you’re about to trust</b><small>I’ll try to make it misbehave before a stranger does. Not open yet.</small></div><a data-offer="agent" href="mailto:janmejai2002@gmail.com">Tell me when</a></li>
+    <li><div><b>UndoRun</b><small>Holds an AI’s risky move until you say yes. I’m still building it.</small></div><a data-offer="undorun" href="mailto:janmejai2002@gmail.com">Tell me when</a></li>
+  </ul>
+</section>
+
+<section class="missed" id="missed" aria-live="polite">
+  <h2 id="mh">You may have missed one.</h2>
+  <p id="mt"></p>
+  <button type="button" class="b" id="mgo">Show me</button>
 </section>
 
 <footer id="hello" data-title="Got a better answer?">
@@ -811,6 +855,24 @@ S.loadSunset=load;
 }
 
 
+{
+const MAIL="janmejai2002@gmail.com",OFFERS={
+page:n=>["A page like this one"+(n?", for "+n:""),"Hi Janmejai,\n\nI want a page like yours.\n\nWho it is for: "+n+"\nWhat people should remember: \nLinks to my work: \nWhen I need it: \n"],
+job:()=>["A weekly job I do by hand","Hi Janmejai,\n\nThe job: \nHow often, and how long it takes: \nWhat I use for it now: \n"],
+agent:()=>["Check my AI agent","Hi Janmejai,\n\nPlease tell me when agent checks open.\n\nWhat my agent does: \n"],
+undorun:()=>["UndoRun, tell me when","Hi Janmejai,\n\nPlease tell me when UndoRun is ready.\n\nWhat I would use it for: \n"]};
+const el=$("s-want"),inp=$("lendname");let name="",sh=null,key="";
+const spell=t=>inked(400,190,x=>{let p=170;const f=()=>x.font=`400 ${p}px Fraunces,Georgia,serif`;f();while(x.measureText(t).width>380&&p>30){p-=4;f()}x.textAlign="center";x.textBaseline="middle";x.fillText(t,200,104)});
+const face=()=>{const t=name||"You";if(t!==key){const b=spell(t);if(b.on.length){hop(sh,b,Math.min(el.clientWidth,800)/2);sh=b}key=t}return sh};
+scene("want",el,(o,r)=>{const[x,y]=mid(r);put(o,face(),x,y,Math.min(r.width/2,r.height/2*400/190)*.98)});
+const links=()=>document.querySelectorAll("[data-offer]").forEach(a=>{const[u,b]=OFFERS[a.dataset.offer](name);a.href=`mailto:${MAIL}?subject=${encodeURIComponent(u)}&body=${encodeURIComponent(b)}`});
+links();document.fonts.ready.then(()=>{key="";wake()});
+inp.oninput=()=>{name=inp.value.replace(/\s+/g," ").trim();S.glitch=1;F.hit(.35);links();wake()};
+document.querySelectorAll("[data-offer]").forEach(a=>a.addEventListener("click",()=>window.umami?.track?.("email",{offer:a.dataset.offer})));
+$("copymail").onclick=()=>navigator.clipboard.writeText(MAIL).then(()=>$("copied").textContent="Copied",()=>$("copied").textContent="Hold the address to copy it");
+
+}
+
 {let w=0,wt=0,sh=null;scene("bye",$("s-bye"),(o,r)=>{const n=now();if(n-wt>95&&!calm.matches){wt=n;w=(w+1)%(WAVE.length*2-2)}const[x,y]=mid(r),b=wave(w<WAVE.length?w:WAVE.length*2-2-w);if(S.card||calm.matches)return put(o,pic("paper"),x,y,fit(r,.98));hop(sh,b,fit(r,.98));sh=b;put(o,b,x,y,fit(r,.98))},{live:true});}
 
 
@@ -819,9 +881,19 @@ S.loadSunset=load;
 $("path").innerHTML=PATH.map(([y,t,s])=>`<li><time>${y}</time><div>${t}${s?`<small>${s}</small>`:""}</div></li>`).join("");
 
 const BASE=document.documentElement.dataset.base||"",START=document.documentElement.dataset.part;
-const PARTS=[["top","hand"],["seeing","film"],["courses","months"],["hands","wall"],["game","game"],["match-2020","score"],["lab","scan","eye","sight"],["after","years"],["questions","q","point","halves"],["school","school"],["mountain","summit"],["projects","still",...PROJECTS.map(p=>p.id)],["blog","blog"],["claims","claims"],["sort","sort"],["cat","cat"],["sea","beach"],["sunset","sunset"],["hello","bye","m0","m1","m2","m3","m4"]];
+const PARTS=[["top","hand"],["seeing","film"],["courses","months"],["hands","wall"],["game","game"],["match-2020","score"],["lab","scan","eye","sight"],["after","years"],["questions","q","point","halves"],["school","school"],["mountain","summit"],["projects","still",...PROJECTS.map(p=>p.id)],["blog","blog"],["claims","claims"],["sort","sort"],["cat","cat"],["sea","beach"],["sunset","sunset"],["want","want"],["hello","bye","m0","m1","m2","m3","m4"]];
 const partOf=id=>(PARTS.find(p=>p.includes(id,1))||PARTS[0])[0];
 S.onpart.push(s=>{const p=s.project?s.id:partOf(s.id);S.part=p;try{if(BASE)history.replaceState(null,"",BASE+(p==="top"?"":p+"/"));else if(p!=="top"||location.hash)history.replaceState(null,"","#"+p)}catch{}});
+{
+/* one thing you scrolled past: a part counts as seen after 1.5 seconds on it */
+const LIST=["game",...PROJECTS.map(p=>p.id),"sort","claims","seeing","lab","hands","match-2020","blog","mountain","cat","sea"];
+const seen=new Set;let on="",since=0;try{JSON.parse(sessionStorage.seen||"[]").forEach(p=>seen.add(p))}catch{}
+const say=p=>PROJECTS.find(x=>x.id===p)?.ask||$(p).dataset.title;
+const draw=()=>{const left=LIST.filter(p=>!seen.has(p)),p=left[0];$("mh").textContent=!p?"You found all of it.":seen.size?"You missed something.":"Start with this one.";$("mt").textContent=p?say(p):"I’ll make more.";$("mgo").textContent=p?"Show me":"Back to the start";
+  $("mgo").onclick=()=>$(p||"top").scrollIntoView({behavior:"instant"})};
+const count=()=>{if(on&&performance.now()-since>1500&&!seen.has(on)&&LIST.includes(on)){seen.add(on);try{sessionStorage.seen=JSON.stringify([...seen])}catch{}draw()}};
+S.onpart.push(s=>{const p=s.project?s.id:partOf(s.id);if(p!==on){count();on=p;since=performance.now()}});setInterval(count,800);draw();
+}
 function makeCard(part,line,w=1080,ht=1350){
   const pr=PROJECTS.find(p=>p.id===part),row=PARTS.find(p=>p[0]===part),sc=scenes.find(s=>s.id===(pr?part:part==="questions"?"halves":row[1])),title=line||(pr?pr.ask:$(part).dataset.title),wide=w>ht,c=document.createElement("canvas");c.width=w;c.height=ht;const x=c.getContext("2d"),o=new Float32Array(N*4),vw=S.vw;x.fillStyle="#000";x.fillRect(0,0,w,ht);
   const ar=part==="claims"?.58:part==="game"?.42:part==="match-2020"?.46:1,bw=wide?w*.46:w*.86,bh=Math.min(bw*ar,wide?ht*.9:ht*.6);
@@ -833,6 +905,8 @@ async function share(part=S.part||"top",line){
   try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:line||"",...(BASE?{url:BASE+(part==="top"?"":part+"/")}:{})});return}}catch(e){if(e.name==="AbortError")return}
   const d=$("card"),im=d.querySelector("img");im.src=c.toDataURL("image/png");$("cardsay").textContent="Hold the picture to save or send it.";d.showModal()}
 $("share").onclick=()=>share();$("cardx").onclick=()=>$("card").close();
+
+$("wantlink").onclick=e=>{e.preventDefault();$("want").scrollIntoView({behavior:"instant"})};
 
 if(location.hostname==="127.0.0.1"){window.__sc=()=>scenes.map(s=>[s.id,s.a,s.l]);window.__st=()=>({part:S.part||"top",brush:brushName,nan:X.filter(v=>!(Math.abs(v)<1e5)).length,running});window.__card=makeCard;window.__S=S;window.__L=LIVE;window.__out=()=>OUT}
 webgl();measure();if(START)$(START).scrollIntoView({behavior:"instant"});S.sy=scrollY;
