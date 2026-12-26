@@ -38,6 +38,12 @@
   --dot: #FFFFFF;
   --night-soft: #B8B8B8;
   --night-line: #333333;
+  /* Hey Nudge Me's own tile colours. Only for his tiles on the home page. */
+  --nudge-mint: #BDE8CF; --nudge-mint-deep: #17633F;
+  --nudge-lilac: #DCCEFF; --nudge-lilac-deep: #4F36B4;
+  --nudge-sun: #FFD84D; --nudge-sun-deep: #6E5300;
+  --nudge-coral: #FF9D85; --nudge-coral-deep: #8A2A0A;
+  --nudge-lime: #C6F04A; --nudge-ink: #17151A;
 
   /* former accents, now inks */
   --mizu: #0B0B0B;

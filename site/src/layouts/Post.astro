@@ -9,6 +9,7 @@ import Dots from '../components/Dots.astro';
 import { trackById } from '../data/tracks';
 import { topicsFor } from '../data/topics';
 import { entitiesFor } from '../data/entities';
+import { isPage, placeOf } from '../data/paths';
 
 const { post, headings = [] } = Astro.props;
 const {
@@ -35,12 +36,18 @@ const all = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 );
 const meIdx = all.findIndex((p) => p.id === post.id);
 const older = meIdx === -1 ? [] : all.slice(meIdx + 1);
+// On a learning path the next step is the path's own; otherwise the next one in this subject.
+const slugOf = (id: string) => id.replace(/\.md$/, '');
+const place = placeOf(slugOf(post.id), (s) => all.some((p) => slugOf(p.id) === s));
+const after = place?.next;
+const pathStep = after && !isPage(after) ? all.find((p) => slugOf(p.id) === after.slug) : undefined;
+const pathPage = place && !pathStep ? (after && isPage(after) ? after : place.path.more) : undefined;
 const next =
+  pathStep ??
   older.find((p) => p.data.track === track) ??
   older[0] ??
   all.find((p) => p.id !== post.id);
 const nextTrack = next ? trackById[next.data.track] : undefined;
-const slugOf = (id: string) => id.replace(/\.md$/, '');
 const slug = slugOf(post.id);
 
 // Keeps names like GPT-4 on one line at display sizes.
@@ -335,7 +342,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
           <a class="lc-next" href={`/blog/${slugOf(next.id)}/`} data-umami-event="next-click" data-umami-event-slug={slugOf(next.id)}>
             <Dots slug={slugOf(next.id)} alt={next.data.heroAlt ?? "A drawing of the next answer, in dots"} />
             <span class="lc-next__t">
-              <span class="lc-k">Next question · {nextTrack.label} · {next.data.readingTime ?? ''}</span>
+              <span class="lc-k">{pathStep && place ? `Step ${place.at + 1} of ${place.of} · ${place.path.title}` : `Next question · ${nextTrack.label}`} · {next.data.readingTime ?? ''}</span>
               <b set:html={unbroken(escapeHtml(next.data.question ?? next.data.title))} />
               <span class="lc-next__go">Read it</span>
             </span>
@@ -343,6 +350,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
         )
       }
       <div class="lc-end__doors">
+        {place && pathPage && <a href={pathPage.href} data-umami-event="path-next" data-umami-event-path={place.path.id}>{pathPage.label}</a>}
         <a href="/me/" data-umami-event="meet-click">Who writes this</a>
         <button type="button" data-share data-share-text={question ?? description} aria-live="polite">Copy link to this piece</button>
       </div>
@@ -365,16 +373,9 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
   };
 
   // ---- what this browser remembers, and the first-article funnel
-  // first-article then first-finish, once each per browser. The two test arms
-  // travel with them (docs/EXPERIMENTS.md).
+  // first-article then first-finish, once each per browser (docs/EXPERIMENTS.md).
   const slug = location.pathname.split('/').filter(Boolean).pop() ?? '';
-  const arms = (() => {
-    try {
-      const ab = JSON.parse(localStorage.getItem('jm:ab') ?? '{}');
-      return { opening: String(ab.opening ?? 'none'), picker: String(ab.picker ?? 'none') };
-    } catch { return { opening: 'none', picker: 'none' }; }
-  })();
-  const whenReady = (event: string, data: Record<string, string>, tries = 0) => {
+  const whenReady = (event: string, data?: Record<string, string>, tries = 0) => {
     if (typeof (window as UmamiWindow).umami?.track === 'function') trackEvent(event, data);
     else if (tries < 20) setTimeout(() => whenReady(event, data, tries + 1), 500);
   };
@@ -385,12 +386,12 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
     } catch { return 'outside'; }
   };
   const before = load();
-  if (Object.keys(before.read).length === 0) whenReady('first-article', { from: cameFrom(), ...arms });
+  if (Object.keys(before.read).length === 0) whenReady('first-article', { from: cameFrom() });
   save(opened(before, slug, document.querySelector('.lc-a__h1')?.textContent?.trim() ?? document.title));
 
   const finishPiece = () => {
     const was = load();
-    if (!Object.values(was.read).includes(1)) whenReady('first-finish', arms);
+    if (!Object.values(was.read).includes(1)) whenReady('first-finish');
     const now = new Date();
     const reader = finished(was, slug, now);
     save(reader);

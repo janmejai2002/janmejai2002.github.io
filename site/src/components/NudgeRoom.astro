@@ -1,0 +1,60 @@
+---
+// The top of the home page: Nudge asleep on his shelf. Say one thing and he
+// wakes, the day in his room runs to the hour you asked for, and a tile is made
+// that fits it. Everything happens on this page: src/lib/nudge-tile.ts reads the
+// sentence with plain rules, and nothing typed is sent or kept.
+//
+// Without JavaScript the reader gets the picture, the words and the link down.
+import '../styles/nudge-room.css';
+
+interface Props {
+  /** Today's question, for the "teach me" tile. */
+  lead?: { href: string; q: string; minutes: string };
+  /** The app's own site, turned on when it is ready for visitors. Empty: no link is shown. */
+  site?: string;
+}
+const { lead, site = '' } = Astro.props;
+const tries = [
+  { label: '8 glasses of water', say: '8 glasses of water a day' },
+  { label: 'Call Papa at 9', say: 'Call Papa at 9' },
+  { label: 'Teach me about AI', say: 'Teach me one thing about AI a day' },
+  { label: 'Gym on Mon, Wed, Fri', say: 'Gym on Mon, Wed and Fri at 7' },
+];
+---
+
+<section class="nr" data-room data-state="asleep" data-lead-href={lead?.href} data-lead-q={lead?.q} data-lead-min={lead?.minutes} aria-labelledby="nr-h">
+  <div class="nr__stage">
+    <img class="nr__still" src="/nudge/asleep.webp" width="600" height="850" fetchpriority="high" decoding="async" alt="Nudge, a small green felt character in round glasses, asleep under a yellow blanket on a wooden shelf. A clock on the wall behind him says ten to seven." />
+    <video class="nr__film" muted playsinline preload="none" width="600" height="850" tabindex="-1" aria-hidden="true"></video>
+  </div>
+
+  <div class="nr__desk">
+    <a class="nr__back" href="/blog/" data-back hidden data-umami-event="carry-on"><span>He kept your place:</span> <b></b></a>
+
+    <form class="nr__ask" data-room-ask autocomplete="off">
+      <h2 id="nr-h">This is Nudge. Give him one thing to remember.</h2>
+      <div class="nr__line">
+        <label class="nr__hide" for="nr-in">One thing to remember</label>
+        <input id="nr-in" type="text" maxlength="120" placeholder="Rent on the 1st" enterkeyhint="go" autocapitalize="sentences" />
+        <button class="nr__go" type="submit">Wake him</button>
+      </div>
+      <div class="nr__tries" role="group" aria-label="Or pick one">
+        {tries.map((t) => <button type="button" data-say={t.say}>{t.label}</button>)}
+      </div>
+    </form>
+
+    <div class="nr__made" data-room-made hidden>
+      <div class="nr__tiles" data-room-tiles></div>
+      <div class="nr__side">
+        <p class="nr__says" data-room-says role="status"></p>
+        <div class="nr__acts" data-room-acts></div>
+      </div>
+    </div>
+
+    <p class="nr__note"><span data-room-note>He’s from Hey Nudge Me, the reminder app I’m making with a friend. It isn’t out yet.</span> {site && <a href={site} data-umami-event="room-site">See the app</a>}</p>
+  </div>
+</section>
+
+<script>
+  import '../scripts/nudge-room';
+</script>

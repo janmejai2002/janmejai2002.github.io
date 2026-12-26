@@ -1,0 +1,70 @@
+---
+// "Where do you want to start?": four short paths through the site, from
+// src/data/paths.ts. Each shows its next step. What was read is known only to
+// the reader's own browser (src/lib/reader.ts).
+import { PATHS, isPage } from '../data/paths';
+
+interface Props { posts: any[] }
+const { posts } = Astro.props;
+const bySlug = new Map(posts.map((p) => [p.id.replace(/\.md$/, ''), p]));
+const paths = PATHS.map((p) => ({
+  ...p,
+  steps: p.steps.flatMap((s) => {
+    if (isPage(s)) return [{ slug: '', href: s.href, q: s.label, note: s.note }];
+    const post = bySlug.get(s.slug);
+    return post ? [{ slug: s.slug, href: `/blog/${s.slug}/`, q: s.label, note: post.data.readingTime ? `${parseInt(post.data.readingTime, 10)} min` : '' }] : [];
+  }),
+}));
+---
+
+<section class="lc-sec" id="start" aria-labelledby="start-h">
+  <div class="lc-sec__head"><h2 id="start-h">Where do you want to start?</h2></div>
+  <div class="lp">
+    {paths.map((p) => (
+      <div class="lp__one" data-path={p.id}>
+        <h3>{p.title}</h3>
+        <p>{p.line}</p>
+        <a class="lp__next" href={p.steps[0].href} data-path-next data-umami-event="path-next" data-umami-event-path={p.id}>
+          <span data-path-at>{p.id === 'keep-up' ? 'Start here' : `Step 1 of ${p.steps.length}`}</span>
+          <b data-path-q>{p.steps[0].q}</b>
+          <i aria-hidden="true">→</i>
+        </a>
+        <details class="lp__all">
+          <summary>{p.id === 'keep-up' ? 'All the ways' : `All ${p.steps.length} steps`}</summary>
+          <ol>
+            {p.steps.map((s) => (
+              <li><a href={s.href} data-slug={s.slug} data-umami-event="path-step" data-umami-event-path={p.id}><span>{s.q}</span><small>{s.note}</small></a></li>
+            ))}
+            <li><a href={p.more.href}><span>{p.more.label}</span></a></li>
+          </ol>
+        </details>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { load } from '../lib/reader';
+
+  // Marks what this browser has read and moves each path to its next step.
+  const { read } = load();
+  document.querySelectorAll<HTMLElement>('[data-path]').forEach((path) => {
+    const steps = [...path.querySelectorAll<HTMLAnchorElement>('[data-slug]')];
+    const answers = steps.filter((a) => a.dataset.slug);
+    const seen = answers.filter((a) => a.dataset.slug! in read);
+    if (!seen.length) return;
+    seen.forEach((a) => { a.dataset.read = ''; a.setAttribute('aria-label', `${a.textContent?.trim()} (read)`); });
+    // The first step not opened yet; pages after the answers come last.
+    const here = steps.find((a) => !('read' in a.dataset));
+    const at = path.querySelector('[data-path-at]')!, q = path.querySelector('[data-path-q]')!, next = path.querySelector<HTMLAnchorElement>('[data-path-next]')!;
+    if (!here) {
+      const more = path.querySelector<HTMLAnchorElement>('li:last-child a')!;
+      at.textContent = 'You’ve read them all'; q.textContent = more.textContent?.trim() ?? ''; next.href = more.href;
+      return;
+    }
+    here.dataset.here = '';
+    at.textContent = `Step ${steps.indexOf(here) + 1} of ${steps.length}`;
+    q.textContent = here.querySelector('span')?.textContent ?? '';
+    next.href = here.href;
+  });
+</script>

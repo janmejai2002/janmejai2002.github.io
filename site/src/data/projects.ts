@@ -76,7 +76,7 @@ export interface ProjectBank {
   incubating: WorkProject[];
 }
 
-export const WORK_SNAPSHOT_DATE = '2026-12-03';
+export const WORK_SNAPSHOT_DATE = '2026-12-26';
 
 export const projects: WorkProject[] = [
   {
@@ -185,7 +185,8 @@ export const projects: WorkProject[] = [
     constraint: 'A change needs passing checks and an independent review before it can be merged.',
     interaction: 'dispatch-map',
     links: [
-      { label: 'Live site', href: 'https://3harness.janmejai.in', kind: 'live' },
+      { label: 'Live site', href: 'https://runbay.janmejai.in', kind: 'live' },
+      { label: 'Its first site', href: 'https://3harness.janmejai.in', kind: 'read' },
       { label: 'Site repo', href: 'https://github.com/janmejai2002/3harness-site', kind: 'source' },
     ],
     specs: [
@@ -196,10 +197,16 @@ export const projects: WorkProject[] = [
     ],
     evidence: [
       {
-        label: '3harness.janmejai.in (HTTP 200)',
+        label: 'runbay.janmejai.in',
+        href: 'https://runbay.janmejai.in',
+        source: 'Opened and read',
+        checkedAt: '2026-12-26',
+      },
+      {
+        label: '3harness.janmejai.in, its first site',
         href: 'https://3harness.janmejai.in',
-        source: 'HTTP check + dossier',
-        checkedAt: '2026-12-03',
+        source: 'Opened and read',
+        checkedAt: '2026-12-26',
       },
       {
         label: '7-day local telemetry (87 jobs, 12.0M off-account tokens, 92.8% cached)',
@@ -351,17 +358,17 @@ export const projects: WorkProject[] = [
     tier: 'active',
     number: '07',
     name: 'Silent Auction 2026',
-    kind: 'A live charity auction for XLRI × CII Yi',
+    kind: 'A charity auction for XLRI × CII Yi, now over',
     state: 'responding',
-    stateLabel: 'Live · source private',
+    stateLabel: 'Ended · source private',
     earth: 'ochre',
     question:
       'How can a campus auction raise money for children’s rights without making bidding a hassle?',
     mechanism:
-      'A live, zero-drama auction for XLRI × CII Yi: browse student offerings, bid with an Astra ID, and send 100% of proceeds to CRY.',
-    constraint: '100% of proceeds go to CRY; bidding uses the campus Astra ID.',
+      'A no-drama auction for XLRI × CII Yi: people browsed what students offered and bid with an Astra ID, and 100% of proceeds go to CRY.',
+    constraint: '100% of proceeds go to CRY; bidding used the campus Astra ID.',
     interaction: 'evidence-map',
-    links: [{ label: 'Live app', href: 'https://silentauction2026.vercel.app', kind: 'live' }],
+    links: [{ label: 'The auction site', href: 'https://silentauction2026.vercel.app', kind: 'live' }],
     specs: [
       { k: 'Event', v: 'XLRI × CII Yi Silent Auction 2026 (100% of proceeds to CRY)' },
       { k: 'Bidding', v: 'Astra ID authentication with campus offerings (skills, treats, experiences)' },
@@ -370,10 +377,10 @@ export const projects: WorkProject[] = [
     ],
     evidence: [
       {
-        label: 'silentauction2026.vercel.app (HTTP 200)',
+        label: 'silentauction2026.vercel.app, last call 15 December, 9 PM',
         href: 'https://silentauction2026.vercel.app',
-        source: 'Live HTTP check + meta tags',
-        checkedAt: '2026-12-03',
+        source: 'Opened and read',
+        checkedAt: '2026-12-26',
       },
     ],
     caveats: [

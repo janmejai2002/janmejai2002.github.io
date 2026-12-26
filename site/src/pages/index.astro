@@ -1,12 +1,16 @@
 ---
-// Home, look C: one question a day, answered. The previous home (bowl,
-// plates, crew) is in git history at 3e2ff1e.
+// Home, look C: Nudge's room, then one question a day, then a few ways to learn.
+// The previous homes are in git history: the bowl and crew at 3e2ff1e, the
+// four-line opening and the "What do you want to read?" picker at f3111b9.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Dots from '../components/Dots.astro';
+import NudgeRoom from '../components/NudgeRoom.astro';
+import Paths from '../components/Paths.astro';
+import ZerosOnes from '../components/ZerosOnes.astro';
 import { TRACKS, trackById } from '../data/tracks';
 import { newestFirst } from '../lib/posts';
-import { NEWSLETTER } from '../data/featured';
+import { NEWSLETTER, NUDGE_SITE, SMALL_THING } from '../data/featured';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(newestFirst);
 const slugOf = (p: (typeof posts)[number]) => p.id.replace(/\.md$/, '');
@@ -18,20 +22,6 @@ const count = Object.fromEntries(TRACKS.map((t) => [t.id, posts.filter((p) => p.
 const minutes = (p: (typeof posts)[number]) => (p.data.readingTime ? `${parseInt(p.data.readingTime, 10)} min` : '');
 const letterAction = /^https:\/\/\S+$/.test(NEWSLETTER.action.trim()) ? NEWSLETTER.action.trim() : '';
 
-// "What do you want to read?": plain words for the five subjects. The answer
-// stays in the reader's browser (src/lib/reader.ts).
-const asks = [
-  { track: 'basics', label: 'I’m new to AI' },
-  { track: 'business', label: 'AI and my work' },
-  { track: 'case-studies', label: 'What companies really did' },
-  { track: 'technical', label: 'How it works inside' },
-  { track: 'talks', label: 'Talks I have no time to watch' },
-] as const;
-const pool = TRACKS.flatMap((t) =>
-  rest.filter((p) => p.data.track === t.id).slice(0, 10).map((p) => ({ s: slugOf(p), q: p.data.question ?? p.data.title, t: t.id, m: minutes(p), d: p.data.pubDate.toISOString().slice(0, 10) }))
-);
-const poolJson = JSON.stringify(pool).replace(/</g, '\\u003c');
-
 const doors = [
   { href: '/basics/', label: 'Basics', note: `New to AI? Start here. ${count.basics} answers.`, room: 'basics' },
   { href: '/business/', label: 'Business', note: `What AI costs and changes. ${count.business} answers.`, room: 'business' },
@@ -41,15 +31,6 @@ const doors = [
   { href: '/news/', label: 'Business news', note: 'What changed this week.', room: 'news' },
   { href: '/inference/', label: 'The library', note: 'A course in applied AI.', room: 'inference' },
   { href: '/tracker/', label: 'Claims tracker', note: 'Company claims, checked.', room: 'tracker' },
-];
-
-// The opening, one line per screen. Facts checked: the interview was in
-// March 2025; GitHub since Aug 2019. The professor and campus stay unnamed.
-const opening = [
-  { text: 'A professor once asked me two questions.', small: true },
-  { text: 'What is intelligence?' },
-  { text: '<em>And what is artificial?</em>' },
-  { text: 'I’ve been building my way to an answer since 2019.', small: true },
 ];
 ---
 
@@ -62,36 +43,15 @@ const opening = [
   wide
   immersive
 >
-  <script is:inline slot="head">
-    (() => {
-      // Shown once per reader. ?intro=1 forces it, ?intro=0 hides it.
-      try {
-        var q = new URLSearchParams(location.search).get('intro');
-        // Tests in docs/EXPERIMENTS.md. The arm is drawn once and kept in this browser.
-        // ?ab=opening:two forces one for checking.
-        var ab = JSON.parse(localStorage.getItem('jm:ab') || '{}');
-        var arms = { opening: ['four', 'two'], picker: ['early', 'late'] };
-        var force = (new URLSearchParams(location.search).get('ab') || '').split(':');
-        for (var t in arms) {
-          if (arms[t].indexOf(ab[t]) < 0) ab[t] = arms[t][Math.random() < 0.5 ? 0 : 1];
-          if (force[0] === t && arms[t].indexOf(force[1]) >= 0) ab[t] = force[1];
-        }
-        localStorage.setItem('jm:ab', JSON.stringify(ab));
-        document.documentElement.dataset.abOpening = ab.opening;
-        document.documentElement.dataset.abPicker = ab.picker;
-        if (q === '0') return;
-        if (q !== '1' && localStorage.getItem('jm:opened')) return;
-        document.documentElement.classList.add('lc-open-on');
-      } catch (e) {}
-    })();
-  </script>
-
   <div class="lc-home">
     <div class="lc-home__intro">
       <h1 class="lc-k">Plain answers to questions about AI</h1>
     </div>
 
-    <a class="lc-back" href="/blog/" data-back hidden data-umami-event="carry-on"><span class="lc-k">Carry on reading</span><b></b></a>
+    <NudgeRoom
+      lead={lead && { href: `/blog/${slugOf(lead)}/`, q: lead.data.question ?? lead.data.title, minutes: minutes(lead) }}
+      site={NUDGE_SITE}
+    />
     <script is:inline>
       (() => {
         // Runs as the page is read, so the line is there at first paint.
@@ -107,8 +67,8 @@ const opening = [
     </script>
 
     {lead && (
-      <section class="lc-today" aria-label="Today's question">
-        <figure class="lc-today__fig"><Dots slug={slugOf(lead)} alt={lead.data.heroAlt ?? "A drawing of this answer, in dots"} eager /></figure>
+      <section class="lc-today" id="today" aria-label="Today's question">
+        <figure class="lc-today__fig"><Dots slug={slugOf(lead)} alt={lead.data.heroAlt ?? "A drawing of this answer, in dots"} /></figure>
         <div class="lc-today__text">
           <p class="lc-k">Today’s question · {trackById[lead.data.track].label}</p>
           <h2 class:list={['lc-today__q', (lead.data.question ?? lead.data.title).length > 90 && 'lc-today__q--long']}>
@@ -122,17 +82,9 @@ const opening = [
       </section>
     )}
 
-    <section class="lc-ask" data-ask aria-labelledby="ask-h">
-      <h2 id="ask-h">What do you want to read?</h2>
-      <div class="lc-ask__row" role="group" aria-labelledby="ask-h">
-        {asks.map((a) => <button class="lc-btn" type="button" aria-pressed="false" data-ask-track={a.track} data-ask-name={trackById[a.track].label}>{a.label}</button>)}
-      </div>
-      <ul class="lc-qlist lc-qlist--grid" data-ask-list aria-live="polite"></ul>
-      <p class="lc-ask__note">Pick as many as you like. Your answer stays in this browser.</p>
-    </section>
-    <script type="application/json" id="lc-pool" set:html={poolJson} />
+    <Paths posts={posts} />
 
-    <section class="lc-sec" data-also aria-labelledby="also-h">
+    <section class="lc-sec" aria-labelledby="also-h">
       <div class="lc-sec__head"><h2 id="also-h">Also asked this week</h2></div>
       <ul class="lc-qlist lc-qlist--grid">
         {also.map((p) => (
@@ -149,16 +101,6 @@ const opening = [
       </ul>
     </section>
 
-    <script is:inline>
-      // Test "picker": the question above or below this week's list. Someone who has answered keeps it above.
-      (() => {
-        let answered = false;
-        try { answered = JSON.parse(localStorage.getItem('jm:reader') || '{}').picks.length > 0; } catch {}
-        if (document.documentElement.dataset.abPicker === 'late' && !answered)
-          document.querySelector('[data-also]').after(document.querySelector('[data-ask]'));
-      })();
-    </script>
-
     <section class="lc-sec lc-rise scroll-reveal" aria-labelledby="doors-h">
       <div class="lc-sec__head"><h2 id="doors-h">Ask by subject</h2></div>
       <div class="lc-doors">
@@ -170,12 +112,14 @@ const opening = [
       </div>
     </section>
 
-    <section class="lc-sec lc-rise scroll-reveal" aria-labelledby="more-h">
+    <section class="lc-sec" aria-labelledby="more-h">
       <div class="lc-sec__head"><h2 id="more-h">Earlier questions</h2><a href="/blog/">All {posts.length} →</a></div>
+      <details class="lp__all">
+      <summary>Show the last {more.length}</summary>
       <ul class="lc-qlist lc-qlist--grid">
         {more.map((p) => (
           <li>
-            <a class="lc-qrow" style="grid-template-columns:1fr" href={`/blog/${slugOf(p)}/`} data-umami-event="home-plate-read" data-umami-event-slug={slugOf(p)} data-umami-event-place="earlier">
+            <a class="lc-qrow" style="grid-template-columns:minmax(0, 1fr)" href={`/blog/${slugOf(p)}/`} data-umami-event="home-plate-read" data-umami-event-slug={slugOf(p)} data-umami-event-place="earlier">
               <span>
                 <span class="lc-qrow__q">{p.data.question ?? p.data.title}</span>
                 <span class="lc-qrow__m lc-k">{trackById[p.data.track].label} · {minutes(p)}</span>
@@ -184,11 +128,32 @@ const opening = [
           </li>
         ))}
       </ul>
+      </details>
+    </section>
+
+    <section class="lc-sec lc-rise scroll-reveal" aria-labelledby="then-h">
+      <div class="lc-sec__head"><h2 id="then-h">Before, now, next</h2></div>
+      <ol class="lt">
+        <li>
+          <h3>Before</h3>
+          <p>A professor once asked me two questions. What is intelligence? And what is artificial? I’ve been building my way to an answer since 2019.</p>
+          <a href="/me/" data-umami-event="home-then" data-umami-event-to="me">Meet me</a>
+        </li>
+        <li class="is-now">
+          <h3>Now</h3>
+          <p>This blog is run by an AI. I call it J.ai. It picks the question, reads the sources and writes the answer while I sleep. Code checks it before it goes live, and I read it after.</p>
+          <a href="/how-it-runs/" data-umami-event="home-then" data-umami-event-to="how">See how it runs</a>
+        </li>
+        <li>
+          <h3>Next</h3>
+          <p>Nudge, from the top of this page, gets his app. Then a letter, and a small shop. None of them is open yet. When one is, you’ll find it here.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="lc-follow lc-rise scroll-reveal" aria-labelledby="follow-h">
       <h2 id="follow-h">A new question most days</h2>
-      <p>{NEWSLETTER.promise}</p>
+      <p>{letterAction ? NEWSLETTER.promise : 'My letter isn’t ready yet. Until it is, follow along here.'}</p>
       {letterAction ? (
         <form action={letterAction} method="post" target="_blank" data-umami-event="home-newsletter">
           <label class="lc-k" for="letter-email" style="flex-basis:100%">Email address</label>
@@ -204,131 +169,35 @@ const opening = [
     </section>
   </div>
 
-  <div class="lc-open" data-open role="dialog" aria-label="Opening" aria-live="polite">
-    <div class="lc-open__top">
-      <span class="lc-name">janmejai.in</span>
-      <button class="lc-open__skip" type="button" data-open-skip>Skip</button>
+  <section class="lc-night lc-story" id="story" aria-labelledby="story-h">
+    <h2 id="story-h" class="lc-h2">For six years, I’ve had one question</h2>
+    <div class="lc-story__text">
+      <p>I studied engineering. I saw code do magic, so I started writing it. Then I wanted to see if I could teach it something.</p>
     </div>
-    <div class="lc-open__stage">
-      {opening.map((l) => (
-        <p class:list={['lc-open__line', l.small && 'lc-open__line--small']} data-open-line set:html={l.text} />
-      ))}
+
+    <ZerosOnes />
+
+    <p class="lc-story__keys" aria-hidden="true">{[...'JANMEJAI'].map((k, i) => <span class:list={{ 'is-loose': i === 5 }}><b>{k}</b></span>)}</p>
+    <h3 class="lc-h2">These days I ask it on one laptop</h3>
+    <div class="lc-story__text">
+      <p>It’s an HP with no real graphics card and a broken keyboard. I’ve used it for more than a year.</p>
+      <p>AI costs too much for most people. It did for me too. I had one plan for four months, then gave it up. A student plan from Google, on my XLRI ID, was my way in.</p>
+      <p>For over a year I used every AI tool I could get, and I tried to break them. I wanted to see how the people who make them think. Whatever I made, a person looked at it in the end: a professor, or a friend.</p>
+      <p>I did my summers at American Express. Back at college, the ideas kept coming, so I built them.</p>
     </div>
-    <div class="lc-open__foot">
-      <div class="lc-open__steps" aria-hidden="true">{opening.map(() => <i />)}</div>
-      <span class="lc-k">Tap</span>
+    <ul class="lc-story__made">
+      <li><h4><a class="lc-link" href="https://runbay.janmejai.in" target="_blank" rel="noopener noreferrer" data-umami-event="home-story" data-umami-event-to="runbay">Runbay</a></h4><p>I had AIs from different companies, and no way for them to work together. So I made them one team.</p></li>
+      <li><h4><a class="lc-link" href="https://cordis.janmejai.in" target="_blank" rel="noopener noreferrer" data-umami-event="home-story" data-umami-event-to="cordis">Cordis</a></h4><p>The AI kept making mistakes. So I built something that catches it when it fakes a test.</p></li>
+      <li><h4>UndoRun</h4><p>If an AI acts for you, you have to trust it. This one holds a risky move until you say yes. I’m still building it.</p></li>
+    </ul>
+    <div class="lc-story__text">
+      <p>This December I got a bigger AI plan. Much of what you see here was made in one week.</p>
+      <p>I want more people to feel that. So I’m making one small thing that anyone can try. It will land in your email. {SMALL_THING
+        ? <a class="lc-link" href={SMALL_THING} data-umami-event="home-story" data-umami-event-to="small-thing">Try it</a>
+        : 'It isn’t open yet.'}</p>
     </div>
-  </div>
+
+    <p class="lc-story__end">Before AI, everything was just zeros and ones. After AI, it is all zeros and ones.</p>
+    <p class="lc-story__end">And if they understand each other, inside a black box, where does the human in the loop come in?</p>
+  </section>
 </Base>
-
-<script>
-  import { choose, load, save, type Pick } from '../lib/reader';
-
-  // The opening: four lines, about six seconds, one tap moves on, Skip ends it.
-  // Measure (one per change): the share of readers who reach a first article,
-  // read from the home-plate-read event against home visits in Umami.
-  type U = Window & { umami?: { track?: (e: string, d?: Record<string, string | number>) => void } };
-  const send = (event: string, data?: Record<string, string | number>, tries = 0) => {
-    const u = (window as U).umami;
-    if (typeof u?.track === 'function') return void (data ? u.track(event, data) : u.track(event));
-    if (tries < 20) setTimeout(() => send(event, data, tries + 1), 500);
-  };
-
-  const root = document.documentElement;
-  const box = document.querySelector<HTMLElement>('[data-open]');
-  if (box && root.classList.contains('lc-open-on')) {
-    try { localStorage.setItem('jm:opened', '1'); } catch {}
-    // Test "opening": all four lines, or only the two questions.
-    const two = root.dataset.abOpening === 'two';
-    const keep = <T,>(all: T[]) => (two ? all.slice(1, 3) : all);
-    const lines = keep([...box.querySelectorAll<HTMLElement>('[data-open-line]')]);
-    const steps = keep([...box.querySelectorAll<HTMLElement>('.lc-open__steps i')]);
-    const hold = keep([1700, 1300, 1500, 2000]);
-    let i = -1;
-    let timer = 0;
-    let done = false;
-    send('opening-view', { arm: two ? 'two' : 'four' });
-
-    const finish = (how: 'end' | 'skip') => {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      send(how === 'end' ? 'opening-end' : 'opening-skip', { at: i + 1 });
-      root.classList.add('lc-open-bye');
-      setTimeout(() => {
-        root.classList.remove('lc-open-on', 'lc-open-bye');
-        box.remove();
-      }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600);
-    };
-    const show = (n: number) => {
-      if (n >= lines.length) return finish('end');
-      lines[i]?.classList.replace('is-in', 'is-out');
-      i = n;
-      lines[i].classList.remove('is-out');
-      lines[i].classList.add('is-in');
-      steps.forEach((s, k) => s.classList.toggle('is-on', k <= i));
-      clearTimeout(timer);
-      timer = window.setTimeout(() => show(i + 1), hold[i]);
-    };
-
-    box.querySelector('[data-open-skip]')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      finish('skip');
-    });
-    box.addEventListener('click', () => show(i + 1));
-    addEventListener('keydown', (e) => {
-      if (done) return;
-      if (e.key === 'Escape') finish('skip');
-      else if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') show(i + 1);
-    });
-    requestAnimationFrame(() => show(0));
-  }
-
-  // "What do you want to read?" Umami hears which subject was tapped, never who.
-  const ask = document.querySelector<HTMLElement>('[data-ask]');
-  if (ask) {
-    const pool: Pick[] = JSON.parse(document.getElementById('lc-pool')?.textContent ?? '[]');
-    const names = Object.fromEntries([...document.querySelectorAll<HTMLElement>('[data-ask-track]')].map((b) => [b.dataset.askTrack, b.dataset.askName ?? '']));
-    const list = ask.querySelector<HTMLElement>('[data-ask-list]')!;
-    const buttons = [...ask.querySelectorAll<HTMLButtonElement>('[data-ask-track]')];
-    const place = root.dataset.abPicker ?? 'early';
-    const draw = () => {
-      const reader = load();
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(reader.picks.includes(b.dataset.askTrack!))));
-      list.replaceChildren(...choose(pool, reader, 4).map((p) => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.className = 'lc-qrow lc-qrow--text';
-        a.href = `/blog/${p.s}/`;
-        a.dataset.umamiEvent = 'home-plate-read';
-        a.dataset.umamiEventSlug = p.s;
-        a.dataset.umamiEventPlace = 'picked';
-        const q = document.createElement('span');
-        q.className = 'lc-qrow__q';
-        q.textContent = p.q;
-        const m = document.createElement('span');
-        m.className = 'lc-qrow__m lc-k';
-        m.textContent = [names[p.t], p.m].filter(Boolean).join(' · ');
-        const wrap = document.createElement('span');
-        wrap.append(q, m);
-        a.append(wrap);
-        li.append(a);
-        return li;
-      }));
-    };
-    buttons.forEach((b) => b.addEventListener('click', () => {
-      const reader = load();
-      const t = b.dataset.askTrack!;
-      const on = !reader.picks.includes(t);
-      if (on) send('picker-pick', { subject: t, place, first: reader.picks.length ? 'no' : 'yes' });
-      save({ ...reader, picks: on ? [...reader.picks, t] : reader.picks.filter((x) => x !== t) });
-      draw();
-    }));
-    draw();
-    new IntersectionObserver((e, io) => {
-      if (!e.some((x) => x.isIntersecting)) return;
-      io.disconnect();
-      send('picker-view', { place });
-    }, { threshold: 0.5 }).observe(ask);
-  }
-</script>

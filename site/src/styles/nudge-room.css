@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Nudge's room, the top of the home page. The one place on this site with
+   colour: his room, and the tiles he makes. Around them it's black and white.
+   ========================================================================== */
+@font-face { font-family: 'Bricolage Tile'; src: url('/nudge/bricolage.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+
+.nr {
+  margin: .875rem calc(50% - 50vw) 0; display: grid; grid-template-rows: minmax(15rem, 1fr) auto;
+  min-height: calc(100vh - 8rem); min-height: calc(100svh - 8rem);
+  background: var(--night); color: var(--dot); overflow: hidden;
+}
+.nr [hidden] { display: none !important; }
+.nr__stage { position: relative; min-height: 0; overflow: hidden; }
+/* The shelf stays in view; the wall above it is what a short screen loses. */
+.nr__still, .nr__film { position: absolute; inset: auto 0 0 50%; width: 100%; min-width: 100%; height: auto; transform: translateX(-50%); display: block; }
+.nr__film { opacity: 0; }
+.nr[data-film='on'] .nr__film { opacity: 1; }
+.nr[data-state='quiet'] .nr__stage { visibility: hidden; }
+.nr__stage::after { content: ''; position: absolute; inset: auto 0 0; height: 1.75rem; background: linear-gradient(transparent, var(--night)); }
+
+.nr__desk { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: .875rem; align-content: start; min-height: 15.75rem; padding: .25rem var(--lc-pad) 1.5rem; }
+.nr__ask { display: grid; grid-template-columns: minmax(0, 1fr); gap: .875rem; min-width: 0; }
+.nr h2 { margin: 0; font: 400 var(--t-h3)/1.1 var(--serif); font-variation-settings: var(--lc-display); letter-spacing: -.02em; text-wrap: balance; color: inherit; }
+.nr__hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.nr__line { display: flex; gap: .5rem; }
+.nr__line input {
+  flex: 1 1 0; min-width: 0; min-height: 3.25rem; padding: 0 1.25rem; border-radius: 999px;
+  border: 1px solid var(--night-soft); background: var(--night); color: var(--dot); font: 400 var(--t-body)/1 var(--font);
+}
+.nr__line input::placeholder { color: var(--night-soft); opacity: 1; }
+.nr__go { flex: none; min-height: 3.25rem; padding: 0 1.35rem; border: 0; border-radius: 999px; background: var(--dot); color: var(--night); font: 600 var(--t-body)/1 var(--font); cursor: pointer; transition: transform .2s var(--lc-ease); }
+.nr__go:active { transform: scale(.97); }
+.nr__tries { display: flex; gap: .5rem; margin: 0 calc(-1 * var(--lc-pad)); padding: 0 var(--lc-pad); overflow-x: auto; scrollbar-width: none; }
+.nr__tries::-webkit-scrollbar { display: none; }
+.nr__tries button, .nr__acts > * {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.05rem;
+  border: 1px solid var(--night-soft); border-radius: 999px; background: none; color: var(--dot);
+  font: 600 var(--t-small)/1.15 var(--font); text-decoration: none; text-align: center; cursor: pointer;
+}
+.nr :focus-visible { outline: 2px solid var(--spark); outline-offset: 3px; }
+.nr__note { margin: 0; font: 400 var(--t-small)/1.4 var(--font); color: var(--night-soft); max-width: 34rem; }
+.nr__note a { color: var(--dot); text-underline-offset: .25em; text-decoration-color: var(--spark); text-decoration-thickness: 2px; }
+.nr__back { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; color: var(--dot); text-decoration: none; font: 400 var(--t-small)/1.3 var(--font); }
+.nr__back span { flex: none; color: var(--night-soft); }
+.nr__back b { min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+
+/* ---------- after he wakes ---------- */
+.nr__made { display: grid; grid-template-columns: 10.5rem 1fr; gap: 1.1rem; align-items: start; }
+.nr__tiles { display: flex; gap: .75rem; margin-top: -1.75rem; }
+.nr__side { display: grid; gap: .7rem; min-width: 0; }
+.nr__says { margin: 0; font: 400 1.3125rem/1.18 var(--serif); font-variation-settings: var(--lc-display); letter-spacing: -.01em; text-wrap: pretty; overflow-wrap: anywhere; }
+.nr__acts > * { max-width: 100%; }
+.nr__acts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.nr__acts > a, .nr__acts > .is-main { background: var(--dot); color: var(--night); border-color: var(--dot); padding-block: .45rem; }
+.nr__acts > .is-quiet { border-color: transparent; padding-inline: .35rem; text-decoration: underline; text-decoration-color: var(--spark); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.nr__made.is-two { grid-template-columns: 1fr; }
+.nr__made.is-two .nt { width: calc(50% - .375rem); max-width: 10.5rem; }
+.nr__made.is-plain { grid-template-columns: 1fr; }
+.nr__made.is-plain .nr__tiles { display: none; }
+
+/* ---------- a tile ---------- */
+.nt {
+  --deep: var(--nudge-sun-deep);
+  position: relative; z-index: 1; flex: none; display: grid; grid-template-rows: 1fr auto; gap: .5rem; width: 10.5rem; aspect-ratio: 1; padding: .85rem;
+  border-radius: 1.6rem; background: var(--nudge-sun); color: var(--nudge-ink); font-family: 'Bricolage Tile', var(--font); overflow: hidden;
+}
+.nt--water { background: var(--nudge-mint); --deep: var(--nudge-mint-deep); }
+.nt--week, .nt--call { background: var(--nudge-lilac); --deep: var(--nudge-lilac-deep); }
+.nt--date { background: var(--nudge-coral); --deep: var(--nudge-coral-deep); }
+.nt--learn { background: var(--dot); --deep: var(--night); }
+.nt__pic { display: grid; place-items: center; min-height: 0; }
+.nt__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; font-size: 1.1875rem; line-height: 1.1; font-weight: 750; letter-spacing: -.01em; }
+.nt__name { flex: 1 1 100%; overflow: hidden; text-overflow: ellipsis; }
+.nt__n + .nt__name { flex: 1 1 auto; }
+.nt__name--long { font-size: 1rem; }
+.nt__when { flex: 1 1 100%; margin-top: .15rem; font: 600 .9375rem/1.2 var(--font); letter-spacing: 0; color: var(--deep); }
+.nt__n { font-size: 1.75rem; line-height: 1; }
+.nt__n small { font-size: 1rem; font-weight: 700; }
+.nt--water .nt__pic { place-items: stretch; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: .5rem 0; }
+.nt--water i { position: relative; clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%); background: var(--dot); }
+.nt--water i::after { content: ''; position: absolute; inset: 14% 0 0; background: var(--deep); transform: scaleY(0); transform-origin: bottom; }
+.nt--water i.is-on::after { transform: none; }
+.nt--count .nt__pic { grid-template-columns: repeat(5, 1fr); gap: 5px; align-content: center; }
+.nt--count i { width: 100%; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--deep) 24%, transparent); }
+.nt--count i.is-on { background: var(--deep); }
+.nt--week .nt__pic { grid-template-columns: repeat(4, 1fr); gap: 5px; align-content: center; }
+.nt--week i { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; font: 700 .9375rem/1 var(--font); color: var(--deep); border: 2px solid transparent; }
+.nt--week i.is-due { background: var(--deep); color: var(--dot); }
+.nt--week i.is-today { border-color: var(--deep); box-shadow: inset 0 0 0 2px var(--nudge-lilac); }
+.nt--date .nt__n { font-size: 3.75rem; font-weight: 800; letter-spacing: -.04em; }
+.nt--date .nt__n small { font-size: 1.125rem; letter-spacing: 0; }
+.nt__face, .nt__q { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--deep); color: var(--dot); font-size: 1.75rem; font-weight: 800; }
+.nt__face { box-shadow: 0 0 0 .4rem var(--nudge-lilac), 0 0 0 .5rem color-mix(in srgb, var(--deep) 45%, transparent); }
+.nt--learn .nt__q { box-shadow: 0 0 0 .3rem var(--spark); }
+.nt.is-done::after {
+  content: ''; position: absolute; top: .7rem; right: .7rem; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--nudge-ink);
+}
+.nt.is-done::before {
+  content: ''; position: absolute; z-index: 1; top: 1.3rem; right: 1.32rem; width: 1rem; height: .5rem;
+  border: solid var(--nudge-lime); border-width: 0 0 .22rem .22rem; transform: rotate(-45deg);
+}
+
+/* ---------- laptop: the words on the left, his room on the right ---------- */
+@media (min-width: 900px) {
+  .nr { grid-template: 1fr / minmax(0, 1fr) min(44vw, 40rem); min-height: calc(100vh - 8rem); min-height: calc(100svh - 8rem); }
+  .nr__stage { grid-column: 2; grid-row: 1; }
+  .nr__desk { grid-column: 1; grid-row: 1; align-self: center; align-content: center; gap: 1.5rem; padding: 2rem 3.5rem 2rem max(var(--lc-pad), calc((100vw - var(--lc-max)) / 2 + var(--lc-pad))); min-height: 24rem; }
+  .nr__ask { gap: 1.5rem; }
+  .nr h2 { font-size: var(--t-h2); line-height: 1.05; max-width: 11em; }
+  .nr__line { max-width: 32rem; }
+  .nr__tries { flex-wrap: wrap; max-width: 34rem; margin: 0; padding: 0; overflow: visible; }
+  .nr__made { grid-template-columns: 13rem 1fr; gap: 2rem; align-items: center; }
+  .nr__tiles { margin-top: 0; }
+  .nt { width: 13rem; padding: 1.1rem; }
+  .nr__made.is-two .nt { width: 13rem; max-width: none; }
+  .nr__says { font-size: var(--t-h4); }
+  .nr__side { gap: 1.1rem; }
+}
+/* A phone on its side: the room keeps a sensible height and the page scrolls. */
+@media (orientation: landscape) and (max-height: 500px) { .nr { min-height: 24rem; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nr__made .nt { animation: nt-up .7s cubic-bezier(.2, 1.3, .4, 1) both; }
+  .nr[data-state='thinking'] .nt { animation-play-state: paused; }
+  .nr__made .nt + .nt { animation-delay: .12s; }
+  .nt--water i::after { transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+  .nt.is-done { animation: nt-glad .5s var(--lc-ease); }
+  .nr__film { transition: opacity .15s linear; }
+  @keyframes nt-up { from { opacity: 0; transform: translateY(60%) rotate(-7deg); } }
+  @keyframes nt-glad { 40% { transform: scale(1.05) rotate(-2deg); } }
+}
+
+/* Today's question follows on the same black, with one thin line between. */
+.nr ~ .lc-today { margin-top: 0; border-top: 1px solid var(--night-line); scroll-margin-top: 3.5rem; }
