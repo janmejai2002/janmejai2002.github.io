@@ -42,7 +42,7 @@ Allow: /
 
 # Meta AI (Instagram, WhatsApp, Facebook, meta.ai). Meta documents WebIndexer as
 # the crawler that lets Meta AI cite and link a page, and ExternalFetcher as the
-# one that opens a link someone gives it..
+# one that opens a link someone gives it.
 User-agent: Meta-WebIndexer
 Allow: /
 
