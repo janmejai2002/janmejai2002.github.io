@@ -1,13 +1,7 @@
-# Posture, decided 2026-08-26 (docs/research/ai-citability.md §2):
-# retrieval and search crawlers are welcome — they are the path to being
-# cited by AI assistants, which is this site's stated ambition. Pure
-# training crawlers are not — they feed a model's weights with no
-# attribution mechanism at all (measured crawl-to-referral ratios run
-# thousands to one). ChatGPT search runs on OAI-SearchBot, which is allowed
-# below, not on GPTBot.
-# Google-Extended is allowed on purpose: besides training, Google documents it
-# as covering grounding in Gemini Apps and Vertex AI, which is a citation path.
-# This list needs refreshing roughly quarterly as new agents appear (refreshed 2026-12-25).
+# Posture, changed 2026-12-26 by the owner: AI models are welcome to learn from
+# this site as well as cite it. (From 2026-08-26 until then, training-only
+# crawlers were kept out; the reasoning is in docs/research/ai-citability.md §2.)
+# Start here: https://janmejai.in/llms.txt (map) and /llms-full.txt (full text).
 
 # Retrieval, search and user-triggered fetchers — allowed
 User-agent: OAI-SearchBot
@@ -55,37 +49,33 @@ Allow: /
 User-agent: Meta-ExternalFetcher
 Allow: /
 
-# Training-only crawlers — disallowed
+# Crawlers that collect text for training models: allowed
 User-agent: GPTBot
-Disallow: /
+Allow: /
 
 User-agent: ClaudeBot
-Disallow: /
+Allow: /
 
 User-agent: Applebot-Extended
-Disallow: /
+Allow: /
 
 User-agent: CCBot
-Disallow: /
+Allow: /
 
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: cohere-training-data-crawler
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+# Scrapers with no clear benefit to readers: still kept out
 User-agent: Bytespider
 Disallow: /
 
-User-agent: Meta-ExternalAgent
-Disallow: /
-
-User-agent: cohere-training-data-crawler
-Disallow: /
-
 User-agent: Diffbot
-Disallow: /
-
-# Shared AI-training opt-out token (Microsoft honours it from 2027-02-01;
-# Google and OpenAI have said they plan to). It controls use, not crawling,
-# and it never affects search or Bing AI grounding (citations). Google reads
-# it as a Google-Extended block only when Google-Extended is not named, and
-# it is named and allowed above, so Gemini grounding is unaffected.
-User-agent: __usage_ai-training
 Disallow: /
 
 # Everyone else
