@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Brute-Force Context vs Selective Memory</title>
+<desc>Five widening horizontal bars on the left represent growing KV cache pressure pressing against a vertical wall, separated by a gap from a single compact amber slab on the right.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g>
+<rect x="140" y="140" width="280" height="90" fill="{{border}}"/>
+<rect x="140" y="270" width="440" height="90" fill="{{border}}"/>
+<rect x="140" y="400" width="600" height="90" fill="{{ink}}"/>
+<rect x="140" y="530" width="760" height="90" fill="{{ink}}"/>
+<rect x="140" y="660" width="840" height="90" fill="{{ink}}"/>
+</g>
+<line x1="1020" y1="120" x2="1020" y2="780" stroke="{{ink}}" stroke-width="18"/>
+<rect x="1220" y="380" width="240" height="140" fill="{{hanko}}"/>
+</svg>
