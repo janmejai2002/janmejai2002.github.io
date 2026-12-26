@@ -1,7 +1,7 @@
 /**
  * Verified Wikidata entity map for article JSON-LD (`about` and `mentions`).
  *
- * Source of truth: `docs/research/2026-12-entity-map.md`.
+ * Source of truth: the checked entity map.
  * Only entities unambiguously resolved against Wikidata `Special:EntityData`
  * are included; all `ambiguous` and `not found` candidates are omitted.
  */
