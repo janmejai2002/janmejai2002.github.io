@@ -113,24 +113,24 @@ export function isInferenceIndexed(slug: string): boolean {
 }
 
 export const INFERENCE_CHECKOUT = {
-  contactEmail: 'janmejai2002@gmail.com',
+  contactEmail: 'hello@janmejai.in',
   // Replace these base URLs with live Razorpay Payment Page / Dodo MoR checkout links at launch.
   razorpayUrls: {
-    'domain-track': 'mailto:janmejai2002@gmail.com?subject=INFERENCE%202027%20-%20Individual%20Domain%20Track%20(INR%20499)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Individual%20Domain%20Track%20(INR%20499).%20Preferred%20track%3A%20',
-    'full-edition': 'mailto:janmejai2002@gmail.com?subject=INFERENCE%202027%20-%20Full%2036-Unit%20Edition%20(INR%201%2C999)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Full%2036-Unit%20INFERENCE%202027%20Edition%20(INR%201%2C999).',
-    'placement-accelerator': 'mailto:janmejai2002@gmail.com?subject=INFERENCE%202027%20-%20Placement%20Accelerator%20Bundle%20(INR%203%2C499)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Placement%20Accelerator%20Bundle%20(INR%203%2C499).',
+    'domain-track': 'mailto:hello@janmejai.in?subject=INFERENCE%202027%20-%20Individual%20Domain%20Track%20(INR%20499)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Individual%20Domain%20Track%20(INR%20499).%20Preferred%20track%3A%20',
+    'full-edition': 'mailto:hello@janmejai.in?subject=INFERENCE%202027%20-%20Full%2036-Unit%20Edition%20(INR%201%2C999)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Full%2036-Unit%20INFERENCE%202027%20Edition%20(INR%201%2C999).',
+    'placement-accelerator': 'mailto:hello@janmejai.in?subject=INFERENCE%202027%20-%20Placement%20Accelerator%20Bundle%20(INR%203%2C499)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Placement%20Accelerator%20Bundle%20(INR%203%2C499).',
     'campus-bulk': '/inference/campus/',
   },
   usdUrls: {
-    'domain-track': 'mailto:janmejai2002@gmail.com?subject=INFERENCE%202027%20-%20Individual%20Domain%20Track%20(%2419%20USD)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Individual%20Domain%20Track%20(%2419%20USD).%20Preferred%20track%3A%20',
-    'full-edition': 'mailto:janmejai2002@gmail.com?subject=INFERENCE%202027%20-%20Full%2036-Unit%20Edition%20(%2449%20USD)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Full%2036-Unit%20INFERENCE%202027%20Edition%20(%2449%20USD).',
-    'placement-accelerator': 'mailto:janmejai2002@gmail.com?subject=INFERENCE%202027%20-%20Placement%20Accelerator%20Bundle%20(%2479%20USD)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Placement%20Accelerator%20Bundle%20(%2479%20USD).',
+    'domain-track': 'mailto:hello@janmejai.in?subject=INFERENCE%202027%20-%20Individual%20Domain%20Track%20(%2419%20USD)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Individual%20Domain%20Track%20(%2419%20USD).%20Preferred%20track%3A%20',
+    'full-edition': 'mailto:hello@janmejai.in?subject=INFERENCE%202027%20-%20Full%2036-Unit%20Edition%20(%2449%20USD)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Full%2036-Unit%20INFERENCE%202027%20Edition%20(%2449%20USD).',
+    'placement-accelerator': 'mailto:hello@janmejai.in?subject=INFERENCE%202027%20-%20Placement%20Accelerator%20Bundle%20(%2479%20USD)&body=Hi%20Janmejai%20and%20Chaitanya%2C%0A%0AI%20would%20like%20to%20purchase%20the%20Placement%20Accelerator%20Bundle%20(%2479%20USD).',
     'campus-bulk': '/inference/campus/',
   },
   campusInquiry: {
-    fiftySeats: 'mailto:janmejai2002@gmail.com?subject=INFERENCE%20Campus%20Cohort%20-%2050%20Seats%20(INR%2045%2C000)&body=Institution%20%2F%20Club%20Name%3A%20%0ACoordinator%20Name%3A%20%0APreferred%20Start%20Date%3A%20',
-    twoHundredSeats: 'mailto:janmejai2002@gmail.com?subject=INFERENCE%20Campus%20Batch%20-%20200%20Seats%20(INR%201%2C40%2C000)&body=Institution%20%2F%20Club%20Name%3A%20%0ACoordinator%20Name%3A%20%0APreferred%20Start%20Date%3A%20',
-    customBatch: 'mailto:janmejai2002@gmail.com?subject=INFERENCE%20Custom%20Campus%20%2F%20Enterprise%20License&body=Institution%20%2F%20Organization%3A%20%0AEstimated%20Seats%3A%20',
+    fiftySeats: 'mailto:hello@janmejai.in?subject=INFERENCE%20Campus%20Cohort%20-%2050%20Seats%20(INR%2045%2C000)&body=Institution%20%2F%20Club%20Name%3A%20%0ACoordinator%20Name%3A%20%0APreferred%20Start%20Date%3A%20',
+    twoHundredSeats: 'mailto:hello@janmejai.in?subject=INFERENCE%20Campus%20Batch%20-%20200%20Seats%20(INR%201%2C40%2C000)&body=Institution%20%2F%20Club%20Name%3A%20%0ACoordinator%20Name%3A%20%0APreferred%20Start%20Date%3A%20',
+    customBatch: 'mailto:hello@janmejai.in?subject=INFERENCE%20Custom%20Campus%20%2F%20Enterprise%20License&body=Institution%20%2F%20Organization%3A%20%0AEstimated%20Seats%3A%20',
   },
 } as const;
 
