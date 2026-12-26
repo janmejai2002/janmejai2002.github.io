@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Independent Verified ZDR lock and Safety Retention bypass channel</title>
+  <desc>A horizontal routing bus splits into an upper Verified ZDR barrier sealed in ink with quarterly audit marks and a lower independent Safety Retention switch angled open in ochre.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="140" y="130" width="1320" height="640" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="140" y1="450" x2="420" y2="450" stroke="{{ink}}" stroke-width="3"/>
+  <circle cx="420" cy="450" r="7" fill="{{ink}}"/>
+  <polyline points="420,450 520,290 860,290" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <polyline points="420,450 520,610 860,610" fill="none" stroke="{{ochre}}" stroke-width="2.5"/>
+  <rect x="860" y="210" width="120" height="160" fill="none" stroke="{{ink}}" stroke-width="3"/>
+  <line x1="920" y1="210" x2="920" y2="370" stroke="{{ink}}" stroke-width="3"/>
+  <line x1="890" y1="185" x2="890" y2="210" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="910" y1="185" x2="910" y2="210" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="930" y1="185" x2="930" y2="210" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="950" y1="185" x2="950" y2="210" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="980" y1="290" x2="1380" y2="290" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <rect x="1160" y="220" width="220" height="140" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="1160" y1="220" x2="1380" y2="360" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1380" y1="220" x2="1160" y2="360" stroke="{{border}}" stroke-width="1"/>
+  <line x1="860" y1="530" x2="860" y2="690" stroke="{{ink}}" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="980" y1="530" x2="980" y2="690" stroke="{{ink}}" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="860" y1="610" x2="965" y2="555" stroke="{{ochre}}" stroke-width="3.5"/>
+  <circle cx="860" cy="610" r="6" fill="{{ochre}}"/>
+  <circle cx="980" cy="610" r="6" fill="none" stroke="{{ochre}}" stroke-width="2.5"/>
+  <line x1="980" y1="610" x2="1160" y2="610" stroke="{{ochre}}" stroke-width="3"/>
+  <rect x="1160" y="540" width="220" height="140" fill="none" stroke="{{ochre}}" stroke-width="3"/>
+  <line x1="1195" y1="578" x2="1345" y2="578" stroke="{{ochre}}" stroke-width="2"/>
+  <line x1="1195" y1="610" x2="1345" y2="610" stroke="{{ochre}}" stroke-width="2"/>
+  <line x1="1195" y1="642" x2="1305" y2="642" stroke="{{ochre}}" stroke-width="2"/>
+  <circle cx="1345" cy="610" r="5" fill="{{ochre}}"/>
+  <line x1="420" y1="450" x2="1460" y2="450" stroke="{{border}}" stroke-width="1" stroke-dasharray="4 10"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
