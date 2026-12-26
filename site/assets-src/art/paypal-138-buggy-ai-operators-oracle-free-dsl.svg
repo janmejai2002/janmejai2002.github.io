@@ -1,0 +1,15 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>PayPal 138-Mutant Admission Gate Soundness</title>
+<desc>Three tall dark bars break through a horizontal barrier on the left, while a single tall amber wall on the right stops all mutants completely leaving empty paper behind it.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="120" y="120" width="180" height="680" fill="{{ink}}"/>
+<rect x="380" y="120" width="180" height="680" fill="{{ink}}"/>
+<rect x="640" y="260" width="180" height="540" fill="{{ink}}"/>
+<line x1="60" y1="540" x2="110" y2="540" stroke="{{border}}" stroke-width="14"/>
+<line x1="310" y1="540" x2="370" y2="540" stroke="{{border}}" stroke-width="14"/>
+<line x1="570" y1="540" x2="630" y2="540" stroke="{{border}}" stroke-width="14"/>
+<line x1="830" y1="540" x2="1100" y2="540" stroke="{{border}}" stroke-width="14"/>
+<rect x="1100" y="100" width="140" height="720" fill="{{moss}}"/>
+<line x1="1260" y1="540" x2="1520" y2="540" stroke="{{border}}" stroke-width="14"/>
+<rect x="1300" y="760" width="180" height="40" fill="{{ink}}"/>
+</svg>
