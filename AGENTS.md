@@ -1,5 +1,7 @@
 # janmejai.in: how to work on this project
 
+> Some `docs/` pages named below are not in this store. See `docs/README.md`.
+
 ## 1. System Identity & Architecture
 
 - **Project**: `https://janmejai.in`, Janmejai Singh Minhas's own site: who they are (`/me/`), questions about AI answered (`/blog/`), business news, the INFERENCE library and the claims tracker. It was called wAIbi-sabi until 24 December 2026; file and skill names still say so.

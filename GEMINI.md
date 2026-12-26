@@ -1,5 +1,7 @@
 # wAIbi-sabi — Agent Project Constitution & Operating Manual
 
+> Some `docs/` pages named below are not in this store. See `docs/README.md`.
+
 ## 1. System Identity & Architecture
 
 - **Project**: wAIbi-sabi (`https://janmejai2002.github.io`) — Applied-AI journal by Janmejai Singh Minhas and B-school interview news archive.

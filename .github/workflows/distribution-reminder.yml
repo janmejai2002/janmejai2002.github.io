@@ -164,7 +164,7 @@ jobs:
             canonical_url="https://janmejai.in/blog/$slug/"
             body_file=$(mktemp)
             {
-              echo "New post landed on \`main\`. Work through [\`docs/DISTRIBUTION-PLAYBOOK.md\`](docs/DISTRIBUTION-PLAYBOOK.md) — remember: posts are the credibility layer beneath \`/tracker/\` and \`/tools/prompt-caching-calculator/\`."
+              echo "New post landed on \`main\`. Work through the distribution playbook — remember: posts are the credibility layer beneath \`/tracker/\` and \`/tools/prompt-caching-calculator/\`."
               echo ""
               echo "| | |"
               echo "|---|---|"

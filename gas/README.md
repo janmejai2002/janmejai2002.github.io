@@ -7,7 +7,7 @@ It runs 24/7 in Google's cloud without requiring your laptop to be awake.
 
 ## 1. Quick Deploy via Clasp (Recommended)
 
-Since `clasp` is already installed and authenticated as `janmejai2002@gmail.com`:
+Since `clasp` is already installed and authenticated with the owner's Google account:
 
 ```powershell
 # From the project root:
@@ -20,7 +20,7 @@ clasp push
 
 ## 2. Manual Web Deploy (Alternative)
 
-1. Open [script.google.com](https://script.google.com) while logged into `janmejai2002@gmail.com`.
+1. Open [script.google.com](https://script.google.com) while logged into the owner's Google account.
 2. Click **New Project** and name it `wAIbi-sabi Editorial Engine`.
 3. Copy the contents of `ArticleEngine.js` and paste it into `Code.gs`.
 4. Copy `appsscript.json` (Project Settings -> show manifest).
