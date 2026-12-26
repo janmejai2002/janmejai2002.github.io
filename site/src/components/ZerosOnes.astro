@@ -1,0 +1,17 @@
+---
+// Janmejai's question, in Hindi and in the visitor's own language.
+import { HINDI, LINES } from '../data/zeros';
+---
+
+<div class="lc-zeros" data-zeros>
+  <canvas aria-hidden="true"></canvas>
+  <p class="lc-zeros__hi" lang="hi">{HINDI}</p>
+  <p class="lc-zeros__line" data-zeros-line lang="en">{LINES[0].text}</p>
+  <p class="lc-zeros__pick" hidden>
+    <label for="zeros-lang">Read it in</label>
+    <select id="zeros-lang">{LINES.map((l) => <option value={l.id} lang={l.id}>{l.name}</option>)}</select>
+  </p>
+</div>
+<script>
+  import '../scripts/zeros';
+</script>

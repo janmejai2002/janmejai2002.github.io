@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "node --test harness/regression.test.mjs scripts/telemetry.test.mjs && node --experimental-strip-types --no-warnings --test scripts/reader.test.mjs && astro build && node scripts/check-build.mjs && node scripts/check-design.mjs && node harness/generate.mjs --check",
+    "build": "node --test harness/regression.test.mjs scripts/telemetry.test.mjs && node --experimental-strip-types --no-warnings --test scripts/reader.test.mjs scripts/nudge-tile.test.mjs scripts/zeros.test.mjs && astro build && node scripts/check-build.mjs && node scripts/check-design.mjs && node harness/generate.mjs --check",
     "images": "node scripts/make-images.mjs",
     "preview": "astro preview",
     "doctor": "node scripts/doctor.mjs",

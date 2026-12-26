@@ -139,3 +139,9 @@ export const NEWSLETTER = {
   action: '',
   promise: 'One company, one set of numbers, once a week.',
 };
+
+/** The app's own site. While this is empty, Nudge's room shows no link. */
+export const NUDGE_SITE = '';
+
+/** The one small thing anyone can try, named at the end of the front page. Empty until it is open: then put its page here and the line links to it. */
+export const SMALL_THING = '';
