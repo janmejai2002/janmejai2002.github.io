@@ -897,3 +897,27 @@ test('the Sheet is read signed in, and a sign-in page is refused', async () => {
     resetSheetLogin();
   }
 });
+
+test('the watcher starts a run only for a reason, and within its limits', async () => {
+  const { decide, LIMITS } = await import('./watch.mjs');
+  const now = Date.parse('2026-12-26T12:00:00Z');
+  const run = (hoursAgo, conclusion = 'success', status = 'completed', event = 'workflow_dispatch') => {
+    const at = new Date(now - hoursAgo * 3600_000).toISOString();
+    return { event, status, conclusion, createdAt: at, updatedAt: at };
+  };
+  const go = (over) => decide({ sheetNew: false, readyNew: false, news: [run(3)], publish: [run(3)], now, ...over }).start;
+  assert.equal(go({}), null);
+  assert.equal(go({ sheetNew: true }), 'sync-news.yml');
+  assert.equal(go({ readyNew: true }), 'publish-from-notion.yml');
+  assert.equal(go({ sheetNew: true, readyNew: true }), 'sync-news.yml');
+  assert.equal(go({ sheetNew: true, publish: [run(0, null, 'in_progress')] }), null);
+  assert.equal(go({ readyNew: true, publish: [run(0.1)] }), null);
+  assert.equal(go({ news: [run(1, 'failure'), run(2)] }), 'sync-news.yml');
+  assert.equal(go({ news: [run(1, 'failure'), run(2, 'failure'), run(3, 'failure')] }), null);
+  assert.equal(go({ publish: [run(1, 'failure'), run(2)] }), 'publish-from-notion.yml');
+  assert.equal(go({ sheetNew: true, news: Array.from({ length: LIMITS.news }, () => run(5)) }), null);
+  assert.equal(go({ sheetNew: true, publish: Array.from({ length: LIMITS.publish }, () => run(5)) }), null);
+  assert.equal(go({ readyNew: true, publish: Array.from({ length: LIMITS.publish }, () => run(5)) }), null);
+  assert.equal(go({ sheetNew: true, news: Array.from({ length: LIMITS.news }, () => run(30)) }), 'sync-news.yml');
+  assert.equal(go({ sheetNew: true, news: Array.from({ length: LIMITS.news }, () => run(5, 'success', 'completed', 'schedule')) }), 'sync-news.yml');
+});

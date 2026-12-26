@@ -56,7 +56,7 @@ Both Notion databases must also be shared with that integration
 
 | Piece | Trigger | What it does |
 |---|---|---|
-| `.github/workflows/publish-from-notion.yml` | `repository_dispatch`, two polling schedules, or manually | Queries for `Approved` rows plus `Draft Ready` rows on an unattended track; writes markdown, builds, then pushes unattended articles to `main` and opens a PR for the rest |
+| `.github/workflows/publish-from-notion.yml` | `watch.yml`, the end of every news run, `repository_dispatch`, one daily backup, or manually | Queries for `Approved` rows plus `Draft Ready` rows on an unattended track; writes markdown, builds, then pushes unattended articles to `main` and opens a PR for the rest |
 | `site/scripts/publish-article.mjs` | called by the above, or by hand | Notion page → `src/content/blog/<slug>.md` |
 | `close-loop` job in `deploy.yml` | after every Pages deploy from `main` | Verifies each URL is live, then writes `Published` + `Post URL` + `Publish Date` back to the radar row |
 | `site/scripts/close-loop.mjs` | called by the above, or by hand | The reconciliation itself. A URL that will not serve is written back to the row as a `Blocked Reason`, not just logged |
@@ -250,7 +250,7 @@ something an agent should do on your behalf):
 3. Repeat on the news archive database with `{"event_type": "news-changed"}` if
    you want the archive live too.
 
-**The polling schedule stays.** It is the fallback: if the webhook is removed,
+**`watch.yml` is the usual trigger.** It looks at the Sheet and the ready queue without AI or a build, and starts a run only when something is new or the last run failed. Limits: `LIMITS` in `site/scripts/watch.mjs`. One daily backup run of each workflow stays as the fallback: if the webhook is removed,
 misconfigured, or its token expires, the pipeline gets slower rather than
 silently stopping. Reactive on the happy path, polled underneath.
 

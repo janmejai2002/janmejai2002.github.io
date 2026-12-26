@@ -1,0 +1,88 @@
+name: Watch for something to publish
+
+# The trigger for the pipeline. It looks at the Sheet and at the ready queue,
+# and starts a full run only when something is new or the last run failed. The
+# rules and the daily limits are in site/scripts/watch.mjs.
+#
+# GitHub starts scheduled jobs late, often by an hour, so the real gap between
+# looks is longer than the ten minutes asked for here.
+
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Say what it would start, and start nothing
+        type: boolean
+        default: false
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Look
+        id: look
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+        run: node scripts/watch.mjs look
+
+      - name: Seen this Sheet before?
+        id: sheet
+        uses: actions/cache/restore@v4
+        with:
+          path: site/.watch-seen
+          key: watch-sheet-${{ steps.look.outputs.sheet }}
+          lookup-only: true
+
+      - name: Seen this queue before?
+        id: ready
+        uses: actions/cache/restore@v4
+        with:
+          path: site/.watch-seen
+          key: watch-ready-${{ steps.look.outputs.ready }}
+          lookup-only: true
+
+      - name: Start a run if there is a reason
+        id: start
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SHEET_SEEN: ${{ steps.sheet.outputs.cache-hit }}
+          READY: ${{ steps.look.outputs.ready }}
+          READY_SEEN: ${{ steps.ready.outputs.cache-hit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: node scripts/watch.mjs start
+
+      - name: Remember this Sheet
+        if: steps.start.outputs.save_sheet == 'true' && steps.sheet.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: site/.watch-seen
+          key: watch-sheet-${{ steps.look.outputs.sheet }}
+
+      - name: Remember this queue
+        if: steps.start.outputs.save_ready == 'true' && steps.ready.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: site/.watch-seen
+          key: watch-ready-${{ steps.look.outputs.ready }}

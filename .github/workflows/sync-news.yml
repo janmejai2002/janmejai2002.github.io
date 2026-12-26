@@ -19,15 +19,10 @@ name: Sync news archive
 # shared with that integration (database → ••• → Connections).
 
 on:
+  # watch.yml starts this when the Sheet changes. This is the once-a-day backup,
+  # 2:37 PM IST, after the last writer of the day (Talks, 1:00 PM) has finished.
   schedule:
-    # 4:45 AM IST (23:15 UTC) — Ingests 3:00 AM Radar, 3:45 AM Writer, and 4:30 AM Case Studies
-    - cron: '15 23 * * *'
-    # 1:15 PM & 1:45 PM IST (07:45 & 08:15 UTC) — Ingests 1:00 PM IST Talks task
-    - cron: '45 7 * * *'
-    - cron: '15 8 * * *'
-    # Periodic fallback schedules every ~30 minutes
-    - cron: '10,40 * * * *'
-    - cron: '25,55 * * * *'
+    - cron: '7 9 * * *'
   workflow_dispatch:
   # Same reactive trigger as the publish workflow: a Notion automation on the
   # news archive can fire `news-changed` and have the site rebuilt within a
