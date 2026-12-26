@@ -4,12 +4,19 @@ name: Watch for something to publish
 # and starts a full run only when something is new or the last run failed. The
 # rules and the daily limits are in site/scripts/watch.mjs.
 #
-# GitHub starts scheduled jobs late, often by an hour, so the real gap between
-# looks is longer than the ten minutes asked for here.
+# GitHub starts scheduled jobs late and drops many of them. One "every ten
+# minutes" line got two looks in its first 14 hours. The old jobs had several
+# lines each and got about 12 runs a day, so the same six looks an hour are
+# written here as six lines, away from the busy start of the hour.
 
 on:
   schedule:
-    - cron: '3-59/10 * * * *'
+    - cron: '4 * * * *'
+    - cron: '14 * * * *'
+    - cron: '24 * * * *'
+    - cron: '34 * * * *'
+    - cron: '44 * * * *'
+    - cron: '54 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
