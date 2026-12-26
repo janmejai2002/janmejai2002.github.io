@@ -66,6 +66,7 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
         run: node scripts/sync-news.mjs
 
       - name: Sync Radar ideas from Google Sheets to Notion
@@ -73,6 +74,7 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
         run: node scripts/sync-radar.mjs --commit || true
 
       - name: Sync Article drafts from Google Sheets to Notion
@@ -80,6 +82,7 @@ jobs:
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
         run: node scripts/sync-drafts.mjs --commit
 
       # The /status/ page reads this.

@@ -868,3 +868,32 @@ test('both weekly telemetry workflows read both engines before writing the share
     assert.ok(yml.indexOf('scripts/bing-telemetry.mjs') < summary && yml.includes('scripts/bing-telemetry.mjs'), name);
   }
 });
+
+test('the Sheet is read signed in, and a sign-in page is refused', async () => {
+  const { generateKeyPairSync } = await import('node:crypto');
+  const { fetchSheet, resetSheetLogin } = await import('./lib/sheet.mjs');
+  const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
+  const env = { GSC_SA_JSON: JSON.stringify({ client_email: 'robot@example.test', private_key: privateKey }) };
+  const sheet = 'https://docs.google.com/spreadsheets/d/x/export?format=csv';
+  const calls = [];
+  const reply = (body, type) => new Response(body, { headers: { 'content-type': type } });
+  const fake = (body, type) => async (url, options) => {
+    calls.push([url, options]);
+    return url.includes('oauth2') ? reply('{"access_token":"t"}', 'application/json') : reply(body, type);
+  };
+  const quiet = console.error;
+  console.error = () => {};
+  try {
+    resetSheetLogin();
+    assert.equal(await (await fetchSheet(sheet, { env, fetchImpl: fake('a,b', 'text/csv') })).text(), 'a,b');
+    assert.equal(calls.at(-1)[1].headers.Authorization, 'Bearer t');
+    const claims = JSON.parse(Buffer.from(calls[0][1].body.get('assertion').split('.')[1], 'base64url'));
+    assert.match(claims.scope, /spreadsheets\.readonly/);
+    await fetchSheet('https://example.test/feed.csv', { env, fetchImpl: fake('a', 'text/csv') });
+    assert.equal(calls.at(-1)[1].headers.Authorization, undefined);
+    await assert.rejects(fetchSheet(sheet, { env, fetchImpl: fake('<html>', 'text/html; charset=utf-8') }), /not readable/);
+  } finally {
+    console.error = quiet;
+    resetSheetLogin();
+  }
+});

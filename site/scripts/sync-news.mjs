@@ -88,7 +88,8 @@ const sheetRows = [];
 if (sheetCsvUrl) {
   try {
     console.log(`Fetching Google Sheet news feed: ${sheetCsvUrl}`);
-    const res = await fetch(sheetCsvUrl);
+    const { fetchSheet } = await import('./lib/sheet.mjs');
+    const res = await fetchSheet(sheetCsvUrl);
     if (res.ok) {
       const csvText = await res.text();
       const rows = parseCSV(csvText);

@@ -49,6 +49,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
         run: |
           if [ -z "$NOTION_TOKEN" ]; then
             echo "No NOTION_TOKEN secret set — skipping."

@@ -15,6 +15,7 @@
 
 import { api, PIPELINE_DS, queryAll } from './lib/notion.mjs';
 import { SHEET } from '../harness/registry.mjs';
+import { fetchSheet } from './lib/sheet.mjs';
 
 const DEFAULT_SHEET_ID = SHEET.id;
 const sheetId = process.env.GOOGLE_SHEET_ID || DEFAULT_SHEET_ID;
@@ -67,8 +68,7 @@ console.log(`Fetching Radar tab: ${url}`);
 
 let csvText = '';
 try {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const res = await fetchSheet(url);
   csvText = await res.text();
 } catch (err) {
   console.warn(`Could not fetch Radar tab from Google Sheets: ${err.message}`);

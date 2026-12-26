@@ -105,11 +105,11 @@ function encodeBase64Url(value) {
   return Buffer.from(JSON.stringify(value), 'utf8').toString('base64url');
 }
 
-export function createServiceJwt({ clientEmail, privateKey }, nowSec = Math.floor(Date.now() / 1000)) {
+export function createServiceJwt({ clientEmail, privateKey }, nowSec = Math.floor(Date.now() / 1000), scope = GSC_SCOPE) {
   const header = { alg: 'RS256', typ: 'JWT' };
   const claims = {
     iss: clientEmail,
-    scope: GSC_SCOPE,
+    scope,
     aud: TOKEN_URL,
     iat: nowSec,
     exp: nowSec + 3600,

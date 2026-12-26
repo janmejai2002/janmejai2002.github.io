@@ -35,6 +35,7 @@ import { sheetKey, formatFindings, findingsJson, RULES_VERSION, RULES_STAMP_RE }
 import { gateSheetDraft } from './lib/gate.mjs';
 import { verifyRepair, rejectedFor, churnLine, patchCount, applyPatches, draftAt, detectAndRepairRowShift, preFlightSheetSchema } from './lib/repair.mjs';
 import { notify } from './notify.mjs';
+import { fetchSheet } from './lib/sheet.mjs';
 import { rich } from '../harness/md-to-notion.mjs';
 
 const sheetId = process.env.GOOGLE_SHEET_ID || SHEET.id;
@@ -61,8 +62,7 @@ export function parseCSV(text) {
 /** Reads a tab as an array of {Header: value} objects using the registry's column names. */
 export async function readTab(tab) {
   const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
-  const res = await fetch(url);
-  if (!res.ok) return [];
+  const res = await fetchSheet(url);
   const rows = parseCSV(await res.text());
   if (rows.length < 2) return [];
   const headers = rows[0].map((h) => h.trim());

@@ -28,6 +28,7 @@ const dryRun = process.argv.includes('--dry-run');
 
 // AUTO_TRACKS lives in site/harness/registry.mjs.
 import { AUTO_TRACKS, TRACKS, SHEET } from '../harness/registry.mjs';
+import { fetchSheet } from './lib/sheet.mjs';
 import { detectStarvedTracks } from './lib/repair.mjs';
 import { sheetKey } from '../harness/rules.mjs';
 // How long an unattended row may sit ready before it counts as stuck. Generous
@@ -88,8 +89,8 @@ const sheetSkipped = [];
 if (process.env.GOOGLE_SHEET_ID || SHEET.id) {
   for (const tab of ['Drafts', 'Case Studies', 'Talks']) {
     const url = `https://docs.google.com/spreadsheets/d/${process.env.GOOGLE_SHEET_ID || SHEET.id}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
-    const res = await fetch(url);
-    if (!res.ok) continue;
+    const res = await fetchSheet(url).catch(() => null); // logged there; the other alerts still go out
+    if (!res) continue;
     const data = await res.text();
     const parsed = [];
     let cells = [], cell = '', quoted = false;
