@@ -1,6 +1,6 @@
 ---
-title: 'Andrej Karpathy: A 1B Cognitive Core Beats Memorizing the Web'
-description: 'Andrej Karpathy says a 1B cognitive core can replace memorized trivia; Allen-Zhu measured 2 bits/param (~250 MB at 1B) and VanLehn found 0.79 SD tutoring.'
+title: 'Andrej Karpathy: Could a 1B Cognitive Core Do the Thinking?'
+description: 'Andrej Karpathy says a 1B cognitive core could replace memorized trivia; Allen-Zhu measured 2 bits/param (~250 MB at 1B) and VanLehn found 0.79 SD tutoring.'
 pubDate: 2026-12-27
 publishedAt: '2026-12-27T08:31:11.665Z'
 track: talks
@@ -19,13 +19,15 @@ notionId: '443ced67-050a-8158-98fa-ce98e575f3b3'
 - **Knowledge capacity math sets a hard ceiling:** Zeyuan Allen-Zhu's ICLR 2025 paper shows Transformers store roughly 2 bits of knowledge per parameter (dropping to 0.7 bits at `int4`), which caps a 1B model at about 250 MB of memorized facts ([OpenReview](https://openreview.net/pdf?id=FxNNiUgtfa)).
 - **Small open models already split skill vs. recall:** Epoch AI found sub-40B open models lag the frontier by 5 to 7 months on agentic coding and STEM yet trail by roughly 28 months on factual recall ([Epoch AI](https://epoch.ai/data-insights/laptop-open-models-eci-gap); [Emergent](https://emergent.sh/news/laptop-open-models-trail-frontier-11-months)).
 - **Swarms beat one giant monolith:** Karpathy expects "companies of LLMs" where a frontier cloud model acts like a CEO coordinating cheaper local worker models in parallel ([Interview Excerpt, 02:30](https://www.youtube.com/watch?v=FO_bFV_5zOg)).
-- **Tutoring gains are real, smaller than two sigma:** Karpathy recalls Bloom's 1984 tutoring benchmark, while Kurt VanLehn's 2011 review puts human tutoring at 0.79 SD and intelligent tutors at 0.76 SD; meanwhile Bastani et al. (2024) found answer-giving bots hurt exam scores by 17 percent ([iatroX](https://www.iatrox.com/blog/blooms-2-sigma-problem-can-ai-deliver-tutoring-at-scale); [Medium](https://medium.com/@corbinvermeulen/the-answer-machine-problem-why-ai-tutors-need-to-withhold-answers-cd404fcbd9ca)).
+- **Tutoring gains are real, smaller than two sigma:** Karpathy recalls Bloom's 1984 tutoring benchmark, while Kurt VanLehn's 2011 review puts human tutoring at 0.79 SD and intelligent tutors at 0.76 SD; meanwhile a field experiment found that students who had used an answer-giving bot scored 17 percent lower on a later exam without it ([iatroX](https://www.iatrox.com/blog/blooms-2-sigma-problem-can-ai-deliver-tutoring-at-scale); [Bastani et al., PNAS 2025](https://doi.org/10.1073/pnas.2422633122)).
 
 </div>
 
 ## 1. The core argument in three sentences
 
-Andrej Karpathy argues that internet pretraining mixes a tiny sliver of reasoning with massive amounts of trivia, forcing modern language models to waste parameter capacity on facts they could look up with tools ([Interview Excerpt, 00:10](https://www.youtube.com/watch?v=FO_bFV_5zOg)). Because distillation compresses capability from large teachers into small students far better than most researchers expected, he thinks a 1B-parameter "cognitive core" (or even smaller) could eventually handle thinking while external tools carry memory ([Interview Excerpt, 00:30](https://www.youtube.com/watch?v=FO_bFV_5zOg)). In education and software alike, he expects parallel teams of specialized models paired with strong human-designed back-end curricula to outlast giant generalists built for passive answers ([Interview Excerpt, 05:30](https://www.youtube.com/watch?v=FO_bFV_5zOg)).
+Andrej Karpathy argues that internet pretraining mixes a tiny sliver of reasoning with massive amounts of trivia, forcing modern language models to waste parameter capacity on facts they could look up with tools ([Interview Excerpt, 00:10](https://www.youtube.com/watch?v=FO_bFV_5zOg)). Because distillation from large teachers into small students works, in his words, "surprisingly well", he thinks a 1B-parameter "cognitive core" (or even smaller) could eventually handle thinking while external tools carry memory ([Interview Excerpt, 00:30](https://www.youtube.com/watch?v=FO_bFV_5zOg)). In education and software alike, he expects parallel teams of specialized models paired with strong human-designed back-end curricula to outlast giant generalists built for passive answers ([Interview Excerpt, 05:30](https://www.youtube.com/watch?v=FO_bFV_5zOg)).
+
+The video is a short excerpt posted by the channel DigitalFoundry, not the full interview. We could not confirm when or where the interview was recorded, so read the quotes as Karpathy's view at that time, not necessarily today's.
 
 ## 2. Five timestamped inflection points
 
@@ -46,9 +48,9 @@ Testing Karpathy's claims against scaling papers and field experiments shows str
 | Distillation efficiency | "distillation works like surprisingly well" ([00:40](https://www.youtube.com/watch?v=FO_bFV_5zOg)) | Open distilled reasoning weights such as DeepSeek-R1-Distill-Qwen-1.5B demonstrate strong math/code transfer relative to parameter count ([Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B)), though they still rely on external context for long-tail facts. |
 | Tutoring effect size | "helps people get one standard deviation better than is it too?" ([04:20](https://www.youtube.com/watch?v=FO_bFV_5zOg)) | Bloom (1984) reported 2 SD; VanLehn's 2011 meta-analysis revised human tutoring to `d = 0.79` and step-based intelligent tutors to `d = 0.76` ([iatroX](https://www.iatrox.com/blog/blooms-2-sigma-problem-can-ai-deliver-tutoring-at-scale)). |
 
-Two counterweights matter when translating Karpathy's thesis into production. First, Allen-Zhu's 2-bit-per-parameter limit requires roughly 1,000 exposures per fact during training; rare facts seen only 100 times drop to 1 bit per parameter ([OpenReview](https://openreview.net/pdf?id=FxNNiUgtfa)). Shrinking a model to 1B parameters saves RAM and FLOPs, yet every unverified factual query becomes a hallucination trap unless backed by search, SQL, or structured documentation tools. Quantizing that same 1B model down to `int4` cuts stored factual capacity nearly in thirds (down to 0.7 bits per parameter), magnifying the need for external retrieval.
+Two counterweights matter when translating Karpathy's thesis into production. First, Allen-Zhu's 2-bit-per-parameter limit requires roughly 1,000 exposures per fact during training; rare facts seen only 100 times drop to 1 bit per parameter ([OpenReview](https://openreview.net/pdf?id=FxNNiUgtfa)). Shrinking a model to 1B parameters saves RAM and FLOPs, yet every unverified factual query becomes a hallucination trap unless backed by search, SQL, or structured documentation tools. Quantizing that same 1B model down to `int4` cuts stored factual capacity to about a third (0.7 bits per parameter), magnifying the need for external retrieval.
 
-Second, on AI education, restraint decides whether tutoring helps or harms. In a 2024 field experiment with nearly 1,000 high school students in Turkey, Bastani et al. found that unrestricted GPT-4 Base boosted practice scores by 48 percent, yet students scored 17 percent worse on follow-up exams once AI access stopped ([Medium](https://medium.com/@corbinvermeulen/the-answer-machine-problem-why-ai-tutors-need-to-withhold-answers-cd404fcbd9ca)). A guardrailed GPT Tutor that withheld direct answers and offered hints lifted practice scores by 127 percent with zero exam collapse. Karpathy's warning about "the demo is near, the product is far" holds mathematically here.
+Second, on AI education, restraint decides whether tutoring helps or harms. In a field experiment with nearly 1,000 high school math students, Bastani and colleagues found that unrestricted GPT-4 Base boosted practice scores by 48 percent, yet students scored 17 percent worse on follow-up exams once AI access stopped, compared with students who never had it ([Bastani et al., PNAS 2025](https://doi.org/10.1073/pnas.2422633122)). A guardrailed GPT Tutor lifted practice scores by 127 percent, and the authors say its safeguards largely removed the later harm. That fits Karpathy's warning that a demo is not yet a product.
 
 ## 4. What this changes for applied engineers
 
@@ -64,8 +66,10 @@ You can calculate your own model's "memorization tax" using a calculator or blan
 1. Take the parameter count of the small local model you use or consider (for example, `1B`, `3B`, or `8B` parameters).
 1. Multiply by `2` bits per parameter (Allen-Zhu's ceiling at full `int8` or `fp16` training) and divide by `8` to get **maximum megabytes of stored facts** (`1B` = `250 MB`; `3B` = `750 MB`; `8B` = `2,000 MB`).
 1. If you plan to run `int4` quantization, recalculate using `0.7` bits per parameter instead (`1B` drops to `87.5 MB`).
-1. Compare that ceiling against the size of your internal docs, codebase, or domain corpus (in MB of plain text).
-1. **How to read the result:** Whenever your corpus is larger than your model's bit-capacity ceiling, the model physically cannot memorize it all. Spend your engineering budget on clean retrieval and tool-calling loops instead of expecting bigger prompts or aggressive quantization to hold your knowledge base.
+1. Read the result as a limit on separate facts, not on megabytes of text. Ordinary text repeats itself, so a file holds far less new information than its size suggests. The paper's authors estimate that a well-trained 7B model could store 14 billion bits, more than the knowledge in English Wikipedia and textbooks.
+1. **How to read the result:** Capacity is only half the problem. The paper needed about 1,000 exposures per fact to reach 2 bits per parameter, and your internal documents were probably seen rarely or never in training. If an answer must come from your own documents, spend the engineering budget on clean retrieval and tool calls, whatever the ceiling says.
+
+**Correction, 27 December 2026:** The last steps first told readers to compare the ceiling with the size of their documents in megabytes. That comparison is wrong, because text size is not a count of facts. The tutoring study was also cited through a summary that overstated one result; it now links to the paper. The title was softened to match what Karpathy says.
 
 ## Sources
 
@@ -75,7 +79,7 @@ You can calculate your own model's "memorization tax" using a calculator or blan
 - [Epoch AI: Laptop-Class Open Models Trail Frontier by 11 Months (Emergent)](https://emergent.sh/news/laptop-open-models-trail-frontier-11-months): task-level gap split (5 to 7 months coding/STEM vs. ~28 months factual recall).
 - [DeepSeek-R1-Distill-Qwen-1.5B (Hugging Face)](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B): open-weight distilled small reasoning model benchmark reference.
 - [Bloom's 2 Sigma Problem in 2026 (iatroX Journal)](https://www.iatrox.com/blog/blooms-2-sigma-problem-can-ai-deliver-tutoring-at-scale): Bloom (1984) vs. VanLehn (2011) `d = 0.79` human tutoring and `d = 0.76` ITS effect sizes.
-- [The Answer Machine Problem: Why AI Tutors Need to Withhold Answers (Medium)](https://medium.com/@corbinvermeulen/the-answer-machine-problem-why-ai-tutors-need-to-withhold-answers-cd404fcbd9ca): summary of Bastani et al. (2024) 1,000-student field experiment showing the 17 percent exam drop with unrestricted GPT-4 Base.
+- [Generative AI without guardrails can harm learning (Bastani et al., PNAS 2025)](https://doi.org/10.1073/pnas.2422633122): field experiment with nearly a thousand high school math students; 48 and 127 percent practice gains, and a 17 percent drop in later grades for unrestricted GPT-4.
 
 <!--
 Artwork brief — from the writer routine. Draw per docs/ARTWORK.md,
