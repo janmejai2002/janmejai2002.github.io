@@ -68,10 +68,19 @@ export function preFlightSheetSchema(row, tab, defaults, tracks) {
   return { ok: errors.length === 0, errors, tab };
 }
 
+/**
+ * Tracks with nothing ready and no recent article.
+ * @param tracks each entry is a track name, or an array of names that share one
+ *   writer. A shared group is starved only when none of its tracks has published,
+ *   because that writer files one article a day in whichever track fits best.
+ */
 export function detectStarvedTracks(tracks, published, readyPages, now = Date.now(), thresholdHours = 48) {
-  return tracks.flatMap((track) => {
-    const readyCount = readyPages.filter((p) => p.properties.Track?.select?.name === track).length;
-    const latest = published.filter((p) => p.properties.Track?.select?.name === track)
+  return tracks.flatMap((entry) => {
+    const names = [entry].flat();
+    const track = names.join(', ');
+    const inGroup = (p) => names.includes(p.properties.Track?.select?.name);
+    const readyCount = readyPages.filter(inGroup).length;
+    const latest = published.filter(inGroup)
       .map((p) => Date.parse(p.properties['Published At']?.date?.start || p.last_edited_time)).filter(Number.isFinite).sort((a, b) => b - a)[0];
     const elapsed = latest == null ? Infinity : (now - latest) / 3.6e6;
     return readyCount === 0 && elapsed > thresholdHours ? [{ track, readyCount, hoursSincePublish: Number.isFinite(elapsed) ? Math.round(elapsed) : null }] : [];

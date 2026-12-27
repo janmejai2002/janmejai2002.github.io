@@ -65,6 +65,15 @@ test('per-track starvation is detected even when other tracks publish recently',
   assert.deepEqual(detectStarvedTracks(['Talks', 'Technical'], published, [], now, 48), [{ track: 'Technical', readyCount: 0, hoursSincePublish: 72 }]);
 });
 
+test('track health: tracks that share a writer are starved only together', () => {
+  const now = Date.parse('2026-12-27T00:00:00Z');
+  const row = (track, hoursAgo) => ({ properties: { Track: { select: { name: track } }, 'Published At': { date: { start: new Date(now - hoursAgo * 3.6e6).toISOString() } } } });
+  const group = [['Technical', 'Business', 'Basics'], ['Talks']];
+  assert.deepEqual(detectStarvedTracks(group, [row('Technical', 10), row('Basics', 85), row('Talks', 5)], [], now, 48), []);
+  assert.deepEqual(detectStarvedTracks(group, [row('Technical', 60), row('Basics', 85), row('Talks', 5)], [], now, 48), [{ track: 'Technical, Business, Basics', readyCount: 0, hoursSincePublish: 60 }]);
+  assert.deepEqual(detectStarvedTracks(group, [row('Technical', 10), row('Talks', 50)], [], now, 48), [{ track: 'Talks', readyCount: 0, hoursSincePublish: 50 }]);
+});
+
 // ── Phase 1 ──────────────────────────────────────────────────────────────────
 
 test('original draft: the only real defect is the ASCII diagram', () => {

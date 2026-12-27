@@ -81,7 +81,10 @@ const nonPublishing = await queryAll(PRODUCTION_DS);
 const { byStatus: queue } = queueCounts(nonPublishing);
 const readyPages = nonPublishing.filter((p) => ['Draft Ready', 'Approved'].includes(p.properties['Draft Status']?.select?.name));
 const TRACK_STALE_HOURS = Number(process.env.TRACK_STALE_HOURS ?? 48);
-const starvedTracks = detectStarvedTracks(TRACKS.map((t) => t.notion), published, readyPages, now, TRACK_STALE_HOURS);
+// One writer task files one article a day across Technical, Business and Basics
+// (editor's brief, 25 December 2026), so tracks that share a task are judged together.
+const writerGroups = [...new Set(TRACKS.map((t) => t.task))].map((task) => TRACKS.filter((t) => t.task === task).map((t) => t.notion));
+const starvedTracks = detectStarvedTracks(writerGroups, published, readyPages, now, TRACK_STALE_HOURS);
 for (const item of starvedTracks) console.log(`! track stalled: ${item.track}, no ready rows, last publish ${item.hoursSincePublish ?? 'never'}h`);
 
 // Audit the three source tabs for rows skipped by the importer.
