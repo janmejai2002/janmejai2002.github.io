@@ -183,7 +183,7 @@ export default defineConfig({
       // Finished pages that live in public/, so Astro does not see them; list them here.
       customPages: ['https://janmejai.in/punchcard/', 'https://janmejai.in/me/'],
       filter: (page) => {
-        if (page.endsWith('/status/') || page.endsWith('/inference/campus/')) {
+        if (page.endsWith('/status/') || page.endsWith('/inference/campus/') || page.endsWith('/v2/')) {
           return false;
         }
         const path = new URL(page).pathname;
