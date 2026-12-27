@@ -1,0 +1,11 @@
+<svg viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Oracle Q2 FY27 RPO Backlog vs Negative Free Cash Flow</title>
+<desc>Two tall dark blocks and a pale block rise above a horizontal zero line on the left, while the line breaks on the right above a deep amber block marking negative free cash flow.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="120" y="100" width="380" height="340" fill="{{ink}}"/>
+<rect x="560" y="200" width="240" height="240" fill="{{ink}}"/>
+<rect x="860" y="280" width="180" height="160" fill="{{border}}"/>
+<line x1="80" y1="460" x2="1080" y2="460" stroke="{{ink}}" stroke-width="14"/>
+<rect x="1100" y="480" width="360" height="320" fill="{{moss}}"/>
+<line x1="1480" y1="460" x2="1520" y2="460" stroke="{{ink}}" stroke-width="14"/>
+</svg>
