@@ -24,7 +24,7 @@ notionId: '443ced67-050a-8151-a5e3-c24a4359c587'
 - Perplexity's 89% drop (119 ms to 13 ms) fixed a specific WebKit rendering hitch during streamed chunks, whereas real signed-in web session loads (1.34 s to 1.14 s, down 15%) still include network round trips, document bootstrap, and non-WebKit traffic. Audit any AI UI speedup by splitting production telemetry from fixed-delay lab replays and simulator microbenchmarks, then checking p95 tails and sample sizes before adopting the claim.
 - In [Perplexity's December 23, 2026 engineering post](https://www.perplexity.ai/hub/blog/how-perplexity-made-sessions-faster), signed-in production metrics since early September improved 15% on median session load, 37% on in-app navigation, and 21% on p95 blocking, while controlled Chromium 143 lab replays moved 22% to 65%.
 - An independent audit by [Frank Chu on December 25](https://dev.to/frankchu/i-audited-perplexitys-89-frame-time-claim-5h4g) verified the arithmetic across every pair and flagged two caveats: lab medians used just six cold loads (where lognormal noise swings a 500 ms true median from 399 ms to 629 ms), and post-fix WebKit p95 frame time still hits 40 ms (2.4 frame budgets at 60 Hz).
-- The Safari freeze came from passing a fresh JavaScript object to React's `dangerouslySetInnerHTML` on every render, forcing WebKit to reparse markup during streaming updates.
+- The Safari freeze came from passing a fresh JavaScript object to React's `dangerouslySetInnerHTML` on every render. [The New Stack reports](https://thenewstack.io/perplexity-agents-faster-sessions/) that this rewrote an inline stylesheet on each streamed chunk, so the browser recalculated styles across the whole page.
 - Teams building streaming chat or agent UIs can copy Perplexity's four-step Teammates replay loop: freeze fixtures, measure the baseline noise floor, isolate one change per run, and verify output identity before shipping behind feature flags.
 
 </div>
@@ -52,9 +52,9 @@ None of those numbers conflict. A 106 ms WebKit frame fix eliminates a Safari sl
 
 Streaming AI interfaces stress React because tokens arrive rapidly inside long sessions. In Perplexity's agent workspace (Computer), one session accumulates tool outputs, files, and multi-agent activity alongside chat turns.
 
-Perplexity's engineers traced the WebKit slowdown to a deceptively simple React pattern: on every render, a component passed a fresh JavaScript object literal to `dangerouslySetInnerHTML`. In React, `dangerouslySetInnerHTML` checks object identity (`prevProps.__html !== nextProps.__html` only after comparing the wrapper reference, or re-applying when the wrapper object changes every commit). During rapid token streaming, passing a newly allocated `{ __html: content }` object on every parent re-render caused WebKit to repeatedly re-apply markup and trigger expensive style and layout work, pushing median inter-frame time to 119 ms (roughly 8.4 frames per second).
+One of Perplexity's coding agents traced the WebKit slowdown to an open-source scrolling component, [according to The New Stack](https://thenewstack.io/perplexity-agents-faster-sessions/). On every render, that component passed a new JavaScript object to React's `dangerouslySetInnerHTML`. React then rewrote an inline stylesheet even when the CSS inside it had not changed, and the browser recalculated styles across the entire page. During streaming this happened with every new chunk of an answer, and the median time between frames was 119 ms (roughly 8.4 frames per second) in a test using a 30-turn conversation.
 
-Stabilizing that object identity dropped WebKit median frame time from 119 ms to 13 ms, comfortably inside the 16.7 ms budget of a 60 Hz display. That is a real, high-impact bug fix that only profiling in WebKit catches. Yet [Frank Chu's audit](https://dev.to/frankchu/i-audited-perplexitys-89-frame-time-claim-5h4g) highlights the second number engineers should never skip: post-fix WebKit p95 frame time still sat at 40 ms. At 60 Hz, 40 ms burns 2.4 frame budgets, meaning one frame in twenty still visibly hitches during heavy streams.
+Reusing the same object, along with several other changes to the React code, dropped WebKit median frame time from 119 ms to 13 ms, comfortably inside the 16.7 ms budget of a 60 Hz display. That is a real, high-impact bug fix that only profiling in WebKit catches. Yet [Frank Chu's audit](https://dev.to/frankchu/i-audited-perplexitys-89-frame-time-claim-5h4g) highlights the second number engineers should never skip: post-fix WebKit p95 frame time still sat at 40 ms. At 60 Hz, 40 ms burns 2.4 frame budgets, meaning one frame in twenty still visibly hitches during heavy streams.
 
 Four data-fetching changes drove the Tier 1 and Tier 2 gains:
 
@@ -78,7 +78,7 @@ import statistics
 
 random.seed(42)
 true_median_ms = 500.0
-sigma = 0.22
+sigma = 0.3
 mu = math.log(true_median_ms)
 
 for n in (6, 25, 100):
@@ -116,6 +116,8 @@ You can test your own streaming AI web app for the exact WebKit object-identity 
 1. Inspect the frame bars during streaming and write down both the median frame duration and the worst 1-in-20 (p95) frame duration against the 16.7 ms 60 Hz budget.
 1. Run six back-to-back cold reloads of that same session in Chrome DevTools Performance tab with cache disabled, record the six load times in milliseconds, and compute the spread between the fastest and slowest run.
 1. **How to read the result:** If WebKit frames exceed 16.7 ms at median or spike past 40 ms at p95 during streaming, you have a render-thrash bug worth fixing immediately. If your six cold loads vary by more than 15% to 20% from fastest to slowest, never trust a small lab speedup under 25% without expanding to at least 25 runs or measuring real users in production.
+
+**Correction, 27 December 2026:** The Python example first used `sigma = 0.22`, which does not reproduce the 399 ms to 629 ms range quoted from Frank Chu's audit; it now uses `0.3`, the value in that audit. The cause of the Safari slowdown was also described too loosely: it was a scrolling component rewriting an inline stylesheet, not the answer text being re-applied.
 
 ## Sources
 
