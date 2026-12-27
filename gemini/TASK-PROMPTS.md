@@ -119,6 +119,10 @@ EDITOR'S BRIEF, from 25 December 2026. Where this disagrees with anything above,
 - Never choose a definition or an introduction ("what is X", "X explained", "how X works"). Large sites already hold those searches.
 - Before choosing, search the Status tab titles for the main words of the topic. If we already have an article on the same subject, choose another, even if the angle is new.
 - Prefer a question people are typing now that the first page of Google answers badly. Say in the SeoBrief which results are weak and why.
+- WEEKLY BEGINNER TOPIC, from 27 December 2026. Before choosing, read the Date and Track columns of the Radar tab. If no row with Track "Basics" is dated within the last 7 days, today's one topic must be Basics. It still counts as the one topic for the day.
+  - Pick something a beginner runs into while using an AI tool, and answer why it happens and what to do about it. Examples of the kind of question, not topics to reuse: why a chatbot forgets what you said earlier, why it gives two different answers to the same question, why it invents a source.
+  - The "what is X" and "how X works" ban still holds. Name the product or the behaviour in the title and settle one claim about it.
+  - Use official help pages, documentation or papers as sources. Never state how a product works unless one of them says so.
 ```
 
 ---
