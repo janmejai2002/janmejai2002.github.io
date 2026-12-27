@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Small Cognitive Core vs Memorized Bulk</title>
+<desc>A compact amber square in the center connects by thick horizontal lines to two tool blocks while heavy outer grey slabs sit detached along the perimeter.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g>
+<rect x="120" y="100" width="380" height="140" fill="{{border}}"/>
+<rect x="1100" y="100" width="380" height="140" fill="{{border}}"/>
+<rect x="120" y="660" width="380" height="140" fill="{{border}}"/>
+<rect x="1160" y="680" width="360" height="140" fill="{{ink}}"/>
+</g>
+<g>
+<line x1="460" y1="450" x2="680" y2="450" stroke="{{ink}}" stroke-width="14"/>
+<line x1="920" y1="450" x2="1140" y2="450" stroke="{{ink}}" stroke-width="14"/>
+<rect x="240" y="370" width="220" height="160" fill="{{ink}}"/>
+<rect x="1140" y="370" width="220" height="160" fill="{{ink}}"/>
+<rect x="680" y="330" width="240" height="240" fill="{{hanko}}"/>
+</g>
+</svg>
