@@ -181,7 +181,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Finished pages that live in public/, so Astro does not see them; list them here.
-      customPages: ['https://janmejai.in/punchcard/', 'https://janmejai.in/me/'],
+      customPages: ['https://janmejai.in/punchcard/', 'https://janmejai.in/me/', 'https://janmejai.in/who-texts-first/'],
       filter: (page) => {
         if (page.endsWith('/status/') || page.endsWith('/inference/campus/') || page.endsWith('/v2/')) {
           return false;
