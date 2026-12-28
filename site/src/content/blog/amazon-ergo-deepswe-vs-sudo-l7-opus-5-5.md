@@ -25,11 +25,11 @@ notionId: '444ced67-050a-81e5-9f93-e95312da4dc0'
 - Launched on December 1, 2026 by [Amazon Frontier Model Research](https://www.aboutamazon.com/amazon-ergo), Ergo 1.0 is an open-weights 1.1T-parameter Mixture-of-Experts model (55B active per token, 1M context, 128K max output, text-only) priced on Amazon Bedrock at USD 1 input, USD 0.03 cached input, and USD 3 output per million tokens.
 - On [Surge AI's benchmark suite](https://surgehq.ai/blog/amazon-ergo-coding-benchmarks), Claude Opus 5.5 beats Ergo on all 13 evaluations, including `Tuesday@Work` (70.2 vs. 47.1), `Chartography` (89.6% vs. 37.3%), and `DAYJOB: Healthcare` (48.3% vs. 4.4%), while smaller open model Inkling 2 Small beats Ergo on `sudo L7` (14.1% vs. 9.7%).
 - Even inside [Amazon's own launch benchmarks](https://www.testmuai.com/blog/amazon-ergo/), Opus 5.5 leads Ergo by 19.9 points on Amazon internal AI SWE (85.3% vs. 65.4%), 30.8 points on FrontierSWE v2 (62.3% vs. 31.5%), and 39.9 points on Terminal-Bench Science 0.1 (61.2% vs. 21.3%).
-- Always-on reasoning tokens are billed as output on Ergo, so failed first attempts (about 35 of every 100 tasks on Amazon's own AI SWE) and retry loops erase much of the list-price gap against Opus 5.5.
+- Always-on reasoning tokens are billed as output on Ergo, so failed first attempts (about 35 of every 100 tasks on Amazon's own AI SWE) and retry loops can shrink the list-price gap against Opus 5.5. How much depends on your own costs, as the worked example below shows.
 
 </div>
 
-## One DeepSWE Win, Twelve Losses Across Independent Evals
+## A Narrow DeepSWE Win, Wide Losses on Other Evals
 
 When [Amazon introduced Ergo 1.0](https://www.aboutamazon.com/amazon-ergo) on December 1, 2026, one headline number traveled across engineering Slack channels: Ergo scored 74.2% pass@1 on DeepSWE, edging out Claude Opus 5.5 at 71.3% and GPT-6 Astra at 71.2%. At USD 1 input and USD 3 output per million tokens on Amazon Bedrock, a model beating Opus 5.5 on a flagship software engineering benchmark looked like an instant drop-in replacement.
 
@@ -46,11 +46,11 @@ Pulling the rest of Amazon's own launch table alongside [DataCamp's benchmark su
 | Chartography | Surge AI | 37.3 | 89.6 | -52.3 |
 | DAYJOB: Healthcare | Surge AI | 4.4 | 48.3 | -43.9 |
 
-The sharpest reversal hit on Surge AI's behavioral coding benchmark, `sudo L7`. While Amazon's model card shows Ergo beating both Opus 5.5 (74.2% vs. 71.3%) and Inkling 2 Small (74.2% vs. 67.3%) on DeepSWE, [Surge AI reported](https://surgehq.ai/blog/amazon-ergo-coding-benchmarks) that Ergo scored just 9.7% on `sudo L7`, finishing 26th out of 27 tested models. Inkling 2 Small scored 14.1% on `sudo L7` and won 8 of 12 Surge benchmarks against Ergo. Across all 13 Surge benchmarks, Opus 5.5 beat Ergo without a single loss.
+The sharpest reversal hit on Surge AI's behavioral coding benchmark, `sudo L7`. While Amazon's model card shows Ergo beating both Opus 5.5 (74.2% vs. 71.3%) and Inkling 2 Small (74.2% vs. 67.3%) on DeepSWE, [Surge AI reported](https://surgehq.ai/blog/amazon-ergo-coding-benchmarks) that Ergo scored just 9.7% on `sudo L7`, finishing 26th out of 27 tested models. Inkling 2 Small scored 14.1% on `sudo L7` and won 8 of 12 Surge benchmarks against Ergo. Across all 13 Surge benchmarks, Opus 5.5 beat Ergo without a single loss. One caution: [Surge sells benchmarks and training data](https://theproletimes.com/en/2026/12/21/ergo-ahead-of-opus-5-5-on-deepswe-26th-of-27-at-surge), so these are one vendor's numbers, just as DeepSWE here is Amazon's own run.
 
 Even among open-weight peers on Amazon's own 12-benchmark launch table, [TestMuAI's audit](https://www.testmuai.com/blog/amazon-ergo/) found that Kimi K3.1 Pro beat Ergo on 8 of 9 public benchmarks (including DeepSWE at 77.9% vs. 74.2% and Terminal-Bench Science 0.1 at 35.7% vs. 21.3%), while Ergo ranked 6th of 8 open-weight models on `GDPval-AA` (86.2).
 
-Why does a model climb one public coding benchmark while collapsing on harder or unseen ones? Surge AI points to the gap between narrow hill-climbing and true generalization. In their own `GDP.pdf` post-training experiment (1,465 single-PDF tasks with zero tools), a model learned a transferable planning habit (checking what information it lacked before calculating) that boosted performance on `GDPval` multi-file workspace tasks containing no PDFs at all. When post-training instead overfits a single public coding harness, pass@1 rises on that benchmark while real repository judgment stays flat.
+Why does a model climb one public coding benchmark while collapsing on harder or unseen ones? Surge AI points to the gap between narrow hill-climbing and true generalization. In their own `GDP.pdf` post-training experiment (1,465 single-PDF tasks with zero tools), a model learned a transferable planning habit (checking what information it lacked before calculating) that boosted performance on `GDPval` multi-file workspace tasks containing no PDFs at all. When post-training instead overfits a single public coding harness, pass@1 can rise on that benchmark while real repository judgment stays flat. Surge raises this as a general worry. It does not show that this is what happened with Ergo.
 
 ## Why Cheap Per-Million Tokens Vanish in Coding Loops
 
@@ -79,7 +79,7 @@ Before changing your default model in Claude Code, OpenCode, or Bedrock, run a 1
 1. **Score every run on four hard gates.** Record (a) whether existing and new tests pass without manual steering, (b) whether the agent avoided timeout loops, (c) whether a human reviewer would merge the PR as-is, and (d) total billed tokens including always-on reasoning tokens.
 1. **Route by task class, not hype.** Promote Ergo only for task classes where it clears at least 8 of 10 PRs cleanly at lower total engineer-plus-token cost; keep Opus 5.5 on ambiguous refactors and visual debugging.
 
-A small Python scorecard script keeps the bake-off honest by comparing merge rate and effective cost per *merged* PR rather than cost per attempt:
+A small Python scorecard script keeps the bake-off honest by comparing merge rate and effective cost per *merged* PR rather than cost per attempt. Only the USD 1.41 is a published figure, from Amazon. The merge counts, the USD 8.50 per Opus task and the USD 15 review cost are placeholders, so replace them with your own:
 
 ```python
 def effective_cost_per_merged_pr(attempts, merged, avg_task_usd, review_cost_usd=15.0):
@@ -92,7 +92,7 @@ opus = effective_cost_per_merged_pr(10, 8, 8.50)
 print(f"Effective USD per merged PR: Ergo (6/10): {ergo} | Opus (8/10): {opus}")
 ```
 
-Look at what that formula exposes: if Ergo merges 6 of 10 PRs at USD 1.41 per task and each failed PR wastes just USD 15 of engineer review time, its effective cost per merged PR climbs to USD 12.35, erasing nearly all of its headline token discount.
+With these placeholder numbers, Ergo costs USD 12.35 per merged PR and Opus USD 14.38. Ergo is still cheaper, but by about 14%, far less than its token prices suggest. The answer flips easily: at USD 20 per failed review, Ergo costs USD 15.68 and Opus USD 15.62. That is why your own merge rate and review cost matter more than the price list.
 
 ## Try this in five minutes
 
@@ -103,6 +103,8 @@ You can check whether your team's current coding workload is safe to test on Ama
 1. Count how many of the 10 PRs are pure text-only, well-specified rule or boilerplate changes versus multi-file bug fixes with ambiguous requirements.
 1. Compute your break-even merge rate using the USD 1.41 per-task Ergo benchmark figure plus your team's real cost of one wasted code review (for example, 15 minutes of senior engineer time).
 1. **How to read the result:** If 7 or more of your last 10 PRs require screenshots, cross-module judgment, or ambiguous spec interpretation, keep Claude Opus 5.5 as your default coding agent and skip migrating. If at least half are well-specified, text-only constraint tasks, run the 10-bug bake-off above on that narrow slice before routing production traffic to Ergo.
+
+**Correction, 28 December 2026:** The first version did not say that several numbers in the cost example were made up for illustration, or that Ergo still came out cheaper with them. It also left out that Surge sells benchmarks, and one heading miscounted the results.
 
 ## Sources
 
