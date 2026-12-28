@@ -10,7 +10,7 @@ import Paths from '../components/Paths.astro';
 import ZerosOnes from '../components/ZerosOnes.astro';
 import { TRACKS, trackById } from '../data/tracks';
 import { newestFirst } from '../lib/posts';
-import { NEWSLETTER, NUDGE_SITE, SMALL_THING } from '../data/featured';
+import { NEWSLETTER, NUDGE_AWAKE, NUDGE_SITE, SMALL_THING } from '../data/featured';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(newestFirst);
 const slugOf = (p: (typeof posts)[number]) => p.id.replace(/\.md$/, '');
@@ -51,6 +51,7 @@ const doors = [
     <NudgeRoom
       lead={lead && { href: `/blog/${slugOf(lead)}/`, q: lead.data.question ?? lead.data.title, minutes: minutes(lead) }}
       site={NUDGE_SITE}
+      awake={NUDGE_AWAKE}
     />
     <script is:inline>
       (() => {
@@ -186,8 +187,8 @@ const doors = [
       <p>I did my summers at American Express. Back at college, the ideas kept coming, so I built them.</p>
     </div>
     <ul class="lc-story__made">
-      <li><h4><a class="lc-link" href="https://runbay.janmejai.in" target="_blank" rel="noopener noreferrer" data-umami-event="home-story" data-umami-event-to="runbay">Runbay</a></h4><p>I had AIs from different companies, and no way for them to work together. So I made them one team.</p></li>
-      <li><h4><a class="lc-link" href="https://cordis.janmejai.in" target="_blank" rel="noopener noreferrer" data-umami-event="home-story" data-umami-event-to="cordis">Cordis</a></h4><p>The AI kept making mistakes. So I built something that catches it when it fakes a test.</p></li>
+      <li><h4>Runbay</h4><p>I had AIs from different companies, and no way for them to work together. So I made them one team.</p></li>
+      <li><h4>Cordis</h4><p>The AI kept making mistakes. So I built something that catches it when it fakes a test.</p></li>
       <li><h4>UndoRun</h4><p>If an AI acts for you, you have to trust it. This one holds a risky move until you say yes. I’m still building it.</p></li>
     </ul>
     <div class="lc-story__text">

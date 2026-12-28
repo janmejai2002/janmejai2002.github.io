@@ -143,5 +143,8 @@ export const NEWSLETTER = {
 /** The app's own site. While this is empty, Nudge's room shows no link. */
 export const NUDGE_SITE = '';
 
+/** False: Nudge stays asleep at the top of the front page, a picture and one line. True: visitors can wake him. */
+export const NUDGE_AWAKE: boolean = false;
+
 /** The one small thing anyone can try, named at the end of the front page. Empty until it is open: then put its page here and the line links to it. */
 export const SMALL_THING = '';

@@ -18,7 +18,8 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''):
   return n;
 };
 
-const room = document.querySelector<HTMLElement>('[data-room]');
+// While he sleeps there is nothing to run: the room is only a picture.
+const room = document.querySelector<HTMLElement>('[data-room]:not(.nr--still)');
 if (room) {
   const $ = <T extends HTMLElement>(s: string) => room.querySelector<T>(s)!;
   const film = $<HTMLVideoElement>('video'), ask = $<HTMLFormElement>('[data-room-ask]'), input = $<HTMLInputElement>('#nr-in');
