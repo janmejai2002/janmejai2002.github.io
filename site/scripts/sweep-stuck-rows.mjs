@@ -34,7 +34,8 @@ import { sheetKey } from '../harness/rules.mjs';
 // How long an unattended row may sit ready before it counts as stuck. Generous
 // on purpose: GitHub throttles scheduled workflows on quiet repos and gaps of
 // several hours are normal, so this is set well beyond that.
-const STALE_HOURS = 12;
+// 36, not 12, because a draft now also waits for its second check.
+const STALE_HOURS = 36;
 
 const rows = await queryAll(PRODUCTION_DS, {
   and: [

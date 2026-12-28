@@ -53,6 +53,18 @@ export const TRACKS = [
 ];
 export const AUTO_TRACKS = TRACKS.filter((t) => t.auto).map((t) => t.notion);
 
+/**
+ * While true, a finished draft on an auto track opens a pull request instead of
+ * going straight to main, and waits there for a second read against its sources.
+ * A row the owner marked Approved still goes straight to main.
+ * Set to false to go back to publishing at Draft Ready.
+ */
+export const SECOND_CHECK = true;
+
+/** Straight to main, or a pull request that waits? */
+export const goesStraightToMain = (track, status, secondCheck = SECOND_CHECK) =>
+  AUTO_TRACKS.includes(track) && (!secondCheck || status === 'Approved');
+
 /** Artwork palette tokens a draft's SVG may use. */
 export const ART_TOKENS = ['paper', 'paper2', 'ink', 'border', 'card', 'mizu', 'hanko', 'moss', 'ochre', 'plum', 'indigo'];
 
