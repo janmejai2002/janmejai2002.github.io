@@ -41,7 +41,7 @@ import { parseHeader } from './lib/header.mjs';
 import { fallbackArt } from './lib/fallback-art.mjs';
 import { paint } from './lib/palette.mjs';
 import sharp from 'sharp';
-import { CAPS, TRACKS as TRACK_REGISTRY, AUTO_TRACKS, REPAIR, routeFailure } from '../harness/registry.mjs';
+import { CAPS, TRACKS as TRACK_REGISTRY, AUTO_TRACKS, REPAIR, goesStraightToMain, routeFailure } from '../harness/registry.mjs';
 import { formatFindings, findingsJson } from '../harness/rules.mjs';
 import { gateBody } from './lib/gate.mjs';
 import { recordNeedsHuman } from '../harness/needs-human.mjs';
@@ -302,7 +302,9 @@ for (const page of rows) {
   //
   // Recorded before the dry-run exit so a dry run reports the real split.
   const trackName = (p['Track']?.select?.name ?? '').trim();
-  const auto = AUTO_TRACKS.includes(trackName);
+  // While SECOND_CHECK is on, a Draft Ready row waits in a pull request for a
+  // second read. Approved skips that wait: the owner has already read it.
+  const auto = goesStraightToMain(trackName, p['Draft Status']?.select?.name);
   // `id` rides along so a later pipeline failure (build, artwork, PR) can write
   // its reason back onto this exact row — see flag-pipeline-failure.mjs.
   manifest[auto ? 'auto' : 'reviewed'].push({ id, slug, title, track: trackName, key: sheetKey, attempts });

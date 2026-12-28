@@ -48,7 +48,7 @@ const LIVE = process.env.SITE_URL ?? 'https://janmejai.in';
 
 // AUTO_TRACKS (tracks that publish with no human in the path) comes from
 // site/harness/registry.mjs, so "ready and not live for half a day" is unambiguous.
-const STALE_HOURS = 12;
+const STALE_HOURS = 36;
 // Block types lib/notion.mjs' toMarkdown() knows how to render. Anything a draft
 // page uses that is not on this list crashes the publish poll.
 const SUPPORTED_BLOCKS = new Set([
