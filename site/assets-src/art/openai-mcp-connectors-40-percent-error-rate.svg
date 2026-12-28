@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Broken MCP Pipes vs Indexed Channel</title>
+<desc>Five thin upper lines representing fragile third-party connectors stop short or break mid-span while one thick amber bar below spans directly to the right wall.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<g>
+<rect x="140" y="130" width="700" height="40" fill="{{border}}"/>
+<rect x="140" y="210" width="520" height="40" fill="{{ink}}"/>
+<rect x="740" y="210" width="180" height="40" fill="{{border}}"/>
+<rect x="140" y="290" width="840" height="40" fill="{{border}}"/>
+<rect x="140" y="370" width="440" height="40" fill="{{ink}}"/>
+<rect x="140" y="450" width="660" height="40" fill="{{border}}"/>
+</g>
+<rect x="140" y="610" width="1100" height="140" fill="{{hanko}}"/>
+<rect x="1280" y="110" width="180" height="680" fill="{{ink}}"/>
+</svg>
