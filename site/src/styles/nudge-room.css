@@ -116,6 +116,12 @@
   .nr__says { font-size: var(--t-h4); }
   .nr__side { gap: 1.1rem; }
 }
+/* Asleep, with nothing to press: the room is as tall as his picture. */
+.nr--still .nr__desk { min-height: 0; }
+@media (max-width: 899.98px) {
+  .nr--still { min-height: 0; grid-template-rows: auto auto; }
+  .nr--still .nr__stage { height: 141vw; max-height: calc(100vh - 17rem); max-height: calc(100svh - 17rem); min-height: 15rem; }
+}
 /* A phone on its side: the room keeps a sensible height and the page scrolls. */
 @media (orientation: landscape) and (max-height: 500px) { .nr { min-height: 24rem; } }
 

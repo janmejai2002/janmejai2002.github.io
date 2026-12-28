@@ -12,8 +12,10 @@ interface Props {
   lead?: { href: string; q: string; minutes: string };
   /** The app's own site, turned on when it is ready for visitors. Empty: no link is shown. */
   site?: string;
+  /** False: only the picture and the note. */
+  awake?: boolean;
 }
-const { lead, site = '' } = Astro.props;
+const { lead, site = '', awake = true } = Astro.props;
 const tries = [
   { label: '8 glasses of water', say: '8 glasses of water a day' },
   { label: 'Call Papa at 9', say: 'Call Papa at 9' },
@@ -22,15 +24,17 @@ const tries = [
 ];
 ---
 
-<section class="nr" data-room data-state="asleep" data-lead-href={lead?.href} data-lead-q={lead?.q} data-lead-min={lead?.minutes} aria-labelledby="nr-h">
+<section class:list={['nr', !awake && 'nr--still']} data-room data-state="asleep" data-lead-href={lead?.href} data-lead-q={lead?.q} data-lead-min={lead?.minutes} aria-labelledby="nr-h">
   <div class="nr__stage">
     <img class="nr__still" src="/nudge/asleep.webp" width="600" height="850" fetchpriority="high" decoding="async" alt="Nudge, a small green felt character in round glasses, asleep under a yellow blanket on a wooden shelf. A clock on the wall behind him says ten to seven." />
-    <video class="nr__film" muted playsinline preload="none" width="600" height="850" tabindex="-1" aria-hidden="true"></video>
+    {awake && <video class="nr__film" muted playsinline preload="none" width="600" height="850" tabindex="-1" aria-hidden="true"></video>}
   </div>
 
   <div class="nr__desk">
     <a class="nr__back" href="/blog/" data-back hidden data-umami-event="carry-on"><span>He kept your place:</span> <b></b></a>
 
+    {awake ? (
+    <Fragment>
     <form class="nr__ask" data-room-ask autocomplete="off">
       <h2 id="nr-h">This is Nudge. Give him one thing to remember.</h2>
       <div class="nr__line">
@@ -50,6 +54,8 @@ const tries = [
         <div class="nr__acts" data-room-acts></div>
       </div>
     </div>
+    </Fragment>
+    ) : <h2 id="nr-h">This is Nudge. He’s still asleep.</h2>}
 
     <p class="nr__note"><span data-room-note>He’s from Nudge Me, something new I’m making with a friend. I’m not saying what it does yet.</span> {site && <a href={site} data-umami-event="room-site">See the app</a>}</p>
   </div>
