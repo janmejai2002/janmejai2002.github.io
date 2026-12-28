@@ -734,7 +734,7 @@ const MINI={};window.MINIS=null;let asked=false;
 const minis=()=>{if(asked)return;asked=true;const s=document.createElement("script");s.src="points-minis.js";s.onload=()=>{for(const k in MINIS)MINI[k]=new Int8Array(bitsOf(MINIS[k]).buffer);wake()};document.head.append(s)};
 function many(id,el,slots){
   el.innerHTML=slots.map(()=>`<div><b></b></div>`).join("");const cells=[...el.children],lab=cells.map(c=>c.firstChild),was=[];
-  const draw=(o,r,q)=>{const n=S.now,g=Math.floor(n/75),M=N/slots.length,hold=S.card||calm.matches;
+  const draw=(o,r,q)=>{const n=S.now,g=Math.floor(n/75),M=N/4,hold=S.card||calm.matches;
     slots.forEach((s,t)=>{
       const sw=.6+t*.07,second=s.length>1&&q>sw&&!S.card,d=MINI[s[second?1:0][0]],inn=hold?1:clamp((q-.02-t*.1)/.09),turn=s.length>1&&!hold?clamp(Math.abs(q-sw)/.035):1,a=Math.min(inn,turn),c=cells[t].getBoundingClientRect(),cw=S.card?r.width/2:c.width,ch=S.card?r.height/2:c.height;
       const cx=S.card?r.left+(t%2+.5)*cw:c.left+cw/2,cy=S.card?r.top+((t>>1)+.5)*ch:c.top+(ch-44)*.5+(hold?0:(.5-q)*ch*[.18,-.14,.16,-.18][t]),z=Math.min(cw*.46,(ch-44)*.44),yaw=hold?-.25:Math.sin(n/1900+t*1.7)*.42+(q-.5)*.5,ca=Math.cos(yaw),sa=Math.sin(yaw),u=z/150,b0=t*M;
@@ -742,7 +742,8 @@ function many(id,el,slots){
       for(let i=0;i<M;i++){const k=(b0+i)*4,j=i*8;if(!d){o[k]=cx;o[k+1]=cy;o[k+2]=1;o[k+3]=0;continue}
         const x0=d[j]+R1[i]-.5,y0=d[j+1]+R2[i]-.5,z0=d[j+2],x=x0*ca+z0*sa,zz=-x0*sa+z0*ca,nx=d[j+3]*ca+d[j+5]*sa,nz=-d[j+3]*sa+d[j+5]*ca,l=(d[j+6]&255)/255*(.3+.85*Math.max(0,(-nx*.551+d[j+4]*.652+nz*.521)/127)),px=nz<2.5?0:l>.7?3:l>.42?2:l>.13?1.2:0;
         const Y1=cy-y0/127*z*(1+zz/900),row=Math.floor(Y1/9);o[k]=cx+x/127*z*(1+zz/900)+(a<1?(h(row*1.7+g*3+t)-.5)*S.vw*.9*(1-a)*(h(row+g)>.35?1:.15):0);o[k+1]=Y1;o[k+2]=Math.max(1.2,px*u);o[k+3]=px&&R3[i]<a*1.2?1:0}
-    })};
+    });
+    for(let k=slots.length*M;k<N;k++){o[k*4]=o[k*4+1]=o[k*4+3]=0;o[k*4+2]=1}};
   scene(id,el,draw,{live:true});
 }
 many("years",$("s-years"),[[["xray","Lungs, from X-rays","2020"],["digit","Handwriting","2021"]],[["face_","Faces, at the lab door","2021"],["letter","Sealed messages","2021"]],[["cells","Hot car batteries","2022"]],[["bill","Shop bills","2023"]]]);
