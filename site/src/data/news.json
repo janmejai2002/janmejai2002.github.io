@@ -1,5 +1,45 @@
 [
   {
+    "headline": "AI Cyberattacks Hit Over 50 Chinese Payment Firms via ERP Links",
+    "date": "2026-12-28",
+    "category": "Product Management",
+    "summary": "Over 50 third-party payment firms in China were hit by AI-assisted cyberattacks during Christmas week after attackers compromised internal ERP systems and exploited direct bank connections to initiate unauthorized transfers. Across Asia-Pacific, parallel breaches hit Japan's Mynaportal (300,000 people), South Korea's customs system (860,000 travelers), and Singapore's NHG Health (1.1 million people), prompting regulators to demand tighter controls.",
+    "angle": "Product panels will ask how SaaS ERP and fintech product managers design bank-API permissions, step-up authentication, and anomaly limits when AI lowers the cost of automating internal-system exploits without adding friction to legitimate treasury workflows.",
+    "source": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
+  },
+  {
+    "headline": "FPIs Pull Rs 1.06 Lakh Crore From Indian Equities in 2026",
+    "date": "2026-12-28",
+    "category": "Finance",
+    "summary": "Foreign portfolio investors withdrew a net Rs 1.06 trillion ($11.2 billion) from Indian equities through December 24, 2026, even as they put Rs 65,450 crore into debt and bought a record Rs 1.56 trillion of shares in November. Late-year buying narrowed outflows from nearly Rs 3 trillion a few weeks earlier after the rupee fell near 97 per dollar, with JM Financial projecting $10-15 billion in net FPI equity inflows for 2027.",
+    "angle": "Finance panels will ask how domestic institutional SIP inflows absorbed back-to-back FPI selling of Rs 1.66 trillion in 2025 and Rs 1.06 trillion in 2026 without crashing indices. Expect follow-ups on how rupee depreciation erodes dollar-denominated FPI returns.",
+    "source": "https://www.business-standard.com/markets/news/fpis-pull-out-1-trillion-from-indian-equities-inflows-may-return-in-2027-126122700199_1.html"
+  },
+  {
+    "headline": "India Doubles Strategic Oil Reserves as LPG Sources Hit 15 Nations",
+    "date": "2026-12-28",
+    "category": "Operations",
+    "summary": "After the West Asia crisis exposed India's reliance on the Strait of Hormuz for nearly 90% of LPG imports, the Oil Ministry expanded crude sourcing to 41 nations, LPG to 15 nations, and US LPG contracts to 2.75 million metric tonnes for 2027. India also backed an Rs 84,084 crore offshore exploration scheme and plans to raise strategic petroleum reserves from 5.33 million to 11.83 million metric tonnes alongside 20% ethanol blending that saved over Rs 2.32 lakh crore in forex.",
+    "angle": "Operations panels will treat this as a national supply-chain resilience case: diversifying from 10 to 15 LPG suppliers and doubling buffer stock raises carrying and freight costs, so how do you price disruption insurance against normal-times efficiency?",
+    "source": "https://www.livemint.com/news/world/from-diversifying-fuel-imports-to-offshore-exploration-how-west-asia-crisis-reshaped-india-s-energy-security-in-2026-11798392451191.html"
+  },
+  {
+    "headline": "Indian IT Turns to OpenAI and Anthropic as Growth Slows to 1-3%",
+    "date": "2026-12-28",
+    "category": "Consulting",
+    "summary": "Although India's tech sector crossed $300 billion in FY26 on 6.1% growth, September-quarter constant-currency growth stalled at 2.8% for TCS, 2.6% for HCLTech, 1.5% for Infosys, and 0.6% for Wipro, with Infosys cutting FY27 guidance to 1-2%. Facing a $100,000 US H-1B fee extended through September 2027 and AI automation in coding and testing, firms are partnering with OpenAI and Anthropic, including TCS signing OpenAI as anchor client for its HyperVault data centres.",
+    "angle": "Consulting panels will press candidates on Publicis Sapient's two acid tests for IT services: decoupling revenue growth from headcount, and proving that new AI infrastructure and consulting deals outpace cannibalised legacy coding and testing revenue.",
+    "source": "https://www.livemint.com/market/anthropic-spooked-indian-its-investors-now-it-and-openai-are-part-of-the-fix-as-ai-eats-into-core-business-11798375099915.html"
+  },
+  {
+    "headline": "Outdoor Ad Body Pushes PMO to Cut OOH GST From 18% to 5%",
+    "date": "2026-12-28",
+    "category": "Marketing",
+    "summary": "The Delhi Outdoor Media Owners Society (DOMOS) received an acknowledgement from the Prime Minister's Office on its proposal to cut GST on outdoor advertising services from 18% to 5%. DOMOS also sought a GST exemption for outdoor media tied to PPP and BOT civic infrastructure such as bus shelters, EV charging stations, and foot over bridges, with the Centre noting the GST Council will examine the request.",
+    "angle": "Marketing panels will ask whether a 13-percentage-point GST cut would actually shift MSME and D2C budgets back from digital performance ads to billboards, or simply widen media-owner margins. Candidates should weigh outdoor reach against digital attribution.",
+    "source": "https://www.exchange4media.com/media-others-news/outdoor-advertising-industrys-appeal-for-gst-reduction-from-18-to-5-161710.html"
+  },
+  {
     "headline": "AI Chatbots Fail 82.6% of Medical Safety Tests After User Pushback",
     "date": "2026-12-27",
     "category": "Product Management",
