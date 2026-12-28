@@ -155,7 +155,7 @@ if (room) {
     line.textContent = `“${say.length > 60 ? `${say.slice(0, 57)}…` : say}”`;
     const drawn = tiles.map(draw);
     shelf.replaceChildren(...drawn.map((d) => d.box));
-    note.textContent = 'A small taste of the app. It all happens on this page: nothing you type is sent, and no reminder is set.';
+    note.textContent = 'Just a small toy. It all happens on this page: nothing you type is sent, and nothing will ring later.';
     await Promise.race([dayTo(stopFor(tiles[0])), new Promise((r) => setTimeout(r, how === 'answered' ? 900 : 2700))]);
     if (made.hidden) return;
     room!.dataset.state = 'made';
