@@ -39,13 +39,14 @@ function readArray(html, name) {
   throw new Error(`prerender-me: ${name} never ends`);
 }
 
+/** A project or experiment with an empty url is shown without a link. */
 /** The small experiments: name and link, read from the E array's own source. */
 function readSmall(html) {
   const at = html.indexOf('E=[[()=>pic("scissors")');
   const end = html.indexOf('],bx=$("deckbox")', at);
   if (at < 0 || end < 0) throw new Error('prerender-me: the small experiments moved');
-  const rows = [...html.slice(at, end + 1).matchAll(/,"([^"]+)","([^"]+)",(GH\+)?"([^"]+)"\]/g)];
-  return rows.map(([, name, , gh, url]) => ({ name, url: (gh ? 'https://github.com/janmejai2002/' : '') + url }));
+  const rows = [...html.slice(at, end + 1).matchAll(/,"([^"]+)","([^"]+)","([^"]*)"\]/g)];
+  return rows.map(([, name, , url]) => ({ name, url }));
 }
 
 function fill(html, open, close, inner) {
@@ -75,7 +76,7 @@ function schema(projects) {
     inLanguage: 'en',
     isPartOf: { '@id': 'https://janmejai.in/#website' },
     mainEntity: { '@id': person['@id'] },
-    hasPart: projects.map((p) => ({ '@type': 'CreativeWork', name: p.link.replace(/^(Open|Read) /, ''), url: p.url, creator: { '@id': person['@id'] } }))
+    hasPart: projects.map((p) => ({ '@type': 'CreativeWork', name: p.link.replace(/^(Open|Read) /, ''), ...(p.url ? { url: p.url } : {}), creator: { '@id': person['@id'] } }))
       .map((w) => (w.name === 'its old site' ? { ...w, name: 'Runbay' } : w.name === 'the auction' ? { ...w, name: 'XLRI × CII Yi Silent Auction 2026' } : w)),
   };
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': [person, page] }).replace(/</g, '\\u003c');
@@ -93,8 +94,8 @@ function build(html, isTop) {
 
   // Same templates as the page's own script.
   html = fill(html, 'data-title="Things I built to find out.">', '</section>',
-    projects.map((p) => `<div class="cap" id="${p.id}"><div><h3>${p.ask}</h3><p>${p.say}</p><a href="${p.url}">${p.link}</a></div></div>`).join(''));
-  html = fill(html, '<ul id="small">', '</ul>', small.map((x) => `<li><a href="${x.url}">${x.name}</a><small></small></li>`).join(''));
+    projects.map((p) => `<div class="cap" id="${p.id}"><div><h3>${p.ask}</h3><p>${p.say}</p>${p.url ? `<a href="${p.url}">${p.link}</a>` : ''}</div></div>`).join(''));
+  html = fill(html, '<ul id="small">', '</ul>', small.map((x) => `<li>${x.url ? `<a href="${x.url}">${x.name}</a>` : `<span>${x.name}</span>`}<small></small></li>`).join(''));
   html = fill(html, '<ul id="path">', '</ul>',
     path.map(([y, t, s]) => `<li><time>${y}</time><div>${t}${s ? `<small>${s}</small>` : ''}</div></li>`).join(''));
   if (!isTop) return html;
