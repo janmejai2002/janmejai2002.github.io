@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Single benchmark overshoot versus 26th-of-27 behavioral coding rank</title>
+  <desc>Six horizontal benchmark bars against a vertical reference line where only the top DeepSWE bar crosses the line in mizu, alongside a 27-notch vertical rank ladder with the mizu marker near the bottom at 26.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="110" width="1360" height="680" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="200" y1="160" x2="200" y2="740" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="820" y1="160" x2="820" y2="740" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="200" y="190" width="665" height="36" fill="none" stroke="{{mizu}}" stroke-width="3"/>
+  <circle cx="865" cy="208" r="6" fill="{{mizu}}"/>
+  <rect x="200" y="280" width="490" height="36" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="690" y1="298" x2="820" y2="298" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="200" y="370" width="320" height="36" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="520" y1="388" x2="820" y2="388" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="200" y="460" width="215" height="36" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="415" y1="478" x2="820" y2="478" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="200" y="550" width="420" height="36" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="620" y1="568" x2="820" y2="568" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="200" y="640" width="260" height="36" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="460" y1="658" x2="820" y2="658" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="1120" y1="170" x2="1120" y2="720" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1340" y1="170" x2="1340" y2="720" stroke="{{ink}}" stroke-width="2"/>
+  <line x1="1120" y1="180" x2="1340" y2="180" stroke="{{border}}" stroke-width="1.5"/>
+  <line x1="1120" y1="200" x2="1340" y2="200" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="220" x2="1340" y2="220" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="240" x2="1340" y2="240" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="260" x2="1340" y2="260" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="280" x2="1340" y2="280" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="300" x2="1340" y2="300" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="320" x2="1340" y2="320" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="340" x2="1340" y2="340" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="360" x2="1340" y2="360" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="380" x2="1340" y2="380" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="400" x2="1340" y2="400" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="420" x2="1340" y2="420" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="440" x2="1340" y2="440" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="460" x2="1340" y2="460" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="480" x2="1340" y2="480" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="500" x2="1340" y2="500" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="520" x2="1340" y2="520" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="540" x2="1340" y2="540" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="560" x2="1340" y2="560" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="580" x2="1340" y2="580" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="600" x2="1340" y2="600" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="620" x2="1340" y2="620" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="640" x2="1340" y2="640" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="660" x2="1340" y2="660" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1120" y1="680" x2="1340" y2="680" stroke="{{mizu}}" stroke-width="4"/>
+  <circle cx="1230" cy="680" r="8" fill="{{mizu}}"/>
+  <line x1="1120" y1="700" x2="1340" y2="700" stroke="{{border}}" stroke-width="1.5"/>
+  <polyline points="865,208 990,208 990,680 1120,680" fill="none" stroke="{{mizu}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
