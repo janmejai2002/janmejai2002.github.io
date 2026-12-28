@@ -13,8 +13,9 @@
     "check:html": "node scripts/check-html.mjs"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.11",
-    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.3.2",
@@ -24,7 +25,7 @@
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@fontsource/shippori-antique-b1": "^5.3.1",
     "@vgpu/wgsl": "^0.6.0",
-    "astro": "^5.1.1",
+    "astro": "^7.5.3",
     "d3-delaunay": "6.0.4",
     "flubber": "^0.4.2",
     "gsap": "^3.15.1",
@@ -35,7 +36,7 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "satori": "^0.63.2",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "unified": "^11.0.5",
     "vgpu": "^0.6.0"
   },
