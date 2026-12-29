@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Meta ASEA Inference Capacity Optimization Gate</title>
+<desc>Two stacked dark blocks representing an unoptimized doubled serving footprint sit left of a tall grey validation gate, while one compact amber block represents roughly half the required capacity after ASEA optimization.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="140" y="450" width="440" height="310" fill="{{ink}}"/>
+<rect x="140" y="130" width="440" height="270" fill="{{ink}}"/>
+<rect x="740" y="120" width="100" height="640" fill="{{border}}"/>
+<rect x="980" y="450" width="440" height="310" fill="{{moss}}"/>
+<line x1="120" y1="760" x2="1480" y2="760" stroke="{{border}}" stroke-width="12"/>
+</svg>
