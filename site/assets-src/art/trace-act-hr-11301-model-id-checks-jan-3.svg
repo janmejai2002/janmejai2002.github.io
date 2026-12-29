@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>TRACE Act derivative scope and January 3 legislative cutoff</title>
+  <desc>A base model branching into four derivative nodes inside a compliance perimeter with one outside peer-to-peer dot on the left, paired with a legislative track halting against a vertical January 3 wall in ochre on the right.</desc>
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <rect x="120" y="120" width="1360" height="660" fill="none" stroke="{{border}}" stroke-width="1.5"/>
+  <rect x="170" y="180" width="540" height="460" fill="none" stroke="{{ink}}" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="270" cy="410" r="22" fill="none" stroke="{{ink}}" stroke-width="2.5"/>
+  <circle cx="270" cy="410" r="6" fill="{{ink}}"/>
+  <polyline points="292,410 380,410 430,250 590,250" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <polyline points="292,410 380,410 430,355 590,355" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <polyline points="292,410 380,410 430,465 590,465" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <polyline points="292,410 380,410 430,570 590,570" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="590" y="232" width="76" height="36" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="590" y="337" width="76" height="36" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="590" y="447" width="76" height="36" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <rect x="590" y="552" width="76" height="36" fill="none" stroke="{{ink}}" stroke-width="2"/>
+  <circle cx="270" cy="705" r="8" fill="{{ochre}}"/>
+  <line x1="270" y1="640" x2="270" y2="690" stroke="{{ochre}}" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="278" y1="705" x2="660" y2="705" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <line x1="780" y1="450" x2="1140" y2="450" stroke="{{ochre}}" stroke-width="3"/>
+  <circle cx="820" cy="450" r="8" fill="{{ink}}"/>
+  <line x1="820" y1="410" x2="820" y2="490" stroke="{{ink}}" stroke-width="1.5"/>
+  <circle cx="960" cy="450" r="6" fill="none" stroke="{{border}}" stroke-width="2"/>
+  <circle cx="1060" cy="450" r="6" fill="none" stroke="{{border}}" stroke-width="2"/>
+  <line x1="1165" y1="180" x2="1165" y2="720" stroke="{{ochre}}" stroke-width="4"/>
+  <line x1="1140" y1="450" x2="1158" y2="432" stroke="{{ochre}}" stroke-width="2.5"/>
+  <line x1="1140" y1="450" x2="1158" y2="468" stroke="{{ochre}}" stroke-width="2.5"/>
+  <line x1="1165" y1="450" x2="1410" y2="450" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <rect x="1260" y="390" width="150" height="120" fill="none" stroke="{{border}}" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="1260" y1="390" x2="1410" y2="510" stroke="{{border}}" stroke-width="1"/>
+  <line x1="1410" y1="390" x2="1260" y2="510" stroke="{{border}}" stroke-width="1"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity="0.05"/>
+</svg>
