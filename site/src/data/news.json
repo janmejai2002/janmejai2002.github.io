@@ -1,5 +1,45 @@
 [
   {
+    "headline": "CDSCO drafts strict ad rules for health brands and influencers",
+    "date": "2026-12-29",
+    "category": "Marketing",
+    "summary": "India's Central Drugs Standard Control Organisation drafted marketing guidelines that ban claims like \"miracle cure\" and \"100% safety\", cap the word \"new\" at 12 months, and bring influencer reels and e-commerce reviews under advertising rules. Brands must clear a 16-point pre-release checklist and store scientific proof plus campaign targeting records for three years, while cosmetics ads can no longer use retouched before-and-after photos.",
+    "angle": "An IIM or XLRI marketing panel will ask how a D2C wellness or skincare brand should rebuild its customer acquisition funnel when creator testimonials, before-and-after visuals, and \"clinically proven\" hooks face mandatory substantiation. Expect follow-ups on whether higher compliance costs will hand market share back to legacy FMCG and pharma incumbents.",
+    "source": "https://www.exchange4media.com/marketing-news/govts-proposed-advertising-guidelines-could-reshape-indias-healthcare-marketing-landscape-161725.html"
+  },
+  {
+    "headline": "Flipkart Minutes crosses 1,300 dark stores as orders jump 4x",
+    "date": "2026-12-29",
+    "category": "Operations",
+    "summary": "Flipkart Minutes expanded past 1,300 dark stores across 150+ cities in 2026 and grew orders fourfold year-on-year, while Myntra M-Now scaled rapid fashion delivery to 180,000 styles across 12 cities. The rollout puts Flipkart ahead of Swiggy Instamart (1,240 stores) and Zepto (1,139 stores), though it still trails market leader Blinkit's 2,751 dark stores across 300+ cities.",
+    "angle": "An operations panel will ask how store density, SKU assortment, and inventory turns differ between 10-minute grocery dark stores and rapid fashion fulfilment like Myntra M-Now where return rates are far higher. Expect a case question on the break-even daily order volume per dark store needed to outlast Blinkit's 2x store-count lead.",
+    "source": "https://supplychain.economictimes.indiatimes.com/amp/news/logistics-and-transport/flipkart-minutes-scales-to-1300-dark-stores-as-quick-commerce-growth-accelerates/137108331"
+  },
+  {
+    "headline": "Hinge grows MAU 12% as India becomes its third-largest market",
+    "date": "2026-12-29",
+    "category": "Product Management",
+    "summary": "While dating app peers saw usage slip in 2026, Hinge grew monthly active users 12% year-on-year and made India its third-largest market with local privacy tools like screenshot blocking and a new-user waitlist. CEO Jackie Jantos kept AI limited to background recommendations and safety nudges for an AI-wary Gen Z base, and introduced a $29.99/month HingeOne tier below its $49.99 Hinge+ and $59.99 HingeX plans.",
+    "angle": "A product panel will ask when adding deliberate friction like an India-only waitlist improves long-term marketplace liquidity and trust, and when it kills top-of-funnel growth. You should also be ready to evaluate Hinge's tier-pricing ladder and how to design a lower-priced subscription without cannibalising higher-ARPU power users.",
+    "source": "https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/"
+  },
+  {
+    "headline": "Indian mainboard IPOs hit record Rs 1.97 lakh cr in 2026",
+    "date": "2026-12-29",
+    "category": "Finance",
+    "summary": "Mainboard IPO mobilisation in India reached a record Rs 1.97 lakh crore across 138 companies in 2026, with Jio Platforms (Rs 30,213 crore) and NSE (Rs 22,569 crore) accounting for roughly a quarter of total proceeds. Average listing gains climbed to 14.25% from 9.62% in 2025, and the 2027 pipeline is already at Rs 3.56 lakh crore across 124 Sebi-approved issues and 104 filings awaiting clearance.",
+    "angle": "A finance panel will press you on the quality of this capital raising, since offers for sale still made up half of 2026 proceeds and fresh capital would have dropped to 40% without Jio Platforms. Be ready to explain how a Rs 3.56 lakh crore supply overhang can drain secondary-market liquidity and compress listing multiples if domestic mutual fund inflows cool.",
+    "source": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-mobilisation-hits-record-rs-1-97-lakh-cr-in-2026-rs-3-56-lakh-cr-in-pipeline-for-2027/articleshow/137098601.cms?UTM_Source=Google_Newsstand&UTM_Campaign=RSS_Feed&UTM_Medium=Referral"
+  },
+  {
+    "headline": "McKinsey says tax and exit hurdles cap India's $207B PE boom",
+    "date": "2026-12-29",
+    "category": "Consulting",
+    "summary": "A December 2026 McKinsey and IVCA survey of 50+ investors found that India attracted $207 billion in PE and VC capital during 2021-25, about 1.6x the prior five-year period, with 76% of LPs ranking India in their top three APAC markets. Nearly 75% of that capital clustered in five sectors, and LPs flagged tax predictability, valuation norms, regulatory approval delays, and slow distributed-to-paid-in (DPI) exits as the main barriers to funding AI, data centres, and defence.",
+    "angle": "A consulting panel will ask you to structure a policy and capital-markets roadmap for attracting foreign private capital into capital-intensive sectors like data centres and defence without giving up tax sovereignty. Expect probing on why global LPs fixate on DPI over paper IRR when allocating to emerging markets.",
+    "source": "https://www.livemint.com/economy/can-india-attract-more-foreign-capital-by-easing-tax-and-regulatory-hurdles-here-s-what-mckinsey-report-said-11798471355055.html"
+  },
+  {
     "headline": "AI Cyberattacks Hit Over 50 Chinese Payment Firms via ERP Links",
     "date": "2026-12-28",
     "category": "Product Management",
