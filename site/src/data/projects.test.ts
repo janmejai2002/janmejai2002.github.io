@@ -18,11 +18,13 @@ test('Project Bank active tier has strictly the 7 approved projects', () => {
   assert.doesNotThrow(() => validateProjectBank(PROJECT_BANK));
 });
 
-test('silentauction2026 references the verified Vercel URL and notes private source', () => {
-  const sa = projects.find((p) => p.id === 'silentauction2026');
-  assert.ok(sa);
-  assert.equal(sa.links[0]?.href, 'https://silentauction2026.vercel.app');
-  assert.match(sa.constraint.toLowerCase(), /private|unlisted/);
+test('projects with no page to open carry no link', () => {
+  for (const id of ['deckpilot', '3harness', 'unstop-mcp', 'silentauction2026']) {
+    const project = projects.find((p) => p.id === id);
+    assert.ok(project);
+    assert.deepEqual(project.links, []);
+    assert.ok(project.evidence.every((e) => !e.href));
+  }
 });
 
 test('validateProjectBank rejects >7 active projects, unknown IDs, and missing evidence', () => {

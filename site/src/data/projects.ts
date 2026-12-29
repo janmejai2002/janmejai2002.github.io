@@ -76,8 +76,6 @@ export interface ProjectBank {
   incubating: WorkProject[];
 }
 
-export const WORK_SNAPSHOT_DATE = '2026-12-26';
-
 export const projects: WorkProject[] = [
   {
     id: 'cordis',
@@ -85,8 +83,8 @@ export const projects: WorkProject[] = [
     number: '01',
     name: 'Cordis',
     kind: 'AI test integrity guard',
-    state: 'responding',
-    stateLabel: 'Live · PyPI v0.4.1',
+    state: 'release-available',
+    stateLabel: 'PyPI v0.4.1',
     earth: 'mizu',
     question: 'Can an AI change code without quietly weakening the tests that are meant to protect it?',
     mechanism:
@@ -94,8 +92,6 @@ export const projects: WorkProject[] = [
     constraint: 'Checks run locally; your code is never sent to an AI service for inspection.',
     interaction: 'mutation-bench',
     links: [
-      { label: 'Live site', href: 'https://cordis.janmejai.in', kind: 'live' },
-      { label: 'GitHub', href: 'https://github.com/janmejai2002/cordis', kind: 'source' },
       { label: 'PyPI (v0.4.1)', href: 'https://pypi.org/project/cordis-verify/', kind: 'package' },
     ],
     specs: [
@@ -106,8 +102,7 @@ export const projects: WorkProject[] = [
     ],
     evidence: [
       {
-        label: 'cordis.janmejai.in (HTTP 200)',
-        href: 'https://cordis.janmejai.in',
+        label: 'Cordis site',
         source: 'HTTP check + dossier',
         checkedAt: '2026-12-03',
       },
@@ -130,8 +125,8 @@ export const projects: WorkProject[] = [
     number: '02',
     name: 'DeckPilot',
     kind: 'A hands-on companion for rekordbox DJs',
-    state: 'responding',
-    stateLabel: 'Live · v1.0.1 win64',
+    state: 'not-checked',
+    stateLabel: 'v1.0.1 for Windows',
     earth: 'ochre',
     question:
       'What if a DJ controller had smarter pads and coaching without changing how rekordbox plays music?',
@@ -139,10 +134,7 @@ export const projects: WorkProject[] = [
       'Turns controller pads into stem controls and adds a clear on-screen coach and phone or tablet companion.',
     constraint: 'Runs beside rekordbox, which remains in charge of the audio and music library.',
     interaction: 'signal-path',
-    links: [
-      { label: 'Live site & simulator', href: 'https://deckpilot.janmejai.in', kind: 'live' },
-      { label: 'Releases (win64)', href: 'https://github.com/janmejai2002/deckpilot-releases', kind: 'package' },
-    ],
+    links: [],
     specs: [
       { k: 'Target', v: 'Windows 10/11 (64-bit) alongside rekordbox 7.2+ and Pioneer DDJ-FLX4' },
       { k: 'MIDI & HUD', v: 'PAD 1–4 stem toggles, SHIFT layers, 1080p/4K HiDPI vector overlay' },
@@ -151,20 +143,17 @@ export const projects: WorkProject[] = [
     ],
     evidence: [
       {
-        label: 'deckpilot.janmejai.in (HTTP 200)',
-        href: 'https://deckpilot.janmejai.in',
+        label: 'DeckPilot site',
         source: 'HTTP check + dossier',
         checkedAt: '2026-12-03',
       },
       {
         label: 'DeckPilot-1.0.1-win64.zip (31.02 MB, SHA-256)',
-        href: 'https://github.com/janmejai2002/deckpilot-releases',
         source: 'GitHub Releases API',
         checkedAt: '2026-12-03',
       },
     ],
     caveats: [
-      'Desktop binary source code is private; only signed Windows releases (v1.0.0, v1.0.1) are public.',
       'macOS desktop build is listed as closed beta.',
     ],
     checkedAt: '2026-12-03',
@@ -175,8 +164,8 @@ export const projects: WorkProject[] = [
     number: '03',
     name: 'Runbay (once called 3harness)',
     kind: 'A coding team running on one laptop',
-    state: 'responding',
-    stateLabel: 'Live · site + telemetry',
+    state: 'not-checked',
+    stateLabel: 'In beta',
     earth: 'hanko',
     question:
       'How can several AI coding assistants work at once without stepping on each other’s changes?',
@@ -184,11 +173,7 @@ export const projects: WorkProject[] = [
       'Splits a project into parallel jobs for Claude, Codex, or Gemini, gives each worker its own workspace, runs tests, and asks another agent to review before merge.',
     constraint: 'A change needs passing checks and an independent review before it can be merged.',
     interaction: 'dispatch-map',
-    links: [
-      { label: 'Live site', href: 'https://runbay.janmejai.in', kind: 'live' },
-      { label: 'Its first site', href: 'https://3harness.janmejai.in', kind: 'read' },
-      { label: 'Site repo', href: 'https://github.com/janmejai2002/3harness-site', kind: 'source' },
-    ],
+    links: [],
     specs: [
       { k: 'Isolation', v: 'Local Windows accounts (agy-a..d), isolated clones, per-job agy/<id> branches' },
       { k: 'Lifecycle', v: 'Dispatch → Isolate → Run → verify_cmd (exit 0) → Cross-account review → Human merge' },
@@ -197,26 +182,22 @@ export const projects: WorkProject[] = [
     ],
     evidence: [
       {
-        label: 'runbay.janmejai.in',
-        href: 'https://runbay.janmejai.in',
+        label: 'Runbay site',
         source: 'Opened and read',
         checkedAt: '2026-12-26',
       },
       {
-        label: '3harness.janmejai.in, its first site',
-        href: 'https://3harness.janmejai.in',
+        label: 'Its first site',
         source: 'Opened and read',
         checkedAt: '2026-12-26',
       },
       {
         label: '7-day local telemetry (87 jobs, 12.0M off-account tokens, 92.8% cached)',
-        href: 'https://3harness.janmejai.in',
         source: '3harness stats --days 7',
         checkedAt: '2026-11-30',
       },
     ],
     caveats: [
-      'CLI and MCP server source repository is private during beta; 3harness-site holds the built site.',
       'Windows-only local user isolation.',
     ],
     checkedAt: '2026-12-03',
@@ -240,11 +221,6 @@ export const projects: WorkProject[] = [
     links: [
       { label: 'Library', href: '/inference/', kind: 'live' },
       { label: 'Free web reader', href: '/inference/read/', kind: 'read' },
-      {
-        label: 'Manuscript repo',
-        href: 'https://github.com/janmejai2002/inference-compendium',
-        kind: 'source',
-      },
     ],
     specs: [
       { k: 'Co-authors', v: 'Janmejai Singh Minhas & Chaitanya Sharma' },
@@ -260,8 +236,7 @@ export const projects: WorkProject[] = [
         checkedAt: '2026-12-03',
       },
       {
-        label: 'inference-compendium repository',
-        href: 'https://github.com/janmejai2002/inference-compendium',
+        label: 'Manuscript',
         source: 'GitHub API + dossier',
         checkedAt: '2026-12-03',
       },
@@ -277,17 +252,15 @@ export const projects: WorkProject[] = [
     number: '05',
     name: 'Unstop MCP',
     kind: 'Live competition search for AI assistants',
-    state: 'source-available',
-    stateLabel: 'Source available · 12 tools',
+    state: 'not-checked',
+    stateLabel: '12 tools',
     earth: 'mizu',
     question:
       'Can an AI assistant find live hackathons and competitions without you hunting through tabs?',
     mechanism: 'Lets an AI assistant search public Unstop listings and bring back matching competitions, hackathons, jobs, and scholarships.',
     constraint: 'Search availability depends on Unstop’s public listings, which may change.',
     interaction: 'query-planner',
-    links: [
-      { label: 'GitHub (server.py)', href: 'https://github.com/janmejai2002/unstop-mcp', kind: 'source' },
-    ],
+    links: [],
     specs: [
       { k: 'Stack', v: 'Python 3.11+, mcp[cli] >= 1.28.0 (FastMCP), httpx >= 0.28.1' },
       { k: 'Tools', v: '12 tools across competitions, hackathons, jobs, internships, and scholarships' },
@@ -296,8 +269,7 @@ export const projects: WorkProject[] = [
     ],
     evidence: [
       {
-        label: 'janmejai2002/unstop-mcp (MIT, server.py)',
-        href: 'https://github.com/janmejai2002/unstop-mcp',
+        label: 'Unstop MCP code (MIT, server.py)',
         source: 'GitHub API + dossier',
         checkedAt: '2026-12-03',
       },
@@ -359,8 +331,8 @@ export const projects: WorkProject[] = [
     number: '07',
     name: 'Silent Auction 2026',
     kind: 'A charity auction for XLRI × CII Yi, now over',
-    state: 'responding',
-    stateLabel: 'Ended · source private',
+    state: 'archived',
+    stateLabel: 'Ended',
     earth: 'ochre',
     question:
       'How can a campus auction raise money for children’s rights without making bidding a hassle?',
@@ -368,23 +340,20 @@ export const projects: WorkProject[] = [
       'A no-drama auction for XLRI × CII Yi: people browsed what students offered and bid with an Astra ID, and 100% of proceeds go to CRY.',
     constraint: '100% of proceeds go to CRY; bidding used the campus Astra ID.',
     interaction: 'evidence-map',
-    links: [{ label: 'The auction site', href: 'https://silentauction2026.vercel.app', kind: 'live' }],
+    links: [],
     specs: [
       { k: 'Event', v: 'XLRI × CII Yi Silent Auction 2026 (100% of proceeds to CRY)' },
       { k: 'Bidding', v: 'Astra ID authentication with campus offerings (skills, treats, experiences)' },
-      { k: 'Hosting', v: 'Vercel (https://silentauction2026.vercel.app)' },
-      { k: 'Source', v: 'Private / unlisted repository (public GitHub lookup returned 404 on 2026-12-03)' },
+      { k: 'Hosting', v: 'Vercel' },
     ],
     evidence: [
       {
-        label: 'silentauction2026.vercel.app, last call 15 December, 9 PM',
-        href: 'https://silentauction2026.vercel.app',
+        label: 'The auction site, last call 15 December, 9 PM',
         source: 'Opened and read',
         checkedAt: '2026-12-26',
       },
     ],
     caveats: [
-      'Source repository is private/unlisted; only the live site metadata and HTTP 200 response are publicly verifiable.',
       'Distinct from the archived November 2025 silent-auction static catalogue.',
     ],
     checkedAt: '2026-12-03',

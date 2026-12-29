@@ -5,13 +5,13 @@ import Base from '../layouts/Base.astro';
 
 const out = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
-const built = [
+const built: { name: string; href?: string; text: string }[] = [
   { name: 'INFERENCE', href: '/inference/', text: 'A 150,033-word book on applied AI, written with Chaitanya Sharma. 36 units and 178 primary sources, open to read.' },
-  { name: 'Runbay', href: 'https://runbay.janmejai.in', text: 'Claude, Codex and Gemini working as one coding team on a laptop. Each works in its own copy, and tests run before anything is merged. It used to be called 3harness.' },
-  { name: 'Cordis', href: 'https://cordis.janmejai.in', text: 'Catches AI-written code that passes its checks by faking the tests. It calls no AI model, and it caught 5 of 5 cheating patterns that pytest and AI reviewers missed.' },
-  { name: 'DeckPilot', href: 'https://deckpilot.janmejai.in', text: 'Four decks and live stems for DJs on a Pioneer DDJ-FLX4, beside rekordbox 7, with no new hardware.' },
-  { name: 'XLRI × CII Yi Silent Auction 2026', href: 'https://silentauction2026.vercel.app', text: 'The bidding site for a campus auction, now over. Everything raised goes to CRY.' },
-  { name: 'Mind the Pour', href: 'https://mindthepour.space', text: 'Why a drink in India costs what it does, mapped across 36 states and union territories.' },
+  { name: 'Runbay', text: 'Claude, Codex and Gemini working as one coding team on a laptop. Each works in its own copy, and tests run before anything is merged. It used to be called 3harness.' },
+  { name: 'Cordis', text: 'Catches AI-written code that passes its checks by faking the tests. It calls no AI model, and it caught 5 of 5 cheating patterns that pytest and AI reviewers missed.' },
+  { name: 'DeckPilot', text: 'Four decks and live stems for DJs on a Pioneer DDJ-FLX4, beside rekordbox 7, with no new hardware.' },
+  { name: 'XLRI × CII Yi Silent Auction 2026', text: 'The bidding site for a campus auction, now over. Everything raised goes to CRY.' },
+  { name: 'Mind the Pour', text: 'Why a drink in India costs what it does, mapped across 36 states and union territories.' },
   { name: 'This blog', href: '/how-it-runs/', text: 'It finds its questions, writes, draws, checks and repairs itself overnight, with no server to pay for.' },
 ];
 
@@ -66,7 +66,7 @@ const schema = {
       <ul class="a-list">
         {built.map((b) => (
           <li>
-            <h3 class="lc-h3"><a href={b.href} {...out(b.href)}>{b.name}</a></h3>
+            <h3 class="lc-h3">{b.href ? <a href={b.href} {...out(b.href)}>{b.name}</a> : b.name}</h3>
             <p class="lc-p">{b.text}</p>
           </li>
         ))}

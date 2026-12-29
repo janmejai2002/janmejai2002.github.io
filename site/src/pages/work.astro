@@ -1,27 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
-import { PROJECT_BANK, WORK_SNAPSHOT_DATE, validateProjectBank } from '../data/projects';
+import { PROJECT_BANK, validateProjectBank } from '../data/projects';
 import { CLAIMS } from '../data/agent-tracker';
 
 validateProjectBank(PROJECT_BANK);
 
 const projects = PROJECT_BANK.active;
-const responding = projects.filter((p) => p.state === 'responding').length;
-const sourceOnly = projects.filter((p) => p.state === 'source-available').length;
-const asOf = new Date(`${WORK_SNAPSHOT_DATE}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const out = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 ---
 
 <Base
   title="Projects by Janmejai Singh Minhas: Cordis, Runbay, DeckPilot"
-  description="Seven tools, books and systems Janmejai Singh Minhas has built: what each one does, the limit it works within, and where to see it."
+  description="Seven tools, books and systems Janmejai Singh Minhas has built: what each one does, the limit it works within, and how it was checked."
   section="Work"
   immersive
 >
   <div class="lc-page">
     <h1 class="lc-page__h1" id="work-title">Things built around a constraint</h1>
     <p class="lc-page__dek">
-      Seven active tools, books, and systems: what each one does, the limit it works within, and where to see it.
+      Seven active tools, books, and systems: what each one does, the limit it works within, and how it was checked.
     </p>
     <p class="lc-chips w-me"><a class="lc-btn lc-btn--solid" href="/me/">The whole story, with pictures</a></p>
 
@@ -37,7 +34,7 @@ const out = (href: string) => (href.startsWith('http') ? { target: '_blank', rel
           <div>
             <p class="lc-p">{p.mechanism}</p>
             <p class="lc-p w-limit">{p.constraint}</p>
-            <p class="w-links">{p.links.map((l) => <a class="lc-link" href={l.href} {...out(l.href)}>{l.label}</a>)}</p>
+            {p.links.length > 0 && <p class="w-links">{p.links.map((l) => <a class="lc-link" href={l.href} {...out(l.href)}>{l.label}</a>)}</p>}
             <details>
               <summary>Details and checks</summary>
               <dl>
@@ -63,7 +60,7 @@ const out = (href: string) => (href.startsWith('http') ? { target: '_blank', rel
     </section>
 
     <p class="lc-p w-note" id="work-colophon-h">
-      {responding} of these had a page that opened when I last checked, on {asOf}. {sourceOnly} more is code only. Older builds stay off this list.
+      Older builds stay off this list.
     </p>
     <nav class="lc-doors" aria-label="More about the work">
       <a class="lc-door" href="/how-it-runs/"><b>How this blog runs itself</b><span>And how to make your own</span></a>
