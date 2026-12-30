@@ -4,12 +4,12 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "node --test harness/regression.test.mjs harness/second-check.test.mjs scripts/telemetry.test.mjs && node --experimental-strip-types --no-warnings --test scripts/reader.test.mjs scripts/nudge-tile.test.mjs scripts/zeros.test.mjs && astro build && node scripts/check-build.mjs && node scripts/check-design.mjs && node harness/generate.mjs --check",
+    "build": "node --test harness/regression.test.mjs harness/second-check.test.mjs scripts/telemetry.test.mjs scripts/add-news.test.mjs && node --experimental-strip-types --no-warnings --test scripts/reader.test.mjs scripts/nudge-tile.test.mjs scripts/zeros.test.mjs && astro build && node scripts/check-build.mjs && node scripts/check-design.mjs && node harness/generate.mjs --check",
     "images": "node scripts/make-images.mjs",
     "preview": "astro preview",
     "doctor": "node scripts/doctor.mjs",
     "dashboard": "node scripts/dashboard.mjs",
-    "test": "node --test harness/regression.test.mjs harness/second-check.test.mjs scripts/telemetry.test.mjs",
+    "test": "node --test harness/regression.test.mjs harness/second-check.test.mjs scripts/telemetry.test.mjs scripts/add-news.test.mjs",
     "check:html": "node scripts/check-html.mjs"
   },
   "dependencies": {
