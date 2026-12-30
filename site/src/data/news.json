@@ -1,5 +1,45 @@
 [
   {
+    "headline": "Coca-Cola India hikes ad spend to Rs 1,343 cr as Campa surges",
+    "date": "2026-12-30",
+    "category": "Marketing",
+    "summary": "Coca-Cola India raised its advertising and sales promotion spend 2.45% to Rs 1,343.28 crore in FY26, or about 27.5% of its Rs 4,876.95 crore operating revenue, even as net profit fell 14.73% to Rs 524.39 crore and operating cash flow dropped 47.4% to Rs 537.05 crore. The higher marketing outlay comes as Reliance Consumer Products scaled Campa past Rs 4,700 crore in FY26 gross sales to become India's fourth-largest carbonated soft drink brand.",
+    "angle": "An IIM or XLRI marketing panel will ask whether lifting ad spend to 27.5% of revenue during a margin squeeze defends brand equity or simply feeds media inflation across TV and IPL rights. Expect follow-ups on how a legacy beverage leader should counter a challenger's pricing and retail-availability push without eroding cash flow.",
+    "source": "https://bestmediainfo.com/mediainfo/mediainfo-marketing/as-campa-scales-up-to-rs-4700-crore-coca-cola-india-spends-rs-1343-crore-on-advertising-and-promotions-12960667"
+  },
+  {
+    "headline": "DGFT lifts small-exporter freight reimbursement to 40%",
+    "date": "2026-12-30",
+    "category": "Operations",
+    "summary": "India's Directorate General of Foreign Trade raised freight reimbursement under the LIFT scheme from 30% to 40% for micro and small exporters while keeping medium firms at 30%, subject to a Rs 20 lakh annual cap per exporter and a freight ceiling of 20% of FOB value. The revised rule also removes pre-shipment Intent-to-Claim filings and quarterly windows, letting exporters submit a single online claim within 90 days of the Let Export Order for eligible hauls between 100 km and 400 km.",
+    "angle": "An operations panel will ask how cutting inland logistics costs by up to 40% on 100-400 km hauls changes sourcing competitiveness for hinterland MSMEs versus coastal factories. Expect follow-ups on working-capital cycles when subsidies are paid post-export on a first-come budget cap that can run out mid-year.",
+    "source": "https://www.logisticsinsider.in/dgft-lift-freight-reimbursement-micro-small-exporters/"
+  },
+  {
+    "headline": "Indian banks cut gross NPA ratio to 1.5% in September: RBI",
+    "date": "2026-12-30",
+    "category": "Finance",
+    "summary": "India's scheduled commercial banks lowered their gross NPA ratio to 1.5% and net NPA ratio to 0.3% by September 2026, down from 1.7% in March 2026 and 2.2% a year earlier, according to the RBI's 2025-26 banking report. Sector net profit rose 7.8% to Rs 4.32 lakh crore in FY26 on 15.4% loan growth, while banks wrote off Rs 1.44 lakh crore in bad debt alongside Rs 66,322 crore in recoveries and Rs 55,545 crore in upgrades.",
+    "angle": "A finance panel will press you on how much of the drop to a 1.5% gross NPA ratio reflects genuine underwriting discipline versus Rs 1.44 lakh crore in write-offs and a fast-expanding 15.4% loan denominator. Be ready to explain how write-offs affect a bank's provision coverage ratio, capital adequacy, and future recovery upside.",
+    "source": "https://cfo.economictimes.indiatimes.com/amp/news/strategy-operations/banks-share-of-bad-loans-falls-to-1-5-by-september-2026-rbi/137136538"
+  },
+  {
+    "headline": "Tradomate raises $2.5M to add AI-guided stockbroking",
+    "date": "2026-12-30",
+    "category": "Product Management",
+    "summary": "Bengaluru fintech Tradomate raised $2.5 million in seed funding led by Roots Ventures, bringing total funding past $3 million after its subsidiary secured SEBI stockbroker registration effective November 30, 2026. With over 80,000 registered users and about 35,000 monthly active users on its analytics tools, the startup plans to launch its Lojic AI trading terminal in Q2 2027 with agents that flag trades breaking user-set rules.",
+    "angle": "A product panel will ask how a trading analytics app with 35,000 monthly active users can convert free or research-only users into primary brokerage accounts against entrenched zero-commission incumbents. Expect probing on the regulatory boundary between AI rule-check agents and unlicensed investment advice under SEBI rules.",
+    "source": "https://www.cxodigitalpulse.com/tradomate-secures-2-5-million-seed-funding-led-by-roots-ventures-to-expand-stockbroking-and-ai-powered-trading-capabilities/"
+  },
+  {
+    "headline": "US offshoring review puts 100+ planned India GCCs on watch",
+    "date": "2026-12-30",
+    "category": "Consulting",
+    "summary": "More than 100 companies planning new Global Capability Centres in India, including Truist Bank, TD Bank, Walgreens, and Mars, are reassessing timelines after a US presidential memorandum directed officials to review white-collar offshoring and federal procurement curbs. Nasscom estimates Indian technology firms contribute about $103 billion to the US economy and support over 500,000 jobs across more than 25 states, while firms like Blackstone in Bengaluru and Starbucks in Chennai (hiring roughly 800 staff) still moved ahead with centres.",
+    "angle": "A consulting panel will ask how you would advise a US Fortune 500 CFO with federal contracts on structuring its India GCC footprint without triggering procurement penalties. Expect follow-ups on whether European and Asian enterprise clients can absorb enough demand to offset a slowdown in US captive expansion.",
+    "source": "https://www.cxodigitalpulse.com/us-policy-uncertainty-creates-challenges-for-indias-gcc-expansion/"
+  },
+  {
     "headline": "CDSCO drafts strict ad rules for health brands and influencers",
     "date": "2026-12-29",
     "category": "Marketing",
