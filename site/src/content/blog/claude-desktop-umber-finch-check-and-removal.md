@@ -13,7 +13,7 @@ keywords:
   - 'Claude Desktop privacy update'
 heroImage: '../../assets/art/claude-desktop-umber-finch-check-and-removal-light.webp'
 heroImageDark: '../../assets/art/claude-desktop-umber-finch-check-and-removal-dark.webp'
-heroAlt: 'A large open frame enclosing a smaller solid block on the left sits beside a split vertical wall and a solid corporate block on the right, with a single bold amber horizontal bar crossing through the break in the wall into the corporate block.'
+heroAlt: 'A large open frame enclosing a smaller solid block on the left sits beside a split vertical wall and a solid corporate block on the right, with a single bold coloured bar crossing through the break in the wall into the corporate block.'
 readingTime: '5 min read'
 notionId: '445ced67-050a-81b9-88b5-c0f198b5fca2'
 ---
