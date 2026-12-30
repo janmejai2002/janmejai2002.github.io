@@ -28,6 +28,13 @@ npm run build    # → site/dist
 node scripts/sync-news.mjs
 ```
 
+To add checked items without the Google Sheet (the sync keeps them):
+
+```
+node scripts/add-news.mjs items.json          # says what is wrong, changes nothing
+node scripts/add-news.mjs items.json --write
+```
+
 Requires the Notion DB to be shared with the integration holding `NOTION_TOKEN`.
 
 ## Notion control plane
