@@ -7,6 +7,9 @@
 //
 // Dual-source: merges both sources with existing entries on disk, deduplicating
 // by (date, headline).
+//
+// Items can also be added without the Sheet, with add-news.mjs: this script keeps
+// them. When that has proven itself, NEWS_FROM_SHEET=off stops reading the Sheet.
 
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -84,8 +87,10 @@ const sheetCsvUrl =
   (sheetId ? `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=0` : null);
 
 const sheetRows = [];
+const sheetOff = process.env.NEWS_FROM_SHEET === 'off';
+if (sheetOff) console.log('The Google Sheet is switched off (NEWS_FROM_SHEET=off)');
 
-if (sheetCsvUrl) {
+if (sheetCsvUrl && !sheetOff) {
   try {
     console.log(`Fetching Google Sheet news feed: ${sheetCsvUrl}`);
     const { fetchSheet } = await import('./lib/sheet.mjs');
