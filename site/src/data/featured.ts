@@ -148,3 +148,9 @@ export const NUDGE_AWAKE: boolean = false;
 
 /** The one small thing anyone can try, named at the end of the front page. Empty until it is open: then put its page here and the line links to it. */
 export const SMALL_THING = '';
+
+/** Where "Stuck on this at work? Write to me" leads, at the end of answers for people at work. Empty: no line. */
+export const WORK_LINK = '/me/#also';
+
+/** The book offer at the end of an answer. Turn it on only when /book/ is live and the shop answers for the book: until then no page carries it. */
+export const BOOK_OPEN: boolean = false;

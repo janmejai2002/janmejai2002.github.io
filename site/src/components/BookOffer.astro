@@ -1,0 +1,94 @@
+---
+// The one thing an article offers for money: this answer and three that go with
+// it, as a small book with the reader's own name for it. BOOK_OPEN puts it on the
+// page. Even then it stays hidden until the shop says the book is open where this
+// reader is. No payment happens here: the button leads to /book/.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import MATES from '../data/book-mates.json';
+import { BOOK_OPEN } from '../data/featured';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const drawn = (s: string) => existsSync(join(process.cwd(), 'assets-src', 'art', `${s}.svg`));
+const mates = (MATES as Record<string, { with: string[] }>)[slug]?.with ?? [];
+const show = BOOK_OPEN && mates.length === 3 && [slug, ...mates].every(drawn);
+---
+
+{
+  show && (
+    <aside class="bk" data-book={slug} data-with={mates.join(' ')} aria-labelledby="bk-h" hidden>
+      <div class="bk__cover" aria-hidden="true">
+        <span class="bk__site">janmejai.in</span>
+        <span class="bk__name">Four good questions</span>
+        <img src={`/dots/${slug}.webp`} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        <span class="bk__row">{mates.map((s) => <img src={`/dots/small/${s}.webp`} alt="" width="288" height="288" loading="lazy" decoding="async" />)}</span>
+      </div>
+      <div class="bk__words">
+        <h2 id="bk-h">Want to keep this one?</h2>
+        <p data-book-line>Take it as a small book, with three answers that go with it. You name it.</p>
+        <a class="bk__go" href="/book/#make" data-book-go data-umami-event="book-offer-click" data-umami-event-slug={slug}><span data-book-do>See your book</span></a>
+        <p class="bk__fine"><span data-book-price></span>, once. Every answer stays free here.</p>
+      </div>
+    </aside>
+  )
+}
+
+<script>
+  import { KEY, parse, priceFrom, stepFor, taken } from '../lib/book-offer';
+
+  const box = document.querySelector<HTMLElement>('[data-book]');
+  if (box) {
+    const slug = box.dataset.book!, mates = box.dataset.with!.split(' ');
+    const note = () => { try { return parse(localStorage.getItem(KEY)); } catch { return parse(null); } };
+    const say = () => {
+      const n = note(), step = stepFor(n, slug), k = n.picks.length;
+      box.querySelector('[data-book-do]')!.textContent = { new: 'See your book', add: 'Add it to your book', open: 'Open your book' }[step];
+      if (step !== 'new') {
+        box.classList.add('bk--started');
+        box.querySelector('[data-book-line]')!.textContent = step === 'add'
+          ? `You have ${k} ${k === 1 ? 'answer' : 'answers'} in your book. This one can go in too.`
+          : n.picks.includes(slug) ? 'It’s in your book already.' : `Your book is full, with ${k} answers.`;
+      }
+    };
+    box.querySelector('[data-book-go]')!.addEventListener('click', () => {
+      try { localStorage.setItem(KEY, JSON.stringify(taken(note(), slug, mates))); } catch { /* private mode: /book/ opens empty and says how to pick */ }
+    });
+    // Asked only when a reader gets near the end, so nobody else costs a request.
+    const ask = async () => {
+      try {
+        const price = priceFrom(await (await fetch('/shop/price?of=book')).json());
+        if (!price) return;
+        box.querySelector('[data-book-price]')!.textContent = price;
+        say();
+        box.hidden = false;
+      } catch { /* no answer, no offer */ }
+    };
+    const near = document.querySelector('[data-ask="answered"]') ?? box.parentElement!;
+    const eye = new IntersectionObserver((seen) => {
+      if (seen.some((e) => e.isIntersecting)) { eye.disconnect(); ask(); }
+    }, { rootMargin: '0px 0px 900px 0px' });
+    eye.observe(near);
+    // Coming back with the Back button: the words must match what is in the book now.
+    addEventListener('pageshow', (e) => { if (e.persisted && !box.hidden) say(); });
+  }
+</script>
+
+<style>
+  .bk { display: grid; grid-template-columns: minmax(0, 6.75rem) minmax(0, 1fr); gap: 1.125rem; align-items: start; margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--lc-hair); }
+  .bk[hidden] { display: none; }
+  .bk__cover { display: flex; flex-direction: column; gap: .4rem; aspect-ratio: 420 / 595; padding: .625rem; background: var(--night); color: var(--dot); overflow: hidden; }
+  .bk__site { font: 600 .5rem/1 var(--font); }
+  .bk__name { font: 400 .9375rem/1.06 var(--serif); font-variation-settings: var(--lc-display); letter-spacing: -.02em; }
+  .bk__cover img { display: block; width: 100%; height: auto; min-height: 0; object-fit: contain; }
+  .bk__cover > img { flex: 1; }
+  .bk__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; }
+  .bk--started .bk__cover { display: none; }
+  .bk--started { grid-template-columns: minmax(0, 1fr); }
+  .bk h2 { margin: 0; font: 400 var(--t-h4)/1.1 var(--serif); font-variation-settings: var(--lc-display); letter-spacing: -.02em; text-wrap: balance; }
+  .bk p { margin: .5rem 0 0; font: 400 var(--t-body)/1.5 var(--font); }
+  .bk .bk__fine { margin-top: .75rem; font-size: var(--t-small); color: var(--ink-soft); }
+  .bk__go { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; margin-top: 1rem; padding: .5rem 1.25rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 var(--t-body)/1.2 var(--font); text-align: center; text-decoration: none; }
+  .bk__go:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; }
+  @media (min-width: 600px) { .bk { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; align-items: center; } .bk__name { font-size: 1.375rem; } .bk__cover { padding: .875rem; } .bk h2 { font-size: var(--t-h3); } }
+</style>
