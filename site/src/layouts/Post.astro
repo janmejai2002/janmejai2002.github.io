@@ -6,6 +6,9 @@
 import { getCollection } from 'astro:content';
 import Base from './Base.astro';
 import Dots from '../components/Dots.astro';
+import BookOffer from '../components/BookOffer.astro';
+import MATES from '../data/book-mates.json';
+import { WORK_LINK } from '../data/featured';
 import { trackById } from '../data/tracks';
 import { topicsFor } from '../data/topics';
 import { entitiesFor } from '../data/entities';
@@ -49,6 +52,8 @@ const next =
   all.find((p) => p.id !== post.id);
 const nextTrack = next ? trackById[next.data.track] : undefined;
 const slug = slugOf(post.id);
+// Only on answers for people deciding or building at work.
+const forWork = Boolean((MATES as Record<string, { work?: number }>)[slug]?.work);
 
 // Keeps names like GPT-4 on one line at display sizes.
 const VERSIONED = /(\S*\w-\d\S*)/;
@@ -286,6 +291,8 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
 
         <div data-ask="answered" style="--ln-ground: var(--paper); --ln-ink: var(--ink);"></div>
 
+        <BookOffer slug={slug} />
+
         {
           related.length > 0 && (
             <nav class="lc-a__related" aria-label="Related questions">
@@ -351,6 +358,7 @@ const related = [...candidates.slice(offset), ...candidates.slice(0, offset)].sl
       }
       <div class="lc-end__doors">
         {place && pathPage && <a href={pathPage.href} data-umami-event="path-next" data-umami-event-path={place.path.id}>{pathPage.label}</a>}
+        {forWork && WORK_LINK && <a href={WORK_LINK} data-umami-event="work-click" data-umami-event-slug={slug}>Stuck on this at work? Write to me</a>}
         <a href="/me/" data-umami-event="meet-click">Who writes this</a>
         <button type="button" data-share data-share-text={question ?? description} aria-live="polite">Copy link to this piece</button>
       </div>
