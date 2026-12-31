@@ -1,8 +1,8 @@
 ---
 title: 'Umber Finch: What Claude Desktop Collected and How to Remove It'
 description: 'Anthropic ran a hidden device check on under 10% of personal Claude Desktop accounts. Which versions remove it, what it read, and what is still unknown.'
-pubDate: 2026-12-30
-publishedAt: '2026-12-30T08:39:23.981Z'
+pubDate: 2026-12-31
+publishedAt: '2026-12-31T08:41:20.000Z'
 track: technical
 question: 'Did the Umber Finch device check run on my computer, and which Claude Desktop version removes it?'
 keywords:
