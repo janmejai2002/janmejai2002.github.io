@@ -1,5 +1,45 @@
 [
   {
+    "headline": "India clears 10 of 22 space FDI bids with 10-month avg wait",
+    "date": "2026-12-31",
+    "category": "Consulting",
+    "summary": "India has received 22 foreign direct investment proposals in its liberalised space sector, approving 10 with an average clearance timeline of 10 months while four remain pending, one was rejected, one withdrawn, and six closed, the government told the Lok Sabha. Separately, IN-SPACe's Rs 1,000 crore Space Sector Venture Capital Fund has deployed Rs 119.96 crore across two startups (Rs 59.99 crore in Dhruva Space and Rs 59.97 crore in SatSure) as ISRO plans to lease operations of its Kulasekarapattinam launch complex to private industry.",
+    "angle": "A consulting panel will ask you to diagnose why a 10-month FDI approval cycle and a 12% deployment pace on a Rs 1,000 crore state VC fund slow private scaling in capital-heavy deep tech. Be ready to structure a public-private operating model for leasing ISRO's Kulasekarapattinam launchpad that balances national security with commercial turnaround times.",
+    "source": "https://www.aninews.in/news/business/india-receives-22-fdi-proposals-in-space-sector-approves-10-average-clearance-takes-10-months-govt20261230202421/"
+  },
+  {
+    "headline": "India weighs replacing RoDTEP and RoSCTL as export schemes expire",
+    "date": "2026-12-31",
+    "category": "Operations",
+    "summary": "India's commerce, finance, and textiles ministries are deciding whether to merge or replace the RoDTEP and RoSCTL export remission schemes as both expire on December 31, 2026, after RoDTEP funding dropped from Rs 18,233 crore in FY26 to Rs 10,000 crore in FY27 against a Rs 23,000 crore commerce ministry request. RoDTEP refunds 0.3% to 3.9% of embedded taxes and RoSCTL offers up to 6.05% for apparel and 8.2% for made-ups across more than 15,400 exporters in 444 districts, and industry groups have asked for a three-year extension.",
+    "angle": "An operations panel will ask how apparel and MSME exporters should price multi-quarter overseas contracts when up to 8.2% of embedded tax rebates face expiry uncertainty and tight budget caps. Expect follow-ups on how unrebated state levies and energy duties affect India's landed cost competitiveness against Bangladesh and Vietnam.",
+    "source": "https://supplychain.economictimes.indiatimes.com/amp/news/policy-and-trade/government-weighs-new-export-schemes-as-rodtep-rosctl-near-expiry/137172456"
+  },
+  {
+    "headline": "Over half of Indian brands lose online volume despite 20% boom",
+    "date": "2026-12-31",
+    "category": "Marketing",
+    "summary": "Unicommerce's India E-commerce Trends 2027 report across 75.3 crore order items found that 52% of comparable brands sold fewer units online in 2026 even though total volumes rose 20% and GMV grew 9% as average item value fell from Rs 595 to Rs 542. Quick commerce lifted its share of order items from 9% to 16% at an Rs 82 average item price (just 2% of GMV), while 22.5% of shipped cash-on-delivery orders returned undelivered versus 2.7% for prepaid orders.",
+    "angle": "An IIM or XLRI marketing panel will ask why a D2C brand's unit growth on quick commerce can dilute gross margins when average item values drop to Rs 82 compared with Rs 559 on brand websites and Rs 642 on marketplaces. Expect follow-ups on how to shift Tier 2 and Tier 3 shoppers from cash-on-delivery to prepaid checkout without crushing conversion rates.",
+    "source": "https://bestmediainfo.com/mediainfo/mediainfo-marketing/over-half-of-brands-sold-less-online-in-2026-even-as-volumes-rose-20-unicommerce-12963420"
+  },
+  {
+    "headline": "SEBI mandates bond risk warnings and credit disclosures from April",
+    "date": "2026-12-31",
+    "category": "Finance",
+    "summary": "SEBI issued a revised advertisement code for Online Bond Platform Providers that takes effect on April 8, 2027, and requires debt ads to show a non-guaranteed return warning alongside issuer name, tenor, coupon, yield to maturity, credit rating history, and the Credit Risk-o-meter. Platforms can no longer advertise their own bond holdings or spotlight only the top end of a return range, and they must report released ads to exchanges within three working days instead of seeking prior approval.",
+    "angle": "A finance panel will press you on the difference between coupon rate and yield to maturity, and why retail investors chasing high-yield corporate bonds often misprice credit risk and secondary-market illiquidity. Be ready to debate whether stricter ad disclosures grow India's retail bond market or raise customer acquisition costs for fintech bond platforms.",
+    "source": "https://www.livemint.com/market/bonds/sebi-issues-new-advertisement-code-for-online-bond-platforms-explained-what-it-means-for-retail-investors-key-takeaways-11798620717252.html"
+  },
+  {
+    "headline": "Snap settles teen safety suits for up to $500M with 90-min cap",
+    "date": "2026-12-31",
+    "category": "Product Management",
+    "summary": "Snap agreed to pay up to $500 million ($350 million committed so far across 38 US attorneys general and Nevada over eight annual installments) and impose a default 90-minute daily cap on Snapchat for users aged 13 to 17 by August 1, 2027. The five-year rules also block teen content feeds from midnight to 6 a.m., pause use at 60 minutes, and drop the cap to 60 minutes for 10 years if TikTok and YouTube adopt comparable terms, as Snap defends engagement across its 495 million daily active users.",
+    "angle": "A product panel will ask how to redesign core retention loops for a social app when regulators cap daily feed time, mute school-hour push notifications, and mandate age verification by February 2028. Expect probing on why Snap negotiated a conditional trigger that only tightens its cap to 60 minutes if rivals TikTok and YouTube match it.",
+    "source": "https://www.forbesmiddleeast.com/innovation/technology/snap-to-pay-up-to-500m-set-90-minute-daily-limit-for-teens-in-us-settlement"
+  },
+  {
     "headline": "Coca-Cola India hikes ad spend to Rs 1,343 cr as Campa surges",
     "date": "2026-12-30",
     "category": "Marketing",
