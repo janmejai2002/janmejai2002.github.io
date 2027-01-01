@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>A compass needle that follows a magnet instead of north</title>
+<desc>A large compass ring with a north mark at the top. Its needle points sideways, away from north, towards a big horseshoe magnet on the right.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<circle cx="510" cy="450" r="360" fill="none" stroke="{{ink}}" stroke-width="40"/>
+<rect x="470" y="150" width="80" height="120" fill="{{ink}}"/>
+<polygon points="510,360 200,450 510,540" fill="{{border}}"/>
+<polygon points="510,350 830,450 510,550" fill="{{ink}}"/>
+<path d="M1040 220 H1260 A230 230 0 0 1 1260 680 H1040 V540 H1260 A90 90 0 0 0 1260 360 H1040 Z" fill="{{plum}}"/>
+</svg>
