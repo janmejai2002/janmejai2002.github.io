@@ -1,5 +1,45 @@
 [
   {
+    "headline": "A third of SaaS vendors shift to usage pricing as AI checkout grows",
+    "date": "2027-01-01",
+    "category": "Product Management",
+    "summary": "A Hacking Demand study of 39 B2B software vendors found that 13 companies, or 33%, shifted pricing toward usage or credits during 2025 and 2026, leaving 51% on usage models, 28% on hybrid seats-plus-credits, and only 10% on pure seat pricing. Across seven agentic commerce protocols including OpenAI and Stripe's ACP, Google's UCP, and MCP, none splits checkout revenue with upstream publishers, while most SaaS partner programs still exclude usage growth from commissions.",
+    "angle": "Product panels will ask how a SaaS product manager should design hybrid seat-plus-credit pricing without confusing buyers or triggering sudden bill shock. Candidates should also think through how product discovery and acquisition funnels change when AI agents buy directly inside chat interfaces instead of visiting landing pages.",
+    "source": "https://hackingdemand.com/blog/study-2-post-saas-economics-regulated-moats-and-native-ai-marketplaces"
+  },
+  {
+    "headline": "CCPA fines nine consumer apps Rs 41 lakh for checkout dark patterns",
+    "date": "2027-01-01",
+    "category": "Marketing",
+    "summary": "India's Central Consumer Protection Authority fined nine firms including Rapido, Ola, and Zepto a total of Rs 41 lakh for deceptive practices such as drip pricing, pre-ticked add-ons, and misleading fare prompts. Annual CCPA penalties nearly quadrupled from Rs 38.60 lakh in FY24 to Rs 1.52 crore in FY26 as National Consumer Helpline e-commerce complaints rose 16% to 5,11,198 in 2025.",
+    "angle": "An IIM or XLRI marketing panel will ask whether Rs 1 lakh to Rs 10 lakh fines actually deter dark patterns when pre-ticked add-ons lift unit margins across millions of orders. Candidates should weigh short-term conversion lifts against repeat-purchase churn and tighter sponsored-listing disclosures under the 2026 E-Commerce Amendment Rules.",
+    "source": "https://www.indiatoday.in/business/story/ccpa-crackdown-zepto-ola-rapido-nine-firms-fine-rs-41-lakh-dark-patterns-3071406-2026-12-30"
+  },
+  {
+    "headline": "Dixon ends 74:26 HKC display JV to self-fund module plant",
+    "date": "2027-01-01",
+    "category": "Operations",
+    "summary": "Dixon Technologies mutually terminated its proposed 74:26 display module joint venture with HKC Overseas after conditions precedent were not met by December 31, 2026, taking 100% ownership of Dixon Display Technologies while keeping HKC as a technology and component supplier. Management kept Q4 FY27 commissioning timelines and financial guidance intact for the backward-integration push into display modules, which account for 10% to 12% of a smartphone's bill of materials.",
+    "angle": "Operations interviewers will press candidates on the trade-off between full strategic control and losing equity alignment with a foreign technology partner. Be ready to discuss how 100% self-funded capex changes return on capital employed and yield-ramp risk during backward integration in electronics manufacturing.",
+    "source": "https://www.sahi.com/news/dixon-technologies-terminates-74-26-hkc-joint-venture-to-fund-display-venture-independently"
+  },
+  {
+    "headline": "India GCCs to nearly match IT services in 2027 tech job additions",
+    "date": "2027-01-01",
+    "category": "Consulting",
+    "summary": "A Quess Corp report projects that Global Capability Centres in India will add 1.29 to 1.45 lakh tech professionals in 2027, nearly matching the 1.23 to 1.59 lakh net additions forecast for traditional IT services firms as 150 to 175 new centres open. GCC tech headcount is set to grow 8% to 9% versus 3.5% to 4.5% at IT services firms, after GCCs accounted for 33.9% of all net tech additions in 2026 and devoted 23.2% of their new hires to data and AI roles.",
+    "angle": "Consulting panels will ask how traditional IT and advisory firms protect billing rates and utilization when multinational clients build high-skill data and AI teams in-house. Strong answers will contrast build-operate-transfer advisory models with legacy time-and-materials outsourcing and show where external consultants still win.",
+    "source": "https://hr.economictimes.indiatimes.com/news/industry/gccs-may-nearly-match-it-services-firms-in-net-tech-job-additions-in-2027-report/137167156"
+  },
+  {
+    "headline": "RBI flags NBFC gold-loan GNPAs nearly doubling to 2.1% in Sept 2026",
+    "date": "2027-01-01",
+    "category": "Finance",
+    "summary": "The Reserve Bank of India's Financial Stability Report warned that gold-loan gross NPAs at NBFCs nearly doubled in Q2 FY27 to 2.1% in September 2026, compared with 0.3% at private banks and 0.1% at state-run banks. Loans above Rs 5 lakh grew from 17.1% of outstanding gold credit in March 2024 to 38.8% in August 2026, while their share of total delinquencies jumped from 8.6% to 28.2% amid a recent gold-price correction of up to 30%.",
+    "angle": "Finance panels will test why a collateral-backed product like gold loans still saw rising NBFC defaults during a 30% price pullback. Expect follow-ups on how ongoing loan-to-value caps and counting accrued interest on bullet-repayment loans affect growth and return on equity at lenders like Muthoot and Manappuram.",
+    "source": "https://upstox.com/news/market-news/stocks/manappuram-finance-muthoot-finance-iifl-finance-in-focus-as-rbi-flags-rising-gold-loan-np-as/article-205861/"
+  },
+  {
     "headline": "India clears 10 of 22 space FDI bids with 10-month avg wait",
     "date": "2026-12-31",
     "category": "Consulting",
