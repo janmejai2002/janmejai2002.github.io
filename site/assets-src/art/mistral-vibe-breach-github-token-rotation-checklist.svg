@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>A closed box, and the key that was left outside it</title>
+<desc>A large box with its lid shut and a cross on its front stands on the left. A big key lies outside it on the right, still whole.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="70" y="150" width="600" height="110" fill="{{ink}}"/>
+<rect x="110" y="300" width="520" height="450" fill="{{ink}}"/>
+<path d="M240 400 L500 650 M500 400 L240 650" fill="none" stroke="{{paper}}" stroke-width="60"/>
+<circle cx="910" cy="480" r="120" fill="none" stroke="{{ochre}}" stroke-width="70"/>
+<rect x="1060" y="440" width="470" height="80" fill="{{ochre}}"/>
+<rect x="1310" y="520" width="70" height="110" fill="{{ochre}}"/>
+<rect x="1450" y="520" width="80" height="150" fill="{{ochre}}"/>
+</svg>
