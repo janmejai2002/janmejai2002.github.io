@@ -1,5 +1,45 @@
 [
   {
+    "headline": "India rolls out Phase 2 UK CETA tariff cuts across 11,000 lines",
+    "date": "2027-01-02",
+    "category": "Consulting",
+    "summary": "India notified the second phase of India-UK CETA tariff cuts from January 1, 2027 across more than 11,000 tariff lines, lowering combined BCD and AIDC on eligible whisky and gin from 75% to 71.1% while raising annual UK car import quotas to 6,000 units each for smaller segments and 12,500 units for larger models. Alongside new concession tranches under India's EFTA, New Zealand, and Australia trade pacts, customs teams face proof-of-origin compliance and an ongoing dispute over whether bulk-imported Scotch bottled in India qualifies for bottled-whisky duty cuts.",
+    "angle": "Consulting panels will ask how trade and tax advisory practices help multinational liquor and auto clients capture quota-based tariff savings while managing rules-of-origin audits. Candidates should explain how a bulk-versus-bottled classification dispute can reshape an importer's local bottling investment and landed-cost strategy.",
+    "source": "https://www.dailyexcelsior.com/india-notifies-2nd-phase-of-uk-trade-pact-concessions-from-jan-1-cuts-tariffs-on-whisky-beer-gin/"
+  },
+  {
+    "headline": "Kering discards 157,000 unsold luxury goods worth $78.5M in 2025",
+    "date": "2027-01-02",
+    "category": "Marketing",
+    "summary": "Gucci parent Kering disclosed under new European Union ecodesign rules that it discarded 157,000 unsold luxury items weighing 88.4 metric tons in 2025, including 53,600 leather goods, 67,500 pairs of shoes, and 21,500 garments worth an estimated $78.5 million at $500 per item. Chief executive Luca de Meo pledged to cut inventory by EUR 1 billion ($1.1 billion) as Kering shares fell more than 50% over the year and leaked remarks about milking wealthy buyers drew scrutiny over steep price hikes.",
+    "angle": "An IIM or XLRI marketing panel will ask how luxury houses protect scarcity and brand equity once EU rules restrict destroying unsold stock without turning to outlet discounting. Candidates should also assess when aggressive luxury price increases cross the threshold from prestige signalling into customer alienation.",
+    "source": "https://timesofindia.indiatimes.com/business/international-business/gucci-parent-kering-dumped-1-57-lakh-luxury-bags-shoes-clothes-worth-78-million-in-2025-heres-why/articleshow/137213694.cms"
+  },
+  {
+    "headline": "RBI enforces Rs 25,000 fraud cover and strict mis-selling bans Jan 1",
+    "date": "2027-01-02",
+    "category": "Finance",
+    "summary": "New Reserve Bank of India rules took effect on January 1, 2027, entitling eligible digital banking fraud victims with gross losses up to Rs 50,000 to compensation of 85% of net loss or Rs 25,000, whichever is lower. Banks must also drop bundled single-consent sales in favour of separate opt-in modules defaulted to No, stop mandatory SMS alerts for transactions of Rs 500 or less, and pay borrowers Rs 250 per hour if financed mobile phones are wrongfully locked.",
+    "angle": "Finance panels will probe how banning bundled cross-selling hits banks' third-party fee income from insurance and wealth products. Expect follow-ups on the unit-cost savings from dropping sub-Rs 500 SMS alerts versus higher operational liability from the new Rs 25,000 fraud compensation pool.",
+    "source": "https://timesofindia.indiatimes.com/business/india-business/5-new-financial-rules-from-january-1-2027-banks-may-stop-sms-alerts-for-transactions-of-rs-500-and-below-eligible-digital-fraud-victims-could-get-compensation-up-to-rs-25000-and-rbis-stricter-rules-will-govern-mis-selling-and-loan-recovery-agents/articleshow/137203240.cms"
+  },
+  {
+    "headline": "UPI hits record Rs 32.4 lakh crore as NPCI delays 30% cap to end-2027",
+    "date": "2027-01-02",
+    "category": "Product Management",
+    "summary": "Unified Payments Interface transactions hit a monthly record of 25.85 billion worth Rs 32.4 lakh crore in December 2026, up 20% in volume and 16% in value year-on-year, lifting full-year 2026 totals to 281.27 billion transactions worth Rs 356.66 lakh crore. NPCI also extended its 30% third-party app market-share cap deadline by one year to December 31, 2027, noting that Google Pay and PhonePe's combined share has eased from over 86% to about 77% as 25 new apps joined.",
+    "angle": "Product panels will ask how challenger fintech apps can win habitual daily UPI users from PhonePe and Google Pay without burning cash on endless cashback rewards. For incumbent PMs, expect questions on monetising zero-MDR payment rails through UPI credit lines and merchant lending while preparing for an eventual 30% volume cap.",
+    "source": "https://www.etvbharat.com/en/business/upi-transactions-hit-record-high-of-rs-32-dot-4-lakh-crore-in-december-2026-enn27010101894"
+  },
+  {
+    "headline": "Zomato and Blinkit process 1.1 crore orders worth Rs 635 crore on NYE",
+    "date": "2027-01-02",
+    "category": "Operations",
+    "summary": "Eternal's Zomato and Blinkit processed more than 1.1 crore orders worth over Rs 635 crore on December 31, marking the company's biggest day ever by order volume and second-biggest by net order value. Mobilising over 6 lakh delivery partners and 2 lakh store and warehouse staff across 2.5 lakh restaurants and 9,000 brands, the platforms delivered 90% of orders on time at an 11-minute average on Blinkit and 30 minutes on Zomato.",
+    "angle": "Operations interviewers will ask how a quick-commerce network plans pin-code inventory, dark-store picker shifts, and rider surge incentives for a single-night spike without blowing up unit contribution margins. Candidates should also address capacity planning when average order value sits near Rs 577 across 1.1 crore orders.",
+    "source": "https://www.etnownews.com/trending-news/zomato-blinkit-create-new-year-record-deliver-1-1-crore-orders-worth-rs-635-crore-on-new-years-eve-article-156748481"
+  },
+  {
     "headline": "A third of SaaS vendors shift to usage pricing as AI checkout grows",
     "date": "2027-01-01",
     "category": "Product Management",
