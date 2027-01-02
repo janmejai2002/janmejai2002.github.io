@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Razorpay Progressive Skill Routing Token Cut</title>
+<desc>A tall dark block representing 29 skills at 50,000 tokens sits left of a grey router bar, while compact right-side blocks including one amber block represent the 2 to 4 loaded skills at 2,500 tokens.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="140" y="130" width="380" height="630" fill="{{ink}}"/>
+<rect x="180" y="340" width="380" height="90" fill="{{paper}}"/>
+<rect x="620" y="370" width="240" height="60" fill="{{border}}"/>
+<rect x="960" y="290" width="180" height="80" fill="{{ink}}"/>
+<rect x="960" y="420" width="180" height="80" fill="{{ink}}"/>
+<rect x="1220" y="350" width="240" height="100" fill="{{moss}}"/>
+<line x1="120" y1="760" x2="1480" y2="760" stroke="{{border}}" stroke-width="12"/>
+</svg>

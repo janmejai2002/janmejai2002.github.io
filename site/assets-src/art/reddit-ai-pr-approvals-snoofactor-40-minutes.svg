@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Reddit Snoofactor Pull Request Review Gate</title>
+<desc>Large dark bars representing 11-hour median merge wait and 19-hour p90 first review sit left of a tall deterministic policy gate with a top gap, while one compact amber block represents the 40-minute AI-approved merge time.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="140" y="340" width="280" height="420" fill="{{ink}}"/>
+<rect x="500" y="140" width="220" height="620" fill="{{ink}}"/>
+<rect x="840" y="280" width="80" height="480" fill="{{border}}"/>
+<rect x="840" y="120" width="80" height="60" fill="{{border}}"/>
+<rect x="1060" y="640" width="220" height="120" fill="{{moss}}"/>
+<rect x="1340" y="720" width="140" height="40" fill="{{ink}}"/>
+<line x1="120" y1="760" x2="1500" y2="760" stroke="{{border}}" stroke-width="12"/>
+</svg>
