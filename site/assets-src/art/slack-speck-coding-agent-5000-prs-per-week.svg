@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Slack Speck Decoupled Coding Agent Harness</title>
+<desc>One wide amber harness bar floats above three dark developer environment blocks connected by thick grey lines, with the rightmost line stopping short to represent capacity and rate-limit constraints.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="140" y="180" width="1320" height="160" fill="{{moss}}"/>
+<line x1="320" y1="340" x2="320" y2="520" stroke="{{border}}" stroke-width="16"/>
+<line x1="800" y1="340" x2="800" y2="520" stroke="{{border}}" stroke-width="16"/>
+<line x1="1280" y1="340" x2="1280" y2="450" stroke="{{border}}" stroke-width="16"/>
+<rect x="140" y="520" width="360" height="240" fill="{{ink}}"/>
+<rect x="620" y="520" width="360" height="240" fill="{{ink}}"/>
+<rect x="1100" y="520" width="360" height="240" fill="{{ink}}"/>
+<line x1="120" y1="760" x2="1480" y2="760" stroke="{{border}}" stroke-width="12"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+  <title>Marlin-4B BF16 and Q4_K_M benchmarks versus Gemma 3 12B and Gemma 4 12B</title>
+  <desc>Four vertical bars above a thick baseline showing Gemma 3 12B in pale grey, Marlin-4B BF16 in dark ink, a shorter amber Marlin-4B Q4_K_M bar with a detached hollow top outline representing the quantization drop, and a taller dark Gemma 4 12B bar on the right.</desc>
+  <rect width="1600" height="900" fill="{{paper}}"/>
+  <line x1="140" y1="760" x2="1460" y2="760" stroke="{{ink}}" stroke-width="12"/>
+  <rect x="180" y="340" width="180" height="380" fill="{{border}}"/>
+  <rect x="480" y="310" width="180" height="410" fill="{{ink}}"/>
+  <rect x="780" y="460" width="180" height="260" fill="{{mizu}}"/>
+  <rect x="780" y="310" width="180" height="110" fill="none" stroke="{{ink}}" stroke-width="10"/>
+  <rect x="1080" y="160" width="180" height="560" fill="{{ink}}"/>
+</svg>

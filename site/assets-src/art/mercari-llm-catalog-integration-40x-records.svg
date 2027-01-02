@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>Mercari Catalog Integration Accuracy Comparison</title>
+<desc>Four vertical bars compare untuned gpt-5.4-mini at 66.2 percent, rule-based Go at 69.6 percent, agent-tuned gpt-5.4-mini in amber at 85.2 percent, and tuned gpt-5.6 at 98.7 percent, crossed by a grey rule threshold line.</desc>
+<rect width="1600" height="900" fill="{{paper}}"/>
+<rect x="160" y="370" width="240" height="390" fill="{{ink}}"/>
+<rect x="480" y="350" width="240" height="410" fill="{{ink}}"/>
+<rect x="820" y="250" width="260" height="510" fill="{{moss}}"/>
+<rect x="1180" y="160" width="260" height="600" fill="{{ink}}"/>
+<line x1="120" y1="350" x2="780" y2="350" stroke="{{border}}" stroke-width="10"/>
+<line x1="120" y1="760" x2="1480" y2="760" stroke="{{border}}" stroke-width="12"/>
+</svg>
