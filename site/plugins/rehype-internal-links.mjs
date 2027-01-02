@@ -14,7 +14,17 @@ import { fileURLToPath } from 'node:url';
 const BLOG = fileURLToPath(new URL('../src/content/blog/', import.meta.url));
 const MAX_LINKS = 5;
 
-// [pattern, target slug or /path/]. Order is priority: specific phrases come first.
+// "Tokens" has two meanings on this site: the pieces of text a model is billed
+// by, and the keys that open an account. The explainer covers only the first, so
+// an article that speaks more about the second gets no link. "API tokens" counts
+// for neither side, because writers use it for both.
+const ACCESS_TOKEN = /\b(?:access|auth(?:entication|orization)?|bearer|credential|deploy|GitHub|installation|npm|OAuth|personal|push|refresh|secret|security|session|user)[- ]tokens?\b/gi;
+const MODEL_TOKEN = /\b(?:billion|cached|context|input|million|output|per|prompt|reasoning|thinking)[- ]tokens?\b|\btokens? per\b|\d[\d,.]*[KMB]? tokens\b/gi;
+const mentions = (text, pattern) => (text.match(pattern) ?? []).length;
+const aboutAccessTokens = (text) => mentions(text, ACCESS_TOKEN) > mentions(text, MODEL_TOKEN);
+
+// [pattern, target slug or /path/, optional test that rules the link out for an
+// article's text]. Order is priority: specific phrases come first.
 const TERMS = [
   [/\bevidence tracker\b|\bclaims? tracker\b|\bclaims? audit(?:s|ed|ing)?\b|\bdeployment claims?\b/i, '/tracker/'],
   [/\bprompt[- ]caching (?:cost |break-even |savings )?calculator\b|\bcaching calculator\b|\b(?:prompt[- ])?cache break-even\b/i, '/tools/prompt-caching-calculator/'],
@@ -108,7 +118,7 @@ const TERMS = [
   [/\bGRPO\b/, 'stanford-cs329z-gepa-vs-grpo-distillation'],
   [/\blatency\b/i, 'ai-latency-ttft-for-product-teams'],
   [/\binference\b/i, 'kv-cache-explained'],
-  [/\btokens\b/i, 'what-is-a-token-ai-billing'],
+  [/\btokens\b/i, 'what-is-a-token-ai-billing', aboutAccessTokens],
   [/\b(?:LLMs?|large language models?)\b/, 'what-a-context-window-is-and-why-it-fills-up'],
   [/\bself-reported\b/i, 'klarna-ai-customer-service-graded-honestly'],
   [/\bproductivity (?:claims?|gains?|numbers?)\b/i, 'block-ai-champions-program-goose'],
@@ -134,6 +144,8 @@ export function rehypeInternalLinks() {
 
   return (tree, file) => {
     const self = file.path ? basename(String(file.path), '.md') : '';
+    const text = textOf(tree);
+    const ruledOut = new Set(TERMS.filter(([, , unless]) => unless?.(text)).map(([pattern]) => pattern));
     const used = new Set();
     let count = 0;
     let stopped = false;
@@ -143,7 +155,7 @@ export function rehypeInternalLinks() {
       if (count >= MAX_LINKS) return null;
       let best = null;
       for (const [pattern, target] of TERMS) {
-        if (target === self || used.has(target) || !published(target)) continue;
+        if (ruledOut.has(pattern) || target === self || used.has(target) || !published(target)) continue;
         const match = pattern.exec(value);
         if (match && (!best || match.index < best.match.index)) best = { match, target };
       }
