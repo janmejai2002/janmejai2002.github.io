@@ -16,13 +16,12 @@ const MAX_LINKS = 5;
 
 // "Tokens" has two meanings on this site: the pieces of text a model is billed
 // by, and the keys that open an account. The explainer covers only the first, so
-// an article that speaks at least as much about the second gets no link.
-const ACCESS_TOKEN = /\b(?:access|API|auth(?:entication|orization)?|bearer|credential|deploy|GitHub|installation|npm|OAuth|personal|push|refresh|secret|security|session|user)[- ]tokens?\b/gi;
+// an article that speaks more about the second gets no link. "API tokens" counts
+// for neither side, because writers use it for both.
+const ACCESS_TOKEN = /\b(?:access|auth(?:entication|orization)?|bearer|credential|deploy|GitHub|installation|npm|OAuth|personal|push|refresh|secret|security|session|user)[- ]tokens?\b/gi;
 const MODEL_TOKEN = /\b(?:billion|cached|context|input|million|output|per|prompt|reasoning|thinking)[- ]tokens?\b|\btokens? per\b|\d[\d,.]*[KMB]? tokens\b/gi;
-const aboutAccessTokens = (text) => {
-  const access = (text.match(ACCESS_TOKEN) ?? []).length;
-  return access > 0 && access >= (text.match(MODEL_TOKEN) ?? []).length;
-};
+const mentions = (text, pattern) => (text.match(pattern) ?? []).length;
+const aboutAccessTokens = (text) => mentions(text, ACCESS_TOKEN) > mentions(text, MODEL_TOKEN);
 
 // [pattern, target slug or /path/, optional test that rules the link out for an
 // article's text]. Order is priority: specific phrases come first.

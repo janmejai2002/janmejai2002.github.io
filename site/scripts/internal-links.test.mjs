@@ -22,13 +22,17 @@ test('"tokens" links to the explainer when it means pieces of text', () => {
 });
 
 test('"tokens" stays plain text in an article about access tokens', () => {
-  assert.deepEqual(links(p('No report says these tokens were taken.'), p('Revoke the GitHub token and every API token.')), []);
+  assert.deepEqual(links(p('No report says these tokens were taken.'), p('Revoke the GitHub token and every access token.')), []);
 });
 
 test('one access token in passing does not remove the link from a billing article', () => {
-  assert.deepEqual(links(p('You pay per million tokens, and input tokens are cheaper.'), p('Keep your API token secret.')), [TOKENS]);
+  assert.deepEqual(links(p('You pay per million tokens, and input tokens are cheaper.'), p('Keep your access token secret.')), [TOKENS]);
 });
 
 test('the rule touches only the word "tokens", not the other links', () => {
   assert.deepEqual(links(p('Its tokens expire.'), p('A GitHub token reached the KV cache team.')), ['/blog/kv-cache-explained/']);
+});
+
+test('"API tokens" alone says nothing about which meaning is used', () => {
+  assert.deepEqual(links(p('Teams measure GPU bills, API tokens and seat licenses.')), [TOKENS]);
 });
